@@ -199,16 +199,32 @@ function flowClauseGroups(clauses) {
 }
 
 function renderBoFlowchart() {
-  const node = (key) => {
+  const node = (key, note) => {
     const [title, clauses] = boFlow[key];
     const labels = flowClauseGroups(clauses).map(([location, articles]) =>
       `<small><b>${boText(location.split("（")[0])}</b> › ${articles.map(boText).join("、")}</small>`
     ).join("");
     return `<button type="button" class="bo-flow-node" data-bo-flow="${key}" aria-haspopup="dialog">
-      <strong>${title}</strong>${labels}
+      <strong>${title}</strong>${labels}${note ? `<small>${note}</small>` : ""}
     </button>`;
   };
-  const arrow = '<span class="bo-flow-arrow" aria-hidden="true">↓</span>';
+  const action = (key, note) => ({ html: node(key, note) });
+  const stage = (label) => ({ html: `<p class="bo-flow-stage">${label}</p>` });
+  const framework = [
+    action("definition"),
+    {
+      label: "工程適用邊種程序？",
+      key: "choose",
+      branches: [
+        { label: "一般工程", steps: [action("people"), action("standard"), action("complete")] },
+        { label: "符合小型工程簡化規定", steps: [action("minor", "按級別委任合資格人士及承建商，交適用嘅開工及完工文件。")] },
+        { label: "適用法定豁免", steps: [action("exempt", "核對豁免涵蓋嘅工程範圍同仍適用嘅規定。")] },
+      ],
+    },
+    stage("樓宇落成並投入使用後"),
+    stage("收到強制驗樓或驗窗法定通知"),
+    action("inspection"),
+  ];
   return `<section class="bo-flowchart" aria-label="BO 框架流程圖">
     ${heading("BO 框架流程圖", "由立法初衷睇起，撳任何一格睇條文重點")}
     <div class="bo-flow-board">
@@ -227,27 +243,7 @@ function renderBoFlowchart() {
         <p>搵條文時由大到細。例如 <strong>第 123 章 › 第 2 部（樓宇管制） › 第 14 條</strong>。第 1、2、2A 條係第 1 部之前嘅開頭條文。</p>
       </div>
       <div class="bo-flow-main" role="group" aria-label="由工程程序到樓宇投入使用後">
-        ${node("definition")}${arrow}
-        <button type="button" class="workflow-question bo-framework-question" data-bo-flow="choose" aria-haspopup="dialog">核對工程性質後，行邊條程序？</button>
-        <ul class="workflow-branches bo-framework-routes">
-          <li class="workflow-route"><strong class="workflow-condition">一般工程</strong>
-            ${node("people")}${arrow}${node("standard")}${arrow}${node("complete")}
-          </li>
-          <li class="workflow-route"><strong class="workflow-condition">符合小型工程簡化規定</strong>
-            ${node("minor")}<p>按級別委任合資格人士及承建商，交適用嘅開工及完工文件。</p>
-          </li>
-          <li class="workflow-route"><strong class="workflow-condition">適用法定豁免</strong>
-            ${node("exempt")}<p>核對豁免涵蓋嘅工程範圍同仍適用嘅規定。</p>
-          </li>
-        </ul>
-        <div class="bo-flow-merge" aria-hidden="true"></div>
-        ${arrow}
-        <p class="bo-flow-stage">樓宇落成並投入使用後</p>
-        <div class="bo-flow-transition">
-          ${arrow}
-          <span>如果收到強制驗樓或驗窗法定通知</span>
-        </div>
-        ${node("inspection")}
+        ${renderWorkflow(framework)}
       </div>
       <div class="bo-flow-lookup" role="group" aria-label="按情況查閱條文">
         <h3>工程出事、樓宇／斜坡有危險或收到決定，查邊度？</h3>
@@ -790,6 +786,7 @@ function openProvisionFlow(keys, parent, trigger, clause) {
 
   const origin = parent?.captureOrigin(trigger);
   const chart = createReferenceWindowFor(key);
+  chart.dialog.classList.add("flow-dialog");
   const comparisons = Object.hasOwn(boComparisonFlows, clause)
     ? [clause]
     : comparisonKeysFor(keys);
@@ -855,17 +852,126 @@ function provisionFlowButton(path, label, note, section, clause, terminal = fals
 }
 
 function renderWorkflow(sequence, clause) {
-  return `<ol class="workflow-sequence">${sequence.map(({ label, path, section, note, terminal, branches }) => `
-    <li class="workflow-entry">${branches ? `
-      <div class="workflow-question">${escapeText(glossaryLabels(plainStudyText(label)))}</div>
-      <ul class="workflow-branches">${branches.map(branch => `
-        <li class="workflow-route">
-          <strong class="workflow-condition">${escapeText(glossaryLabels(branch.label))}</strong>
-          ${renderWorkflow(branch.steps, clause)}
-        </li>`).join("")}</ul>`
-      : provisionFlowButton(path, label, note, section, clause, terminal)}
-    </li>`).join("")}</ol>`;
+  let nextPoint = 0;
+  const edges = [];
+  const point = () => String(++nextPoint);
+  const connect = (from, to, type = "step", group = "") => {
+    edges.push([from, to, type, group]);
+  };
+
+  function renderSequence(steps, continues = false) {
+    let entry;
+    let exits = [];
+    const items = steps.map((step, index) => {
+      const id = point();
+      entry ??= id;
+      for (const exit of exits) connect(exit, id);
+
+      if (!step.branches) {
+        exits = step.terminal ? [] : [id];
+        const { path, label, note, section, terminal } = step;
+        return `<li class="flow-node" data-flow-point="${id}">${step.html ??
+          provisionFlowButton(path, label, note, section, clause, terminal)}</li>`;
+      }
+
+      const group = point();
+      const canRejoin = index < steps.length - 1 || continues;
+      const merge = point();
+      let hasExit = false;
+      const inline = step.branches.length <= 3 &&
+        step.branches.every(branch => branch.steps.every(child => !child.branches));
+      const routes = step.branches.map(branch => {
+        const condition = point();
+        const content = renderSequence(branch.steps, canRejoin);
+        connect(id, condition, "branch", group);
+        connect(condition, content.entry);
+        let tail = "";
+        if (canRejoin && content.exits.length) {
+          hasExit = true;
+          const exit = point();
+          for (const previous of content.exits) connect(previous, exit, "line");
+          connect(exit, merge, "merge", group);
+          tail = `<div class="flow-route-exit" data-flow-point="${exit}" aria-hidden="true"></div>`;
+        }
+        return `<li class="flow-route">
+          <strong class="flow-condition" data-flow-point="${condition}">${escapeText(glossaryLabels(branch.label))}</strong>
+          ${content.html}${tail}
+        </li>`;
+      });
+      exits = hasExit ? [merge] : [];
+      const label = escapeText(glossaryLabels(plainStudyText(step.label)));
+      const decision = step.key
+        ? `<button type="button" class="flow-decision" data-flow-point="${id}" data-bo-flow="${step.key}" aria-haspopup="dialog"><span>${label}</span></button>`
+        : `<div class="flow-decision" data-flow-point="${id}"><span>${label}</span></div>`;
+      return `<li class="flow-fork">
+        ${decision}
+        <ul class="flow-routes${inline ? " flow-routes-inline" : ""}${hasExit ? " flow-routes-rejoin" : ""}" data-flow-point="${group}">
+          ${routes.join("")}
+        </ul>
+        ${hasExit ? `<div class="flow-merge" data-flow-point="${merge}" aria-hidden="true"></div>` : ""}
+      </li>`;
+    });
+    return { entry, exits, html: `<ol class="flow-sequence">${items.join("")}</ol>` };
+  }
+
+  const { html } = renderSequence(sequence);
+  return `<study-flowchart role="group" aria-label="流程圖" data-edges="${escapeText(JSON.stringify(edges))}">
+    ${html}<svg class="flow-connectors" aria-hidden="true"></svg>
+  </study-flowchart>`;
 }
+
+class StudyFlowchart extends HTMLElement {
+  connectedCallback() {
+    this.resizeObserver = new ResizeObserver(() => this.drawConnectors());
+    this.resizeObserver.observe(this);
+    this.resizeObserver.observe(this.querySelector(".flow-sequence"));
+  }
+
+  disconnectedCallback() {
+    this.resizeObserver.disconnect();
+  }
+
+  drawConnectors() {
+    const origin = this.getBoundingClientRect();
+    if (!origin.width || !origin.height) return;
+    const points = new Map(Array.from(this.querySelectorAll("[data-flow-point]"), element => {
+      const { top, right, bottom, left, width, height } = element.getBoundingClientRect();
+      return [element.dataset.flowPoint, {
+        x: left + width / 2 - origin.left,
+        y: top + height / 2 - origin.top,
+        left: left - origin.left, right: right - origin.left,
+        top: top - origin.top, bottom: bottom - origin.top,
+        inline: getComputedStyle(element).display === "grid",
+      }];
+    }));
+
+    const svg = this.querySelector(".flow-connectors");
+    svg.setAttribute("viewBox", `0 0 ${origin.width} ${origin.height}`);
+    svg.innerHTML = JSON.parse(this.dataset.edges).map(([from, to, type, group]) => {
+      const a = points.get(from);
+      const b = points.get(to);
+      const fork = points.get(group);
+      if (type === "branch" && !fork.inline) {
+        const rail = fork.left + 5;
+        const turn = fork.top - 12;
+        return `<path d="M ${a.x} ${a.bottom} V ${turn} H ${rail} V ${b.y} H ${b.left}"/>
+          <polygon points="${b.left},${b.y} ${b.left - 7},${b.y - 4} ${b.left - 7},${b.y + 4}"/>`;
+      }
+      if (type === "merge") {
+        const turn = b.top - 9;
+        const route = fork.inline ? `V ${turn}` : `H ${fork.right - 5} V ${turn}`;
+        return `<path d="M ${a.x} ${a.bottom} ${route} H ${b.x} V ${b.top}"/>`;
+      }
+      const destination = type === "line" ? b.bottom : b.top;
+      const turn = fork ? fork.top - 12 : (a.bottom + destination) / 2;
+      const arrow = type === "step" || type === "branch";
+      return `<path d="M ${a.x} ${a.bottom} V ${turn} H ${b.x} V ${destination}"/>
+        ${arrow ? `<polygon points="${b.x},${b.top} ${b.x - 4},${b.top - 7} ${b.x + 4},${b.top - 7}"/>` : ""}`;
+    }).join("");
+  }
+}
+
+customElements.define("study-flowchart", StudyFlowchart);
 
 function renderProvisionFlow(clause, options) {
   const isComparison = Object.hasOwn(boComparisonFlows, clause);
