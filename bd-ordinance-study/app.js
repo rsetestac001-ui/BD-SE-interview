@@ -1390,27 +1390,55 @@ function openProvisionEnglish(trigger, parent) {
 
 function describePrincipleTarget(section, path) {
   const article = section.replace(/^§(.+)$/, "第 $1 條").replace(/^Schedule (\d+)$/, "附表 $1");
-  return [article, path].filter(Boolean).join(" ");
+  return [article, section === "Schedule 7" ? path.replace(/^舊例第/, "第") : path].filter(Boolean).join(" ");
+}
+
+// Tables, definitions and ranges use named branches as well as numbered ones.
+function provisionStudyNote(section, path, entries) {
+  const clauses = boClausePrinciples[section] ?? {};
+  if (clauses[path]) return { text: clauses[path], scope: path };
+
+  if (path) {
+    for (const [label] of entries) {
+      const parts = splitProvisionPath(label);
+      let ancestor = "";
+      let closest = "";
+      for (const part of parts) {
+        ancestor += part;
+        if (ancestor === path) {
+          if (section === "§2" && label.includes("｜") && part.includes("（")) {
+            const definition = glossaryEntry(part);
+            if (definition) return { text: definition[2], scope: path };
+          }
+          if (closest) return { text: clauses[closest], scope: closest };
+          break;
+        }
+        if (clauses[ancestor]) closest = ancestor;
+      }
+    }
+  }
+  return { text: boSectionPrinciples[section], scope: "" };
 }
 
 function openProvisionPrinciple(trigger, parent) {
   const { principleSection: section, principlePath: path } = trigger.dataset;
   const [, title, , anchor, entries] = boPlainProvisions[section];
   const inactive = /^(?:已廢除|因時效已過而略去)/.test(title) ||
-    entries.some(([label, text]) => label === path && text === "原文註明呢個編號已廢除或略去。");
-  const note = path ? boClausePrinciples[section]?.[path] : boSectionPrinciples[section];
+    entries.some(([label, text]) => splitProvisionPath(label).join("") === path && text === "原文註明呢個編號已廢除或略去。");
+  const note = provisionStudyNote(section, path, entries);
   const comparison = boRuleComparisons[section]?.find(([paths]) => paths.includes(path))?.[1];
   const provisionLabel = describePrincipleTarget(section, path);
   const source = `${references.bo[2]}?xpid=${encodeURIComponent(anchor)}`;
   const explanation = inactive
     ? "呢個編號已廢除或略去。查舊個案時，要對返當時有效嘅版本。"
-    : note;
+    : note.text;
   const comparisonParagraph = comparison && !inactive
     ? `<p class="provision-key-comparison">${renderProvisionText(comparison, section, path)}</p>` : "";
-  const paragraphs = explanation
-    ? explanation.split("\n").map(paragraph => `<p>${renderProvisionText(paragraph, section, path)}</p>`).join("")
-    : comparisonParagraph ? "" : '<p class="principle-context">呢段暫未有獨立原理解說。</p>';
-  const body = `<div class="reference-item provision-principle">${comparisonParagraph}${inactive ? "" : renderSubmissionForms(section, path)}${paragraphs}
+  const scope = !inactive && note.scope !== path
+    ? `<p class="detail-label">${escapeText(describePrincipleTarget(section, note.scope))} 嘅整體原理</p>` : "";
+  const [lead, ...details] = (explanation ?? "").split("\n").filter(Boolean);
+  const paragraph = value => `<p>${renderProvisionText(value, section, note.scope)}</p>`;
+  const body = `<div class="reference-item provision-principle">${scope}${lead ? paragraph(lead) : ""}${comparisonParagraph}${details.map(paragraph).join("")}${inactive ? "" : renderSubmissionForms(section, path)}
     <a href="${source}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
   </div>`;
   const origin = parent?.captureOrigin(trigger, false);
@@ -1437,21 +1465,9 @@ function renderSubmissionForms(section, path = "") {
 function renderProvisionTree(entries, headings, section) {
   const root = { items: [], children: new Map() };
   for (const { label, title, text } of entries) {
-    const [number, qualifier = ""] = label.split("｜");
-    const [prefix] = number.match(/^(?:\([\dA-Za-z]+\))*/);
-    const tail = number.slice(prefix.length).trim();
-    const path = prefix.match(/\([\dA-Za-z]+\)/g) ?? [];
-    let description = title || qualifier;
-    if (/^-\([\dA-Za-z]+\)$/.test(tail)) {
-      path[path.length - 1] += ` 至 ${tail.slice(1)}`;
-    } else {
-      const group = tail || (["續文", "但書"].includes(qualifier) ? "" : qualifier);
-      if (group) {
-        const markers = group.match(/(?:\([\dA-Za-z]+\))+$/)?.[0] ?? "";
-        path.push(group.slice(0, group.length - markers.length).trim(), ...(markers.match(/\([\dA-Za-z]+\)/g) ?? []));
-        if (!tail) description = title;
-      }
-    }
+    const path = splitProvisionPath(label);
+    const qualifier = label.split("｜")[1] ?? "";
+    const description = title || (path.includes(qualifier) ? "" : qualifier);
     let node = root;
     for (const number of path) {
       if (!node.children.has(number)) {
@@ -1470,7 +1486,7 @@ function renderProvisionTree(entries, headings, section) {
       return `<li class="provision-copy">${item.description ? `<strong>${renderProvisionText(item.description, section, parentPath)}</strong>` : ""}${paragraphs.map(paragraph => `<p>${renderProvisionText(paragraph, section, parentPath, true)}</p>`).join("")}</li>`;
     }
     const isSubsection = depth === 0 && /^\(\d/.test(item.number);
-    const label = isSubsection ? `第 ${item.number} 款` : item.number;
+    const label = isSubsection ? `第 ${item.number} 款` : section === "Schedule 7" ? item.number.replace(/^舊例第/, "第") : item.number;
     const heading = isSubsection ? headings?.[item.number.replace(" 至 ", "-")] : "";
     const path = parentPath + item.number;
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
@@ -1537,7 +1553,7 @@ function expandClause(clause, open = false) {
         text
       };
     }).filter(({ label }) => include(label))
-    : formatProvisionReading(root, notes.filter(([label]) => include(label)));
+    : formatProvisionReading(root, notes).filter(({ label }) => include(label));
   const source = `${references.bo[2]}?xpid=${encodeURIComponent(anchor)}`;
   const mode = root === "§21" ? "逐款白話解釋" : "逐款易讀版";
   return `${clause === "§21" ? renderOccupationGuide() : ""}<details class="clause-more" data-quiz-provision="${escapeText(root)}"${open ? " open" : ""}><summary aria-label="詳細解釋 ${escapeText(boText(clause))}"><span class="expand-label">展開</span><span class="collapse-label">收起</span></summary>
