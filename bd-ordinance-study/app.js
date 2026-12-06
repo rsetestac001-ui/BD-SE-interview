@@ -1191,7 +1191,7 @@ function openGlossaryDefinition(trigger, parent) {
   const source = clause ? renderReferenceButton(clause, `睇 ${boText(clause)}`) : "";
   const external = official ? `<a href="${escapeText(official[1])}" target="_blank" rel="noopener noreferrer">${escapeText(official[0])} ↗</a>` : "";
   const body = `<div class="reference-item provision-principle glossary-definition">
-    ${english === "Frontagers" ? renderFrontagerDiagrams() : ""}
+    ${renderGlossaryDiagrams(english)}
     ${meaning.split("\n").map(paragraph => `<p>${escapeText(paragraph)}</p>`).join("")}
     ${source || external ? `<div class="source-row">${source}${external}</div>` : ""}
   </div>`;
@@ -1421,58 +1421,6 @@ function provisionStudyNote(section, path, entries) {
   return { text: boSectionPrinciples[section], scope: "" };
 }
 
-function renderFrontagerDiagrams() {
-  return `<div class="frontager-diagrams">
-    <figure>
-      <figcaption>私家街道（Private Street）</figcaption>
-      <svg viewBox="0 0 320 222" role="img" aria-label="A 面向私家街道，B 接駁私家街道，C 側邊緊貼私家街道。A、B、C 嘅業主都係臨街業主。D 只係喺附近，佢嘅業主唔算。">
-        <rect width="320" height="222" rx="12" fill="#f1f5f4"/>
-        <rect x="12" y="103" width="296" height="39" rx="6" fill="#344c5e"/>
-        <path d="M54 75v28m106-28v28" fill="none" stroke="#217154" stroke-width="5"/>
-        <g fill="#ddf1e7" stroke="#217154" stroke-width="2">
-          <rect x="15" y="17" width="78" height="58" rx="7"/>
-          <rect x="121" y="17" width="78" height="58" rx="7"/>
-          <rect x="227" y="45" width="78" height="58" rx="7"/>
-        </g>
-        <rect x="227" y="157" width="78" height="52" rx="7" fill="#fff" stroke="#667980" stroke-width="2" stroke-dasharray="5 4"/>
-        <g fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="16">
-          <text x="54" y="43" font-weight="700">A 大廈</text>
-          <text x="54" y="64">面向</text>
-          <text x="160" y="43" font-weight="700">B 大廈</text>
-          <text x="160" y="64">接駁</text>
-          <text x="266" y="71" font-weight="700">C 大廈</text>
-          <text x="266" y="92">側邊貼住</text>
-          <text x="160" y="129" fill="#fff" font-weight="700">私家街道</text>
-          <text x="266" y="179" font-weight="700">D 大廈</text>
-          <text x="266" y="199">只在附近</text>
-        </g>
-      </svg>
-      <p><strong>A、B、C 大廈業主都算。</strong> C 座就算正門喺另一條路，側邊貼住私家街道都可以算。D 座只係喺附近，佢嘅業主唔算。</p>
-    </figure>
-    <figure>
-      <figcaption>屋苑通路（Access Road）</figcaption>
-      <svg viewBox="0 0 320 232" role="img" aria-label="由屋苑入口沿通路入去，兩旁分支通往 A、B 座，路尾通往 C 座。呢條通路通往三座。">
-        <rect width="320" height="232" rx="12" fill="#f1f5f4"/>
-        <path d="M160 64v124M100 111h120" fill="none" stroke="#344c5e" stroke-width="22" stroke-linecap="round"/>
-        <path d="M153 82l7-7 7 7m-53 23-6 6 6 6m92-12 6 6-6 6m-53 48 7-7 7 7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <g fill="#ddf1e7" stroke="#217154" stroke-width="2">
-          <rect x="18" y="88" width="81" height="46" rx="7"/>
-          <rect x="221" y="88" width="81" height="46" rx="7"/>
-          <rect x="119" y="18" width="82" height="46" rx="7"/>
-        </g>
-        <g fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700">
-          <text x="58" y="117">A 座</text>
-          <text x="261" y="117">B 座</text>
-          <text x="160" y="47">C 座</text>
-          <text x="95" y="160">屋苑通路</text>
-          <text x="160" y="213">屋苑入口</text>
-        </g>
-      </svg>
-      <p>如果條路符合第 2(1) 條嘅「通路」定義，<strong>A、B、C 三座業主都算。</strong> 條路通到 C 座，C 座唔貼住入口嗰段路都算。</p>
-    </figure>
-  </div>`;
-}
-
 function openProvisionPrinciple(trigger, parent) {
   const { principleSection: section, principlePath: path } = trigger.dataset;
   const [, title, , anchor, entries] = boPlainProvisions[section];
@@ -1491,7 +1439,7 @@ function openProvisionPrinciple(trigger, parent) {
     ? `<p class="detail-label">${escapeText(describePrincipleTarget(section, note.scope))} 嘅整體原理</p>` : "";
   const [lead, ...details] = (explanation ?? "").split("\n").filter(Boolean);
   const paragraph = value => `<p>${renderProvisionText(value, section, note.scope)}</p>`;
-  const diagrams = !inactive && section === "§29" && (path === "" || path === "(1)") ? renderFrontagerDiagrams() : "";
+  const diagrams = !inactive ? renderProvisionDiagrams(section, path) : "";
   const body = `<div class="reference-item provision-principle">${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${details.map(paragraph).join("")}${inactive ? "" : renderSubmissionForms(section, path)}
     <a href="${source}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
   </div>`;

@@ -809,32 +809,41 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   .bo-flow-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+.principle-diagrams,
 .frontager-diagrams {
   display: grid;
   gap: 12px;
   margin: 14px 0;
 }
 
+.principle-diagrams figure,
 .frontager-diagrams figure {
   margin: 0;
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 12px;
+  background: #fff;
 }
 
+.principle-diagrams figcaption,
 .frontager-diagrams figcaption {
   margin-bottom: 8px;
   font-weight: 750;
+  color: var(--ink);
 }
 
+.principle-diagrams svg,
 .frontager-diagrams svg {
   display: block;
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   height: auto;
   margin-inline: auto;
 }
 
+.principle-diagrams figure > p,
 .frontager-diagrams figure > p {
   margin: 8px 0 0;
+  font-size: 0.94em;
+  line-height: 1.55;
 }
