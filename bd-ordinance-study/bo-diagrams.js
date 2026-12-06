@@ -662,6 +662,610 @@ const boDiagramCatalog = {
         <text x="180" y="188" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="11">（可觸發 §17(1) 表第 1 項要求舊部分配合改動）</text>`,
       note: "大改建即使保留大半樓板面積，只要拆換嘅<strong>主牆表面面積達到一半</strong>，一樣會當作「新建築物」，令原有部分亦可能被第 17(1) 條表第 1 項要求改動配合。"
     }
+  ],
+
+  "registered-order-transfer": [
+    {
+      caption: "命令釘契後，代辦費追原業主定買家？",
+      ariaLabel: "時間軸由發令畀業主 A、土地註冊處釘契、屋宇署代辦、A 賣樓畀 B 到代辦完工日。已釘契時屋宇署向完工日業主 B 追費；未釘契時向原收令人 A 追費。",
+      viewBox: "0 0 360 228",
+      svg: `
+        <rect width="360" height="228" rx="12" fill="#f1f5f4"/>
+        <rect x="194" y="10" width="152" height="22" rx="6" fill="#fdeceb" stroke="#b83b36" stroke-width="1.4"/>
+        <text x="270" y="25" fill="#7a1f1c" text-anchor="middle" font-family="sans-serif" font-size="10.8" font-weight="700">關鍵日期（證明書表面證據）</text>
+        <path d="M312 32v10m-4-4 4 4 4-4" fill="none" stroke="#b83b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="42" y1="54" x2="312" y2="54" stroke="#344c5e" stroke-width="3"/>
+        <circle cx="42" cy="54" r="6" fill="#217154"/>
+        <circle cx="110" cy="54" r="6" fill="#b7791f"/>
+        <circle cx="178" cy="54" r="6" fill="#344c5e"/>
+        <circle cx="246" cy="54" r="6" fill="#b7791f"/>
+        <circle cx="312" cy="54" r="7" fill="#b83b36"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="42" y="74" fill="#173328" font-weight="700">發令</text>
+          <text x="42" y="90" fill="#48615b">業主 A</text>
+          <text x="110" y="74" fill="#6b440c" font-weight="700">釘契</text>
+          <text x="110" y="90" fill="#48615b">註冊摘要</text>
+          <text x="178" y="74" fill="#173328" font-weight="700">BD 代辦</text>
+          <text x="178" y="90" fill="#48615b">進場施工</text>
+          <text x="246" y="74" fill="#6b440c" font-weight="700">轉手</text>
+          <text x="246" y="90" fill="#48615b">A 賣畀 B</text>
+          <text x="312" y="74" fill="#7a1f1c" font-weight="700">完工日</text>
+          <text x="312" y="90" fill="#7a1f1c" font-weight="700">業主 B</text>
+        </g>
+        <rect x="14" y="104" width="332" height="38" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
+        <text x="180" y="128" fill="#7a1f1c" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">已釘契：向「代辦完工當日」業主 B 追代辦費</text>
+        <rect x="14" y="148" width="332" height="38" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <text x="180" y="172" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">未釘契：唔轉嫁買家，向原收令人 A 追費</text>
+        <rect x="14" y="192" width="332" height="26" rx="7" fill="#fff" stroke="#667980" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="180" y="209" fill="#48615b" text-anchor="middle" font-family="sans-serif" font-size="11">A 唔遵令嘅刑事檢控唔受賣樓或釘契影響</text>`,
+      note: "已登記嘅命令／通知（第 24、24AA、26、26A、27A、27C、28、29A、30B、30C 條）喺代辦期間轉手，屋宇署一律向<strong>完工當日業主</strong>追費；買家找數後可按第 <strong>33(5)</strong> 條另向賣家追償。"
+    }
+  ],
+
+  "s33-cost-charge": [
+    {
+      caption: "第 33 條：代辦費附加費、10% 年息及第一押記保護窗",
+      ariaLabel: "代辦完工後簽發費用證明書可加最多 20% 附加費，送達滿 1 個月計 10% 年息，註冊摘要成為優先於銀行按揭嘅第一押記；但喺完工後、證明書註冊前買入並註冊嘅真誠買家唔受該押記影響。",
+      viewBox: "0 0 360 246",
+      svg: `
+        <rect width="360" height="246" rx="12" fill="#f1f5f4"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <rect x="14" y="16" width="72" height="54" rx="7" fill="#344c5e"/>
+          <text x="50" y="38" fill="#fff" font-size="12" font-weight="700">代辦完工</text>
+          <text x="50" y="56" fill="#fff" font-size="10.8">工＋料＋監</text>
+          <rect x="94" y="16" width="80" height="54" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+          <text x="134" y="38" fill="#6b440c" font-size="12" font-weight="700">費用證明書</text>
+          <text x="134" y="56" fill="#6b440c" font-size="10.8">+最多 20%</text>
+          <rect x="182" y="16" width="88" height="54" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+          <text x="226" y="38" fill="#134263" font-size="11.5" font-weight="700">送達後 1 個月</text>
+          <text x="226" y="56" fill="#134263" font-size="10.8">起計 10% 息</text>
+          <rect x="278" y="16" width="68" height="54" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
+          <text x="312" y="38" fill="#7a1f1c" font-size="12" font-weight="700">註冊摘要</text>
+          <text x="312" y="56" fill="#7a1f1c" font-size="10.8">第一押記</text>
+        </g>
+        <path d="M86 43h8M174 43h8M270 43h8" stroke="#344c5e" stroke-width="2" stroke-linecap="round"/>
+        <rect x="14" y="82" width="166" height="66" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <rect x="188" y="82" width="158" height="66" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="97" y="102" fill="#173328" font-size="11.5" font-weight="700">真誠買家保護窗 §33(9)</text>
+          <text x="97" y="121" fill="#173328">完工後 → 註冊前買入登記</text>
+          <text x="97" y="139" fill="#217154" font-weight="700">✓ 第一押記對佢無效</text>
+          <text x="267" y="102" fill="#7a1f1c" font-size="11.5" font-weight="700">註冊摘要之後買入</text>
+          <text x="267" y="121" fill="#7a1f1c" font-weight="700">✗ 承受第一押記</text>
+          <text x="267" y="139" fill="#7a1f1c">優先於銀行按揭（可賣樓）</text>
+        </g>
+        <rect x="14" y="156" width="332" height="36" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+        <text x="180" y="178" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">§33(6)+(9)：民事追債（對人）＋ 押記（對物）並行</text>
+        <rect x="14" y="198" width="332" height="36" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
+        <text x="180" y="220" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">§33(10)：清還全數後，監督交「清償註冊摘要」解釘</text>`,
+      note: "費用證明書本身（第 33(8) 條）係欠款事實嘅表面證據；除工程及材料費外，仲包政府<strong>監督費</strong>（第 33(2) 條）同最高 <strong>20% 附加費</strong>。"
+    }
+  ],
+
+  "op-top-timelines": [
+    {
+      caption: "第 21(7) vs (8) 條：14 日「視為批出」點樣計起？",
+      ariaLabel: "一般入伙紙申請由收齊申請日起計 14 日未拒即視為已批；如須按第 17 條交表現檢討，60 日內入紙一律視作第 60 日先收到申請，即第 74 日先屆滿。",
+      viewBox: "0 0 360 224",
+      svg: `
+        <rect width="360" height="224" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="14" width="332" height="84" rx="9" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <text x="26" y="34" fill="#173328" font-family="sans-serif" font-size="12" font-weight="700">一般申請（§21(7)）</text>
+        <rect x="24" y="42" width="124" height="42" rx="6" fill="#fff" stroke="#217154" stroke-width="1.5"/>
+        <rect x="186" y="42" width="148" height="42" rx="6" fill="#fff" stroke="#217154" stroke-width="1.5"/>
+        <path d="M148 63h38m-6-5 6 5-6 5" fill="none" stroke="#217154" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="86" y="59" fill="#173328" font-weight="700">Day 0 收齊申請</text>
+          <text x="86" y="75" fill="#48615b">（BA12／BA13）</text>
+          <text x="167" y="54" fill="#217154" font-weight="700">14 日</text>
+          <text x="260" y="59" fill="#217154" font-weight="700">Day 14 未書面拒</text>
+          <text x="260" y="75" fill="#217154" font-weight="700">→ 視為已批</text>
+        </g>
+        <rect x="14" y="106" width="332" height="104" rx="9" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <text x="26" y="126" fill="#6b440c" font-family="sans-serif" font-size="12" font-weight="700">第 17 條要求交表現檢討（§21(8)）</text>
+        <g font-family="sans-serif" text-anchor="middle" font-size="10.8">
+          <rect x="22" y="134" width="84" height="40" rx="6" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
+          <text x="64" y="152" fill="#6b440c" font-weight="700">Day 0</text>
+          <text x="64" y="167" fill="#6b440c">收到表現檢討</text>
+          <rect x="118" y="134" width="102" height="40" rx="6" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
+          <text x="169" y="152" fill="#6b440c" font-weight="700">例 Day 20 入表</text>
+          <text x="169" y="167" fill="#7a1f1c" font-weight="700">視作 Day 60 收件</text>
+          <rect x="232" y="134" width="104" height="40" rx="6" fill="#fff" stroke="#217154" stroke-width="1.5"/>
+          <text x="284" y="152" fill="#173328" font-weight="700">再計 14 日</text>
+          <text x="284" y="167" fill="#217154" font-weight="700">Day 74 屆滿</text>
+        </g>
+        <path d="M106 154h12m102 0h12" stroke="#b7791f" stroke-width="2"/>
+        <text x="180" y="197" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">收到表現檢討後 60 日內入表，一律延至第 60 日先開始計 14 日</text>`,
+      note: "監督按第 <strong>17</strong> 條要求交岩土「表現檢討」時，法律預留 60 日畀屋宇署核對施工及監測紀錄，先至開始計第 21(7) 條嘅 14 日。"
+    },
+    {
+      caption: "第 21(4)–(5) 條：TOP 撤銷或期滿後點計？",
+      ariaLabel: "批出正式 OP 後所有舊 TOP 自動視為撤銷；如果 TOP 期滿或違反條件被撤銷而又未有正式 OP，由期滿或撤銷日起計滿 7 日，佔用禁令即恢復適用。",
+      viewBox: "0 0 360 184",
+      svg: `
+        <rect width="360" height="184" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="64" width="96" height="54" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11.5">
+          <text x="62" y="87" fill="#134263" font-weight="700">持有有效 TOP</text>
+          <text x="62" y="105" fill="#134263" font-size="11">可佔用指定部分</text>
+        </g>
+        <path d="M110 82 L138 44 M110 100 L138 134" stroke="#344c5e" stroke-width="2.2"/>
+        <rect x="138" y="18" width="208" height="52" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11.5">
+          <text x="242" y="39" fill="#173328" font-weight="700">情境 ①：獲發正式 OP (§21(4))</text>
+          <text x="242" y="57" fill="#217154">所有舊 TOP 即時自動撤銷</text>
+        </g>
+        <rect x="138" y="96" width="96" height="70" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <rect x="246" y="96" width="100" height="70" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
+        <path d="M234 131h12" stroke="#b83b36" stroke-width="2.2"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="186" y="122" fill="#6b440c" font-weight="700">情境 ②：期滿</text>
+          <text x="186" y="142" fill="#6b440c">或違條件被撤銷</text>
+          <text x="296" y="117" fill="#7a1f1c" font-weight="700">7 日寬限期</text>
+          <text x="296" y="136" fill="#7a1f1c">(§21(5))</text>
+          <text x="296" y="155" fill="#7a1f1c" font-weight="700">滿後禁佔用</text>
+        </g>`,
+      note: "第 <strong>21(5)</strong> 條嘅 7 日寬限期畀業主同租戶安排續期、領取正式 OP 或遷出；滿 7 日仍佔用即觸犯第 <strong>40(1)</strong> 條罪行。"
+    }
+  ],
+
+  "registration-renewal-timeline": [
+    {
+      caption: "路徑 A：準時申請續期（到期前 4 個月至 28 日內收件）",
+      ariaLabel: "於註冊屆滿前 4 個月至 28 日內由監督收妥續期申請同費用，審批期間舊註冊繼續有效；獲批後新 5 年或 3 年期由舊屆滿日起計，被拒時除名日不可早於舊屆滿日。",
+      viewBox: "0 0 360 198",
+      svg: `
+        <rect width="360" height="198" rx="12" fill="#f1f5f4"/>
+        <rect x="68" y="14" width="224" height="40" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="180" y="31" fill="#173328" font-weight="700">✓ 準時續期窗（按收件日計）</text>
+          <text x="180" y="47" fill="#217154">到期前 4 個月 ↔ 到期前 28 日</text>
+        </g>
+        <rect x="14" y="64" width="206" height="32" rx="6" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <rect x="220" y="64" width="126" height="32" rx="6" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <line x1="220" y1="56" x2="220" y2="106" stroke="#344c5e" stroke-width="2.5"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="117" y="84" fill="#173328" font-weight="700">原有效期（專業 5 年／承建 3 年）</text>
+          <text x="283" y="84" fill="#134263" font-weight="700">審批中無縫有效</text>
+          <text x="220" y="121" fill="#344c5e" font-weight="700">舊屆滿日</text>
+        </g>
+        <rect x="14" y="134" width="162" height="50" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
+        <rect x="184" y="134" width="162" height="50" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="95" y="155" fill="#173328" font-weight="700">獲批續期 (§3(15)/8C(8))</text>
+          <text x="95" y="173" fill="#217154">新期追溯由「舊屆滿日」起計</text>
+          <text x="265" y="155" fill="#6b440c" font-weight="700">被拒續期 (§3/8C)</text>
+          <text x="265" y="173" fill="#6b440c">除名日不可早於「舊屆滿日」</text>
+        </g>`,
+      note: "專業人士（第 <strong>3(9C)</strong> 條）同承建商（第 <strong>8C(2)</strong> 條）都係睇<strong>建築事務監督接獲申請嗰日</strong>，唔係寄出日；準時入表先有審批期間自動續效保障，即使被拒續期，第 <strong>3(11AB)</strong> 及 <strong>8C(6B)</strong> 條亦規定除名日不可早於舊屆滿日。"
+    },
+    {
+      caption: "路徑 B：錯過到期前 28 日冇交合規申請",
+      ariaLabel: "過咗到期前 28 日未有合規續期申請，會於舊屆滿日翌日自動除名，進入無註冊真空期；2 年內可申重新入冊且新期由入冊日起計，過 2 年須當全新申請面試。",
+      viewBox: "0 0 360 198",
+      svg: `
+        <rect width="360" height="198" rx="12" fill="#f1f5f4"/>
+        <text x="116" y="24" fill="#7a1f1c" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">舊屆滿日（翌日即除名）</text>
+        <rect x="14" y="40" width="102" height="36" rx="6" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <rect x="116" y="40" width="126" height="36" rx="6" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
+        <rect x="242" y="40" width="104" height="36" rx="6" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <line x1="116" y1="30" x2="116" y2="86" stroke="#b83b36" stroke-width="2.5"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="65" y="62" fill="#6b440c" font-weight="700">最後 28 日</text>
+          <text x="179" y="62" fill="#7a1f1c" font-weight="700">無牌真空期</text>
+          <text x="294" y="62" fill="#134263" font-weight="700">重新入冊日</text>
+        </g>
+        <rect x="14" y="92" width="332" height="36" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+        <text x="180" y="114" fill="#7a1f1c" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">✗ 真空期無註冊：唔受續期過渡保護，簽圖／施工無效</text>
+        <rect x="14" y="136" width="164" height="48" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+        <rect x="186" y="136" width="160" height="48" rx="8" fill="#fff" stroke="#b83b36" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="96" y="156" fill="#6b440c" font-weight="700">2 年內重入冊 (§3(12)/8D)</text>
+          <text x="96" y="174" fill="#6b440c">免面試；由入冊日起計</text>
+          <text x="266" y="156" fill="#7a1f1c" font-weight="700">超過 2 年限期</text>
+          <text x="266" y="174" fill="#7a1f1c">須當全新申請排期面試</text>
+        </g>`,
+      note: "<strong>重新入冊唔會追溯洗白真空期：</strong> 新 5 年或 3 年由實際「重新列入名冊日」起計（第 <strong>3(15)(a)(i)</strong> 及 <strong>8F(1)(a)</strong> 條）；被紀律除名者亦唔適用 2 年重入冊捷徑。"
+    }
+  ],
+
+  "signboard-cascade": [
+    {
+      caption: "招牌 3 層送達次序與釘契分界（§24(2)(c)／24AA(4)(b)／30B(6)）",
+      ariaLabel: "招牌執法或強制驗樓分三層送達：第 1 層搵為其豎設嘅商戶，第 2 層搵收招牌租金嘅人，兩者都唔釘業主契；前兩層搵唔到先由第 3 層處所業主兜底並可釘契。",
+      viewBox: "0 0 360 246",
+      svg: `
+        <rect width="360" height="246" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="14" width="332" height="54" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <rect x="14" y="84" width="332" height="54" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <rect x="14" y="174" width="332" height="58" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <path d="M180 68v16m-5-5 5 5 5-5" fill="none" stroke="#344c5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="18" y1="156" x2="132" y2="156" stroke="#b83b36" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="228" y1="156" x2="342" y2="156" stroke="#b83b36" stroke-width="2" stroke-dasharray="5 4"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="180" y="36" fill="#134263" font-size="12" font-weight="700">第 1 層：招牌已／正為其豎設嘅人（如租客商戶）</text>
+          <text x="180" y="56" fill="#48615b" font-size="11">✗ 唔會釘業主契（但照可檢控＋追代辦費）</text>
+          <text x="180" y="106" fill="#6b440c" font-size="12" font-weight="700">第 2 層：收招牌租金／代價嘅人（搵唔到第 1 層先用）</text>
+          <text x="180" y="126" fill="#6b440c" font-size="11">✗ 唔會釘業主契（但照可檢控＋追代辦費）</text>
+          <text x="180" y="160" fill="#7a1f1c" font-size="11" font-weight="700">釘契分界線</text>
+          <text x="180" y="197" fill="#173328" font-size="12" font-weight="700">第 3 層：處所／土地擁有人（前兩層都搵唔到）</text>
+          <text x="180" y="218" fill="#217154" font-size="11.5" font-weight="700">✓ 可於土地註冊處釘契（向完工日業主追費）</text>
+        </g>`,
+      note: "第 <strong>24(2B)</strong> 條將招牌由 (2)(a) 及 (2A) 抽離，必須嚴格按呢 3 層順序追人；只有去到第 3 層送達業主先可以釘契（強制驗樓第 <strong>30B(6)</strong> 條亦有同一條 3 層階梯）。"
+    },
+    {
+      caption: "非招牌簡化小型工程 (§24AA(4)(a)) vs 一般僭建 (§24(2)(a))",
+      ariaLabel: "一般違建直接向業主發令並可釘契；按簡化規定展開嘅非招牌小型工程，優先向委託人（如租客）發令，搵唔到先搵業主。業主係後備收令人，唔係租客債務擔保人。",
+      viewBox: "0 0 360 190",
+      svg: `
+        <rect width="360" height="190" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="14" width="160" height="114" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <rect x="186" y="14" width="160" height="114" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="94" y="38" fill="#134263" font-size="12" font-weight="700">一般僭建 §24(2)(a)</text>
+          <text x="94" y="64" fill="#173328" font-size="11.5">直接向業主發拆改令</text>
+          <text x="94" y="84" fill="#48615b" font-size="11">（唔論當年邊個搭）</text>
+          <text x="94" y="110" fill="#217154" font-size="11.5" font-weight="700">✓ 可釘業主契</text>
+          <text x="266" y="38" fill="#173328" font-size="12" font-weight="700">簡化小型工程 §24AA(4)</text>
+          <text x="266" y="64" fill="#173328" font-size="11.5">① 先搵委託人（如租客）</text>
+          <text x="266" y="84" fill="#173328" font-size="11.5">② 搵唔到先搵業主</text>
+          <text x="266" y="110" fill="#217154" font-size="11.5" font-weight="700">（去到 ② 先可釘契）</text>
+        </g>
+        <rect x="14" y="136" width="332" height="40" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+        <text x="180" y="154" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">業主係「後備收令人」，唔係租客欠債「擔保人」</text>
+        <text x="180" y="170" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="10.8">租客已按 (4)(a)(i) 收令但走數，代拆費照追租客唔自動轉業主</text>`,
+      note: "簡化小型工程有申報紀錄可追委託人，所以第 <strong>24AA(4)(a)</strong> 條先追委託人；一旦租客已收令，唔會因為租客欠款或之後搬走而自動轉追業主。"
+    }
+  ],
+
+  "inspection-cycle-start": [
+    {
+      caption: "第 30B(12)／30C(10) 條：下一次驗樓／驗窗從邊日計起？",
+      ariaLabel: "例子顯示 2016 年 1 月發出驗樓通知、2019 年 1 月完工確認。10 年重複周期由 2016 年 1 月通知發出日起計去到 2026 年 1 月，唔係由 2019 年完工日起計。",
+      viewBox: "0 0 360 206",
+      svg: `
+        <rect width="360" height="206" rx="12" fill="#f1f5f4"/>
+        <rect x="52" y="12" width="256" height="26" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
+        <text x="180" y="29" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">✓ 由發出日起計 +10 年 (§30B(12))</text>
+        <path d="M58 64 Q170 30 282 60" fill="none" stroke="#217154" stroke-width="2.5"/>
+        <path d="M276 62l7-1-3-7" fill="none" stroke="#217154" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <rect x="14" y="64" width="88" height="46" rx="7" fill="#344c5e"/>
+          <text x="58" y="83" fill="#fff" font-size="12" font-weight="700">2016-01</text>
+          <text x="58" y="100" fill="#fff" font-size="10.8">發出驗樓通知</text>
+          <rect x="114" y="64" width="90" height="46" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+          <text x="159" y="83" fill="#134263" font-size="12" font-weight="700">2019-01</text>
+          <text x="159" y="100" fill="#134263" font-size="10.8">修葺完工確認</text>
+          <rect x="218" y="64" width="128" height="46" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="2"/>
+          <text x="282" y="83" fill="#173328" font-size="12" font-weight="700">2026-01 ✓</text>
+          <text x="282" y="100" fill="#217154" font-size="10.8" font-weight="700">可發下一次通知</text>
+        </g>
+        <path d="M159 110 Q218 122 282 110" fill="none" stroke="#b83b36" stroke-width="2" stroke-dasharray="5 4"/>
+        <rect x="14" y="122" width="332" height="28" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+        <text x="180" y="140" fill="#7a1f1c" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">✗ 唔係由完工日計到 2029-01（拖耐咗唔會延長周期）</text>
+        <rect x="14" y="158" width="332" height="36" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+        <text x="180" y="180" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">強制驗窗 §30C(10) 同理：已遵從後由「發出日」計 +5 年</text>`,
+      note: "<strong>前提：上一份通知必須已獲遵從。</strong> 如果舊通知一直拖住冇做，屋宇署可以繼續執法或代辦，根本唔受 10 年（驗樓）或 5 年（驗窗）間隔限制。"
+    }
+  ],
+
+  "ri-vs-qp-roles": [
+    {
+      caption: "第 30D vs 30E 條：驗樓 RI 同驗窗 QP 角色分工與暫代比較",
+      ariaLabel: "強制驗樓 RI 可以同一人做檢驗同監督修葺，但嚴禁兼任修葺承建商；病假或離港時唔准找人代驗，只可就監修提名他人暫代。強制驗窗 QP 同樣可兼驗同監修，如屬註冊一般建築或小型工程承建商仲可兼任施工，但驗窗及監修一律唔准自行提名暫代。",
+      viewBox: "0 0 360 274",
+      svg: `
+        <rect width="360" height="274" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="14" width="332" height="118" rx="9" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <text x="26" y="34" fill="#134263" font-family="sans-serif" font-size="12" font-weight="700">強制驗樓 RI（§30D）</text>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <rect x="22" y="42" width="76" height="40" rx="6" fill="#fff" stroke="#256fa1" stroke-width="1.5"/>
+          <text x="60" y="59" fill="#134263" font-weight="700">驗樓 RI</text>
+          <text x="60" y="74" fill="#48615b" font-size="10.5">親自驗樓</text>
+          <rect x="130" y="42" width="76" height="40" rx="6" fill="#fff" stroke="#256fa1" stroke-width="1.5"/>
+          <text x="168" y="59" fill="#134263" font-weight="700">監修 RI</text>
+          <text x="168" y="74" fill="#217154" font-size="10.5">可同一人</text>
+          <rect x="242" y="42" width="94" height="40" rx="6" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+          <text x="289" y="59" fill="#7a1f1c" font-weight="700">修葺承建商</text>
+          <text x="289" y="74" fill="#7a1f1c" font-size="10.5" font-weight="700">✗ 嚴禁兼任</text>
+        </g>
+        <path d="M98 62h32M206 62h36" stroke="#344c5e" stroke-width="1.8"/>
+        <text x="114" y="54" fill="#217154" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">可兼</text>
+        <text x="224" y="54" fill="#7a1f1c" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">禁兼</text>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11" font-weight="700">
+          <text x="180" y="102" fill="#7a1f1c">暫代規則：驗樓 ✗ 不可 (§30D(9))</text>
+          <text x="180" y="119" fill="#134263">監修 ✓ 病假／離港可提名暫代 (§30D(10))</text>
+        </g>
+        <rect x="14" y="142" width="332" height="118" rx="9" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <text x="26" y="162" fill="#173328" font-family="sans-serif" font-size="12" font-weight="700">強制驗窗 QP（§30E）</text>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <rect x="22" y="170" width="76" height="40" rx="6" fill="#fff" stroke="#217154" stroke-width="1.5"/>
+          <text x="60" y="187" fill="#173328" font-weight="700">驗窗 QP</text>
+          <text x="60" y="202" fill="#48615b" font-size="10.5">親自／代表</text>
+          <rect x="130" y="170" width="76" height="40" rx="6" fill="#fff" stroke="#217154" stroke-width="1.5"/>
+          <text x="168" y="187" fill="#173328" font-weight="700">監修 QP</text>
+          <text x="168" y="202" fill="#217154" font-size="10.5">可同一人</text>
+          <rect x="242" y="170" width="94" height="40" rx="6" fill="#fff" stroke="#217154" stroke-width="1.6"/>
+          <text x="289" y="187" fill="#173328" font-weight="700">修窗承建商</text>
+          <text x="289" y="202" fill="#217154" font-size="10.5" font-weight="700">✓ RGBC/RMWC</text>
+        </g>
+        <path d="M98 190h32M206 190h36" stroke="#217154" stroke-width="1.8"/>
+        <text x="114" y="182" fill="#217154" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">可兼</text>
+        <text x="224" y="182" fill="#217154" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">可兼</text>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11" font-weight="700">
+          <text x="180" y="230" fill="#7a1f1c">暫代規則：驗窗及監修 ✗</text>
+          <text x="180" y="247" fill="#7a1f1c">一律唔准自行提名暫代 (§30E(9))</text>
+        </g>`,
+      note: "驗樓工程銀碼大，靠獨立 RI 制衡承建商；驗窗屬家居細工程，所以第 <strong>30E(6)</strong> 條容許合資格承建商「一條龍」做埋修窗，但第 <strong>30E(9)</strong> 條一律禁止私下找人暫代。"
+    }
+  ],
+
+  "appeals-courts-routing": [
+    {
+      caption: "BO 各類爭議去邊個審裁處／法庭？",
+      ariaLabel: "建築事務監督酌情決定 21 日內去上訴審裁小組，法律問題喺裁定前以案件呈述交上訴法庭；註冊委員會、監督註冊決定同紀律處分去原訟法庭法官；優先拆卸同封閉令去區域法院；撐柱及地下水排水補償去土地審裁處；第 31 條伸出物補償交仲裁。",
+      viewBox: "0 0 360 272",
+      svg: `
+        <rect width="360" height="272" rx="12" fill="#f1f5f4"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <rect x="14" y="14" width="92" height="46" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
+          <text x="60" y="34" fill="#173328" font-size="11.5" font-weight="700">BA 酌情決定</text>
+          <text x="60" y="50" fill="#217154" font-size="10.5">21 日內交秘書</text>
+          <path d="M106 37h22" stroke="#217154" stroke-width="2"/>
+          <rect x="128" y="14" width="118" height="46" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+          <text x="187" y="34" fill="#173328" font-size="11.5" font-weight="700">上訴審裁小組</text>
+          <text x="187" y="50" fill="#217154" font-size="10.5">§44, 48（非公職過半）</text>
+          <path d="M246 37h20" stroke="#217154" stroke-width="2"/>
+          <rect x="266" y="14" width="80" height="46" rx="7" fill="#344c5e"/>
+          <text x="306" y="34" fill="#fff" font-size="11.5" font-weight="700">上訴法庭</text>
+          <text x="306" y="50" fill="#fff" font-size="10.5">§53C 法律點</text>
+          <rect x="14" y="70" width="222" height="46" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+          <text x="125" y="90" fill="#134263" font-size="11" font-weight="700">註冊委會 (§9A)／註冊決定 (§13A)</text>
+          <text x="125" y="106" fill="#134263" font-size="11">紀律處分命令 (§7(4)、§13(7))</text>
+          <path d="M236 93h8" stroke="#256fa1" stroke-width="2"/>
+          <rect x="244" y="70" width="102" height="46" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+          <text x="295" y="97" fill="#134263" font-size="12" font-weight="700">原訟法庭法官</text>
+          <rect x="14" y="126" width="222" height="44" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+          <text x="125" y="145" fill="#6b440c" font-size="11.5" font-weight="700">優先拆卸令 (§24B)／封閉令 (§27)</text>
+          <text x="125" y="161" fill="#6b440c" font-size="10.5">申請及更改／撤銷命令</text>
+          <path d="M236 148h8" stroke="#b7791f" stroke-width="2"/>
+          <rect x="244" y="126" width="102" height="44" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+          <text x="295" y="152" fill="#6b440c" font-size="12" font-weight="700">區域法院</text>
+          <rect x="14" y="180" width="222" height="40" rx="7" fill="#fff" stroke="#344c5e" stroke-width="1.6"/>
+          <text x="125" y="204" fill="#173328" font-size="11.5" font-weight="700">撐柱補償 (§18A)／地下水補償 (§28D)</text>
+          <path d="M236 200h8" stroke="#344c5e" stroke-width="2"/>
+          <rect x="244" y="180" width="102" height="40" rx="7" fill="#fff" stroke="#344c5e" stroke-width="1.8"/>
+          <text x="295" y="204" fill="#173328" font-size="12" font-weight="700">土地審裁處</text>
+          <text x="180" y="240" fill="#48615b" font-size="11">註：第 31(3)-(4) 條合法街道伸出物拆改補償爭議</text>
+          <text x="180" y="257" fill="#48615b" font-size="11">→ 按《仲裁條例》交付仲裁</text>
+        </g>`,
+      note: "<strong>唔好撈亂上訴路線：</strong> 對屋宇署行政決定（如第 24 條拆令）去上訴審裁小組；但挑戰紀律命令、註冊委員會決定或註冊拒批，係直上<strong>原訟法庭法官</strong>；第 <strong>53C</strong> 條案件呈述更喺最終裁定<strong>之前</strong>由主席簽署交上訴法庭。"
+    },
+    {
+      caption: "第 44(2)–(4) 條：工程命令上訴會唔會暫緩執行？",
+      ariaLabel: "按第 47 條交上訴通知針對要求進行工程嘅決定時，一般會自動暫緩執行；但如果屋宇署按第 44(3) 條送達書面緊急通知，仍可照常強制執行，而緊急決定本身不可按第 44 條上訴。",
+      viewBox: "0 0 360 180",
+      svg: `
+        <rect width="360" height="180" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="58" width="96" height="60" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="62" y="83" fill="#134263" font-weight="700">交上訴通知</text>
+          <text x="62" y="101" fill="#134263">§47（21 日內）</text>
+        </g>
+        <path d="M110 76 L138 46 M110 98 L138 128" stroke="#344c5e" stroke-width="2.2"/>
+        <rect x="138" y="16" width="208" height="58" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <rect x="138" y="88" width="208" height="76" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="242" y="38" fill="#173328" font-weight="700">一般工程決定：自動暫緩 (§44(2))</text>
+          <text x="242" y="57" fill="#217154">暫停強制執行，直至上訴完結</text>
+          <text x="242" y="109" fill="#7a1f1c" font-weight="700">緊急安全例外 (§44(3)-(4))</text>
+          <text x="242" y="129" fill="#7a1f1c">送達書面緊急通知 → 照常即時執行</text>
+          <text x="242" y="149" fill="#7a1f1c" font-weight="700">✗ 緊急決定本身不可按 §44 上訴</text>
+        </g>`,
+      note: "另外留意：第 <strong>49</strong> 條初步聆訊一旦裁定無「好的因由」駁回上訴，暫緩執行隨即終止；而第 <strong>24B</strong> 條優先拆卸同附表 7 第 <strong>19</strong> 條罰款通知書均不可用第 44 條上訴。"
+    }
+  ],
+
+  "indoor-drainage-exemptions": [
+    {
+      caption: "第 41(3C) 條：室內排水工程豁免同 6 大排除紅線",
+      ariaLabel: "建築物內進行非小型工程嘅排水工程，原則上獲豁免不受第 4、9 及 14(1) 條規管，但只要涉及結構、工商業油脂化學渠、接駁公共渠沙井、化糞池、額外接駁化糞池，或第 3 號鐵路保護區地下排水工程任何一項，即無豁免。",
+      viewBox: "0 0 360 242",
+      svg: `
+        <rect width="360" height="242" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="14" width="332" height="38" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <text x="180" y="37" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">✓ §41(3C) 室內換喉（非小型工程）：免 §4、9、14(1)</text>
+        <text x="180" y="68" fill="#7a1f1c" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">只要觸及以下 6 類紅線之一，即失去豁免：</text>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <rect x="14" y="78" width="160" height="40" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+          <text x="94" y="102" fill="#7a1f1c" font-weight="700">(a) 涉及建築物結構</text>
+          <rect x="186" y="78" width="160" height="40" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+          <text x="266" y="95" fill="#7a1f1c" font-weight="700">(b) 工商業／油脂／</text>
+          <text x="266" y="111" fill="#7a1f1c">化學品或酸性污水渠</text>
+          <rect x="14" y="124" width="160" height="40" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+          <text x="94" y="141" fill="#7a1f1c" font-weight="700">(c) 改動接駁公共</text>
+          <text x="94" y="157" fill="#7a1f1c">污水渠嘅出口沙井</text>
+          <rect x="186" y="124" width="160" height="40" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+          <text x="266" y="148" fill="#7a1f1c" font-weight="700">(d) 改動化糞池／污水池</text>
+          <rect x="14" y="170" width="160" height="40" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+          <text x="94" y="187" fill="#7a1f1c" font-weight="700">(e) 新增接駁化糞池</text>
+          <text x="94" y="203" fill="#7a1f1c">（直接或間接都計）</text>
+          <rect x="186" y="170" width="160" height="40" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+          <text x="266" y="187" fill="#7a1f1c" font-weight="700">(f) 附表 5 第 3 號地區</text>
+          <text x="266" y="203" fill="#7a1f1c">鐵路保護區地下排水</text>
+        </g>
+        <text x="180" y="229" fill="#48615b" text-anchor="middle" font-family="sans-serif" font-size="11">同時受 §41(3D) 約束：獲豁免施工仍不可違反任何規例</text>`,
+      note: "室內「一般工程」豁免（第 <strong>41(3)</strong> 條）明確排除排水工程同小型工程；非小型室內排水工程必須逐項過晒第 <strong>41(3C)</strong> 條 6 道紅線先算豁免。"
+    }
+  ],
+
+  "party-wall-underpinning": [
+    {
+      caption: "附表 2 舊例第 110 條：共用牆跨地界 vs 退回自己地起外牆",
+      ariaLabel: "鄰居同意時可以喺地界線起共用牆，左右各佔一半並按使用分擔費用；鄰居拒絕時必須將外牆完全起喺自己地內，但發通知滿 1 個月後可伸出牆基到鄰地最低樓面水平下面並補償損毀。",
+      viewBox: "0 0 360 194",
+      svg: `
+        <rect width="360" height="194" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="14" width="160" height="166" rx="9" fill="#fff" stroke="#217154" stroke-width="1.8"/>
+        <rect x="186" y="14" width="160" height="166" rx="9" fill="#fff" stroke="#b7791f" stroke-width="1.8"/>
+        <line x1="94" y1="46" x2="94" y2="128" stroke="#344c5e" stroke-width="2" stroke-dasharray="5 3"/>
+        <rect x="82" y="52" width="24" height="64" fill="#ddf1e7" stroke="#217154" stroke-width="2"/>
+        <line x1="286" y1="46" x2="286" y2="132" stroke="#344c5e" stroke-width="2" stroke-dasharray="5 3"/>
+        <rect x="266" y="52" width="20" height="58" fill="#fef5de" stroke="#b7791f" stroke-width="2"/>
+        <rect x="260" y="110" width="48" height="14" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="94" y="34" fill="#173328" font-size="12" font-weight="700">鄰居同意：共用牆</text>
+          <text x="50" y="88" fill="#48615b" font-size="11.5">甲地</text>
+          <text x="138" y="88" fill="#48615b" font-size="11.5">乙地</text>
+          <text x="94" y="145" fill="#217154" font-size="11" font-weight="700">跨地界各佔一半</text>
+          <text x="94" y="164" fill="#48615b" font-size="10.8">按使用分擔費用 (5)</text>
+          <text x="266" y="34" fill="#6b440c" font-size="12" font-weight="700">鄰居拒絕：自地外牆</text>
+          <text x="228" y="88" fill="#48615b" font-size="11.5">甲地</text>
+          <text x="318" y="88" fill="#48615b" font-size="11.5">乙地</text>
+          <text x="266" y="144" fill="#134263" font-size="11" font-weight="700">滿 1 個月可伸牆基 (8)</text>
+          <text x="266" y="164" fill="#6b440c" font-size="10.8">須補償造成嘅損毀</text>
+        </g>`,
+      note: "按第 <strong>54</strong> 條保留嘅《1935 年建築物條例》附表 2 條文：想跨界砌共用牆必須取得鄰居同意；牆身喺自己地內但想將凸出牆基伸入鄰地最低樓面以下，須跟第 <strong>110(8)</strong> 條程序。"
+    },
+    {
+      caption: "附表 2 舊例第 116 條：貼鄰 3 米內深挖低過鄰樓基礎",
+      ariaLabel: "建築物擁有人擬於毗鄰建築物 3 米範圍內施工，並深挖低過鄰樓基礎水平，須於最少 2 個月前附圖則剖面通知鄰居；鄰居可於 14 日內發反通知要求托換基礎，工程方須負責托換及補償不便或損失。",
+      viewBox: "0 0 360 212",
+      svg: `
+        <rect width="360" height="212" rx="12" fill="#f1f5f4"/>
+        <path d="M14 68h140v68h68V68h10v84H14Z" fill="#ebe2d0"/>
+        <path d="M14 68h140v68h68V68h10" fill="none" stroke="#8a7356" stroke-width="2"/>
+        <rect x="24" y="20" width="84" height="48" rx="6" fill="#fff" stroke="#344c5e" stroke-width="2"/>
+        <rect x="32" y="68" width="68" height="14" fill="#344c5e"/>
+        <rect x="36" y="82" width="60" height="40" rx="4" fill="#ddf1e7" stroke="#217154" stroke-width="2"/>
+        <path d="M108 42h46" stroke="#b83b36" stroke-width="2"/>
+        <rect x="236" y="18" width="110" height="134" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="66" y="42" fill="#173328" font-size="12.5" font-weight="700">鄰樓</text>
+          <text x="66" y="59" fill="#48615b" font-size="10.8">原有較淺基礎</text>
+          <text x="131" y="34" fill="#7a1f1c" font-size="11.5" font-weight="700">≤ 3 m</text>
+          <text x="66" y="106" fill="#173328" font-size="11" font-weight="700">托換基礎</text>
+          <text x="188" y="114" fill="#7a1f1c" font-size="11.5" font-weight="700">深挖低過</text>
+          <text x="188" y="129" fill="#7a1f1c" font-size="11">鄰樓基礎</text>
+          <text x="291" y="42" fill="#6b440c" font-size="11.5" font-weight="700">法定程序</text>
+          <text x="291" y="66" fill="#6b440c" font-size="10.8">① 提前 ≥ 2 個月</text>
+          <text x="291" y="83" fill="#6b440c" font-size="10.8">通知＋圖則剖面</text>
+          <text x="291" y="108" fill="#6b440c" font-size="10.8">② 14 日內反通知</text>
+          <text x="291" y="125" fill="#6b440c" font-size="10.8">要求托換基礎</text>
+          <text x="291" y="142" fill="#217154" font-size="10.8" font-weight="700">（有要求須托換）</text>
+        </g>
+        <rect x="14" y="160" width="332" height="38" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+        <text x="180" y="183" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">行使工程權引致不便／損失須賠償，唔免除損傷責任 (c)-(d)</text>`,
+      note: "呢條係香港舊區重建貼鄰開挖嘅法定托換（<strong>Underpinning</strong>）機制：先附剖面圖畀鄰居評估，對方 14 日內提出反通知要求托換，如有爭議再按第 114 條交建築師裁決。"
+    }
+  ],
+
+  "urgent-works-48h": [
+    {
+      caption: "第 19(1)(b) 條：緊急工程通知「以較早者為準」",
+      ariaLabel: "緊急工程如事前預約授權進行，必須喺授權之前先交指明表格 BA7 通知監督；如屬突發即時開工搶險，則最遲於開工後 48 小時內交表。兩者以較早者為準。",
+      viewBox: "0 0 360 198",
+      svg: `
+        <rect width="360" height="198" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="14" width="332" height="34" rx="8" fill="#344c5e"/>
+        <text x="180" y="35" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700">§19(1)(b) 交指明表格時限：兩者以「較早者」為準</text>
+        <rect x="14" y="56" width="332" height="60" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <text x="24" y="75" fill="#173328" font-family="sans-serif" font-size="11.5" font-weight="700">情境 A：提前決定委託（授權喺先）</text>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <rect x="24" y="82" width="102" height="26" rx="6" fill="#fff" stroke="#217154" stroke-width="1.6"/>
+          <text x="75" y="99" fill="#217154" font-weight="700">先交 BA7 表 ✓</text>
+          <rect x="138" y="82" width="96" height="26" rx="6" fill="#fff" stroke="#667980" stroke-width="1.4"/>
+          <text x="186" y="99" fill="#173328">授權承建商</text>
+          <rect x="246" y="82" width="90" height="26" rx="6" fill="#fff" stroke="#667980" stroke-width="1.4"/>
+          <text x="291" y="99" fill="#173328">兩日後開工</text>
+        </g>
+        <path d="M126 95h12m96 0h12" stroke="#217154" stroke-width="2"/>
+        <rect x="14" y="124" width="332" height="60" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <text x="24" y="143" fill="#6b440c" font-family="sans-serif" font-size="11.5" font-weight="700">情境 B：突發情況即時搶險（開工喺先）</text>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <rect x="24" y="150" width="112" height="26" rx="6" fill="#fff" stroke="#b7791f" stroke-width="1.6"/>
+          <text x="80" y="167" fill="#6b440c" font-weight="700">即時開工搶險</text>
+          <rect x="182" y="150" width="154" height="26" rx="6" fill="#fff" stroke="#217154" stroke-width="1.6"/>
+          <text x="259" y="167" fill="#217154" font-weight="700">開工後 48h 內交 BA7 ✓</text>
+        </g>
+        <path d="M136 163h46" stroke="#b7791f" stroke-width="2"/>`,
+      note: "唔好誤以為一律「開工後 48 小時先交」：如果今日決定委託承建商兩日後入場搶修，<strong>「授權之前」</strong>早過「開工後 48 小時」，必須先交指明表格 <strong>BA7</strong> 先准動工。"
+    }
+  ],
+
+  "consent-3month-lapse": [
+    {
+      caption: "第 20(1) 條：開工同意 3 個月自動「視為撤銷」",
+      ariaLabel: "獲發開工同意後如果 3 個月內未開工，或者開工後停工足 3 個月，原本開工同意自動視為撤銷，須按第 20(2) 條重新申請同意，並可能按第 39(2) 條要求改跟新規例。",
+      viewBox: "0 0 360 198",
+      svg: `
+        <rect width="360" height="198" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="14" width="332" height="62" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <text x="24" y="33" fill="#6b440c" font-family="sans-serif" font-size="11.5" font-weight="700">情境 ①：獲批開工同意但遲遲唔郁手</text>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <rect x="24" y="40" width="102" height="28" rx="6" fill="#fff" stroke="#217154" stroke-width="1.5"/>
+          <text x="75" y="58" fill="#173328" font-weight="700">獲開工同意</text>
+          <text x="179" y="53" fill="#6b440c" font-weight="700">3 個月未開工</text>
+          <rect x="232" y="40" width="104" height="28" rx="6" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+          <text x="284" y="58" fill="#7a1f1c" font-weight="700">自動視為撤銷</text>
+        </g>
+        <path d="M126 58h106" stroke="#b83b36" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="14" y="84" width="332" height="62" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <text x="24" y="103" fill="#6b440c" font-family="sans-serif" font-size="11.5" font-weight="700">情境 ②：已經開工但中途長期停工</text>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <rect x="24" y="110" width="102" height="28" rx="6" fill="#fff" stroke="#217154" stroke-width="1.5"/>
+          <text x="75" y="128" fill="#173328" font-weight="700">已經開工</text>
+          <text x="179" y="123" fill="#6b440c" font-weight="700">停工足 3 個月</text>
+          <rect x="232" y="110" width="104" height="28" rx="6" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+          <text x="284" y="128" fill="#7a1f1c" font-weight="700">自動視為撤銷</text>
+        </g>
+        <path d="M126 128h106" stroke="#b83b36" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="14" y="154" width="332" height="32" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+        <text x="180" y="174" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">復工須按 §20(2) 重申同意，亦可觸發 §39(2) 跟新規例</text>`,
+      note: "撤銷係法例自動發生，<strong>毋須等屋宇署出通知</strong>；未重領同意就偷步復工會違反第 14(1)(b) 條，而第 16(3)(d) 條亦容許批圖後逾 2 年未開工時拒批同意。"
+    }
+  ],
+
+  "tm-legco-timeline": [
+    {
+      caption: "第 39A 條：技術備忘錄（TM）立法會審議及生效時間線",
+      ariaLabel: "局長發出技術備忘錄後須刊憲並於下次立法會會議省覽，展開 28 日審議期。若撞正休會或解散順延至下會期第 2 次會議翌日，或藉決議延展至屆滿後第 21 日或之後首次會議。無修訂則審議期屆滿生效，有修訂則於修訂決議刊憲日生效。",
+      viewBox: "0 0 360 256",
+      svg: `
+        <rect width="360" height="256" rx="12" fill="#f1f5f4"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <rect x="14" y="14" width="76" height="44" rx="7" fill="#344c5e"/>
+          <text x="52" y="33" fill="#fff" font-weight="700">局長刊憲</text>
+          <text x="52" y="49" fill="#fff" font-size="10.5">§39A(2)</text>
+          <rect x="102" y="14" width="94" height="44" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+          <text x="149" y="33" fill="#134263" font-weight="700">立法會省覽</text>
+          <text x="149" y="49" fill="#134263" font-size="10.5">隨後一次會議</text>
+          <rect x="208" y="14" width="138" height="44" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+          <text x="277" y="33" fill="#6b440c" font-weight="700">28 日審議期</text>
+          <text x="277" y="49" fill="#6b440c" font-size="10.5">§39A(3) 以開會日計</text>
+        </g>
+        <path d="M90 36h12m94 0h12" stroke="#344c5e" stroke-width="2"/>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <rect x="14" y="68" width="162" height="62" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.5"/>
+          <text x="95" y="88" fill="#6b440c" font-weight="700">撞正休會／解散 (§39A(4))</text>
+          <text x="95" y="106" fill="#6b440c">自動延至下會期</text>
+          <text x="95" y="122" fill="#6b440c">第 2 次會議翌日</text>
+          <rect x="184" y="68" width="162" height="62" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.5"/>
+          <text x="265" y="88" fill="#6b440c" font-weight="700">通過延展決議 (§39A(5))</text>
+          <text x="265" y="106" fill="#6b440c">原屆滿後 +21 日</text>
+          <text x="265" y="122" fill="#6b440c">或之後首次會議</text>
+          <rect x="14" y="138" width="162" height="48" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+          <text x="95" y="158" fill="#173328" font-weight="700">無修訂決議 (§39A(9)(a))</text>
+          <text x="95" y="176" fill="#217154" font-weight="700">審議期屆滿即生效</text>
+          <rect x="184" y="138" width="162" height="48" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+          <text x="265" y="158" fill="#134263" font-weight="700">有修訂決議 (§39A(9)(b))</text>
+          <text x="265" y="176" fill="#134263" font-weight="700">決議刊憲當日生效</text>
+        </g>
+        <rect x="14" y="196" width="332" height="46" rx="8" fill="#fff" stroke="#344c5e" stroke-width="1.6"/>
+        <text x="180" y="214" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">§39A(7) 法律屬性：本身非附屬法例（無直接刑事罪）</text>
+        <text x="180" y="231" fill="#48615b" text-anchor="middle" font-family="sans-serif" font-size="10.8">但經 §14A 拒同意、§23(2) 停工令及 §7／13 紀律發揮效力</text>`,
+      note: "局長亦可在備忘錄或憲報另訂較後生效日期；計算「立法會會議」時，只計算議事程序表列有附屬法例嘅會議並以開始日作準（第 <strong>39A(8)</strong> 條）。"
+    }
   ]
 };
 
@@ -677,6 +1281,48 @@ const boProvisionDiagramMap = {
     "(1)new building（新建築物）": ["new-building-threshold"],
     "(1)hand-dug caisson（人工挖掘沉箱）": ["hand-dug-caisson"],
     "(1)groundwater drainage works（地下水排水工程）": ["groundwater-drainage"]
+  },
+  "§3": {
+    "(9B)": ["registration-renewal-timeline"],
+    "(9C)": ["registration-renewal-timeline"],
+    "(9E)": ["registration-renewal-timeline"],
+    "(11A)": ["registration-renewal-timeline"],
+    "(11AA)": ["registration-renewal-timeline"],
+    "(11AB)": ["registration-renewal-timeline"],
+    "(12)": ["registration-renewal-timeline"],
+    "(15)": ["registration-renewal-timeline"]
+  },
+  "§7": {
+    "(4)": ["appeals-courts-routing"]
+  },
+  "§8C": {
+    "": ["registration-renewal-timeline"],
+    "(2)": ["registration-renewal-timeline"],
+    "(3)": ["registration-renewal-timeline"],
+    "(6)": ["registration-renewal-timeline"],
+    "(6A)": ["registration-renewal-timeline"],
+    "(6B)": ["registration-renewal-timeline"],
+    "(8)": ["registration-renewal-timeline"]
+  },
+  "§8D": {
+    "": ["registration-renewal-timeline"],
+    "(1)": ["registration-renewal-timeline"],
+    "(5)": ["registration-renewal-timeline"]
+  },
+  "§8F": {
+    "": ["registration-renewal-timeline"],
+    "(1)": ["registration-renewal-timeline"]
+  },
+  "§9A": {
+    "": ["appeals-courts-routing"],
+    "(1)": ["appeals-courts-routing"]
+  },
+  "§13": {
+    "(7)": ["appeals-courts-routing"]
+  },
+  "§13A": {
+    "": ["appeals-courts-routing"],
+    "(1)": ["appeals-courts-routing"]
   },
   "§14": {
     "(2)": ["groundwater-drainage"]
@@ -695,6 +1341,25 @@ const boProvisionDiagramMap = {
     "(2)": ["shoring-zones"],
     "(3)": ["shoring-zones"]
   },
+  "§19": {
+    "": ["urgent-works-48h"],
+    "(1)": ["urgent-works-48h"],
+    "(1)(b)": ["urgent-works-48h"]
+  },
+  "§20": {
+    "": ["consent-3month-lapse"],
+    "(1)": ["consent-3month-lapse"]
+  },
+  "§21": {
+    "": ["op-top-timelines"],
+    "(1)": ["op-top-timelines"],
+    "(2)": ["op-top-timelines"],
+    "(4)": ["op-top-timelines"],
+    "(5)": ["op-top-timelines"],
+    "(6)(f)": ["op-top-timelines"],
+    "(7)": ["op-top-timelines"],
+    "(8)": ["op-top-timelines"]
+  },
   "§23": {
     "(1)(b)": ["stop-work-hazards"],
     "(1)(b)(i)": ["stop-work-hazards"],
@@ -702,16 +1367,38 @@ const boProvisionDiagramMap = {
     "(1)(b)(iii)": ["stop-work-hazards"]
   },
   "§24": {
-    "(2)(a)": ["connected-premises"],
+    "(2)": ["signboard-cascade"],
+    "(2)(a)": ["connected-premises", "signboard-cascade"],
     "(2)(b)": ["frontagers"],
+    "(2)(c)": ["signboard-cascade"],
     "(2A)": ["connected-premises"],
+    "(2B)": ["signboard-cascade"],
+    "(2C)": ["registered-order-transfer"],
+    "(4)": ["registered-order-transfer"],
+    "(4A)": ["registered-order-transfer"],
     "(4B)": ["street-apportionment"]
   },
   "§24AA": {
-    "(5)": ["connected-premises"]
+    "(4)": ["signboard-cascade"],
+    "(4)(a)(i)": ["signboard-cascade"],
+    "(4)(a)(ii)": ["signboard-cascade"],
+    "(4)(b)": ["signboard-cascade"],
+    "(5)": ["connected-premises"],
+    "(6)": ["registered-order-transfer"],
+    "(8)": ["registered-order-transfer"],
+    "(9)": ["registered-order-transfer"]
   },
   "§24C": {
-    "(3)": ["connected-premises"]
+    "(3)": ["connected-premises"],
+    "(4)": ["registered-order-transfer"]
+  },
+  "§26": {
+    "(2A)": ["registered-order-transfer"],
+    "(3A)": ["registered-order-transfer"]
+  },
+  "§26A": {
+    "(4A)": ["registered-order-transfer"],
+    "(6)": ["registered-order-transfer"]
   },
   "§27": {
     "(10)": ["owner-vs-occupier"]
@@ -721,7 +1408,8 @@ const boProvisionDiagramMap = {
     "(1)": ["slope-registration"],
     "(2D)": ["slope-registration"],
     "(2D)(a)": ["slope-registration"],
-    "(2D)(b)": ["slope-registration"]
+    "(2D)(b)": ["slope-registration"],
+    "(3A)": ["registered-order-transfer"]
   },
   "§27B": {
     "": ["well-drawdown"],
@@ -731,11 +1419,15 @@ const boProvisionDiagramMap = {
   },
   "§27C": {
     "": ["slope-pipes"],
-    "(1)": ["slope-pipes"]
+    "(1)": ["slope-pipes"],
+    "(6)": ["registered-order-transfer"],
+    "(8)": ["registered-order-transfer"]
   },
   "§28": {
     "": ["drain-vs-sewer"],
-    "(1)": ["drain-vs-sewer"]
+    "(1)": ["drain-vs-sewer"],
+    "(6A)": ["registered-order-transfer"],
+    "(7A)": ["registered-order-transfer"]
   },
   "§28A": {
     "": ["groundwater-drainage"],
@@ -762,6 +1454,10 @@ const boProvisionDiagramMap = {
     "(1)": ["frontagers"],
     "(6)": ["street-apportionment"]
   },
+  "§29A": {
+    "(5)": ["registered-order-transfer"],
+    "(6)": ["registered-order-transfer"]
+  },
   "§30A": {
     "": ["mbis-mwis-targets"]
   },
@@ -770,21 +1466,79 @@ const boProvisionDiagramMap = {
     "(3)": ["mbis-mwis-targets"],
     "(4)": ["mbis-mwis-targets"],
     "(5)": ["mbis-mwis-targets"],
-    "(6)": ["mbis-mwis-targets"]
+    "(6)": ["mbis-mwis-targets", "signboard-cascade"],
+    "(9)": ["registered-order-transfer"],
+    "(11)": ["registered-order-transfer"],
+    "(12)": ["inspection-cycle-start"]
   },
   "§30C": {
     "": ["mbis-mwis-targets"],
     "(3)": ["mbis-mwis-targets"],
-    "(4)": ["mbis-mwis-targets"]
+    "(4)": ["mbis-mwis-targets"],
+    "(7)": ["registered-order-transfer"],
+    "(9)": ["registered-order-transfer"],
+    "(10)": ["inspection-cycle-start"]
+  },
+  "§30D": {
+    "": ["ri-vs-qp-roles"],
+    "(2)": ["ri-vs-qp-roles"],
+    "(7)": ["ri-vs-qp-roles"],
+    "(9)": ["ri-vs-qp-roles"],
+    "(10)": ["ri-vs-qp-roles"]
+  },
+  "§30E": {
+    "": ["ri-vs-qp-roles"],
+    "(2)": ["ri-vs-qp-roles"],
+    "(6)": ["ri-vs-qp-roles"],
+    "(9)": ["ri-vs-qp-roles"]
   },
   "§31": {
     "": ["street-projections"],
     "(1)": ["street-projections"],
     "(1)(aa)": ["street-projections"]
   },
+  "§33": {
+    "": ["s33-cost-charge"],
+    "(1)": ["s33-cost-charge"],
+    "(4)": ["s33-cost-charge"],
+    "(9)": ["s33-cost-charge"],
+    "(10)": ["s33-cost-charge"]
+  },
+  "§39A": {
+    "": ["tm-legco-timeline"],
+    "(2)": ["tm-legco-timeline"],
+    "(3)": ["tm-legco-timeline"],
+    "(4)": ["tm-legco-timeline"],
+    "(5)": ["tm-legco-timeline"],
+    "(9)": ["tm-legco-timeline"]
+  },
   "§41": {
     "(1)(ba)": ["slope-registration"],
-    "(1A)": ["slope-pipes"]
+    "(1A)": ["slope-pipes"],
+    "(3C)": ["indoor-drainage-exemptions"]
+  },
+  "§44": {
+    "": ["appeals-courts-routing"],
+    "(1)": ["appeals-courts-routing"],
+    "(2)": ["appeals-courts-routing"],
+    "(3)": ["appeals-courts-routing"],
+    "(4)": ["appeals-courts-routing"]
+  },
+  "§53C": {
+    "": ["appeals-courts-routing"],
+    "(1)": ["appeals-courts-routing"],
+    "(2)": ["appeals-courts-routing"],
+    "(3)": ["appeals-courts-routing"]
+  },
+  "Schedule 2": {
+    "": ["party-wall-underpinning"],
+    "舊例第 110 條": ["party-wall-underpinning"],
+    "舊例第 110 條(3)": ["party-wall-underpinning"],
+    "舊例第 110 條(6)": ["party-wall-underpinning"],
+    "舊例第 110 條(8)": ["party-wall-underpinning"],
+    "舊例第 116 條": ["party-wall-underpinning"],
+    "舊例第 116 條(a)": ["party-wall-underpinning"],
+    "舊例第 116 條(b)": ["party-wall-underpinning"]
   }
 };
 
@@ -803,7 +1557,18 @@ const boGlossaryDiagramMap = {
   "sewer": ["drain-vs-sewer"],
   "owner": ["owner-vs-occupier"],
   "occupier": ["owner-vs-occupier"],
-  "new building": ["new-building-threshold"]
+  "new building": ["new-building-threshold"],
+  "land registration": ["registered-order-transfer"],
+  "recovery of costs": ["s33-cost-charge"],
+  "surcharge": ["s33-cost-charge"],
+  "memorial": ["s33-cost-charge"],
+  "performance review": ["op-top-timelines"],
+  "occupation permit": ["op-top-timelines"],
+  "temporary occupation permit": ["op-top-timelines"],
+  "appeal": ["appeals-courts-routing"],
+  "case stated": ["appeals-courts-routing"],
+  "underpinning": ["party-wall-underpinning"],
+  "technical memorandum": ["tm-legco-timeline"]
 };
 
 function renderDiagramEntries(ids) {
