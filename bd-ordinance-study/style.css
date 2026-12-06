@@ -808,3 +808,33 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   .hero-art { display: none; }
   .bo-flow-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.frontager-diagrams {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.frontager-diagrams figure {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.frontager-diagrams figcaption {
+  margin-bottom: 8px;
+  font-weight: 750;
+}
+
+.frontager-diagrams svg {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.frontager-diagrams figure > p {
+  margin: 8px 0 0;
+}
