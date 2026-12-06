@@ -1191,6 +1191,7 @@ function openGlossaryDefinition(trigger, parent) {
   const source = clause ? renderReferenceButton(clause, `睇 ${boText(clause)}`) : "";
   const external = official ? `<a href="${escapeText(official[1])}" target="_blank" rel="noopener noreferrer">${escapeText(official[0])} ↗</a>` : "";
   const body = `<div class="reference-item provision-principle glossary-definition">
+    ${english === "Frontagers" ? renderFrontagerDiagrams() : ""}
     ${meaning.split("\n").map(paragraph => `<p>${escapeText(paragraph)}</p>`).join("")}
     ${source || external ? `<div class="source-row">${source}${external}</div>` : ""}
   </div>`;
@@ -1490,8 +1491,8 @@ function openProvisionPrinciple(trigger, parent) {
     ? `<p class="detail-label">${escapeText(describePrincipleTarget(section, note.scope))} 嘅整體原理</p>` : "";
   const [lead, ...details] = (explanation ?? "").split("\n").filter(Boolean);
   const paragraph = value => `<p>${renderProvisionText(value, section, note.scope)}</p>`;
-  const diagrams = !inactive && section === "§29" && path === "(1)" ? renderFrontagerDiagrams() : "";
-  const body = `<div class="reference-item provision-principle">${scope}${lead ? paragraph(lead) : ""}${comparisonParagraph}${details.map(paragraph).join("")}${diagrams}${inactive ? "" : renderSubmissionForms(section, path)}
+  const diagrams = !inactive && section === "§29" && (path === "" || path === "(1)") ? renderFrontagerDiagrams() : "";
+  const body = `<div class="reference-item provision-principle">${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${details.map(paragraph).join("")}${inactive ? "" : renderSubmissionForms(section, path)}
     <a href="${source}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
   </div>`;
   const origin = parent?.captureOrigin(trigger, false);
