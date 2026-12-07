@@ -1927,6 +1927,68 @@ const boDiagramCatalog = {
       note: "詳見《建築物（檢驗及修葺）規例》（<code>Cap. 123P</code>）、屋宇署 <a href=\"https://www.bd.gov.hk/en/safety-inspection/mbis/registered-inspectors-and-registered-contractors/index_mbis_rirc_scope_inspection.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBIS 檢驗範圍 ↗</a>、<a href=\"https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnbi/PNBI006.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">PNBI 6 ↗</a> 及表格 <a href=\"https://www.bd.gov.hk/en/resources/forms/form_mbis.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBI1–MBI5 ↗</a>。"
     }
   ],
+
+  "mbis-repair-forms-order": [
+    {
+      caption: "MBIS 修葺表格關係與次序：MBI 主線 × BA 正式入則 × MW 小型工程",
+      ariaLabel: "圖表分三階段說明強制驗樓表格關係及次序：第一階段主線開頭，業主委任註冊檢驗人員於七日內交 MBI1，驗完七日內交檢驗報告及 MBI3 須修葺或 MBI3a 毋須修葺結案，若換另一位註冊檢驗人員監修則交新 MBI1。第二階段進入三條可並行施工支線：支線 A 屬超出小型工程及豁免範圍之正式入則工程，須按第 14(1) 條另委認可人士及適用時註冊結構工程師與註冊岩土工程師及承建商，依序交 BA4、BA5 批圖、BA8 或 BA8A 開工同意、開工前不少於七日交 BA10，完工後十四日內交 BA14 或 BA14C；註冊檢驗人員不可純以該身分簽交 BA5。支線 B 屬第 14AA 條小型工程，免批圖及同意，第 I 級開工前不少於七日交 MW01、完工十四日內交 MW02，且按建築物小型工程規例第 27 條由註冊檢驗人員擔當認可人士職能；第 II 級由承建商開工前交 MW03、完工十四日內交 MW04；第 III 級完工十四日內交 MW05。支線 C 屬第 41 條豁免建築工程，免交 BA 及 MW 表格。第三階段主線結案，全部訂明修葺完工後十四日內由監修註冊檢驗人員交 MBI4 及完工報告，按作業備考 PNBI 8 匯總小型工程編號、BA 檔號及 BA14 認收日與劃界圖；若驗樓與監修不同人，原驗樓註冊檢驗人員於完工十四日內另交 MBI5 無業務關連證明書。單交 BA14 或 MW02 至 MW05 並未自動解除第 30B 條通知，必須交 MBI4 方算結案。",
+      viewBox: "0 0 440 548",
+      svg: `
+        <rect width="440" height="548" rx="12" fill="#f1f5f4"/>
+        <rect x="12" y="10" width="416" height="30" rx="7" fill="#344c5e"/>
+        <text x="220" y="29" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="11.2" font-weight="700">MBIS 修葺表格關係與次序：MBI 主線 × BA × MW</text>
+
+        <rect x="12" y="48" width="416" height="82" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.5"/>
+        <g font-family="sans-serif">
+          <text x="22" y="65" fill="#173328" font-size="11" font-weight="700">① 主線開頭｜先按 §30B 通知委任 RI 驗樓定範圍</text>
+          <text x="22" y="84" fill="#173328" font-size="10.5">1. 委任 RI → 交 MBI1（獲委任 7 日內；另聘 RI 監修交新 MBI1）</text>
+          <text x="22" y="102" fill="#173328" font-size="10.5">2. 驗完 7 日內交報告＋ MBI3（須修葺）或 MBI3a（毋須即結案）</text>
+          <text x="22" y="120" fill="#217154" font-size="10.5" font-weight="700">3. MBI3 列明修葺項目 → 按性質分流三條施工支線（可並行）：</text>
+        </g>
+
+        <line x1="220" y1="130" x2="220" y2="140" stroke="#344c5e" stroke-width="1.8"/>
+        <polygon points="215,139 225,139 220,145" fill="#344c5e"/>
+
+        <rect x="12" y="146" width="416" height="92" rx="7" fill="#fde8e8" stroke="#b83b36" stroke-width="1.5"/>
+        <g font-family="sans-serif">
+          <text x="22" y="164" fill="#7a1f1c" font-size="10.8" font-weight="700">支線 A｜正式入則（§14(1)：超出小型工程／改原設計加固）</text>
+          <text x="22" y="182" fill="#173328" font-size="10.5">• 另委 AP(+RSE/RGE) 交 BA4 → BA5 批圖 → BA8/8A 開工同意</text>
+          <text x="22" y="199" fill="#173328" font-size="10.5">• 批圖兼同意後 → BA10（開工前 ≥7 日）→ RGBC/RSC 施工</text>
+          <text x="22" y="216" fill="#173328" font-size="10.5">• 該截完工 14 日內交 BA14（或 BA14C）等 BD 認收</text>
+          <text x="22" y="232" fill="#7a1f1c" font-size="10.5" font-weight="700">⚠ RI 不可純以 RI 身分簽 BA5；常見：改原設計加固、掘渠 &gt;3m</text>
+        </g>
+
+        <rect x="12" y="246" width="416" height="104" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.5"/>
+        <g font-family="sans-serif">
+          <text x="22" y="264" fill="#134263" font-size="10.8" font-weight="700">支線 B｜小型工程簡化規定（§14AA：免 BA5/BA8 批圖同意）</text>
+          <text x="22" y="282" fill="#173328" font-size="10.5">• 第 I 級（1.17/1.25 等）：開工 ≥7 日前 MW01 → 完工 14 日內 MW02</text>
+          <text x="22" y="299" fill="#134263" font-size="10.5" font-weight="700">  ★ 按 B(MW)R 第 27 條，MBIS 第 I 級修葺 RI 可頂替 AP 簽交</text>
+          <text x="22" y="316" fill="#173328" font-size="10.5">• 第 II 級（2.17/2.34 等）：PRC ≥7 日前 MW03 → 14 日內 MW04</text>
+          <text x="22" y="333" fill="#173328" font-size="10.5">• 第 III 級（3.12/3.23 等）：免開工前表 → 完工 14 日內 MW05</text>
+        </g>
+
+        <rect x="12" y="358" width="416" height="46" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.5"/>
+        <g font-family="sans-serif">
+          <text x="22" y="376" fill="#6b440c" font-size="10.8" font-weight="700">支線 C｜豁免工程（§41(3)/(3B)/(3C)：如室內普通批盪油漆）</text>
+          <text x="22" y="394" fill="#173328" font-size="10.5">免交 BA／MW 表；由合資格承建商於 RI 監督下施工並寫入報告</text>
+        </g>
+
+        <line x1="220" y1="404" x2="220" y2="414" stroke="#344c5e" stroke-width="1.8"/>
+        <polygon points="215,413 225,413 220,419" fill="#344c5e"/>
+
+        <rect x="12" y="420" width="416" height="86" rx="7" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.5"/>
+        <g font-family="sans-serif">
+          <text x="22" y="438" fill="#4a247a" font-size="10.8" font-weight="700">③ 主線結案｜全部訂明修葺完工後 14 日內</text>
+          <text x="22" y="456" fill="#173328" font-size="10.5">• 監修 RI 交 MBI4＋完工報告（PNBI 8：免重複交已批圖則，但</text>
+          <text x="22" y="473" fill="#173328" font-size="10.5">  須列齊 MW 編號、BA 檔號/BA14 認收日、豁免項目及劃界圖）</text>
+          <text x="22" y="491" fill="#4a247a" font-size="10.5" font-weight="700">• 若驗樓 RI ≠ 監修 RI：原驗樓 RI 於完工 14 日內另交 MBI5</text>
+        </g>
+
+        <rect x="12" y="514" width="416" height="24" rx="6" fill="#344c5e"/>
+        <text x="220" y="530" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">先交完 BA14 / MW02-05，再交 MBI4 銷案（唔交 MBI4 未算遵從）</text>`,
+      note: "詳見屋宇署 <a href=\"https://www.bd.gov.hk/en/safety-inspection/mbis/registered-inspectors-and-registered-contractors/index_mbis_rirc_scope_repair.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBIS 修葺範圍與標準 ↗</a>、<a href=\"https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnbi/PNBI008.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">PNBI 8（完工報告）↗</a>、表格 <a href=\"https://www.bd.gov.hk/tc/resources/forms/form_mbis.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBI1–MBI5 ↗</a>、<a href=\"https://www.bd.gov.hk/en/resources/forms/form_nbw.html\" target=\"_blank\" rel=\"noopener noreferrer\">BA4–BA14 ↗</a> 及 <a href=\"https://www.bd.gov.hk/tc/resources/forms/form_mw.html\" target=\"_blank\" rel=\"noopener noreferrer\">MW01–MW05 ↗</a>。"
+    }
+  ],
 };
 
 const boProvisionDiagramMap = {
@@ -2137,7 +2199,9 @@ const boProvisionDiagramMap = {
     "(4)": ["mbis-4parts-5scopes", "mbis-mwis-targets"],
     "(5)": ["mbis-4parts-5scopes", "mbis-mwis-targets"],
     "(6)": ["mbis-mwis-targets", "signboard-cascade", "signboard-powers-combo"],
-    "(7)": ["prescribed-inspection-flow"],
+    "(7)": ["prescribed-inspection-flow", "mbis-repair-forms-order"],
+    "(7)(c)": ["mbis-repair-forms-order"],
+    "(8)": ["mbis-repair-forms-order"],
     "(9)": ["registered-order-transfer"],
     "(11)": ["registered-order-transfer"],
     "(12)": ["inspection-cycle-start"]
@@ -2152,8 +2216,10 @@ const boProvisionDiagramMap = {
     "(10)": ["inspection-cycle-start"]
   },
   "§30D": {
-    "": ["ri-vs-qp-roles"],
+    "": ["ri-vs-qp-roles", "mbis-repair-forms-order"],
+    "(1)": ["mbis-repair-forms-order"],
     "(2)": ["ri-vs-qp-roles"],
+    "(4)": ["mbis-repair-forms-order"],
     "(5)": ["s30d-ubw-zones"],
     "(5)(b)": ["s30d-ubw-zones"],
     "(5)(b)(i)": ["s30d-ubw-zones"],
@@ -2171,6 +2237,9 @@ const boProvisionDiagramMap = {
     "(2)": ["ri-vs-qp-roles"],
     "(6)": ["ri-vs-qp-roles"],
     "(9)": ["ri-vs-qp-roles"]
+  },
+  "§30F": {
+    "": ["mbis-repair-forms-order"]
   },
   "§31": {
     "": ["street-projections"],

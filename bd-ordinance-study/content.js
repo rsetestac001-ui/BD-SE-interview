@@ -14,6 +14,9 @@ const references = {
   mbisTime: ["MBIS（強制驗樓）｜有幾耐", "睇大廈公用部分同個別處所各有幾耐，以及隔幾耐先可以再發通知。", "https://www.bd.gov.hk/en/safety-inspection/mbis/learn-more-about-MBIS/index_mbis_overview_time.html"],
   mbisFlow: ["MBIS（強制驗樓）｜官方流程", "由搵 RI（註冊檢驗人員）開始，一直睇到驗、修同交文件。", "https://www.bd.gov.hk/en/safety-inspection/mbis/procedures/index.html"],
   mbisForms: ["MBI Forms（驗樓表格）", "呢頁列明 MBI1、MBI2、MBI3、MBI3a、MBI4 同 MBI5 各自幾時用。", "https://www.bd.gov.hk/en/resources/forms/form_mbis.html"],
+  nbwForms: ["BA Forms（新建築／改動加建表格）", "查 BA4、BA5、BA8、BA8A、BA10 及 BA14 等正式入則批圖及完工表格。", "https://www.bd.gov.hk/en/resources/forms/form_nbw.html"],
+  mwForms: ["MW Forms（小型工程表格）", "查第 I／II／III 級小型工程開工及完工表格（MW01–MW05）。", "https://www.bd.gov.hk/tc/resources/forms/form_mw.html"],
+  pnbi8: ["PNBI 8（驗樓完工報告）", "列明 MBI4 完工報告點匯總小型工程編號、豁免工程、BA14 認收日及劃界圖。", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnbi/PNBI008.pdf"],
   mbisLiability: ["MBIS（強制驗樓）｜業主要負咩責任", "睇逾期有咩後果、屋宇署幾時可以代做同追返費用。", "https://www.bd.gov.hk/en/safety-inspection/mbis/property-owners-and-owners-corporation/index_mbis_owners_liabilities.html"],
   mwisOverview: ["MWIS（強制驗窗）｜選樓同限期", "睇大廈公用窗同單位窗各有幾耐，以及隔幾耐先可以再發通知。", "https://www.bd.gov.hk/en/safety-inspection/mwis/learn-more-about-MWIS/index.html"],
   mwisScope: ["MWIS（強制驗窗）｜驗邊啲窗", "查邊類窗要驗，同埋檢查同修理嘅標準。", "https://www.bd.gov.hk/en/safety-inspection/mwis/scope-and-standards/index.html"],
@@ -464,20 +467,38 @@ const courses = {
         ["mbisForms", "code", "ubw"]
       ],
       [
-        "搵人修同睇住做", "邊個落手整？邊個睇住？",
-        "業主搵合適嘅 Registered General Building Contractor (RGBC，註冊一般建築承建商) 或 Registered Minor Works Contractor (RMWC，註冊小型工程承建商) 做，RI（註冊檢驗人員）監督。按工程性質再查要行小型工程程序，定要批圖同攞開工同意。",
-        "RI 要睇修理有冇做到要求，所以要留低重要工序同完工紀錄。如果業主另搵一位 RI 監督修葺，新任 RI 交 MBI1。原本驗樓嗰位 RI 按規定交 MBI5，確認同修葺承建商無指定業務關連。",
-        "整外牆前要安排保護。整緊嗰陣睇底層狀況，整完留低記錄，方便說明做過咩同效果點。",
-        ["mbisFlow", "mbisForms", "minor", "code"]
+        "搵人修同睇住做", "邊個落手整？行 BA5 定小型工程？",
+        "業主搵合適嘅 Registered General Building Contractor (RGBC，註冊一般建築承建商) 或 Registered Minor Works Contractor (RMWC，註冊小型工程承建商) 做，RI（註冊檢驗人員）監督。同樓唔同修葺可按性質並行三條路：屬豁免工程免交 BA／MW 表；屬小型工程按 §14AA 分第 I 級（MW01→MW02，按 B(MW)R 第 27 條 RI 頂替 AP 角色）、第 II 級（PRC 交 MW03→MW04）或第 III 級（PRC 交 MW05）；超出小型工程（如改原設計結構加固、掘渠 >3 米、超標外牆幕牆）須按 §14(1) 另委 AP(＋RSE/RGE) 入則，依序交 BA4→BA5 批圖→BA8/8A 開工同意→BA10（開工前 ≥7 日）→BA14（完工 14 日內）。",
+        "RI 唔可以純以 RI 身分交 BA5／BA8／BA14，但屬 MBIS 第 I 級小型工程修葺時可按 B(MW)R 第 27 條頂替 AP 簽交 MW01／MW02。如果業主另搵一位 RI 監督修葺，新任 RI 於 7 日內交 MBI1；原本驗樓嗰位 RI 於全部修葺完工後 14 日內交 MBI5，確認同修葺承建商無指定業務關連。",
+        "例如外牆紙皮石重鋪行第 II 級小型工程（MW03→MW04），同一工程若要加大主力樑截面（改原設計）就該截另委 AP/RSE 交 BA4→BA5→BA8→BA10→BA14，最後一齊匯入 MBI4。",
+        ["mbisFlow", "mbisForms", "minor", "nbwForms", "mwForms", "code"]
       ],
       [
-        "交文件同跟結果", "做完未算？睇張通知有冇跟妥",
-        "驗樓嘅 RI 交檢驗報告同證明書畀屋宇署。做完修葺後，監督修葺嘅 RI 交完工報告同 MBI4（修葺證明）。屋宇署可以覆核。業主可以查通知係咪已跟妥。",
-        "冇合理原因唔跟通知，可以被檢控。屋宇署亦可以安排代做，再追返費用。上一份通知跟妥後，同一部分最早由上一份通知日期起隔 10 年可以再發通知。",
-        "收到驗樓報告，上面寫明要整外牆。就算已經交咗驗樓文件，仲要做完修理同交證明。",
-        ["mbisForms", "mbisFlow", "mbisTime", "mbisLiability"]
+        "交文件同跟結果", "做完 BA14 / MW02-05 未算完？要交 MBI4 銷案",
+        "驗樓嘅 RI 於驗完 7 日內交檢驗報告同 MBI3（須修）或 MBI3a（毋須即結案）畀屋宇署。做完所有訂明修葺後 14 日內，監督修葺嘅 RI 交完工報告（按 PNBI 8 匯總 MW 編號、豁免工程、BA 檔號／BA14 認收日及劃界圖）同 MBI4。換人監修時，原驗樓 RI 於 14 日內交 MBI5。",
+        "單交 BA14 或 MW02／MW04／MW05 只完成工程審批或簡化程序，唔會自動撤銷第 30B 條通知；要等監修 RI 交齊完工報告＋MBI4 先算遵從。冇合理原因唔跟通知可被檢控及由屋宇署代辦追費；通知獲遵從後，同一部分最早由原通知日期起隔 10 年先可以再發。",
+        "收到驗樓報告寫明要整外牆加結構加固：唔可以只等 AP 交完 BA14 就當收工，必須等監修 RI 喺完工報告填齊 BA14 認收日並連同 MBI4 交返 BD。",
+        ["mbisForms", "pnbi8", "nbwForms", "mwForms", "mbisTime", "mbisLiability"]
       ]
     ],
+    diagrams: {
+      heading: "MBI × BA × MW 表格關係同次序",
+      note: "MBI 表係強制驗樓主線；BA 表（正式入則）同 MW 表（小型工程）係嵌喺 MBI3 同 MBI4 中間嘅施工支線",
+      ids: ["mbis-repair-forms-order"]
+    },
+    formsTable: {
+      heading: "一覽表：MBI 主線 × BA 正式入則 × MW 小型工程點配合？",
+      columns: ["階段／支線", "表格及先後次序", "由邊個提交？", "法定時限／同 MBI4 關係"],
+      rows: [
+        ["① 主線開頭", "MBI1 → MBI3（須修）或 MBI3a（毋須）", "驗樓 RI（另聘 RI 監修交新 MBI1）", "MBI1 獲委任 7 日內；MBI3／3a 連報告驗完 7 日內交。"],
+        ["② 支線 A｜正式入則（第 14(1) 條）", "BA4 → BA5（批圖）→ BA8／BA8A（開工同意）→ BA10 → BA14／14C", "另委 AP(+RSE/RGE) ＋ RGBC/RSC（RI 唔可以只用 RI 身分交 BA5）", "未批圖及同意不准動工；BA10 開工前 ≥7 日；該截完工 14 日內交 BA14（認收日記入 MBI4）。"],
+        ["② 支線 B｜小型工程（第 14AA 條）", "第 I 級：MW01→MW02；第 II 級：MW03→MW04；第 III 級：MW05", "第 I 級 RI 按 B(MW)R 第 27 條頂替 AP；第 II/III 級由 PRC 交（RI 照監修）", "免 BA5/BA8；MW01/03 開工前 ≥7 日；MW02/04/05 完工 14 日內；呈交編號記入 MBI4 報告。"],
+        ["② 支線 C｜豁免工程（第 41 條）", "免交 BA／MW 表格", "合資格承建商於 RI 監督下施工", "按 PNBI 8 於 MBI4 完工報告列出類別及開完工日期。"],
+        ["③ 主線結案", "MBI4＋完工報告（換人監修時加交 MBI5）", "監修 RI 交 MBI4；原驗樓 RI 交 MBI5", "全部修葺完工後 14 日內；先交完各支線 BA14／MW02–05，再交 MBI4 正式銷第 30B 條通知。"]
+      ],
+      note: "已按第 14(1) 條或小型工程遞交過嘅圖則，按 PNBI 8 第 1.2 段毋須喺 MBI4 重覆再交，但須列出檔案／呈交編號、BA14 認收日及劃界圖。",
+      ref: "mbisForms"
+    },
     table: {
       heading: "通常有幾耐？",
       columns: ["由通知日期起計", "大廈公用部分", "個別處所"],
@@ -488,14 +509,16 @@ const courses = {
     extraTitle: "驗樓最常問",
     extras: [
       ["大廈外牆，邊個要跟？", "先睇 Statutory Notice（法定通知）寫邊個同邊一部分。公用部分通常由 Owners’ Corporation (OC，業主立案法團) 安排。冇法團就由有關業主一齊安排搵人、夾錢同入場。"],
+      ["MBI 表同 BA5／BA8／BA14、MW 表點配合？邊個交先？", "MBI1→MBI3 係強制驗樓通知主線開頭，定出有咩要修；實際開工時，各修葺項目按性質行支線——超出小型工程行正式入則（另委 AP/RSE 交 BA4→BA5→BA8/8A→BA10→BA14），合小型工程則免 BA5/BA8（第 I 級 RI 按 B(MW)R 第 27 條頂替 AP 交 MW01→MW02；第 II/III 級 PRC 交 MW03→MW04／MW05）。最後全部修葺完工後 14 日內，監修 RI 交 MBI4＋完工報告（按 PNBI 8 匯總 BA 檔號/BA14 認收日同 MW 編號），換人監修時原驗樓 RI 另交 MBI5 銷案。"],
       ["RI 一定要自己落場驗？", "一般要由 RI（註冊檢驗人員）親自做 Prescribed Inspection（訂明檢驗）。有例外就睇規例准唔准，同要留咩記錄。"],
       ["見到違建，當普通維修做得唔得？", "先記低邊度有 UBW（違例建築工程）同有咩安全問題。要拆或者改，就再睇屋宇署有冇發命令，以及相關工程程序。"]
     ],
     cases: [
       ["35 年樓齡，大廈收到公用部分通知", "張 MBIS（強制驗樓）通知寫公用走廊同外牆。通常幾時要搵定 RI（註冊檢驗人員）？", ["通知日期起 5 個月內", "搵到承建商之後 5 個月內", "通知日期起 24 個月內"], 0, "我會先對 §30B 通知嘅範圍同限期。公用部分一般係 5 個月搵人、9 個月驗完、如有需要就 24 個月內整完。", "由張通知嘅日期計，通常五個月內要搵到合資格嘅人驗樓。"],
-      ["RI 驗完話唔使整", "RI（註冊檢驗人員）話指定部分唔使做 Prescribed Repair（訂明修葺）。要交咩？", ["MBI4（修葺證明）", "MBI3a（毋須修葺嘅檢驗證明）同檢驗報告", "口頭話畀業主知"], 1, "我會核對負責驗樓嘅 RI 有冇向屋宇署交 MBI3a 同檢驗報告，再跟進通知嘅遵從狀況。", "驗完冇嘢要整，負責驗樓嗰位都要交正式報告同證明。"]
+      ["RI 驗完話唔使整", "RI（註冊檢驗人員）話指定部分唔使做 Prescribed Repair（訂明修葺）。要交咩？", ["MBI4（修葺證明）", "MBI3a（毋須修葺嘅檢驗證明）同檢驗報告", "口頭話畀業主知"], 1, "我會核對負責驗樓嘅 RI 有冇向屋宇署交 MBI3a 同檢驗報告，再跟進通知嘅遵從狀況。", "驗完冇嘢要整，負責驗樓嗰位都要交正式報告同證明。"],
+      ["驗完要重鋪外牆瓦仔，又要加大主力樑", "驗樓交咗 MBI3 之後，工程同時包括外牆批盪瓦仔修葺（按原厚度）同加大主力樑截面（改動原設計）。應該點交表先啱次序？", ["全程只交一張 MBI4，唔使理 BA5 同 MW 表", "外牆修葺由 PRC 行第 II 級 MW03→MW04；加大主力樑須另委 AP/RSE 行 §14(1)（BA4→BA5→BA8→BA10→BA14）；最後由監修 RI 交完工報告＋MBI4", "由原本位 RI 直接用 RI 身分幫成幢樓簽 BA5 批圖同 BA14"], 1, "我會分清唔同工程性質：外牆批盪瓦仔按原厚度修補可行第 II 級小型工程（MW03→MW04）；改原設計加大主力樑屬重大結構改動，RI 不可只以 RI 身分交 BA5，須另委 AP 及 RSE 走 BA4→BA5→BA8/8A→BA10→BA14；最後按 PNBI 8 匯總 BA14 認收日同 MW 編號交 MBI4 結案。", "唔係寫住「驗樓修葺」就一律免入則。改到主力結構設計嗰截要另請 AP/RSE 入則交 BA5 同 BA8，做完先交 BA14；小型工程行 MW 表；全部修完交 MBI4 先算覆哂強制驗樓通知。"]
     ],
-    refs: ["bo", "regulation", "mbisScope", "mbisTime", "mbisFlow", "mbisForms", "mbisLiability", "code"],
+    refs: ["bo", "regulation", "mbisScope", "mbisTime", "mbisFlow", "mbisForms", "nbwForms", "mwForms", "pnbi8", "minor", "mbisLiability", "code"],
     next: ["mwis", "下一課：MWIS（強制驗窗）"]
   },
   mwis: {

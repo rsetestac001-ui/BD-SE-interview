@@ -166,13 +166,67 @@ export default function MbisPage() {
       </section>
 
       <section id="repair" className="scroll-mt-24 space-y-3">
-        <h2 className="text-xl font-semibold">訂明修葺要不要批准和同意</h2>
+        <h2 className="text-xl font-semibold">訂明修葺要不要批准和同意（MBI、BA 與 MW 表格次序）</h2>
         <p className="leading-8">
-          署方修葺範圍頁和《強制驗樓計劃及強制驗窗計劃作業守則》同有一句：糾正或修葺如屬小型工程或獲豁免的建築工程，展開前無須建築事務監督批准和同意；其他類型則須事先獲得批准圖則和同意，才可展開。後一種情況，註冊檢驗人員應建議業主委任認可人士，並在適用時委任註冊結構工程師及註冊岩土工程師。監督修葺的註冊檢驗人員仍要統籌，以符合驗樓的規定。
+          署方修葺範圍頁和《強制驗樓計劃及強制驗窗計劃作業守則》同有一句：糾正或修葺如屬小型工程或獲豁免的建築工程，展開前無須建築事務監督批准和同意；其他類型則須事先獲得批准圖則和同意，才可展開。後一種情況（例如改動原設計作結構加固、地下排水開挖超過 3 米或大型幕牆結構改動），註冊檢驗人員（RI）不可純以 RI 身分遞交 BA5，須建議業主另委認可人士（AP），並在適用時委任註冊結構工程師（RSE）及註冊岩土工程師（RGE）與註冊一般建築或專門承建商，按第14(1)條入則。監督修葺的 RI 仍要統籌，以符合驗樓的規定。
         </p>
         <p className="leading-8">
-          作業守則另寫明，屬第I級別小型工程的訂明修葺或相關拆卸工程，註冊檢驗人員須擔負認可人士的職能，並把這項安排連到《建築物（小型工程）規例》第27條。溫習時按守則轉述即可，不要再背一個未對過的項目編號。修葺建議要分開哪些是驗樓的訂明修葺，哪些是業主額外做的改善，包括按《消防安全（商業處所）條例》或《消防安全（建築物）條例》的指示所做的工程。
+          作業守則另寫明，屬第 I 級別小型工程的訂明修葺或相關拆卸工程，RI 須擔負 AP 的職能，並把這項安排連到《建築物（小型工程）規例》第27條（涉指定情況外的結構細節或岩土工程仍須委任 RSE／RGE）。修葺建議要分開哪些是驗樓的訂明修葺，哪些是業主額外做的改善，包括按《消防安全（商業處所）條例》或《消防安全（建築物）條例》的指示所做的工程。
         </p>
+        <p className="leading-8">
+          實務上，<strong>MBI 表格</strong>是追蹤第30B條通知的主線，<strong>BA 表格</strong>與 <strong>MW 表格</strong>則是嵌在 MBI3 與 MBI4 中間的施工支線（同一張通知下不同修葺項目可按性質並行）。單靠提交 BA14 或 MW02／MW04／MW05 並不會自動撤銷第30B條通知；必須由監督修葺的 RI 按作業備考 PNBI 8 在完工報告列出所有小型工程呈交編號、豁免項目、事前批圖工程的屋宇署檔號、<strong>BA14 認收日期</strong>及劃界圖（已按正式入則或小型工程呈交的圖則無須重複再交），並連同 MBI4（換另一位 RI 監修時原驗樓 RI 另交 MBI5）一併結案。
+        </p>
+        <div className="overflow-x-auto rounded-xl ring-1 ring-foreground/10">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <caption className="sr-only">MBI 主線、BA 正式入則與 MW 小型工程表格關係及次序</caption>
+            <thead className="bg-muted">
+              <tr>
+                <th className="px-3 py-2 font-medium">階段／工程支線</th>
+                <th className="px-3 py-2 font-medium">表格及次序</th>
+                <th className="px-3 py-2 font-medium">提交人士</th>
+                <th className="px-3 py-2 font-medium">法定時限及同 MBI4 關係</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t align-top">
+                <td className="px-3 py-2 font-medium">① 主線開頭（定修葺範圍）</td>
+                <td className="px-3 py-2">MBI1 → MBI3（須修）或 MBI3a（毋須）</td>
+                <td className="px-3 py-2">驗樓 RI（另聘 RI 監修交新 MBI1）</td>
+                <td className="px-3 py-2">MBI1 於獲委任後 7 日內；MBI3／3a 連報告於驗完後 7 日內交屋宇署。</td>
+              </tr>
+              <tr className="border-t align-top">
+                <td className="px-3 py-2 font-medium">② 支線 A：正式入則（§14(1)）</td>
+                <td className="px-3 py-2">BA4 → BA5（批圖）→ BA8／BA8A（開工同意）→ BA10 → BA14／BA14C</td>
+                <td className="px-3 py-2">另委 AP（＋RSE／RGE）＋ RGBC／RSC（RI 不可只用 RI 身分交 BA5）</td>
+                <td className="px-3 py-2">未批圖及未獲同意不得開工；BA10 於開工前不少於 7 日；該截完工後 14 日內交 BA14，等認收後納入 MBI4 報告。</td>
+              </tr>
+              <tr className="border-t align-top">
+                <td className="px-3 py-2 font-medium">② 支線 B：第 I 級小型工程</td>
+                <td className="px-3 py-2">MW01 → MW02（免 BA5／BA8）</td>
+                <td className="px-3 py-2">訂明建築專業人士（B(MW)R 第27條下 RI 頂替 AP；需要時配 RSE／RGE）＋ PRC</td>
+                <td className="px-3 py-2">開工前不少於 7 日交 MW01；完工後 14 日內交 MW02；呈交編號填入 MBI4 完工報告。</td>
+              </tr>
+              <tr className="border-t align-top">
+                <td className="px-3 py-2 font-medium">② 支線 B：第 II／III 級小型工程</td>
+                <td className="px-3 py-2">第 II 級：MW03 → MW04；第 III 級：MW05（免 BA5／BA8）</td>
+                <td className="px-3 py-2">合資格註冊承建商 PRC（同時由 RI 按 MBIS 監督）</td>
+                <td className="px-3 py-2">MW03 於開工前不少於 7 日；MW04／MW05 於完工後 14 日內交表；呈交編號填入 MBI4 完工報告。</td>
+              </tr>
+              <tr className="border-t align-top">
+                <td className="px-3 py-2 font-medium">② 支線 C：豁免工程（§41）</td>
+                <td className="px-3 py-2">免交 BA 或 MW 表格</td>
+                <td className="px-3 py-2">合資格註冊承建商於 RI 監督下施工</td>
+                <td className="px-3 py-2">於 MBI4 完工報告按 PNBI 8 列出工程類型及開完工日期。</td>
+              </tr>
+              <tr className="border-t align-top">
+                <td className="px-3 py-2 font-medium">③ 主線結案（銷第30B條通知）</td>
+                <td className="px-3 py-2">MBI4＋完工報告（換人監修時另加 MBI5）</td>
+                <td className="px-3 py-2">監修 RI 交 MBI4；原驗樓 RI 交 MBI5</td>
+                <td className="px-3 py-2">全部訂明修葺完工後 14 日內遞交；先交妥各支線 BA14／MW02–05，再由 MBI4 正式結案。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="mwis" className="scroll-mt-24 space-y-3">
@@ -283,6 +337,26 @@ export default function MbisPage() {
           <li>
             <a className="font-medium underline underline-offset-4" href="https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISc.pdf">
               作業守則 2012（2023年修訂版）
+            </a>
+          </li>
+          <li>
+            <a className="font-medium underline underline-offset-4" href="https://www.bd.gov.hk/tc/resources/forms/form_mbis.html">
+              屋宇署：強制驗樓計劃指明表格（MBI1–MBI5）
+            </a>
+          </li>
+          <li>
+            <a className="font-medium underline underline-offset-4" href="https://www.bd.gov.hk/en/resources/forms/form_nbw.html">
+              屋宇署：新建築工程及改動加建表格（BA4、BA5、BA8、BA8A、BA10、BA14）
+            </a>
+          </li>
+          <li>
+            <a className="font-medium underline underline-offset-4" href="https://www.bd.gov.hk/tc/resources/forms/form_mw.html">
+              屋宇署：小型工程指明表格（MW01–MW05）
+            </a>
+          </li>
+          <li>
+            <a className="font-medium underline underline-offset-4" href="https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnbi/PNBI008.pdf">
+              PNBI 8：強制驗樓完工報告（Building Completion Report）
             </a>
           </li>
         </ul>
