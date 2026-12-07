@@ -1488,7 +1488,308 @@ const boDiagramCatalog = {
         <text x="180" y="232" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">驗＋修同一限期（通知起）：單位 6 個月／公用窗 9 個月</text>`,
       note: "第 <strong>30E(6)</strong> 條容許合資格 RGBC／RMWC 身份嘅 QP「一條龍」兼任修窗，但第 <strong>30E(9)</strong> 條一律禁止自行提名他人暫代。法定表格 <a href=\"https://www.bd.gov.hk/en/resources/forms/form_mwis.html\" target=\"_blank\" rel=\"noopener noreferrer\">WI1–WI3 ↗</a> 見屋宇署網頁。"
     }
-  ]
+  ],
+
+  "signboard-powers-combo": [
+    {
+      caption: "招牌規管 6 條例組合拳：違建拆改 vs 伸出街道 vs 合法舊牌體檢 vs 檢核保留",
+      ariaLabel: "同一塊招牌視乎違法與否、有否伸出街道及樓齡分為四類處理：違規拆改令用第 24(2)(c) 條及第 24AA(4)(b) 條並依商戶、收租人、業主三層送達；伸出街道用第 31(1)(aa) 及 (2) 條；先警告釘契用第 24C 條；樓齡 30 年以上合法舊牌用第 30B(6) 條發訂明檢驗及修葺通知以安全留用；訂明舊招牌亦可按第 39C(1A) 條及附表 8 定期檢核免因違第 14(1) 條被清拆。",
+      viewBox: "0 0 440 296",
+      svg: `
+        <rect width="440" height="296" rx="12" fill="#f1f5f4"/>
+        <rect x="12" y="10" width="416" height="34" rx="8" fill="#344c5e"/>
+        <text x="220" y="31" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">同一塊招牌，屋宇署視乎「合法性 × 位置 × 樓齡」動用邊條？</text>
+        <rect x="12" y="52" width="202" height="96" rx="8" fill="#fde8e8" stroke="#b83b36" stroke-width="1.8"/>
+        <rect x="226" y="52" width="202" height="96" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <rect x="12" y="158" width="202" height="96" rx="8" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.8"/>
+        <rect x="226" y="158" width="202" height="96" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="113" y="72" fill="#7a1f1c" font-size="11.5" font-weight="700">① 違規拆改令（Order）</text>
+          <text x="113" y="91" fill="#173328" font-size="10.8">§24(2)(c) 一般僭建招牌</text>
+          <text x="113" y="108" fill="#173328" font-size="10.8">§24AA(4)(b) 小型工程違規</text>
+          <text x="113" y="125" fill="#48615b" font-size="10.5">三層送達：設牌 → 收租 → 業主</text>
+          <text x="113" y="141" fill="#7a1f1c" font-size="10.5" font-weight="700">不遵令：§40(1BA) / (1BB)</text>
+          <text x="327" y="72" fill="#6b440c" font-size="11.5" font-weight="700">② 伸出街道與警告釘契</text>
+          <text x="327" y="91" fill="#173328" font-size="10.8">§31(1)(aa) 影響交通消防等</text>
+          <text x="327" y="108" fill="#173328" font-size="10.8">§31(2) 為公眾利益令移或改</text>
+          <text x="327" y="125" fill="#48615b" font-size="10.5">§24C 警告通知：先限期自拆</text>
+          <text x="327" y="141" fill="#6b440c" font-size="10.5" font-weight="700">逾期須釘契 §24C(4)（非代拆）</text>
+          <text x="113" y="178" fill="#4a247a" font-size="11.5" font-weight="700">③ 合法舊牌定期體檢（Notice）</text>
+          <text x="113" y="197" fill="#173328" font-size="10.8">§30B(6) 樓齡 ≥ 30 年大廈</text>
+          <text x="113" y="214" fill="#4a247a" font-size="10.8" font-weight="700">毋須違法或爛咗！可發通知</text>
+          <text x="113" y="231" fill="#48615b" font-size="10.5">委 RI 驗與修（§40(1BC) 罰則）</text>
+          <text x="113" y="247" fill="#4a247a" font-size="10.5" font-weight="700">目的：留低塊牌，每 10 年續驗</text>
+          <text x="327" y="178" fill="#173328" font-size="11.5" font-weight="700">④ 舊違規牌檢核留用（§39C）</text>
+          <text x="327" y="197" fill="#173328" font-size="10.8">§39C(1A) ＋ 附表 8 第 1 項</text>
+          <text x="327" y="214" fill="#173328" font-size="10.8">截數日前已設牌，定期核證</text>
+          <text x="327" y="231" fill="#48615b" font-size="10.5">按需要由承建商加固後保留</text>
+          <text x="327" y="247" fill="#217154" font-size="10.5" font-weight="700">免憑違 §14(1) 發 §24／§24C</text>
+        </g>
+        <rect x="12" y="262" width="416" height="24" rx="6" fill="#fff" stroke="#344c5e" stroke-width="1.4"/>
+        <text x="220" y="278" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">一眼分：§24/24AA/31 拆改令｜§30B(6) 30年體檢｜§39C(1A) 檢核保留</text>`,
+      note: "<strong>關鍵對比：</strong><code>§24</code>、<code>§24AA</code>、<code>§31</code> 針對違規或妨礙街道；<code>§30B(6)</code> 即使招牌當年完全合法、無破損，只要大廈滿 30 年便可發通知搵 RI 檢查保養；<code>§39C(1A)</code> 則讓合資格舊招牌檢核後免因無批圖被清拆。"
+    }
+  ],
+
+  "occupation-use-combo": [
+    {
+      caption: "新樓入伙、改用途同現存樓宇組合拳（§14 → §21 → §25／§41(2)／§24／§26）",
+      ariaLabel: "樓宇生命週期順序：先由第 14 條批圖及開工同意建造，完工後經第 21 條發出 OP 或 TOP 始可佔用；投入使用後分三線：現存合法樓宇受第 41(2) 條保障毋須單因新例改建，重大改用途或不適合現行用途用第 25 條禁止或勒令 1 個月內中止，涉違建改動或危險則疊加第 24 條及第 26 條。",
+      viewBox: "0 0 440 304",
+      svg: `
+        <rect width="440" height="304" rx="12" fill="#f1f5f4"/>
+        <rect x="12" y="12" width="194" height="58" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <rect x="234" y="12" width="194" height="58" rx="8" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.8"/>
+        <path d="M206 41h24m-6-5 6 5-6 5" fill="none" stroke="#344c5e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="109" y="32" fill="#134263" font-size="11.5" font-weight="700">① 動工前：§14（兩關制）</text>
+          <text x="109" y="49" fill="#173328" font-size="10.8">書面批圖 ＋ 書面開工同意</text>
+          <text x="109" y="63" fill="#48615b" font-size="10.5">無批施工：§40(1AA) $40萬＋2年</text>
+          <text x="331" y="32" fill="#4a247a" font-size="11.5" font-weight="700">② 完工入伙：§21（OP／TOP）</text>
+          <text x="331" y="49" fill="#173328" font-size="10.8">交 BA13（OP）／BA12（TOP）</text>
+          <text x="331" y="63" fill="#7a1f1c" font-size="10.5">無證佔用：§40(1) 第6級＋2年</text>
+        </g>
+        <path d="M331 70v14m-4-4 4 4 4-4" fill="none" stroke="#344c5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="12" y="88" width="416" height="48" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.7"/>
+        <rect x="12" y="144" width="416" height="62" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <rect x="12" y="214" width="416" height="48" rx="8" fill="#fde8e8" stroke="#b83b36" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="220" y="107" fill="#173328" font-size="11.5" font-weight="700">③A 現存合法樓宇：§41(2) ＋ 非結構改動 §41(3)</text>
+          <text x="220" y="125" fill="#217154" font-size="10.8">已合法建成樓宇毋須單因條例改建（但一旦變危險仍受 §26 危樓令規管）</text>
+          <text x="220" y="163" fill="#6b440c" font-size="11.5" font-weight="700">③B 冇起僭建但用途唔啱：§25（重大用途更改／唔適合用途）</text>
+          <text x="220" y="181" fill="#173328" font-size="10.5">§25(3) 假設今日建樓會違例或中 §16(1)(g) → 早 1 個月交 BA15；§25(2)(a) 禁新用途</text>
+          <text x="220" y="198" fill="#7a1f1c" font-size="10.5" font-weight="700">工廈改住用等現行唔適合：§25(2)(b) 勒令 1 個月內中止（違令罰則睇 §40(1B)）</text>
+          <text x="220" y="233" fill="#7a1f1c" font-size="11.5" font-weight="700">③C 順帶違建或阻塞走火／超荷：§24 拆改令 ＋ §26 危樓令</text>
+          <text x="220" y="251" fill="#173328" font-size="10.5">改間格涉結構／走火或建僭建物 → §24 拆改 ＋ §26 加固或 §27 封樓，與 §25 並用</text>
+        </g>
+        <rect x="12" y="270" width="416" height="24" rx="5" fill="#fff" stroke="#344c5e" stroke-width="1.2"/>
+        <text x="220" y="286" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">面試重點：§14 管建造、§21 管入伙、§25 管「改用途但未必要起牆」</text>`,
+      note: "工廈轉住宅或劏房就算冇加建構建物，仍可觸發第 <strong>25</strong> 條（用途重大改變／現行用途不適合）；如同時影響走火逃生或結構荷載，屋宇署可並發第 <strong>26</strong> 條危樓令。"
+    }
+  ],
+
+  "building-risk-ladder": [
+    {
+      caption: "老舊樓宇風險光譜：預防體檢 → 欠妥令 → 危樓令 → 封閉／優先拆卸",
+      ariaLabel: "按樓宇風險由低至高分為四級：第一級樓齡達 30 或 10 年用第 30B 或 30C 條發強制驗樓或驗窗通知委任 RI 或 QP 預防體檢；第二級發現破舊欠妥未達危險用第 26A 條發命令先委任 AP 勘測再施工；第三級已危險或可變危險用第 26 條危樓令兼有第 26(4) 條緊急免通知搶修權；第四級需法庭強行封樓或迫切拆卸違建用第 27 條封閉令或第 24B 條優先拆卸令。",
+      viewBox: "0 0 440 294",
+      svg: `
+        <rect width="440" height="294" rx="12" fill="#f1f5f4"/>
+        <rect x="12" y="10" width="416" height="54" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <rect x="12" y="72" width="416" height="54" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <rect x="12" y="134" width="416" height="54" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <rect x="12" y="196" width="416" height="54" rx="8" fill="#fde8e8" stroke="#b83b36" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="220" y="30" fill="#173328" font-size="11.5" font-weight="700">① 預防體檢（按樓齡，毋須見爛）｜§30B（30年）／§30C（10年）通知</text>
+          <text x="220" y="48" fill="#173328" font-size="10.5">法定 Notice · 委 RI（樓）／QP（窗）· 完工後 10／5 年可再發（§40(1BC)/(1BD)）</text>
+          <text x="220" y="92" fill="#134263" font-size="11.5" font-weight="700">② 破舊或欠妥（未達危險）｜§26A 欠妥建築物命令（Order）</text>
+          <text x="220" y="110" fill="#173328" font-size="10.5">檢查發現欠妥 · 常先令委任 AP 勘測交建議再發施工令 · 無緊急免通知搶修權</text>
+          <text x="220" y="154" fill="#6b440c" font-size="11.5" font-weight="700">③ 已危險或可變得危險｜§26 危險建築物命令（Order）</text>
+          <text x="220" y="172" fill="#7a1f1c" font-size="10.5">令拆、加固、撐柱或封樓 · §26(4) 緊急可免通知搶修（最終決定，不可上訴）</text>
+          <text x="220" y="216" fill="#7a1f1c" font-size="11.5" font-weight="700">④ 法庭強制清場或繞過拖延｜§27 封閉令 ／ §24B 優先拆卸令</text>
+          <text x="220" y="234" fill="#173328" font-size="10.5">向區院申請 · §27 警方協助封樓 · §24B 張貼即凍結施工且不可按 §44 上訴</text>
+        </g>
+        <rect x="12" y="258" width="416" height="26" rx="6" fill="#fff" stroke="#344c5e" stroke-width="1.3"/>
+        <text x="220" y="275" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">風險遞進：主動體檢 §30B/C → 欠妥 §26A → 危樓 §26 → 法庭 §27/24B</text>`,
+      note: "<strong>專業人手分界：</strong>主動體檢搵 <code>RI</code>（§30B）或 <code>QP</code>（§30C）；發現欠妥要交補救建議通常搵 <code>AP</code>（§26A）；唯有已達或可達危險先觸發第 <strong>26(4)</strong> 條免通知即時搶修權。"
+    }
+  ],
+
+  "streets-access-combo": [
+    {
+      caption: "街道、私家路、EVA、出入口同伸出物組合拳（§29／§29A／§30／§31）",
+      ariaLabel: "按物業外圍道路同街道設施分為四條：第 29 條管私家街道及通路嘅鋪設、排水、照明同保養，由臨街業主負責；第 29A 條管緊急車輛通道 EVA 保養，由通道擁有人負責；第 30 條管新建或改動通向街道嘅出入口，須先取監督書面同意；第 31 條管伸出街道或街道上空嘅構築物同招牌，確保不危及安全及消防救援通道。",
+      viewBox: "0 0 440 278",
+      svg: `
+        <rect width="440" height="278" rx="12" fill="#f1f5f4"/>
+        <rect x="12" y="10" width="202" height="106" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <rect x="226" y="10" width="202" height="106" rx="8" fill="#fde8e8" stroke="#b83b36" stroke-width="1.8"/>
+        <rect x="12" y="126" width="202" height="106" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <rect x="226" y="126" width="202" height="106" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="113" y="30" fill="#173328" font-size="11.5" font-weight="700">§29｜私家街道及通路保養</text>
+          <text x="113" y="49" fill="#217154" font-size="10.8" font-weight="700">責任人：臨街業主 Frontagers</text>
+          <text x="113" y="67" fill="#173328" font-size="10.5">鋪設、排水、照明、修理命令</text>
+          <text x="113" y="84" fill="#173328" font-size="10.5">(2)(b) 私家街道可直接施工追費</text>
+          <text x="113" y="101" fill="#48615b" font-size="10.5">(7)(b)(i) 退地｜(8) 無樓豁免</text>
+          <text x="327" y="30" fill="#7a1f1c" font-size="11.5" font-weight="700">§29A｜緊急車輛通道（EVA）</text>
+          <text x="327" y="49" fill="#7a1f1c" font-size="10.8" font-weight="700">責任人：EVA 通道擁有人</text>
+          <text x="327" y="67" fill="#173328" font-size="10.5">破舊改動致消防車入唔到出令 (2)</text>
+          <text x="327" y="84" fill="#173328" font-size="10.5">緊急情況可免通知搶修 (4)</text>
+          <text x="327" y="101" fill="#48615b" font-size="10.5">代辦追費睇有冇釘契：(3)/(6)</text>
+          <text x="113" y="146" fill="#134263" font-size="11.5" font-weight="700">§30｜通向街道之出入口</text>
+          <text x="113" y="165" fill="#134263" font-size="10.8" font-weight="700">關口：開工前取 BD 書面同意</text>
+          <text x="113" y="183" fill="#173328" font-size="10.5">新建或改動出入口均受規管 (1)</text>
+          <text x="113" y="200" fill="#173328" font-size="10.5">危險或妨礙交通行人可拒 (2)</text>
+          <text x="113" y="217" fill="#48615b" font-size="10.5">此工程法律上當作街道工程 (4)</text>
+          <text x="327" y="146" fill="#6b440c" font-size="11.5" font-weight="700">§31｜街道上／上空伸出物</text>
+          <text x="327" y="165" fill="#6b440c" font-size="10.8" font-weight="700">原則：禁止伸出，除符合規定</text>
+          <text x="327" y="183" fill="#173328" font-size="10.5">招牌位置尺寸準則見 (1)(aa)</text>
+          <text x="327" y="200" fill="#173328" font-size="10.5">公眾利益可令 3 月內移改 (2)</text>
+          <text x="327" y="217" fill="#48615b" font-size="10.5">禁阻消防救援闊度高度 (v)</text>
+        </g>
+        <rect x="12" y="242" width="416" height="24" rx="6" fill="#fff" stroke="#344c5e" stroke-width="1.3"/>
+        <text x="220" y="258" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">一圖分清：成條路面 §29｜消防車路 §29A｜出入口 §30｜街上空招牌簷篷 §31</text>`,
+      note: "四條都關「樓宇同街道交界」事，但送令／責任對象唔同：<code>§29</code> 搵臨街業主按寬度或面積分攤（§29(6)）；<code>§29A</code> 搵 EVA 擁有人；<code>§30</code> 管開口批准；<code>§31</code> 管上空伸出紅線。"
+    }
+  ],
+
+  "entry-warrants-obstruction": [
+    {
+      caption: "強制入場、手令、封樓同阻礙執法組合拳（§22／§18／§28B–C／§27／§39B）",
+      ariaLabel: "唔開門或阻礙施工點處理按對象分四組：屋宇署人員視察按第 22 條，被拒或 2 日入唔到申請裁判官手令，緊急可免令，阻礙犯第 40(2AAA) 條；鄰樓臨時撐柱按第 18 條憑監督授權申附表 3 手令，賠償交土地審裁處第 18A 條；半山跨界地下水排水按第 28B 條授權後受阻申附表 6 手令第 28C 條，賠償睇第 28D 條；需強行封樓由區域法院批第 27 條封閉令，大廈法團遵令時業主不得阻礙入場或拒夾公用費見第 39B 條。",
+      viewBox: "0 0 440 294",
+      svg: `
+        <rect width="440" height="294" rx="12" fill="#f1f5f4"/>
+        <rect x="12" y="10" width="202" height="108" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <rect x="226" y="10" width="202" height="108" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <rect x="12" y="128" width="202" height="108" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <rect x="226" y="128" width="202" height="108" rx="8" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="113" y="30" fill="#134263" font-size="11.5" font-weight="700">① BD 視察測試｜§22</text>
+          <text x="113" y="49" fill="#173328" font-size="10.5">先求同意；緊急可免手令 (1A)</text>
+          <text x="113" y="67" fill="#134263" font-size="10.8" font-weight="700">被拒或 2 日入唔到 → 裁判官手令</text>
+          <text x="113" y="85" fill="#173328" font-size="10.5">手令表內不含額外附表編號 (1B)</text>
+          <text x="113" y="103" fill="#7a1f1c" font-size="10.5" font-weight="700">阻 BD：§40(2AAA) 3級＋6月</text>
+          <text x="327" y="30" fill="#6b440c" font-size="11.5" font-weight="700">② 鄰樓臨時撐柱｜§18–18A</text>
+          <text x="327" y="49" fill="#173328" font-size="10.5">地盤施工方為鄰樓架設撐柱</text>
+          <text x="327" y="67" fill="#6b440c" font-size="10.8" font-weight="700">受阻憑授權 → 附表 3 手令 (6)</text>
+          <text x="327" y="85" fill="#173328" font-size="10.5">警員在場可破門（張貼中英文本）</text>
+          <text x="327" y="103" fill="#6b440c" font-size="10.5" font-weight="700">修復及賠償：3年土地審裁處 18A</text>
+          <text x="113" y="148" fill="#173328" font-size="11.5" font-weight="700">③ 跨界地下水｜§28B–28D</text>
+          <text x="113" y="167" fill="#173328" font-size="10.5">附表 5 第 1 區 · 刊憲 30 日反對後授權</text>
+          <text x="113" y="185" fill="#217154" font-size="10.8" font-weight="700">受阻入鄰地 → 附表 6 手令 (28C)</text>
+          <text x="113" y="203" fill="#173328" font-size="10.5">督察或以上警員可陪入及用必需武力</text>
+          <text x="113" y="221" fill="#217154" font-size="10.5" font-weight="700">修復及賠償：3年土地審裁處 28D</text>
+          <text x="327" y="148" fill="#4a247a" font-size="11.5" font-weight="700">④ 封樓 §27 ＋ 撐法團 §39B</text>
+          <text x="327" y="167" fill="#173328" font-size="10.5">§27 區域法院封閉令（警方協助）</text>
+          <text x="327" y="185" fill="#4a247a" font-size="10.8" font-weight="700">§39B(1) 禁業主阻法團入場遵令</text>
+          <text x="327" y="203" fill="#173328" font-size="10.5">§39B(1A) 禁拒夾公用命令費用</text>
+          <text x="327" y="221" fill="#7a1f1c" font-size="10.5" font-weight="700">罰 §40(4B) 3級+6月／(4C) 4級</text>
+        </g>
+        <rect x="12" y="246" width="416" height="38" rx="6" fill="#fff" stroke="#344c5e" stroke-width="1.3"/>
+        <text x="220" y="262" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">手令分三途：§22（無附表）／§18（附表 3）／§28C（附表 6）</text>
+        <text x="220" y="277" fill="#4a247a" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">區院封樓 §27｜保法團遵令入場及追費 §39B</text>`,
+      note: "同一句「業主唔開門／唔合作」有 5 種完全唔同解決機制，切忌將 <code>§22</code>（BD 入場）、<code>§18</code>（附表 3 撐柱）、<code>§28C</code>（附表 6 地下水）、<code>§27</code>（封樓）同 <code>§39B</code>（保護法團遵令）撈亂。"
+    }
+  ],
+
+  "s40-penalty-ladder": [
+    {
+      caption: "第 40 條刑事罰則與檢控時限階梯圖（§40 ＋ 附表 7）",
+      ariaLabel: "第 40 條罰則由重至輕排序：第一級罰款一百萬及監禁三年包括第 40(2C) 條不遵從第 24A 條補救令、第 40(2A) 條嚴重偏離圖則或失實陳述及第 40(2B) 條施工致傷亡財損危險；第二級罰款四十萬及監禁兩年為第 40(1AA) 條無批圖開工；第三級罰款二十萬及監禁一年為第 40(1BA) 條不遵從第 24 條清拆令；第四級第 6 級罰款及兩年為第 40(1) 條無入伙紙佔用；第五級第 5 級罰款及一年為第 40(1B) 及 (1BC) 條各類命令及強制驗樓；第六級為第 40(1BB) 小型令第 5 級及三個月、阻礙執法或法團第 3 至 4 級；最後強制驗窗須先經第 40(1BE) 及附表 7 送 $1,500 定額罰款通知書再視乎情況按第 40(1BD) 條檢控。並附第 40(6) 條董事責任及第 40(8) 條 12 個月檢控期限。",
+      viewBox: "0 0 440 342",
+      svg: `
+        <rect width="440" height="342" rx="12" fill="#f1f5f4"/>
+        <rect x="12" y="10" width="416" height="42" rx="7" fill="#fde8e8" stroke="#b83b36" stroke-width="1.8"/>
+        <rect x="12" y="58" width="416" height="32" rx="7" fill="#feeae6" stroke="#c2492d" stroke-width="1.6"/>
+        <rect x="12" y="96" width="416" height="42" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+        <rect x="12" y="144" width="416" height="42" rx="7" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.6"/>
+        <rect x="12" y="192" width="416" height="42" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+        <rect x="12" y="240" width="416" height="42" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
+        <g font-family="sans-serif">
+          <rect x="18" y="18" width="98" height="26" rx="5" fill="#7a1f1c"/>
+          <text x="67" y="35" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">$100萬 ＋ 3年</text>
+          <text x="124" y="26" fill="#7a1f1c" font-size="10.5" font-weight="700">(2C) 不遵 §24A（＋$20萬/日）｜(2A) 假料/大改圖/失實</text>
+          <text x="124" y="43" fill="#173328" font-size="10.5">(2B) 致傷亡財損危｜(2AF) 修葺不安全（小型 $50萬/18月）</text>
+
+          <rect x="18" y="61" width="98" height="26" rx="5" fill="#9b341b"/>
+          <text x="67" y="78" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">$40萬 ＋ 2年</text>
+          <text x="124" y="78" fill="#173328" font-size="10.5" font-weight="700">(1AA) 明知違 §14(1) 未批圖＋同意施工（＋$2萬/日）</text>
+
+          <rect x="18" y="104" width="98" height="26" rx="5" fill="#925e12"/>
+          <text x="67" y="121" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">$20萬 / 第6級</text>
+          <text x="124" y="112" fill="#173328" font-size="10.5" font-weight="700">(1BA) 不遵 §24(1) 一般拆改令：$20萬＋1年＋$2萬/日</text>
+          <text x="124" y="129" fill="#48615b" font-size="10.5">(1) 違 §21(1) 無入伙紙佔用：第6級＋2年＋$5千/日</text>
+
+          <rect x="18" y="152" width="98" height="26" rx="5" fill="#5b3b83"/>
+          <text x="67" y="169" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 5 級 ＋ 1年</text>
+          <text x="124" y="160" fill="#173328" font-size="10.5" font-weight="700">(1B) 違 §23/25/26/26A/27A/27C/28/29/29A/30/31</text>
+          <text x="124" y="177" fill="#48615b" font-size="10.5">(1BC) 不遵 §30B 強制驗樓通知（均另每日 $5,000）</text>
+
+          <rect x="18" y="200" width="98" height="26" rx="5" fill="#1a567f"/>
+          <text x="67" y="217" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第3–5級/3–6月</text>
+          <text x="124" y="208" fill="#173328" font-size="10.5" font-weight="700">(1BB) 不遵 §24AA 小型令：第5級＋3月（＋$5千/日）</text>
+          <text x="124" y="225" fill="#48615b" font-size="10.5">(2AAA)/(4B) 阻 BD/法團：3級＋6月｜(4C) 拒夾錢：4級</text>
+
+          <rect x="18" y="248" width="98" height="26" rx="5" fill="#1a5c44"/>
+          <text x="67" y="265" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">先罰 $1,500</text>
+          <text x="124" y="256" fill="#173328" font-size="10.5" font-weight="700">(1BE) ＋ 附表 7：檢控 MWIS 驗窗前先送定額罰款通知書</text>
+          <text x="124" y="273" fill="#48615b" font-size="10.5">未繳／續違轉 (1BD) 檢控：最高第4級＋3月＋$2千/日</text>
+        </g>
+        <rect x="12" y="290" width="416" height="42" rx="7" fill="#344c5e"/>
+        <text x="220" y="306" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">兩條跨罪行通則：§40(6) 公司董事／經理同意、縱容或疏忽須一併入罪</text>
+        <text x="220" y="323" fill="#d9e8fa" text-anchor="middle" font-family="sans-serif" font-size="10.5">§40(8) 檢控期限：罪行發生後 12 個月內，或 BD 發覺／獲悉該罪行後 12 個月內</text>`,
+      note: "<strong>面試常問對比：</strong>點解 <code>§24A</code>（$100 萬＋3 年）重罰過 <code>§24</code>（$20 萬＋1 年）同 <code>§26</code>（第 5 級＋1 年）咁多？因為 <code>§24A</code> 針對正在構成傷亡或財產損毀風險嘅施工／工程！亦留意唯有 <code>§30C</code> 驗窗有附表 7 定額罰款前置程序。"
+    }
+  ],
+
+  "five-orders-matrix": [
+    {
+      caption: "五大核心命令逐條對照｜第 23、24、24A、26、26A 條（可同時並發）",
+      ariaLabel: "五大命令唔係五揀一，可就同一幢樓重疊使用：第 23 條停工令針對施工中違規叫停手，送承建商或施工者；第 24 條拆改令針對違反 BO 工程令拆改，一般送業主；第 24A 條補救令針對施工或已完工程致傷亡財損風險，要求做補救工程且重罰最高一百萬及三年；第 26 條危樓令針對已危險或可變危險樓宇，獨有緊急搶修權；第 26A 條欠妥令針對檢查發現破舊欠妥未達危險，先令 AP 勘測交建議再令修葺。",
+      viewBox: "0 0 440 282",
+      svg: `
+        <rect width="440" height="282" rx="12" fill="#f1f5f4"/>
+        <rect x="12" y="10" width="416" height="42" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+        <rect x="12" y="58" width="416" height="42" rx="7" fill="#fde8e8" stroke="#b83b36" stroke-width="1.6"/>
+        <rect x="12" y="106" width="416" height="42" rx="7" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.6"/>
+        <rect x="12" y="154" width="416" height="42" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+        <rect x="12" y="202" width="416" height="42" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
+        <g font-family="sans-serif">
+          <text x="24" y="29" fill="#134263" font-size="11.5" font-weight="700">§23 停工令｜施工中急煞車</text>
+          <text x="24" y="45" fill="#173328" font-size="10.5">送承建商／施工者 · 違規或偏離監工計劃書 → 淨係停手（第5級＋1年）</text>
+          <text x="24" y="77" fill="#7a1f1c" font-size="11.5" font-weight="700">§24 拆改令｜糾正違例工程（UBW）</text>
+          <text x="24" y="93" fill="#173328" font-size="10.5">一般送業主（小型工程改 §24AA）· 拆改回復合規（$20萬＋1年）</text>
+          <text x="24" y="125" fill="#4a247a" font-size="11.5" font-weight="700">§24A 補救令｜工程致傷亡財損風險</text>
+          <text x="24" y="141" fill="#173328" font-size="10.5">未完送委託人／代理人、已完送業主 · 就算已批圖亦可用（重罰 $100萬＋3年）</text>
+          <text x="24" y="173" fill="#6b440c" font-size="11.5" font-weight="700">§26 危樓令｜樓宇已危險或可變危險</text>
+          <text x="24" y="189" fill="#173328" font-size="10.5">送樓宇業主 · 可令拆、加固、撐柱或封樓 · 獨有 (4) 緊急免通知搶修（不可上訴）</text>
+          <text x="24" y="221" fill="#173328" font-size="11.5" font-weight="700">§26A 欠妥令｜破舊欠妥（未達危險）</text>
+          <text x="24" y="237" fill="#173328" font-size="10.5">送樓宇業主 · 常先令 AP 勘測交建議再令修葺 · 無緊急免令搶修權</text>
+        </g>
+        <rect x="12" y="250" width="416" height="22" rx="6" fill="#344c5e"/>
+        <text x="220" y="265" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">切忌用「工程有冇完工」區分 §24A 同 §26！十年前拆柱致危可同時並發</text>`,
+      note: "<strong>實戰例子：</strong>安全但無批圖的僭建只用 <code>§24</code>；自然老化致外牆危墜只用 <code>§26</code>（危險）或 <code>§26A</code>（未達危險）；深挖工程危及鄰樓則可並發 <code>§23</code>（停工）＋ <code>§24A</code>（強制加固）＋ <code>§26</code>（鄰樓安全）。"
+    }
+  ],
+
+  "works-routes-combo": [
+    {
+      caption: "工程入閘、豁免、逐宗放寬同檢核組合拳（§14／§14AA／§41／§42／§39C）",
+      ariaLabel: "做工程前先分三條主要入閘路線：第 14 條一般工程先批圖後開工同意，配第 15 條逾期視同批准、第 14A 條欠監工計劃書鎖死、第 16 條拒批、第 17 條加條件及第 17A 條污水隧道撤回；第 14AA 條簡化小型工程免第 14(1) 條批圖同意；第 41 條為政府樓、現存合法樓、非結構改動及指定豁免工程提供法定自動豁免。唔符自動豁免則可按第 42 條交 BA16 逐宗申請變通或豁免但不可豁免第 14 條；已建成舊小型設施或招牌可按第 39C 條檢核保留免按第 24 或 24C 條清拆。",
+      viewBox: "0 0 440 310",
+      svg: `
+        <rect width="440" height="310" rx="12" fill="#f1f5f4"/>
+        <rect x="12" y="10" width="416" height="48" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.7"/>
+        <rect x="12" y="66" width="416" height="44" rx="8" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.7"/>
+        <rect x="12" y="118" width="416" height="48" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.7"/>
+        <rect x="12" y="174" width="202" height="80" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.7"/>
+        <rect x="226" y="174" width="202" height="80" rx="8" fill="#fde8e8" stroke="#b83b36" stroke-width="1.7"/>
+        <g font-family="sans-serif">
+          <text x="22" y="29" fill="#134263" font-size="11.5" font-weight="700">① 一般工程：§14 批圖＋同意（配 §14A、15、16、17、17A）</text>
+          <text x="22" y="47" fill="#173328" font-size="10.5">BA5→BA8｜§15 逾期視同批｜欠監工計劃書鎖 §14A｜§17A 可撤回</text>
+          <text x="22" y="85" fill="#4a247a" font-size="11.5" font-weight="700">② 小型工程簡化規定：§14AA（免 §14(1) 批圖及同意）</text>
+          <text x="22" y="102" fill="#173328" font-size="10.5">委訂明專業人士 (§4A/4B) 及承建商 (§9AA) 交通知，違規改用 §24AA</text>
+          <text x="22" y="137" fill="#173328" font-size="11.5" font-weight="700">③ 法定自動豁免：§41（符合範圍直接豁免，毋須向監督申請）</text>
+          <text x="22" y="155" fill="#217154" font-size="10.5">(1) 政府樓（斜坡喉仍管 §41(1A)）｜(2) 現存｜(3) 非結構｜(3B) 指定豁免</text>
+        </g>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="113" y="194" fill="#6b440c" font-size="11.5" font-weight="700">④ §42 逐宗申請放寬／變通</text>
+          <text x="113" y="212" fill="#173328" font-size="10.5">特殊情況交 BA16 申請（不受先例約）</text>
+          <text x="113" y="229" fill="#7a1f1c" font-size="10.5" font-weight="700">紅線 (5)：絕不可豁免 §14 審批！</text>
+          <text x="113" y="246" fill="#7a1f1c" font-size="10.5" font-weight="700">紅線 (4)：不可削弱結構或衞生</text>
+          <text x="327" y="194" fill="#7a1f1c" font-size="11.5" font-weight="700">⑤ §39C 舊小型設施／招牌檢核</text>
+          <text x="327" y="212" fill="#173328" font-size="10.5">截數日前已建之訂明項目／附表 8</text>
+          <text x="327" y="229" fill="#173328" font-size="10.5">合資格人士檢核及承建商按需鞏固</text>
+          <text x="327" y="246" fill="#217154" font-size="10.5" font-weight="700">免憑違 §14(1) 發 §24／§24C 令</text>
+        </g>
+        <rect x="12" y="262" width="416" height="38" rx="6" fill="#344c5e"/>
+        <text x="220" y="277" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">常見陷阱：§41 唔使申請｜§42 交 BA16 亦放寬唔到 §14</text>
+        <text x="220" y="292" fill="#d9e8fa" text-anchor="middle" font-family="sans-serif" font-size="10.5">§39C 唔會令物件變合法，只係檢核後免因無批圖被拆</text>`,
+      note: "<strong>三者別混：</strong><code>§41</code> 係法例先天劃出免管區；<code>§42</code> 係對合資格申請個案批出技術變通（Mod/Exemption）；<code>§39C</code> 係對歷史遺留小型違建／舊招牌提供檢核免拆保護網（但有其他安全問題監督仍可按 <code>§39C(5)</code> 執法）。"
+    }
+  ],
 };
 
 const boProvisionDiagramMap = {
@@ -1592,7 +1893,7 @@ const boProvisionDiagramMap = {
     "(2)": ["signboard-cascade"],
     "(2)(a)": ["connected-premises", "signboard-cascade"],
     "(2)(b)": ["frontagers"],
-    "(2)(c)": ["signboard-cascade"],
+    "(2)(c)": ["signboard-cascade", "signboard-powers-combo"],
     "(2A)": ["connected-premises"],
     "(2B)": ["signboard-cascade"],
     "(2C)": ["registered-order-transfer"],
@@ -1604,7 +1905,7 @@ const boProvisionDiagramMap = {
     "(4)": ["signboard-cascade"],
     "(4)(a)(i)": ["signboard-cascade"],
     "(4)(a)(ii)": ["signboard-cascade"],
-    "(4)(b)": ["signboard-cascade"],
+    "(4)(b)": ["signboard-cascade", "signboard-powers-combo"],
     "(5)": ["connected-premises"],
     "(6)": ["registered-order-transfer"],
     "(8)": ["registered-order-transfer"],
@@ -1697,7 +1998,7 @@ const boProvisionDiagramMap = {
     "(3)": ["mbis-mwis-targets"],
     "(4)": ["mbis-mwis-targets"],
     "(5)": ["mbis-mwis-targets"],
-    "(6)": ["mbis-mwis-targets", "signboard-cascade"],
+    "(6)": ["mbis-mwis-targets", "signboard-cascade", "signboard-powers-combo"],
     "(7)": ["prescribed-inspection-flow"],
     "(9)": ["registered-order-transfer"],
     "(11)": ["registered-order-transfer"],
@@ -1728,7 +2029,7 @@ const boProvisionDiagramMap = {
   "§31": {
     "": ["street-projections"],
     "(1)": ["street-projections"],
-    "(1)(aa)": ["street-projections"]
+    "(1)(aa)": ["street-projections", "signboard-powers-combo"]
   },
   "§33": {
     "": ["s33-cost-charge"],
@@ -1744,6 +2045,12 @@ const boProvisionDiagramMap = {
     "(4)": ["tm-legco-timeline"],
     "(5)": ["tm-legco-timeline"],
     "(9)": ["tm-legco-timeline"]
+  },
+  "§39C": {
+    "(1A)": ["signboard-powers-combo"]
+  },
+  "§40": {
+    "": ["s40-penalty-ladder"]
   },
   "§41": {
     "(1)(ba)": ["slope-registration"],

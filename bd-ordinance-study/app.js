@@ -254,13 +254,17 @@ function renderBoFlowchart() {
         <div class="bo-flow-grid">
           ${["opening", "modification", "transitional", "saving", "minorTransition"].map(node).join("")}
         </div>
-        <h3>相似條文點分？（對照流程圖）</h3>
+        <h3>BO 條例組合拳｜相似條文點分？（對照表＋SVG＋流程圖）</h3>
         <div class="bo-flow-grid bo-comparison-grid">
-          ${Object.entries(boComparisonFlows).map(([key, item]) => `<button type="button" class="bo-flow-node bo-comparison-node" data-bo-comparison="${escapeText(key)}" aria-haspopup="dialog">
-            <strong>⇄ ${escapeText(item.shortTitle)}</strong>
-            <small>${escapeText(boText(item.range))}</small>
-            <span class="bo-comparison-summary">${escapeText(item.summary)}</span>
-          </button>`).join("")}
+          ${boComboOrder.map(id => {
+            const item = boComboCatalog[id];
+            return `<button type="button" class="bo-flow-node bo-combo-node" data-bo-combo="${escapeText(id)}" aria-haspopup="dialog">
+              <span class="bo-combo-kicker">${escapeText(item.category)}</span>
+              <strong>⇄ ${escapeText(item.title)}</strong>
+              <small>${escapeText(boText(item.range))}</small>
+              <span class="bo-comparison-summary">${escapeText(plainStudyText(item.oneLiner))}</span>
+            </button>`;
+          }).join("")}
         </div>
       </div>
     </div>
@@ -669,6 +673,36 @@ function createReferenceWindow(dialog) {
       openProvisionPrinciple(principle, controller);
       return;
     }
+    const combo = event.target.closest("[data-combo-section]");
+    if (combo) {
+      openProvisionCombo(combo, controller);
+      return;
+    }
+    const comboCard = event.target.closest("[data-bo-combo]");
+    if (comboCard) {
+      openComboById(comboCard.dataset.boCombo, comboCard, controller);
+      return;
+    }
+    const comboTab = event.target.closest("[data-combo-tab]");
+    if (comboTab) {
+      const container = comboTab.closest(".provision-combo");
+      const targetId = comboTab.dataset.comboTab;
+      if (container) {
+        for (const tab of container.querySelectorAll("[data-combo-tab]")) {
+          tab.setAttribute("aria-selected", String(tab === comboTab));
+        }
+        for (const panel of container.querySelectorAll("[data-combo-panel]")) {
+          panel.hidden = panel.dataset.comboPanel !== targetId;
+        }
+        controller.keepDialogInView();
+      }
+      return;
+    }
+    const comboFlow = event.target.closest("[data-combo-flow]");
+    if (comboFlow) {
+      openComparisonFlow(comboFlow.dataset.comboFlow, comboFlow, controller);
+      return;
+    }
     const english = event.target.closest("[data-english-section]");
     if (english) {
       openProvisionEnglish(english, controller);
@@ -769,22 +803,24 @@ function comparisonKeysFor(sections) {
     .map(([key]) => key);
 }
 
-function openComparisonFlow(comparisonKey, trigger) {
+function openComparisonFlow(comparisonKey, trigger, parent = null) {
   const item = boComparisonFlows[comparisonKey];
   if (!item) return;
-  openProvisionFlow(item.sections, null, trigger, comparisonKey);
+  openProvisionFlow(item.sections, parent, trigger, comparisonKey);
 }
 
 function openProvisionFlow(keys, parent, trigger, clause) {
   const isStandalone = !parent;
-  const key = isStandalone ? `comparison:${clause}` : `flow:${parent.dialog.id}:${keys.join(",")}`;
+  const key = Object.hasOwn(boComparisonFlows, clause)
+    ? `comparison:${parent?.dialog.id ?? "page"}:${clause}`
+    : isStandalone ? `comparison:${clause}` : `flow:${parent.dialog.id}:${keys.join(",")}`;
   const existing = referenceWindows.get(key);
   if (existing?.dialog.open) {
     existing.focus();
     return;
   }
 
-  const origin = parent?.captureOrigin(trigger);
+  const origin = parent?.captureOrigin(trigger, !Object.hasOwn(boComparisonFlows, clause));
   const chart = createReferenceWindowFor(key);
   chart.dialog.classList.add("flow-dialog");
   const comparisons = Object.hasOwn(boComparisonFlows, clause)
@@ -1001,12 +1037,15 @@ function renderProvisionFlow(clause, options) {
       ).join("")}</div>`).join("")}
     </div>
   </section>`).join("");
+  const comboDiagrams = isComparison && typeof boComboCatalog !== "undefined" && boComboCatalog[clause]?.diagramKeys?.length
+    ? renderDiagramEntries(boComboCatalog[clause].diagramKeys) : "";
   return `<div class="provision-chart">
     ${picker}${switchBar}${comparisons.map(([, text]) => `<p class="provision-key-comparison">${renderProvisionText(text, clause)}</p>`).join("")}<p class="provision-chart-intro">${renderProvisionText(intro, clause)}</p>
     ${workflow ? `
       ${renderWorkflow(workflow, clause)}
+      ${comboDiagrams}
       <details class="workflow-reference"${isComparison ? " open" : ""}><summary>${isComparison ? "關鍵小分別逐項對照" : "款項對照同補充資料"}</summary>${referenceGroups}</details>`
-      : referenceGroups}
+      : `${comboDiagrams}${referenceGroups}`}
   </div>`;
 }
 
@@ -1207,6 +1246,125 @@ function openGlossaryDefinition(trigger, parent) {
 
 function renderPrincipleButton(section, path = "") {
   return `<button type="button" class="principle-button" aria-haspopup="dialog" data-principle-section="${escapeText(section)}" data-principle-path="${escapeText(path)}">背後原理</button>`;
+}
+
+function isProvisionInactive(section, path = "") {
+  const [, title, , , entries] = boPlainProvisions[section];
+  return /^(?:已廢除|因時效已過而略去)/.test(title) ||
+    entries.some(([label, text]) => splitProvisionPath(label).join("") === path && text === "原文註明呢個編號已廢除或略去。");
+}
+
+function getProvisionCombos(section, path = "") {
+  if (typeof boComboOrder === "undefined" || typeof boComboCatalog === "undefined") return [];
+  if (isProvisionInactive(section, path)) return [];
+  const target = path ? `${section}${path}` : section;
+  const matches = [];
+  for (const id of boComboOrder) {
+    const combo = boComboCatalog[id];
+    if (!combo) continue;
+    const exact = combo.triggers.includes(target);
+    const sectionAny = !path && combo.triggers.some(ref => ref === section || ref.startsWith(`${section}(`));
+    if (exact || sectionAny) matches.push({ combo, exact });
+  }
+  matches.sort((a, b) => Number(b.exact) - Number(a.exact));
+  return matches.map(item => item.combo);
+}
+
+function renderComboButton(section, path = "") {
+  const combos = getProvisionCombos(section, path);
+  if (!combos.length) return "";
+  const label = describePrincipleTarget(section, path);
+  return `<button type="button" class="combo-button" aria-haspopup="dialog" data-combo-section="${escapeText(section)}" data-combo-path="${escapeText(path)}" aria-label="${escapeText(label)}相關組合拳（共 ${combos.length} 組）">組合拳</button>`;
+}
+
+function isCurrentComboRow(matchRefs, activeSection, activePath = "") {
+  if (!activeSection || !Array.isArray(matchRefs)) return false;
+  if (!activePath) {
+    return matchRefs.some(ref => ref === activeSection || ref.startsWith(`${activeSection}(`));
+  }
+  const exactTarget = `${activeSection}${activePath}`;
+  return matchRefs.includes(exactTarget) || matchRefs.some(ref => exactTarget.startsWith(`${ref}(`));
+}
+
+function renderComboPanel(combo, activeSection = "", activePath = "", hidden = false) {
+  const firstRefSection = combo.triggers.find(ref => /^(§\d+[A-Z]*|Schedule \d+)/.test(ref))?.match(/^(§\d+[A-Z]*|Schedule \d+)/)?.[1] ?? "";
+  const proseSection = activeSection || firstRefSection;
+  const prosePath = activeSection ? activePath : "";
+  const diagrams = typeof renderDiagramEntries === "function" && combo.diagramKeys?.length
+    ? renderDiagramEntries(combo.diagramKeys) : "";
+  const rowsHtml = combo.table.rows.map(([matchRefs, clauseLabel, ...cells]) => {
+    const isCurrent = isCurrentComboRow(matchRefs, activeSection, activePath);
+    const rowSection = matchRefs[0]?.match(/^(§\d+[A-Z]*|Schedule \d+)/)?.[1] || proseSection;
+    const rowPath = rowSection === activeSection ? prosePath : "";
+    const tag = isCurrent ? '<br><span class="combo-current-tag">你而家睇緊</span>' : "";
+    return `<tr${isCurrent ? ' class="is-current-clause"' : ""}>
+      <th scope="row">${renderProvisionText(clauseLabel, rowSection, rowPath)}${tag}</th>
+      ${cells.map(cell => `<td>${renderProvisionText(cell, rowSection, rowPath)}</td>`).join("")}
+    </tr>`;
+  }).join("");
+  const principleHtml = combo.principle.split("\n").filter(Boolean)
+    .map(p => `<p>${renderProvisionText(p, proseSection, prosePath)}</p>`).join("");
+  const scenarioHtml = combo.scenario.split("\n").filter(Boolean)
+    .map(p => `<p>${renderProvisionText(p, proseSection, prosePath)}</p>`).join("");
+  const flowButton = combo.flowKey && Object.hasOwn(boComparisonFlows, combo.flowKey)
+    ? `<div class="combo-actions"><button type="button" class="comparison-switch-button" data-combo-flow="${escapeText(combo.flowKey)}">⇄ 開啟互動分流 Flowchart：${escapeText(boComparisonFlows[combo.flowKey].shortTitle)}</button></div>` : "";
+  return `<section class="combo-panel" data-combo-panel="${escapeText(combo.id)}"${hidden ? " hidden" : ""}>
+    <header class="combo-head">
+      <h3>${escapeText(combo.title)}</h3>
+      <p class="combo-range">${escapeText(boText(combo.range))}</p>
+    </header>
+    <p class="combo-oneliner">${renderProvisionText(combo.oneLiner, proseSection, prosePath)}</p>
+    ${diagrams}
+    <div class="combo-table-wrap" tabindex="0" role="region" aria-label="${escapeText(combo.title)}對照表">
+      <table class="combo-table">
+        <thead><tr>${combo.table.headers.map(h => `<th scope="col">${escapeText(h)}</th>`).join("")}</tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+    <section class="combo-section-block">
+      <div class="detail-label">點解 BO 要拆開呢幾條？</div>
+      ${principleHtml}
+    </section>
+    <section class="combo-scenario">
+      <div class="detail-label">實戰／面試情境</div>
+      ${scenarioHtml}
+    </section>
+    ${flowButton}
+  </section>`;
+}
+
+function openComboDialog(combos, activeSection, activePath, dialogTitle, trigger, parent, key) {
+  const tabs = combos.length > 1
+    ? `<div class="combo-tabs" role="tablist" aria-label="相關組合拳">${combos.map((combo, index) =>
+      `<button type="button" class="combo-tab" role="tab" aria-selected="${index === 0}" data-combo-tab="${escapeText(combo.id)}">${escapeText(combo.shortTitle)}</button>`
+    ).join("")}</div>` : "";
+  const panels = combos.map((combo, index) => renderComboPanel(combo, activeSection, activePath, index > 0)).join("");
+  const body = `<div class="reference-item provision-combo">${tabs}${panels}</div>`;
+  const origin = parent?.captureOrigin(trigger, false);
+  openReferenceWindow(key, (window, anchorWindow) => {
+    window.showFrameworkDialog(dialogTitle, body, "bo", anchorWindow);
+    window.setOrigin(origin);
+    window.dialog.addEventListener("keydown", event => {
+      if (event.key === "Escape") window.dialog.close();
+    });
+    if (!origin) window.dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }), { once: true });
+  }, parent);
+}
+
+function openProvisionCombo(trigger, parent) {
+  const { comboSection: section, comboPath: path = "" } = trigger.dataset;
+  const combos = getProvisionCombos(section, path);
+  if (!combos.length) return;
+  const provisionLabel = describePrincipleTarget(section, path);
+  const key = `combo:${parent?.dialog.id ?? "page"}:${section}:${path}`;
+  openComboDialog(combos, section, path, `${provisionLabel}｜組合拳`, trigger, parent, key);
+}
+
+function openComboById(comboId, trigger, parent) {
+  const combo = typeof boComboCatalog !== "undefined" ? boComboCatalog[comboId] : null;
+  if (!combo) return;
+  const key = `combo:${parent?.dialog.id ?? "page"}:id:${comboId}`;
+  openComboDialog([combo], "", "", `${combo.shortTitle}｜組合拳`, trigger, parent, key);
 }
 
 function renderEnglishButton(section, path = "") {
@@ -1423,9 +1581,8 @@ function provisionStudyNote(section, path, entries) {
 
 function openProvisionPrinciple(trigger, parent) {
   const { principleSection: section, principlePath: path } = trigger.dataset;
-  const [, title, , anchor, entries] = boPlainProvisions[section];
-  const inactive = /^(?:已廢除|因時效已過而略去)/.test(title) ||
-    entries.some(([label, text]) => splitProvisionPath(label).join("") === path && text === "原文註明呢個編號已廢除或略去。");
+  const [, , , anchor, entries] = boPlainProvisions[section];
+  const inactive = isProvisionInactive(section, path);
   const note = provisionStudyNote(section, path, entries);
   const comparison = boRuleComparisons[section]?.find(([paths]) => paths.includes(path))?.[1];
   const provisionLabel = describePrincipleTarget(section, path);
@@ -1440,7 +1597,9 @@ function openProvisionPrinciple(trigger, parent) {
   const [lead, ...details] = (explanation ?? "").split("\n").filter(Boolean);
   const paragraph = value => `<p>${renderProvisionText(value, section, note.scope)}</p>`;
   const diagrams = !inactive ? renderProvisionDiagrams(section, path) : "";
-  const body = `<div class="reference-item provision-principle">${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${details.map(paragraph).join("")}${inactive ? "" : renderSubmissionForms(section, path)}
+  const comboJump = !inactive && getProvisionCombos(section, path).length
+    ? `<div class="combo-actions"><button type="button" class="combo-jump-button" data-combo-section="${escapeText(section)}" data-combo-path="${escapeText(path)}">⇄ 睇呢條嘅「組合拳」對照</button></div>` : "";
+  const body = `<div class="reference-item provision-principle">${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${details.map(paragraph).join("")}${inactive ? "" : renderSubmissionForms(section, path)}${comboJump}
     <a href="${source}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
   </div>`;
   const origin = parent?.captureOrigin(trigger, false);
@@ -1492,7 +1651,7 @@ function renderProvisionTree(entries, headings, section) {
     const heading = isSubsection ? headings?.[item.number.replace(" 至 ", "-")] : "";
     const path = parentPath + item.number;
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
-    const caption = `<div class="provision-caption">${number}${isSubsection ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
+    const caption = `<div class="provision-caption">${number}${isSubsection ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
     return `<li class="provision-branch" data-provision-path="${escapeText(path)}">${caption}${heading ? renderProvisionHeading(heading, section, path) : ""}${renderSubmissionForms(section, path)}<ol role="list">${renderItems(item.items, depth + 1, path)}</ol></li>`;
   }).join("");
   const introduction = typeof headings === "string"
@@ -1561,7 +1720,7 @@ function expandClause(clause, open = false) {
   return `${clause === "§21" ? renderOccupationGuide() : ""}<details class="clause-more" data-quiz-provision="${escapeText(root)}"${open ? " open" : ""}><summary aria-label="詳細解釋 ${escapeText(boText(clause))}"><span class="expand-label">展開</span><span class="collapse-label">收起</span></summary>
     <div class="provision-section-actions">
       <p class="bo-provision-source">${mode} · 法例版本 ${boSourceVersion} · <a href="${source}" target="_blank" rel="noopener noreferrer">睇官方原文 ↗</a></p>
-      ${renderPrincipleButton(root)}${renderEnglishButton(root)}${renderNewsButton(root)}
+      ${renderPrincipleButton(root)}${renderComboButton(root)}${renderEnglishButton(root)}${renderNewsButton(root)}
     </div>
     <ul class="provision-legend" aria-label="重點標記"><li class="provision-mark--key">條文重點</li><li class="provision-mark--rule">要求／例外</li><li class="provision-mark--time">時間／限期</li><li class="provision-mark--term">撳專有名詞睇解釋</li></ul>
     ${selected ? "" : renderSubmissionForms(root)}${renderProvisionTree(details, headings, root)}</details>`;
@@ -1639,6 +1798,14 @@ page.addEventListener("click", event => {
   }
   if (button.dataset.principleSection) {
     openProvisionPrinciple(button);
+    return;
+  }
+  if (button.dataset.comboSection) {
+    openProvisionCombo(button);
+    return;
+  }
+  if (button.dataset.boCombo) {
+    openComboById(button.dataset.boCombo, button);
     return;
   }
   if (button.dataset.englishSection) {
