@@ -1855,6 +1855,78 @@ const boDiagramCatalog = {
       note: "法定表格 <a href=\"https://www.bd.gov.hk/en/resources/forms/form_mbis.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBI3／MBI3a ↗</a> 連同檢驗報告提交，交由屋宇署決定後續按第 <strong>24</strong> 條等執法。"
     }
   ],
+
+  "mbis-4parts-5scopes": [
+    {
+      caption: "MBIS 強制驗樓（§30B）：4 大檢驗部位 × 5 大技術範疇（連實例與豁免邊界）",
+      ariaLabel: "圖表分兩部分：第一部分列出強制驗樓第 30B 條發出通知的四類部位與收件人，包括第 3 條款公用部分由法團或業主負責、第 4 條款非公用外牆由外牆業主負責、第 5 條款單位附連訂明伸出物如非圍封露台陽台或業主自裝支架花槽由單位業主負責，以及第 6 條款招牌按三層次序追人；並標明唔包私人單位室內裝修及窗戶。第二部分按建築物檢驗及修葺規例列出須檢驗的五大技術範疇實例：外部構件、結構構件、消防構件、排水系統，以及只限第 30B(3) 條通知須通報之四區違例建築工程；並註明 10 年為合規後最短冷卻期，須待屋宇署揀樓送達通知方再次觸發。",
+      viewBox: "0 0 440 468",
+      svg: `
+        <rect width="440" height="468" rx="12" fill="#f1f5f4"/>
+        <rect x="12" y="10" width="416" height="30" rx="7" fill="#344c5e"/>
+        <text x="220" y="29" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="11.2" font-weight="700">MBIS 強制驗樓（§30B）：4 大檢驗部位 × 5 大技術範疇</text>
+
+        <text x="14" y="56" fill="#173328" font-family="sans-serif" font-size="11.2" font-weight="700">一、邊 4 類部位會收 §30B 通知？（唔係個個私宅業主都收！）</text>
+
+        <rect x="12" y="64" width="202" height="62" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.5"/>
+        <rect x="226" y="64" width="202" height="62" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.5"/>
+        <rect x="12" y="134" width="202" height="62" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.5"/>
+        <rect x="226" y="134" width="202" height="62" rx="7" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.5"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="113" y="81" fill="#173328" font-size="10.8" font-weight="700">① 公用部分｜§30B(3) → 法團／業主</text>
+          <text x="113" y="99" fill="#173328" font-size="10.5">走廊、梯間、大堂、公用天台及渠管</text>
+          <text x="113" y="116" fill="#217154" font-size="10.5">公用外牆及附著伸出物 (PNBI 6)</text>
+
+          <text x="327" y="81" fill="#6b440c" font-size="10.8" font-weight="700">② 非公用外牆｜§30B(4) → 外牆業主</text>
+          <text x="327" y="99" fill="#173328" font-size="10.5">公契劃歸商場大業主或發展商獨有</text>
+          <text x="327" y="116" fill="#6b440c" font-size="10.5">如：商場基座外牆、私契外牆飾面</text>
+
+          <text x="113" y="151" fill="#134263" font-size="10.8" font-weight="700">③ 訂明伸出物｜§30B(5) → 單位業主</text>
+          <text x="113" y="169" fill="#173328" font-size="10.5">非圍封露台／陽台、業主自裝支架</text>
+          <text x="113" y="186" fill="#134263" font-size="10.5">花槽、晾衣架、窗簷篷、冷氣架</text>
+
+          <text x="327" y="151" fill="#4a247a" font-size="10.8" font-weight="700">④ 外牆招牌｜§30B(6) → 三層追人</text>
+          <text x="327" y="169" fill="#173328" font-size="10.5">設牌商戶 → 收租人 → 處所擁有人</text>
+          <text x="327" y="186" fill="#4a247a" font-size="10.5">如：舊酒樓／診所外牆合法舊招牌</text>
+        </g>
+
+        <rect x="12" y="204" width="416" height="28" rx="6" fill="#fff" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="220" y="222" fill="#7a1f1c" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">✗ 唔包：私人單位室內裝修（廳房廚廁）｜窗戶（歸 §30C 驗窗，5年周期）</text>
+
+        <text x="14" y="248" fill="#173328" font-family="sans-serif" font-size="11.2" font-weight="700">二、RI 落場要驗邊 5 大技術範疇？（Cap. 123P 實例）</text>
+
+        <rect x="12" y="256" width="416" height="30" rx="6" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.4"/>
+        <rect x="12" y="292" width="416" height="30" rx="6" fill="#fde8e8" stroke="#b83b36" stroke-width="1.4"/>
+        <rect x="12" y="328" width="416" height="30" rx="6" fill="#fef5de" stroke="#b7791f" stroke-width="1.4"/>
+        <rect x="12" y="364" width="416" height="30" rx="6" fill="#ddf1e7" stroke="#217154" stroke-width="1.4"/>
+        <rect x="12" y="400" width="416" height="30" rx="6" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.4"/>
+        <g font-family="sans-serif">
+          <rect x="18" y="260" width="82" height="22" rx="5" fill="#1a567f"/>
+          <text x="59" y="275" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">① 外部構件</text>
+          <text x="108" y="275" fill="#173328" font-size="10.5">外牆批盪瓷磚空鼓、幕牆、露台欄杆、簷篷、招牌架</text>
+
+          <rect x="18" y="296" width="82" height="22" rx="5" fill="#7a1f1c"/>
+          <text x="59" y="311" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">② 結構構件</text>
+          <text x="108" y="311" fill="#173328" font-size="10.5">主柱、橫樑、樓板、結構牆裂縫、鋼筋鏽蝕、懸臂結構</text>
+
+          <rect x="18" y="332" width="82" height="22" rx="5" fill="#925e12"/>
+          <text x="59" y="347" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">③ 消防構件</text>
+          <text x="108" y="347" fill="#173328" font-size="10.5">走火通道(MoE)、防煙門耐火結構(FRC)、救援道(MoA)</text>
+
+          <rect x="18" y="368" width="82" height="22" rx="5" fill="#1a5c44"/>
+          <text x="59" y="383" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">④ 排水系統</text>
+          <text x="108" y="383" fill="#173328" font-size="10.5">公用污雨水渠管、喉碼鏽蝕鬆脫、外牆滲漏、地下沙井</text>
+
+          <rect x="18" y="404" width="82" height="22" rx="5" fill="#5b3b83"/>
+          <text x="59" y="419" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">⑤ 識別 UBW</text>
+          <text x="108" y="419" fill="#173328" font-size="10.5">限 §30B(3) 公用通知：通報 4 區違建（天台屋／花籠／後院）</text>
+        </g>
+
+        <rect x="12" y="436" width="416" height="24" rx="6" fill="#344c5e"/>
+        <text x="220" y="452" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">「10 年」= 合規後最短冷卻期 (§30B(12))，須等 BD 揀樓出信先觸發</text>`,
+      note: "詳見《建築物（檢驗及修葺）規例》（<code>Cap. 123P</code>）、屋宇署 <a href=\"https://www.bd.gov.hk/en/safety-inspection/mbis/registered-inspectors-and-registered-contractors/index_mbis_rirc_scope_inspection.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBIS 檢驗範圍 ↗</a>、<a href=\"https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnbi/PNBI006.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">PNBI 6 ↗</a> 及表格 <a href=\"https://www.bd.gov.hk/en/resources/forms/form_mbis.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBI1–MBI5 ↗</a>。"
+    }
+  ],
 };
 
 const boProvisionDiagramMap = {
@@ -2059,10 +2131,11 @@ const boProvisionDiagramMap = {
     "": ["mbis-mwis-targets"]
   },
   "§30B": {
-    "": ["mbis-mwis-targets"],
-    "(3)": ["mbis-mwis-targets"],
-    "(4)": ["mbis-mwis-targets"],
-    "(5)": ["mbis-mwis-targets"],
+    "": ["mbis-4parts-5scopes", "mbis-mwis-targets"],
+    "(1)": ["mbis-4parts-5scopes"],
+    "(3)": ["mbis-4parts-5scopes", "mbis-mwis-targets"],
+    "(4)": ["mbis-4parts-5scopes", "mbis-mwis-targets"],
+    "(5)": ["mbis-4parts-5scopes", "mbis-mwis-targets"],
     "(6)": ["mbis-mwis-targets", "signboard-cascade", "signboard-powers-combo"],
     "(7)": ["prescribed-inspection-flow"],
     "(9)": ["registered-order-transfer"],
