@@ -1373,6 +1373,41 @@ const boDiagramCatalog = {
         </g>`,
       note: "本條屬於 Cap. 123 <strong>第 29(7) 條</strong>（唔係第 19 條）。按《建築物(規劃)規例》（Cap. 123F）第 <strong>23(2)(a)</strong> 條，有第三者通行權嘅街道一般原本已不計入地盤面積；但若屋苑內街當年曾計入現樓地盤面積撐住地積比率，就唔能夠分割退地。"
     }
+  ],
+
+  "private-street-exemption": [
+    {
+      caption: "第 29(8) 條：兩邊冇樓點解仲會係「私家街道」？",
+      ariaLabel: "按第 2(1) 條私家街道係睇租契或路權土地性質而非沿街有冇樓宇，所以吉地、待重建地皮、山坡綠化帶或露天用地之間一樣可以有私家街道。第 29(8) 條容許監督酌情全部或部分豁免第 29 條規定，免卻未發展前硬鋪污水渠及街燈嘅浪費。",
+      viewBox: "0 0 360 238",
+      svg: `
+        <rect width="360" height="238" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="14" width="162" height="108" rx="9" fill="#fff" stroke="#667980" stroke-width="1.8"/>
+        <rect x="184" y="14" width="162" height="108" rx="9" fill="#fff" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="95" y="33" fill="#173328" font-size="11.5" font-weight="700">場景 ①：吉地／拆樓待重建</text>
+          <rect x="24" y="40" width="142" height="23" rx="5" fill="#fff" stroke="#667980" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text x="95" y="55" fill="#48615b" font-size="10.5">吉地／露天泊車（無樓）</text>
+          <rect x="24" y="66" width="142" height="22" rx="4" fill="#344c5e"/>
+          <text x="95" y="81" fill="#fff" font-size="10.5" font-weight="700">地契已劃「私家街道」</text>
+          <rect x="24" y="91" width="142" height="23" rx="5" fill="#fff" stroke="#667980" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text x="95" y="106" fill="#48615b" font-size="10.5">未發展地皮（無樓）</text>
+          <text x="265" y="33" fill="#173328" font-size="11.5" font-weight="700">場景 ②：山坡／空地旁引道</text>
+          <rect x="194" y="40" width="142" height="23" rx="5" fill="#ddf1e7" stroke="#217154" stroke-width="1.3"/>
+          <text x="265" y="55" fill="#173328" font-size="10.5">山坡／綠化帶（無建築物）</text>
+          <rect x="194" y="66" width="142" height="22" rx="4" fill="#344c5e"/>
+          <text x="265" y="81" fill="#fff" font-size="10.5" font-weight="700">租契／路權「私家街道」</text>
+          <rect x="194" y="91" width="142" height="23" rx="5" fill="#fef5de" stroke="#b7791f" stroke-width="1.3"/>
+          <text x="265" y="106" fill="#6b440c" font-size="10.5">花園／球場（遠離大廈）</text>
+        </g>
+        <rect x="14" y="130" width="332" height="44" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+        <text x="180" y="149" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">點解冇樓都算私家街？§2(1) 睇租契／路權而非有冇樓</text>
+        <text x="180" y="166" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="10.8">原受 §29(1) 規管，但無樓硬鋪污水渠＋街燈唔切實際</text>
+        <rect x="14" y="182" width="332" height="44" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
+        <text x="180" y="201" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">✓ §29(8) 酌情豁免：BA 可「全部或部分」豁免 §29 規定</text>
+        <text x="180" y="218" fill="#217154" text-anchor="middle" font-family="sans-serif" font-size="10.8">（例如暫免污水渠及街燈；日後兩邊起樓就須做返齊）</text>`,
+      note: "按第 <strong>2(1)</strong> 條，「街道」泛指道路、巷、行人路或通道，只要位於私人租契土地或政府批出通道權土地就屬「私家街道」；第 <strong>29(8)</strong> 條令監督可按實際有冇樓宇同使用情況彈性豁免全部或部分工程。"
+    }
   ]
 };
 
@@ -1567,7 +1602,8 @@ const boProvisionDiagramMap = {
     "(7)(a)": ["private-street-surrender"],
     "(7)(b)": ["private-street-surrender"],
     "(7)(b)(i)": ["private-street-surrender"],
-    "(7)(b)(ii)": ["private-street-surrender"]
+    "(7)(b)(ii)": ["private-street-surrender"],
+    "(8)": ["private-street-exemption"]
   },
   "§29A": {
     "(5)": ["registered-order-transfer"],
