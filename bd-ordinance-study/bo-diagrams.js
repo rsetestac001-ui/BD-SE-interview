@@ -1989,6 +1989,77 @@ const boDiagramCatalog = {
       note: "詳見屋宇署 <a href=\"https://www.bd.gov.hk/en/safety-inspection/mbis/registered-inspectors-and-registered-contractors/index_mbis_rirc_scope_repair.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBIS 修葺範圍與標準 ↗</a>、<a href=\"https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnbi/PNBI008.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">PNBI 8（完工報告）↗</a>、表格 <a href=\"https://www.bd.gov.hk/tc/resources/forms/form_mbis.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBI1–MBI5 ↗</a>、<a href=\"https://www.bd.gov.hk/en/resources/forms/form_nbw.html\" target=\"_blank\" rel=\"noopener noreferrer\">BA4–BA14 ↗</a> 及 <a href=\"https://www.bd.gov.hk/tc/resources/forms/form_mw.html\" target=\"_blank\" rel=\"noopener noreferrer\">MW01–MW05 ↗</a>。"
     }
   ],
+
+  "qp-qualification-natural-person": [
+    {
+      caption: "點成為合資格人士（QP）？｜BO §2(1) 名冊與自然人／公司分工",
+      ariaLabel: "建築物條例冇獨立合資格人士名冊。須先名列認可人士、註冊結構工程師、註冊檢驗人員、註冊一般建築承建商或關乎窗戶項目嘅註冊小型工程承建商名冊之一，並冇受第 7 條或第 13 條紀律禁止命令規限。獲委任時，自然人 QP 須本人親自驗窗，公司 QP 須由獲授權簽署人（第 123P 章第 10 條訂明代表）親自驗窗，違反者可罰款 25 萬元。",
+      viewBox: "0 0 460 456",
+      svg: `
+        <rect width="460" height="456" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="12" width="432" height="44" rx="9" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <text x="230" y="30" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700">點成為合資格人士（QP）？｜BO 第 2(1) 條</text>
+        <text x="230" y="47" fill="#2d4f69" text-anchor="middle" font-family="sans-serif" font-size="10.5">冇獨立「QP 名冊」——必須同時符合名冊資格＋冇受紀律禁令</text>
+
+        <rect x="14" y="64" width="432" height="134" rx="9" fill="#fff" stroke="#256fa1" stroke-width="1.6"/>
+        <text x="24" y="81" fill="#134263" font-family="sans-serif" font-size="10.8" font-weight="700">① 名列屋宇署以下 5 份現有名冊之一：</text>
+
+        <g font-family="sans-serif" text-anchor="middle">
+          <rect x="22" y="88" width="132" height="40" rx="6" fill="#f4f8fc" stroke="#256fa1" stroke-width="1.2"/>
+          <text x="88" y="104" fill="#134263" font-size="11" font-weight="700">AP 名冊（§3(1)）</text>
+          <text x="88" y="119" fill="#48615b" font-size="10.5">建築/工程/測量師</text>
+
+          <rect x="164" y="88" width="132" height="40" rx="6" fill="#f4f8fc" stroke="#256fa1" stroke-width="1.2"/>
+          <text x="230" y="104" fill="#134263" font-size="11" font-weight="700">RSE 名冊（§3(3)）</text>
+          <text x="230" y="119" fill="#48615b" font-size="10.5">註冊結構工程師</text>
+
+          <rect x="306" y="88" width="132" height="40" rx="6" fill="#f4f8fc" stroke="#256fa1" stroke-width="1.2"/>
+          <text x="372" y="104" fill="#134263" font-size="11" font-weight="700">RI 名冊（§3(3B)）</text>
+          <text x="372" y="119" fill="#48615b" font-size="10.5">註冊檢驗人員</text>
+
+          <rect x="22" y="135" width="202" height="54" rx="6" fill="#f4f8fc" stroke="#256fa1" stroke-width="1.2"/>
+          <text x="123" y="151" fill="#134263" font-size="10.8" font-weight="700">RGBC 一般承建商（§8A）</text>
+          <text x="123" y="166" fill="#48615b" font-size="10.5">PNRC 38：管理架構＋TD/AS</text>
+          <text x="123" y="181" fill="#48615b" font-size="10.5">經承建商註冊委會面試</text>
+
+          <rect x="234" y="135" width="204" height="54" rx="6" fill="#f4f8fc" stroke="#256fa1" stroke-width="1.2"/>
+          <text x="336" y="151" fill="#134263" font-size="10.8" font-weight="700">RMWC 關乎窗戶項目（§8A）</text>
+          <text x="336" y="166" fill="#48615b" font-size="10.5">公司(設AS) 或 個人第 III 級</text>
+          <text x="336" y="181" fill="#48615b" font-size="10.5">PNRC 69／Cap. 123N §11</text>
+        </g>
+
+        <rect x="14" y="206" width="432" height="44" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+        <text x="230" y="224" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="10.8" font-weight="700">② 冇受紀律禁令規限（§7(2)(bb)/(d) 或 §13(4)(d)/(e)）</text>
+        <text x="230" y="241" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="10.5">兩關齊 → 成法定 QP，可向 BD 申領「QP 驗窗卡」（離職須交還）</text>
+
+        <path d="M119 250 V267 M341 250 V267" stroke="#256fa1" stroke-width="2" fill="none"/>
+        <polygon points="114,263 119,271 124,263" fill="#256fa1"/>
+        <polygon points="336,263 341,271 346,263" fill="#256fa1"/>
+
+        <rect x="14" y="272" width="210" height="124" rx="9" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="119" y="292" fill="#173328" font-size="11.2" font-weight="700">自然人（個人）QP｜§30E(3)</text>
+          <text x="119" y="312" fill="#2d4f43" font-size="10.5">AP／RSE／RI／個人 RMWC</text>
+          <text x="119" y="334" fill="#217154" font-size="10.6" font-weight="700">✓ 必須本人親自上門驗窗</text>
+          <text x="119" y="356" fill="#7a1f1c" font-size="10.5">✗ 不可派助手或學徒影相</text>
+          <text x="119" y="378" fill="#7a1f1c" font-size="10.5">✗ 不可只留寫字樓簽紙</text>
+        </g>
+
+        <rect x="236" y="272" width="210" height="124" rx="9" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="341" y="292" fill="#134263" font-size="11.2" font-weight="700">非自然人（公司）QP｜§30E(4)</text>
+          <text x="341" y="312" fill="#2d4f69" font-size="10.5">有限公司 RGBC／公司 RMWC</text>
+          <text x="341" y="334" fill="#134263" font-size="10.6" font-weight="700">✓ 獲授權簽署人（AS）親自驗</text>
+          <text x="341" y="356" fill="#2d4f69" font-size="10.5">Cap. 123P 第 10 條訂明代表</text>
+          <text x="341" y="378" fill="#7a1f1c" font-size="10.5">✗ 不可派普通職員頂包</text>
+        </g>
+
+        <rect x="14" y="405" width="432" height="40" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+        <text x="230" y="422" fill="#7a1f1c" text-anchor="middle" font-family="sans-serif" font-size="10.6" font-weight="700">冇親自驗窗 → 自然人 QP 或公司 AS 罰 $250,000（§40(2AD)）</text>
+        <text x="230" y="438" fill="#7a1f1c" text-anchor="middle" font-family="sans-serif" font-size="10.5">公司犯法而董事／高級人員同意、縱容或疏忽 → 按 §40(6) 一併入罪</text>`,
+      note: "詳見屋宇署 <a href=\"https://www.bd.gov.hk/tc/safety-inspection/mwis/qualified-persons-and-registered-contractors/index.html\" target=\"_blank\" rel=\"noopener noreferrer\">MWIS 合資格人士及註冊承建商 ↗</a>、<a href=\"https://www.bd.gov.hk/tc/resources/faq/index_registration_guides.html\" target=\"_blank\" rel=\"noopener noreferrer\">註冊指引常見問題 ↗</a> 及 <a href=\"https://www.bd.gov.hk/tc/resources/registration-guides/index_RMWC_individual.html\" target=\"_blank\" rel=\"noopener noreferrer\">個人註冊小型工程承建商（第 III 級）↗</a>。"
+    }
+  ],
 };
 
 const boProvisionDiagramMap = {
@@ -2002,7 +2073,8 @@ const boProvisionDiagramMap = {
     "(1)occupier（佔用人）": ["owner-vs-occupier"],
     "(1)new building（新建築物）": ["new-building-threshold"],
     "(1)hand-dug caisson（人工挖掘沉箱）": ["hand-dug-caisson"],
-    "(1)groundwater drainage works（地下水排水工程）": ["groundwater-drainage"]
+    "(1)groundwater drainage works（地下水排水工程）": ["groundwater-drainage"],
+    "(1)合資格人士": ["qp-qualification-natural-person"]
   },
   "§3": {
     "(9B)": ["registration-renewal-timeline"],
@@ -2234,7 +2306,10 @@ const boProvisionDiagramMap = {
   },
   "§30E": {
     "": ["ri-vs-qp-roles"],
+    "(1)": ["qp-qualification-natural-person"],
     "(2)": ["ri-vs-qp-roles"],
+    "(3)": ["qp-qualification-natural-person"],
+    "(4)": ["qp-qualification-natural-person"],
     "(6)": ["ri-vs-qp-roles"],
     "(9)": ["ri-vs-qp-roles"]
   },
@@ -2327,7 +2402,10 @@ const boGlossaryDiagramMap = {
   "prescribed inspection": ["prescribed-inspection-flow"],
   "prescribed repair": ["prescribed-inspection-flow"],
   "mandatory building inspection scheme": ["prescribed-inspection-flow"],
-  "mandatory window inspection scheme": ["prescribed-inspection-flow"]
+  "mandatory window inspection scheme": ["prescribed-inspection-flow"],
+  "qualified person": ["qp-qualification-natural-person"],
+  "natural person": ["qp-qualification-natural-person"],
+  "body corporate": ["qp-qualification-natural-person"]
 };
 
 function renderDiagramEntries(ids) {

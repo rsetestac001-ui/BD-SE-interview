@@ -21,6 +21,7 @@ const references = {
   mwisOverview: ["MWIS（強制驗窗）｜選樓同限期", "睇大廈公用窗同單位窗各有幾耐，以及隔幾耐先可以再發通知。", "https://www.bd.gov.hk/en/safety-inspection/mwis/learn-more-about-MWIS/index.html"],
   mwisScope: ["MWIS（強制驗窗）｜驗邊啲窗", "查邊類窗要驗，同埋檢查同修理嘅標準。", "https://www.bd.gov.hk/en/safety-inspection/mwis/scope-and-standards/index.html"],
   mwisFlow: ["MWIS（強制驗窗）｜官方流程", "睇 QP（合資格人士）點驗、點睇住人修窗，同咩情況可以兼做承建商。", "https://www.bd.gov.hk/en/safety-inspection/mwis/procedures/index.html"],
+  mwisQP: ["MWIS（強制驗窗）｜合資格人士及註冊承建商", "查點成為合資格人士（5 份名冊資格）、QP 驗窗卡、主要職責及法律責任。", "https://www.bd.gov.hk/tc/safety-inspection/mwis/qualified-persons-and-registered-contractors/index.html"],
   mwisForms: ["WI Forms（驗窗表格）", "呢頁有 WI1、WI2、WI3 嘅用法同樣本，亦有 FPN1（爭議定額罰款表格）。", "https://www.bd.gov.hk/en/resources/forms/form_mwis.html"],
   mwisLiability: ["MWIS（強制驗窗）｜業主同法團責任", "睇邊個負責、唔跟通知有咩後果，以及屋宇署點追返代辦費。", "https://www.bd.gov.hk/en/safety-inspection/mwis/property-owners-and-owners-corporation/index.html"],
   code: ["Code of Practice（驗樓同驗窗作業守則）", "第 3 至 7 章講驗樓、詳細調查、修理同報告。第 8 章開始講驗窗。", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf"]
@@ -537,10 +538,10 @@ const courses = {
       ],
       [
         "搵人驗窗", "驗同修，邊個有資格做？",
-        "業主搵 Qualified Person (QP，合資格人士) 驗窗。可以包括 AP（認可人士）、RSE（註冊結構工程師）、RI（註冊檢驗人員）或符合資格嘅註冊承建商。搵人時對返屋宇署名冊同資格。",
-        "QP 按委任做檢查同睇住修理。想由同一個人落手整，嗰位 QP 同時要有相應承建商資格。",
-        "如果對方係 RMWC（註冊小型工程承建商），查清佢註冊嘅級別、類型同工程項目包唔包今次修窗。",
-        ["regulation", "mwisFlow"]
+        "《建築物條例》冇獨立「合資格人士（QP）名冊」或獨立考牌。按第 2(1) 條，業主必須委任當時名列屋宇署以下 5 份現有名冊之一，而且冇受紀律禁止命令（第 7(2)(bb)/(d) 條或第 13(4)(d)/(e) 條）規限嘅人士為 Qualified Person（合資格人士，QP）：AP、RSE、RI、RGBC，或關乎窗戶項目嘅 RMWC。",
+        "想成為 QP，須按本身資歷循現有名冊入冊（專業人士入 AP／RSE／RI；承建商機構經 PNRC 38／69 設 TD 及獲授權簽署人 AS，或個人自僱師傅按第 123N 章第 11 條持平安卡、修畢第 III 級課程及工藝資格註冊為第 III 級個人 RMWC），入冊後可申請「合資格人士驗窗卡」（QP Card）。",
+        "公司承建商受委任做 QP 時，按第 30E(4) 條及《建築物（檢驗及修葺）規例》（第 123P 章）第 10 條，必須由該承建商喺屋宇署註冊嘅獲授權簽署人（AS）作為訂明代表親自驗窗；想由同一 QP 落手修窗，對方同時要有合適承建商資格並對照級別、類型同項目。",
+        ["regulation", "mwisFlow", "mwisQP"]
       ],
       [
         "逐扇落手驗", "窗開到，點解仲要驗？",
@@ -571,6 +572,11 @@ const courses = {
         ["bo", "mwisOverview", "mwisLiability", "mwisForms"]
       ]
     ],
+    diagrams: {
+      heading: "點成為合資格人士（QP）？自然人 vs 公司點分工",
+      note: "BO 第 2(1) 條冇獨立「QP 名冊」——先對 5 份名冊同紀律紅線，再睇第 30E(3)–(4) 條自然人同公司 AS 親自驗窗分工",
+      ids: ["qp-qualification-natural-person"]
+    },
     table: {
       heading: "通常有幾耐？",
       columns: ["由通知日期起計", "大廈公用窗", "個別處所嘅窗"],
@@ -580,6 +586,7 @@ const courses = {
     },
     extraTitle: "驗窗最常問",
     extras: [
+      ["點先可以成為合資格人士（QP）？「自然人」同公司 QP 有咩分別？", "《建築物條例》冇獨立 QP 名冊：必須當時名列 AP（第 3(1) 條）、RSE（第 3(3) 條）、RI（第 3(3B) 條）、RGBC（第 8A 條，PNRC 38）或關乎窗戶項目嘅 RMWC（第 8A 條，PNRC 69／第 123N 章第 11 條）5 份名冊之一，且當時冇受第 7(2)(bb)/(d) 條或第 13(4)(d)/(e) 條紀律禁止命令規限（可申領 QP 驗窗卡）。獲委任後，自然人（真實個人）QP 按第 30E(3) 條須本人親自驗窗；有限公司等法人團體 QP 按第 30E(4) 條及《建築物（檢驗及修葺）規例》（第 123P 章）第 10 條，須由其註冊獲授權簽署人（AS）作為訂明代表親自驗窗，否則均可按第 40(2AD) 條罰款 $250,000。"],
       ["可唔可以同一間公司驗埋整埋？", "可以由同一位 QP（合資格人士）兼做承建商，但佢要有今次工程所需嘅承建商資格。亦可以分開搵人驗、監督同落手整。"],
       ["同一幢樓收到驗樓同驗窗通知呢？", "逐張睇。MBIS（強制驗樓）跟 §30B，MWIS（強制驗窗）跟 §30C。就算係同一個人跟，都要分別處理兩張通知嘅範圍、限期同表格。"],
       ["開關順，係咪即係扇窗安全？", "QP（合資格人士）仲要睇固定得實唔實、有冇鏽蝕或者變形。開關順只係其中一樣。"]
@@ -588,7 +595,7 @@ const courses = {
       ["甲驗窗，乙睇住修", "業主搵甲 QP（合資格人士）驗窗，搵乙 QP 睇住修。邊組表格先啱？", ["WI1（同一 QP）", "WI2（驗窗證明）同 WI3（修窗證明）", "MBI3 同 MBI4（驗樓表格）"], 1, "甲交 WI2（驗窗證明），乙交 WI3（修窗證明）。我仲會對返承建商嘅註冊，同相關工程文件有冇交。", "邊個睇邊部分，就邊個簽。驗窗嗰位用 WI2，睇住修窗嗰位用 WI3。"],
       ["單位收到通知，驗完仲要修", "呢張 MWIS（強制驗窗）通知講自己單位嘅窗。一般有幾耐做晒？", ["由通知日期起 6 個月內", "驗完先另外計 6 個月修", "由通知日期起 9 個月內"], 0, "我會先對返張通知。個別處所一般由通知日期起計 6 個月內搵 QP（合資格人士）、驗完同做完所需修理。", "通常係由張通知日期開始計六個月。要喺同一段時間入面驗埋、要整嘅都整埋。"]
     ],
-    refs: ["bo", "regulation", "mwisOverview", "mwisScope", "mwisFlow", "mwisForms", "mwisLiability", "code"],
+    refs: ["bo", "regulation", "mwisOverview", "mwisScope", "mwisFlow", "mwisQP", "mwisForms", "mwisLiability", "code"],
     next: ["compare", "睇 MBIS／MWIS 對照"]
   }
 };
