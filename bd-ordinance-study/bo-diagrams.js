@@ -1266,6 +1266,70 @@ const boDiagramCatalog = {
         <text x="180" y="231" fill="#48615b" text-anchor="middle" font-family="sans-serif" font-size="10.8">但經 §14A 拒同意、§23(2) 停工令及 §7／13 紀律發揮效力</text>`,
       note: "局長亦可在備忘錄或憲報另訂較後生效日期；計算「立法會會議」時，只計算議事程序表列有附屬法例嘅會議並以開始日作準（第 <strong>39A(8)</strong> 條）。"
     }
+  ],
+
+  "private-street-defects": [
+    {
+      caption: "私家街爆渠／失修點樣跨地界影響隔籬樓同公眾？",
+      ariaLabel: "私家街道地下污水渠或排水渠爆裂滲水，會沖走泥沙形成地下空洞，跨地界掏空隔籬大廈淺地基引致牆裂沉降，並滲入下游物業或斜坡；路面塌陷積水亦直接危及行人同車輛。單一業主無權掘整條街亦迫唔到下游鄰居夾錢，所以必須由屋宇署介入。",
+      viewBox: "0 0 360 254",
+      svg: `
+        <rect width="360" height="254" rx="12" fill="#f1f5f4"/>
+        <path d="M14 96h100 Q180 107 246 96 L346 112 V186 H14 Z" fill="#ebe2d0"/>
+        <path d="M14 96h100" stroke="#8a7356" stroke-width="2" fill="none"/>
+        <path d="M114 96 Q180 107 246 96" stroke="#b83b36" stroke-width="2.5" fill="none"/>
+        <path d="M246 96 L346 112" stroke="#8a7356" stroke-width="2" fill="none"/>
+        <line x1="114" y1="16" x2="114" y2="184" stroke="#344c5e" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="246" y1="16" x2="246" y2="184" stroke="#344c5e" stroke-width="2" stroke-dasharray="5 4"/>
+        <rect x="18" y="20" width="90" height="76" rx="6" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
+        <rect x="24" y="96" width="78" height="14" fill="#344c5e"/>
+        <path d="M98 66 l-6 8 5 7 -5 10" fill="none" stroke="#b83b36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="252" y="20" width="90" height="76" rx="6" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <path d="M122 118h46 M192 118h46" stroke="#256fa1" stroke-width="5" stroke-linecap="round"/>
+        <path d="M174 121v9 M184 123v8" stroke="#b83b36" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="178" cy="155" rx="114" ry="26" fill="#e2f1fb" stroke="#b83b36" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="58" y="41" fill="#7a1f1c" font-size="12" font-weight="700">隔籬大廈</text>
+          <text x="58" y="60" fill="#48615b" font-size="11">租客／住戶</text>
+          <text x="58" y="79" fill="#7a1f1c" font-size="11" font-weight="700">牆裂沉降</text>
+          <text x="180" y="34" fill="#173328" font-size="12" font-weight="700">私家街道</text>
+          <text x="180" y="53" fill="#48615b" font-size="11">行人／車輛日常行經</text>
+          <text x="180" y="75" fill="#7a1f1c" font-size="11" font-weight="700">↓ 路面塌陷積水</text>
+          <text x="297" y="41" fill="#6b440c" font-size="12" font-weight="700">下游／鄰近</text>
+          <text x="297" y="60" fill="#6b440c" font-size="11">其他樓或斜坡</text>
+          <text x="297" y="79" fill="#7a1f1c" font-size="11" font-weight="700">無辜受波及</text>
+          <text x="178" y="151" fill="#134263" font-size="11" font-weight="700">破渠滲水沖走泥沙（地下空洞）</text>
+          <text x="178" y="168" fill="#7a1f1c" font-size="11" font-weight="700">跨地界掏空地基／滲入坡土</text>
+        </g>
+        <rect x="14" y="194" width="332" height="48" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+        <text x="180" y="213" fill="#7a1f1c" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">受影響唔止業主：行人、租客、鄰樓同下游坡地都會中招</text>
+        <text x="180" y="231" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="10.8">單一業主往往無權掘整條街，亦迫唔到下游鄰居夾錢修渠</text>`,
+      note: "Cap. 123 係<strong>事前預防公眾危險</strong>，唔會等到有人跌傷、地陷或冧樓先由無辜租客、途人同下游業主去打民事官司索償。"
+    },
+    {
+      caption: "第 29(2)(b) 條：點解業主肯做，BD 仍可基於公眾利益統一施工？",
+      ariaLabel: "各業主各自請承建商分段施工會造成重複掘路封街、水電煤電訊難夾位、臨時交通改道各自為政同下游唔夾錢渠仍塞。如屬私家街道而非通路，屋宇署可按第 29(2)(b) 條統一重鋪及駁渠，經第 29(3) 條 14 日反對程序施工，完工後按第 29(6)(a) 條臨街寬度向業主追費。",
+      viewBox: "0 0 360 228",
+      svg: `
+        <rect width="360" height="228" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="14" width="162" height="154" rx="9" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
+        <rect x="184" y="14" width="162" height="154" rx="9" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="95" y="38" fill="#7a1f1c" font-size="12" font-weight="700">各業主分段自做</text>
+          <text x="95" y="66" fill="#7a1f1c" font-size="11">✗ 分段重複掘路封街</text>
+          <text x="95" y="91" fill="#7a1f1c" font-size="11">✗ 水電煤電訊難夾位</text>
+          <text x="95" y="116" fill="#7a1f1c" font-size="11">✗ TTA 改道各自為政</text>
+          <text x="95" y="141" fill="#7a1f1c" font-size="11">✗ 下游唔夾錢渠仍塞</text>
+          <text x="265" y="38" fill="#173328" font-size="12" font-weight="700">BD 統一施工 §29(2)(b)</text>
+          <text x="265" y="66" fill="#173328" font-size="11">✓ 只限私家街（非通路）</text>
+          <text x="265" y="91" fill="#173328" font-size="11">✓ 一次重鋪＋統一駁渠</text>
+          <text x="265" y="116" fill="#173328" font-size="11">✓ 集中夾管線及 TTA</text>
+          <text x="265" y="141" fill="#217154" font-size="11" font-weight="700">✓ 跟 §29(3) 14 日反對期</text>
+        </g>
+        <rect x="14" y="176" width="332" height="38" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+        <text x="180" y="200" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">完工後按 §29(6)(a) 臨街寬度分攤追費，唔係公帑包底</text>`,
+      note: "<strong>兩道制衡：</strong> (1) 只適用於人流車流多嘅<strong>私家街道</strong>（唔包私家通路）；(2) 必須先按第 <strong>29(3)</strong> 條發通知及考慮 <strong>14 日</strong>內所有書面反對並答覆後先可動工。"
+    }
   ]
 };
 
@@ -1452,6 +1516,9 @@ const boProvisionDiagramMap = {
   "§29": {
     "": ["frontagers"],
     "(1)": ["frontagers"],
+    "(2)": ["private-street-defects"],
+    "(2)(a)": ["private-street-defects"],
+    "(2)(b)": ["private-street-defects"],
     "(6)": ["street-apportionment"]
   },
   "§29A": {
