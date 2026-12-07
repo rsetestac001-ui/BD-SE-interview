@@ -1790,6 +1790,71 @@ const boDiagramCatalog = {
       note: "<strong>三者別混：</strong><code>§41</code> 係法例先天劃出免管區；<code>§42</code> 係對合資格申請個案批出技術變通（Mod/Exemption）；<code>§39C</code> 係對歷史遺留小型違建／舊招牌提供檢核免拆保護網（但有其他安全問題監督仍可按 <code>§39C(5)</code> 執法）。"
     }
   ],
+
+  "s30d-ubw-zones": [
+    {
+      caption: "第 30D(5)(b) 條：驗公用部分 (§30B(3)) 時 RI 須申報 4 區 UBW 一圖看清",
+      ariaLabel: "第 30D(5)(b) 條示意圖展示註冊檢驗人員進行第 30B(3) 條公用部分訂明檢驗時須識別並向屋宇署申報的四個區域僭建物：A 區公用部分如梯間儲物櫃、走廊鐵閘或公用天台屋；B 區公用部分以外之外牆、屋頂或平台如私契天台玻璃屋或私人平台／商場外牆僭建；C 區毗鄰庭院或斜坡如後院圍封廚房或私家斜坡建構物；D 區樓宇面向或緊連街道如伸出街上空大簷篷、花籠或後巷貯物棚。私人單位室內隔間改動並不要求逐戶入屋搜查。遇到即時危險須即時按第 30D(5)(a) 條通報屋宇署。",
+      viewBox: "0 0 440 336",
+      svg: `
+        <rect width="440" height="336" rx="12" fill="#f1f5f4"/>
+        <rect x="12" y="10" width="416" height="30" rx="7" fill="#344c5e"/>
+        <text x="220" y="29" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="11.2" font-weight="700">§30D(5)(b)｜驗公用 (§30B(3))：RI 須申報 4 區 UBW</text>
+
+        <rect x="12" y="46" width="96" height="122" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+        <rect x="114" y="46" width="206" height="122" rx="8" fill="#fff" stroke="#344c5e" stroke-width="1.6"/>
+        <rect x="120" y="52" width="194" height="30" rx="6" fill="#fde8e8" stroke="#b83b36" stroke-width="1.5"/>
+        <rect x="120" y="88" width="92" height="74" rx="6" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.5"/>
+        <rect x="218" y="88" width="96" height="74" rx="6" fill="#f3f4f6" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <rect x="326" y="46" width="102" height="122" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
+        <rect x="74" y="92" width="42" height="14" rx="3" fill="#fde68a" stroke="#b7791f" stroke-width="1.3"/>
+        <path d="M332 104 L422 92" stroke="#217154" stroke-width="1.6" stroke-dasharray="3 2"/>
+
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="60" y="64" fill="#6b440c" font-size="10.8" font-weight="700">(D) 臨連街道</text>
+          <text x="60" y="82" fill="#173328" font-size="10.5">馬路／後巷</text>
+          <text x="60" y="126" fill="#7a1f1c" font-size="10.5" font-weight="700">伸出簷篷/花籠</text>
+          <text x="60" y="143" fill="#173328" font-size="10.5">佔後巷貯物房</text>
+          <text x="60" y="159" fill="#6b440c" font-size="10.5" font-weight="700">↑ 必報</text>
+
+          <text x="217" y="71" fill="#7a1f1c" font-size="10.5" font-weight="700">(B) 非公用天台／平台／外牆僭建物</text>
+          <text x="166" y="103" fill="#134263" font-size="10.5" font-weight="700">(A) 公用部分</text>
+          <text x="166" y="120" fill="#173328" font-size="10.5">梯間櫃／鐵閘</text>
+          <text x="166" y="137" fill="#173328" font-size="10.5">公用天台／天井</text>
+          <text x="166" y="152" fill="#134263" font-size="10.5" font-weight="700">↑ 必報</text>
+
+          <text x="266" y="106" fill="#475569" font-size="10.5" font-weight="700">私人單位室內</text>
+          <text x="266" y="125" fill="#64748b" font-size="10.5">如房內拆間牆</text>
+          <text x="266" y="146" fill="#475569" font-size="10.5" font-weight="700">✗ 不逐戶入屋查</text>
+
+          <text x="377" y="64" fill="#173328" font-size="10.8" font-weight="700">(C) 庭院斜坡</text>
+          <text x="377" y="82" fill="#173328" font-size="10.5">毗鄰後院／斜坡</text>
+          <text x="377" y="126" fill="#7a1f1c" font-size="10.5" font-weight="700">後院封廚房沙井</text>
+          <text x="377" y="143" fill="#173328" font-size="10.5">斜坡起露台花槽</text>
+          <text x="377" y="159" fill="#217154" font-size="10.5" font-weight="700">↑ 必報</text>
+        </g>
+
+        <rect x="12" y="176" width="202" height="48" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.5"/>
+        <rect x="226" y="176" width="202" height="48" rx="7" fill="#fde8e8" stroke="#b83b36" stroke-width="1.5"/>
+        <rect x="12" y="232" width="202" height="48" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.5"/>
+        <rect x="226" y="232" width="202" height="48" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.5"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="113" y="194" fill="#134263" font-size="10.8" font-weight="700">(A) 公用部分（法團共管）</text>
+          <text x="113" y="213" fill="#173328" font-size="10.5">梯間雜物室、走廊鐵閘、公用天台屋</text>
+          <text x="327" y="194" fill="#7a1f1c" font-size="10.8" font-weight="700">(B) 外牆／屋頂／平台（非公用）</text>
+          <text x="327" y="213" fill="#173328" font-size="10.5">私契天台玻璃屋、私人平台／商場外牆</text>
+          <text x="113" y="250" fill="#173328" font-size="10.8" font-weight="700">(C) 毗鄰庭院或斜坡</text>
+          <text x="113" y="269" fill="#173328" font-size="10.5">後院圍封蓋渠井、私家斜坡起混凝土台</text>
+          <text x="327" y="250" fill="#6b440c" font-size="10.8" font-weight="700">(D) 面向或緊連任何街道</text>
+          <text x="327" y="269" fill="#173328" font-size="10.5">地舖大簷篷、伸街花籠、佔後巷棚架</text>
+        </g>
+
+        <rect x="12" y="288" width="416" height="38" rx="6" fill="#344c5e"/>
+        <text x="220" y="304" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">前提：只限 §30B(3) 驗公用 ＋ 檢驗期間識別（隨 MBI3/3a 申報）</text>
+        <text x="220" y="319" fill="#d9e8fa" text-anchor="middle" font-family="sans-serif" font-size="10.5">RI 負責「識別並通知 BD」；遇即時危險須按 §30D(5)(a) 急報</text>`,
+      note: "法定表格 <a href=\"https://www.bd.gov.hk/en/resources/forms/form_mbis.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBI3／MBI3a ↗</a> 連同檢驗報告提交，交由屋宇署決定後續按第 <strong>24</strong> 條等執法。"
+    }
+  ],
 };
 
 const boProvisionDiagramMap = {
@@ -2016,6 +2081,14 @@ const boProvisionDiagramMap = {
   "§30D": {
     "": ["ri-vs-qp-roles"],
     "(2)": ["ri-vs-qp-roles"],
+    "(5)": ["s30d-ubw-zones"],
+    "(5)(b)": ["s30d-ubw-zones"],
+    "(5)(b)(i)": ["s30d-ubw-zones"],
+    "(5)(b)(i)(A)": ["s30d-ubw-zones"],
+    "(5)(b)(i)(B)": ["s30d-ubw-zones"],
+    "(5)(b)(i)(C)": ["s30d-ubw-zones"],
+    "(5)(b)(i)(D)": ["s30d-ubw-zones"],
+    "(5)(b)(ii)": ["s30d-ubw-zones"],
     "(7)": ["ri-vs-qp-roles"],
     "(9)": ["ri-vs-qp-roles"],
     "(10)": ["ri-vs-qp-roles"]
