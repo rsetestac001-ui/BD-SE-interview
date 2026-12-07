@@ -1852,7 +1852,7 @@ const boDiagramCatalog = {
         <rect x="12" y="288" width="416" height="38" rx="6" fill="#344c5e"/>
         <text x="220" y="304" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">前提：只限 §30B(3) 驗公用 ＋ 檢驗期間識別（隨 MBI3/3a 申報）</text>
         <text x="220" y="319" fill="#d9e8fa" text-anchor="middle" font-family="sans-serif" font-size="10.5">RI 負責「識別並通知 BD」；遇即時危險須按 §30D(5)(a) 急報</text>`,
-      note: "法定表格 <a href=\"https://www.bd.gov.hk/en/resources/forms/form_mbis.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBI3／MBI3a ↗</a> 連同檢驗報告提交，交由屋宇署決定後續按第 <strong>24</strong> 條等執法。"
+      note: "法定表格 <a href=\"https://www.bd.gov.hk/en/resources/forms/form_mbis.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBI3／MBI3a ↗</a> 由 RI 喺完成檢驗後 7 日內連同檢驗報告交屋宇署。主動目視查找嘅要求見屋宇署<a href=\"https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=38\" target=\"_blank\" rel=\"noopener noreferrer\">《驗樓及驗窗守則》第 3.7.2(A) ↗</a>。"
     }
   ],
 
