@@ -858,6 +858,8 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   font-size: 0.94em;
   line-height: 1.55;
 }
+.course-diagrams .principle-diagrams svg { max-width: 560px; }
+.course-diagrams .table-wrap { margin-top: 14px; }
 
 .provision-combo {
   display: grid;

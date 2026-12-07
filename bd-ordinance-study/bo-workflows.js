@@ -205,10 +205,20 @@ function inspectionWorkflow(building) {
           step(`${building ? "RI" : "QP"} 完成訂明${inspection}`, deadlines + "(b)", section),
           fork("驗出危險，或者日後可能變危險？",
             route("有，要修葺",
-              ...(building ? [step("驗樓嘅 RI 向屋宇署交檢驗報告同 MBI3", deadlines + "(b)", section)] : []),
-              step(`業主委任合資格註冊承建商。監督修葺由${building ? " RI " : " QP "}負責`, "(1)", appointment),
-              step(repairDocuments, deadlines + "(c)", section,
-                building ? "" : "同一位 QP 驗同監督修葺，就喺修完後交 WI1。兩位 QP 分工，驗窗嗰位驗完交 WI2，監督嗰位修完交 WI3。")),
+              ...(building ? [
+                step("驗樓嘅 RI 向屋宇署交檢驗報告同 MBI3", deadlines + "(b)", section),
+                step(`業主委任合資格註冊承建商，並由 RI 監督修葺（可另聘或同人）`, "(1)", appointment),
+                fork("每項修葺按性質行邊條工程程序？（同樓可並行）",
+                  route("正式入則 §14(1)", step("另委 AP(+RSE/RGE) 交 BA4→BA5 批圖→BA8/8A 開工同意→BA10(≥7日前)→完工 14 日內交 BA14", "(1)", "§14", "RI 唔可純以 RI 身分簽 BA5；如改原設計加固、掘渠 >3 米或超標外牆／幕牆須行此線。")),
+                  route("小型工程 §14AA（最常見）", step("免批圖同意：第 I 級 MW01→MW02；第 II 級 MW03→MW04；第 III 級 MW05", "", "§14AA", "按 B(MW)R 第 27 條，MBIS 第 I 級修葺 RI 可頂替 AP（涉結構／岩土仍配 RSE/RGE）；開工 ≥7 日前交 MW01/03，完工 14 日內交 MW02/04/05。")),
+                  route("豁免工程 §41", step("免交 BA／MW 表，由 RGBC／RMWC 於 RI 監督下完工", "(3)", "§41"))),
+                step("監督修葺嘅 RI 於全部修葺完工後 14 日內交完工報告同 MBI4", deadlines + "(c)", section,
+                  "按 PNBI 8 匯總 MW 編號、BA 檔號／BA14 認收日及劃界圖；另聘 RI 監修時原驗樓 RI 14 日內另交 MBI5。")
+              ] : [
+                step(`業主委任合資格註冊承建商。監督修葺由 QP 負責`, "(1)", appointment),
+                step(repairDocuments, deadlines + "(c)", section,
+                  "同一位 QP 驗同監督修葺，就喺修完後交 WI1。兩位 QP 分工，驗窗嗰位驗完交 WI2，監督嗰位修完交 WI3。")
+              ])),
             route("無，毋須修葺", step(noRepair, deadlines + "(b)", section))),
           end(`通知已跟妥。同一${building ? "部分 10" : "隻窗 5"} 年內有再發通知限制`, building ? "(12)" : "(10)", section,
             "由原通知日期起計。")),

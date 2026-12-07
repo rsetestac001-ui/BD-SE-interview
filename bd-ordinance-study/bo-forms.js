@@ -92,10 +92,16 @@ const boSubmissionForms = {
     ],
     "(7)(a)": [["MBI1", "獲委任嘅 RI 通知屋宇署負責驗樓、監督修葺，或兼做兩樣", "buildings"]],
     "(7)(b)": [["MBI3／MBI3a", "RI 交檢驗報告。要修葺用 MBI3，毋須修葺用 MBI3a", "buildings"]],
-    "(7)(c)": [["MBI4／MBI5", "監督修葺嘅 RI 交 MBI4 同完工報告。由另一位 RI 監督修葺時，驗樓嗰位 RI 另交 MBI5", "buildings"]],
+    "(7)(c)": [
+      ["MBI4／MBI5", "全部修葺完工後 14 日內：監修 RI 交 MBI4＋完工報告（按 PNBI 8 匯總 MW 編號、BD 檔號／BA14 認收日及劃界圖）；換人監修時原驗樓 RI 14 日內交 MBI5", "buildings"],
+      ["MW01–MW05", "屬小型工程之修葺（§14AA）：第 I 級由 RI（B(MW)R 第 27 條頂替 AP）開工 ≥7 日前交 MW01、完工 14 日內交 MW02；第 II 級 PRC ≥7 日前交 MW03、14 日內交 MW04；第 III 級 PRC 14 日內交 MW05", "minor"],
+      ["BA4／BA5／BA8／BA10／BA14", "超出小型工程／豁免之修葺（§14(1)）：另委 AP／RSE／RGE 交 BA4 → BA5 批圖 → BA8/8A 開工同意 → 開工前 ≥7 日交 BA10 → 完工 14 日內交 BA14/14C（認收日記入 MBI4）", "works"]
+    ],
     "(8)": [
-      ["MBI3／MBI3a", "檢驗確認毋須修葺交 MBI3a 結案；顯示危險或可變危險則交 MBI3 並啟動本款修葺義務", "buildings"],
-      ["MBI4／MBI5", "完成訂明修葺後交完工報告＋MBI4（另聘 RI 監修時原 RI 另交 MBI5）", "buildings"]
+      ["MBI3／MBI3a", "檢驗確認毋須修葺交 MBI3a 結案；顯示危險或可變危險則交 MBI3（驗完 7 日內）並啟動本款修葺義務", "buildings"],
+      ["MW01–MW05", "小型工程支線（§14AA）：免 BA5/BA8；第 I 級 RI（B(MW)R 第 27 條頂替 AP）交 MW01→MW02；第 II 級 PRC 交 MW03→MW04；第 III 級 PRC 交 MW05", "minor"],
+      ["BA4／BA5／BA8／BA10／BA14", "正式入則支線（§14(1)）：RI 唔可以純以 RI 身分交 BA5；須另委 AP（及 RSE/RGE）交 BA4→BA5→BA8/8A→BA10（≥7 日前）→完工 14 日內交 BA14/14C", "works"],
+      ["MBI4／MBI5", "全部訂明修葺完工後 14 日內：監修 RI 交完工報告＋MBI4（PNBI 8 匯總 BA/MW/豁免）；另聘 RI 監修時原驗樓 RI 14 日內交 MBI5", "buildings"]
     ]
   },
   "§30C": {
@@ -105,6 +111,11 @@ const boSubmissionForms = {
   },
   "§30D": {
     "(1)": [["MBI1", "獲委任嘅 RI 通知屋宇署負責嘅工作", "buildings"]],
+    "(4)": [
+      ["MBI4／MBI5", "全部訂明修葺完工後 14 日內監修 RI 交完工報告（PNBI 8）＋MBI4；另聘 RI 監修時原驗樓 RI 14 日內交 MBI5", "buildings"],
+      ["MW01／MW02", "MBIS 第 I 級小型工程修葺：按 B(MW)R 第 27 條由 RI 擔當 AP 職能，開工前 ≥7 日交 MW01、完工 14 日內交 MW02（涉結構／岩土另配 RSE/RGE）", "minor"],
+      ["BA4／BA5／BA8／BA10／BA14", "超出小型工程之修葺：須另委 AP／RSE／RGE 按 §14(1) 交 BA4→BA5→BA8/8A→BA10→BA14；RI 唔可以純以 RI 身分交 BA5", "works"]
+    ],
     "(5)": [["MBI3／MBI3a", "按第 30B(3) 條驗公用部分，RI 要主動查找指定範圍嘅違例建築工程（UBW）。識別到須報嘅僭建就寫入報告，完成檢驗後 7 日內連同 MBI3／MBI3a 交屋宇署。緊急情況須即時另行通報。", "buildings"]],
     "(5)(b)": [["MBI3／MBI3a", "第 30B(3) 條公用部分訂明檢驗找出 (A)–(D) 區 UBW 後，於檢驗報告及 MBI3（須修葺）或 MBI3a（毋須修葺）一併通知屋宇署", "buildings"]],
     "(10)": [["MBI2", "負責監督修葺嘅 RI 因病或離港而提名另一位 RI 暫代時通知屋宇署", "buildings"]]
