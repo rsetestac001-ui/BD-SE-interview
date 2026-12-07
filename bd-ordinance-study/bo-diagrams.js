@@ -1408,6 +1408,86 @@ const boDiagramCatalog = {
         <text x="180" y="218" fill="#217154" text-anchor="middle" font-family="sans-serif" font-size="10.8">（例如暫免污水渠及街燈；日後兩邊起樓就須做返齊）</text>`,
       note: "按第 <strong>2(1)</strong> 條，「街道」泛指道路、巷、行人路或通道，只要位於私人租契土地或政府批出通道權土地就屬「私家街道」；第 <strong>29(8)</strong> 條令監督可按實際有冇樓宇同使用情況彈性豁免全部或部分工程。"
     }
+  ],
+
+  "prescribed-inspection-flow": [
+    {
+      caption: "MBIS 強制驗樓（§30B）：訂明檢驗流程 ＋ 5 大範圍",
+      ariaLabel: "收到樓齡 30 年或以上大廈第 30B 條強制驗樓通知後，委任註冊檢驗人員 RI 並交 MBI1；RI 須親自檢驗外部構件、結構構件、消防安全構件、排水系統及識別違例建築工程五項範圍，有即時危險即通報屋宇署；毋須修葺交檢驗報告及 MBI3a 完結，須修葺則交報告及 MBI3、由註冊承建商施工及獨立 RI 監修後交 MBI4，若另聘 RI 監修則原 RI 交 MBI5。",
+      viewBox: "0 0 360 308",
+      svg: `
+        <rect width="360" height="308" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="12" width="332" height="42" rx="8" fill="#344c5e"/>
+        <g font-family="sans-serif" text-anchor="middle" fill="#fff">
+          <text x="180" y="29" font-size="11.5" font-weight="700">① 收 §30B 通知（樓齡 ≥ 30 年）→ 委任 RI</text>
+          <text x="180" y="46" font-size="10.8">RI 須交 MBI1 通知屋宇署（公用 5m／個別 3m 內）</text>
+        </g>
+        <path d="M180 54v10m-4-4 4 4 4-4" fill="none" stroke="#344c5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="14" y="64" width="332" height="94" rx="9" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="180" y="82" fill="#134263" font-size="11.5" font-weight="700">② RI 親自做訂明檢驗（Cap. 123P 5 大法定範圍）</text>
+          <rect x="24" y="89" width="96" height="22" rx="5" fill="#fff" stroke="#256fa1" stroke-width="1.3"/>
+          <text x="72" y="104" fill="#134263" font-size="10.5" font-weight="700">外部構件／招牌</text>
+          <rect x="132" y="89" width="96" height="22" rx="5" fill="#fff" stroke="#256fa1" stroke-width="1.3"/>
+          <text x="180" y="104" fill="#134263" font-size="10.5" font-weight="700">結構構件</text>
+          <rect x="240" y="89" width="96" height="22" rx="5" fill="#fff" stroke="#256fa1" stroke-width="1.3"/>
+          <text x="288" y="104" fill="#134263" font-size="10.5" font-weight="700">消防安全構件</text>
+          <rect x="42" y="115" width="130" height="22" rx="5" fill="#fff" stroke="#256fa1" stroke-width="1.3"/>
+          <text x="107" y="130" fill="#134263" font-size="10.5" font-weight="700">排水系統（渠管沙井）</text>
+          <rect x="184" y="115" width="134" height="22" rx="5" fill="#fff" stroke="#b83b36" stroke-width="1.3"/>
+          <text x="251" y="130" fill="#7a1f1c" font-size="10.5" font-weight="700">識別範圍內 UBW 違建</text>
+          <text x="180" y="150" fill="#7a1f1c" font-size="10.5" font-weight="700">資料不足 → 詳細調查｜遇即時危險 → 即通報 BD</text>
+        </g>
+        <path d="M140 158 L94 170 M220 158 L266 170" stroke="#344c5e" stroke-width="2" stroke-linecap="round"/>
+        <rect x="14" y="170" width="160" height="80" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <rect x="186" y="170" width="160" height="80" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="94" y="189" fill="#173328" font-size="11.5" font-weight="700">毋須修葺</text>
+          <text x="94" y="208" fill="#173328" font-size="10.8">RI 交檢驗報告＋MBI3a</text>
+          <text x="94" y="226" fill="#217154" font-size="11" font-weight="700">✓ 通知完結</text>
+          <text x="94" y="243" fill="#48615b" font-size="10.5">公用 9m／個別 6m 內</text>
+          <text x="266" y="189" fill="#6b440c" font-size="11.5" font-weight="700">需要修葺</text>
+          <text x="266" y="208" fill="#6b440c" font-size="10.8">RI 交報告＋MBI3</text>
+          <text x="266" y="226" fill="#6b440c" font-size="10.8">RC 施工＋獨立 RI 監修</text>
+          <text x="266" y="243" fill="#7a1f1c" font-size="10.5" font-weight="700">完工交 MBI4／換人 MBI5</text>
+        </g>
+        <rect x="14" y="256" width="332" height="40" rx="8" fill="#fff" stroke="#344c5e" stroke-width="1.5"/>
+        <text x="180" y="273" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="10.8" font-weight="700">限期（通知起）：公用 5m 搵人／9m 驗完／24m 修完</text>
+        <text x="180" y="289" fill="#48615b" text-anchor="middle" font-family="sans-serif" font-size="10.5">個別處所（外牆／伸出物／招牌）：3m／6m／12m</text>`,
+      note: "第 <strong>30D(7)</strong> 條規定 RI 嚴禁兼任修葺承建商，第 <strong>30D(9)</strong> 條規定驗樓必須 RI 親自進行。法定表格 <a href=\"https://www.bd.gov.hk/en/resources/forms/form_mbis.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBI1–MBI5 ↗</a> 見屋宇署網頁。"
+    },
+    {
+      caption: "MWIS 強制驗窗（§30C）：訂明檢驗流程 ＋ 表格分流",
+      ariaLabel: "收到樓齡 10 年或以上樓宇第 30C 條強制驗窗通知後，業主委任合資格人士 QP 親自或由公司指明代表逐扇檢查窗框、窗扇、窗鉸、鉚釘、螺絲、撐桿及玻璃；毋須修葺或由同一 QP 驗窗兼監修交 WI1；若分開兩位 QP 則驗窗交 WI2、監修修葺交 WI3。單位 6 個月內、公用窗 9 個月內須完成檢驗連修葺。",
+      viewBox: "0 0 360 256",
+      svg: `
+        <rect width="360" height="256" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="12" width="332" height="42" rx="8" fill="#344c5e"/>
+        <g font-family="sans-serif" text-anchor="middle" fill="#fff">
+          <text x="180" y="29" font-size="11.5" font-weight="700">① 收 §30C 驗窗通知（樓齡 ≥ 10 年）→ 委任 QP</text>
+          <text x="180" y="46" font-size="10.8">AP／RSE／RI 或合資格 RGBC／RMWC</text>
+        </g>
+        <path d="M180 54v10m-4-4 4 4 4-4" fill="none" stroke="#344c5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="14" y="64" width="332" height="48" rx="9" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <text x="180" y="84" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">② QP 親自（或公司指明代表）逐扇驗窗</text>
+        <text x="180" y="102" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="10.8">檢查窗框、窗扇、窗鉸、鉚釘、螺絲、撐桿及玻璃</text>
+        <path d="M140 112 L94 124 M220 112 L266 124" stroke="#344c5e" stroke-width="2" stroke-linecap="round"/>
+        <rect x="14" y="124" width="160" height="80" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <rect x="186" y="124" width="160" height="80" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="94" y="143" fill="#173328" font-size="11.5" font-weight="700">毋須修 或 同一 QP</text>
+          <text x="94" y="162" fill="#173328" font-size="10.8">毋須修葺直接交表</text>
+          <text x="94" y="180" fill="#173328" font-size="10.8">或同一 QP 驗兼監修</text>
+          <text x="94" y="197" fill="#217154" font-size="11" font-weight="700">✓ 完工後交 WI1 完結</text>
+          <text x="266" y="143" fill="#6b440c" font-size="11.5" font-weight="700">需修葺（分兩位 QP）</text>
+          <text x="266" y="162" fill="#6b440c" font-size="10.8">驗窗 QP 交 WI2</text>
+          <text x="266" y="180" fill="#6b440c" font-size="10.8">註冊承建商施工修窗</text>
+          <text x="266" y="197" fill="#7a1f1c" font-size="11" font-weight="700">監修 QP 完工交 WI3</text>
+        </g>
+        <rect x="14" y="212" width="332" height="32" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+        <text x="180" y="232" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">驗＋修同一限期（通知起）：單位 6 個月／公用窗 9 個月</text>`,
+      note: "第 <strong>30E(6)</strong> 條容許合資格 RGBC／RMWC 身份嘅 QP「一條龍」兼任修窗，但第 <strong>30E(9)</strong> 條一律禁止自行提名他人暫代。法定表格 <a href=\"https://www.bd.gov.hk/en/resources/forms/form_mwis.html\" target=\"_blank\" rel=\"noopener noreferrer\">WI1–WI3 ↗</a> 見屋宇署網頁。"
+    }
   ]
 };
 
@@ -1618,6 +1698,7 @@ const boProvisionDiagramMap = {
     "(4)": ["mbis-mwis-targets"],
     "(5)": ["mbis-mwis-targets"],
     "(6)": ["mbis-mwis-targets", "signboard-cascade"],
+    "(7)": ["prescribed-inspection-flow"],
     "(9)": ["registered-order-transfer"],
     "(11)": ["registered-order-transfer"],
     "(12)": ["inspection-cycle-start"]
@@ -1626,6 +1707,7 @@ const boProvisionDiagramMap = {
     "": ["mbis-mwis-targets"],
     "(3)": ["mbis-mwis-targets"],
     "(4)": ["mbis-mwis-targets"],
+    "(5)": ["prescribed-inspection-flow"],
     "(7)": ["registered-order-transfer"],
     "(9)": ["registered-order-transfer"],
     "(10)": ["inspection-cycle-start"]
@@ -1719,7 +1801,11 @@ const boGlossaryDiagramMap = {
   "appeal": ["appeals-courts-routing"],
   "case stated": ["appeals-courts-routing"],
   "underpinning": ["party-wall-underpinning"],
-  "technical memorandum": ["tm-legco-timeline"]
+  "technical memorandum": ["tm-legco-timeline"],
+  "prescribed inspection": ["prescribed-inspection-flow"],
+  "prescribed repair": ["prescribed-inspection-flow"],
+  "mandatory building inspection scheme": ["prescribed-inspection-flow"],
+  "mandatory window inspection scheme": ["prescribed-inspection-flow"]
 };
 
 function renderDiagramEntries(ids) {
