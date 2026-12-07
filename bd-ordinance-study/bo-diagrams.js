@@ -1330,6 +1330,49 @@ const boDiagramCatalog = {
         <text x="180" y="200" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">完工後按 §29(6)(a) 臨街寬度分攤追費，唔係公帑包底</text>`,
       note: "<strong>兩道制衡：</strong> (1) 只適用於人流車流多嘅<strong>私家街道</strong>（唔包私家通路）；(2) 必須先按第 <strong>29(3)</strong> 條發通知及考慮 <strong>14 日</strong>內所有書面反對並答覆後先可動工。"
     }
+  ],
+
+  "private-street-surrender": [
+    {
+      caption: "第 29(7) 條：退地係淨係退「條街幅地」，唔係連棟樓退",
+      ariaLabel: "第 29(7)(b)(i) 條所講退回政府嘅只係建有私家街道嗰幅道路土地，兩旁甲乙大廈地段仍由業主保留；但實際退地須過四關：零負擔放契退地、自費做妥第 29(2)(a) 條修路令、唔可以令現樓地盤面積或地積比率違例，同埋退地後會失去設閘收費管理權。",
+      viewBox: "0 0 360 262",
+      svg: `
+        <rect width="360" height="262" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="14" width="96" height="96" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <rect x="118" y="14" width="124" height="96" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <rect x="250" y="14" width="96" height="96" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="62" y="39" fill="#173328" font-size="12" font-weight="700">甲大廈地段</text>
+          <text x="62" y="63" fill="#217154" font-size="11.5" font-weight="700">✓ 業主保留</text>
+          <text x="62" y="85" fill="#48615b" font-size="10.8">（唔使交出）</text>
+          <text x="180" y="39" fill="#134263" font-size="12" font-weight="700">私家街道地段</text>
+          <text x="180" y="63" fill="#134263" font-size="11.5" font-weight="700">↑ 只退呢幅路地</text>
+          <text x="180" y="85" fill="#134263" font-size="10.8">交政府變官地</text>
+          <text x="298" y="39" fill="#173328" font-size="12" font-weight="700">乙大廈地段</text>
+          <text x="298" y="63" fill="#217154" font-size="11.5" font-weight="700">✓ 業主保留</text>
+          <text x="298" y="85" fill="#48615b" font-size="10.8">（唔使交出）</text>
+        </g>
+        <g font-family="sans-serif" text-anchor="middle" font-size="10.8">
+          <rect x="14" y="122" width="162" height="60" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+          <text x="95" y="140" fill="#7a1f1c" font-size="11" font-weight="700">① 零負擔退地 (7)(b)(i)</text>
+          <text x="95" y="157" fill="#7a1f1c">須業主＋按揭銀行放契</text>
+          <text x="95" y="173" fill="#7a1f1c">清走對立權益同限制</text>
+          <rect x="184" y="122" width="162" height="60" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+          <text x="265" y="140" fill="#6b440c" font-size="11" font-weight="700">② 先自費遵令 (7)(b)(ii)</text>
+          <text x="265" y="157" fill="#6b440c">須先做妥 §29(2)(a) 令</text>
+          <text x="265" y="173" fill="#6b440c">政府唔會接手爛街</text>
+          <rect x="14" y="188" width="162" height="60" rx="8" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+          <text x="95" y="206" fill="#6b440c" font-size="11" font-weight="700">③ 地盤面積／PR 限制</text>
+          <text x="95" y="223" fill="#6b440c">若街地曾計入現樓地盤</text>
+          <text x="95" y="239" fill="#6b440c">退地致超標即唔批</text>
+          <rect x="184" y="188" width="162" height="60" rx="8" fill="#fff" stroke="#344c5e" stroke-width="1.6"/>
+          <text x="265" y="206" fill="#173328" font-size="11" font-weight="700">④ 失管理權＋酌情批</text>
+          <text x="265" y="223" fill="#48615b">變官地無得設閘收費</text>
+          <text x="265" y="239" fill="#48615b">公眾用量不足可拒接</text>
+        </g>`,
+      note: "本條屬於 Cap. 123 <strong>第 29(7) 條</strong>（唔係第 19 條）。按《建築物(規劃)規例》（Cap. 123F）第 <strong>23(2)(a)</strong> 條，有第三者通行權嘅街道一般原本已不計入地盤面積；但若屋苑內街當年曾計入現樓地盤面積撐住地積比率，就唔能夠分割退地。"
+    }
   ]
 };
 
@@ -1519,7 +1562,12 @@ const boProvisionDiagramMap = {
     "(2)": ["private-street-defects"],
     "(2)(a)": ["private-street-defects"],
     "(2)(b)": ["private-street-defects"],
-    "(6)": ["street-apportionment"]
+    "(6)": ["street-apportionment"],
+    "(7)": ["private-street-surrender"],
+    "(7)(a)": ["private-street-surrender"],
+    "(7)(b)": ["private-street-surrender"],
+    "(7)(b)(i)": ["private-street-surrender"],
+    "(7)(b)(ii)": ["private-street-surrender"]
   },
   "§29A": {
     "(5)": ["registered-order-transfer"],
