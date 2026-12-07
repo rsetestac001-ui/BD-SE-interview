@@ -291,7 +291,7 @@ function renderCourse(course) {
       </div>
       <div class="detail" id="step-detail" role="tabpanel" tabindex="0" aria-labelledby="step-${selectedStep}">${stepDetail(course, selectedStep)}</div>
     </section>
-    ${course.diagrams && typeof renderDiagramEntries === "function" ? `<section class="course-diagrams" aria-label="表格關係與次序圖">${heading(course.diagrams.heading, course.diagrams.note)}${renderDiagramEntries(course.diagrams.ids)}${course.formsTable ? studyTable(course.formsTable) : ""}</section>` : ""}
+    ${course.diagrams && typeof renderDiagramEntries === "function" ? `<section class="course-diagrams" aria-label="${escapeText(course.diagrams.heading)}">${heading(course.diagrams.heading, course.diagrams.note)}${renderDiagramEntries(course.diagrams.ids)}${course.formsTable ? studyTable(course.formsTable) : ""}</section>` : ""}
     ${course.table ? `<section>${heading(course.table.heading)}${studyTable(course.table)}</section>` : ""}
     <section>${heading(course.extraTitle)}
       <div class="accordion">${course.extras.map(([question, answer]) => `<details><summary>${boText(question)}</summary><p>${renderProvisionText(answer)}</p></details>`).join("")}</div>
