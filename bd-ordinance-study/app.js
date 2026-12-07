@@ -273,10 +273,12 @@ function renderBoFlowchart() {
 
 function renderCourse(course) {
   const inspectionClause = current === "mbis" ? "§30B" : "§30C";
-  return `${hero(course, current)}
+  const frameworkSection = course.framework
+    ? `<section class="framework">${heading(course.framework.heading)}${studyTable(course.framework)}${renderProvisionIndex(course.framework)}</section>`
+    : "";
+  return `${frameworkSection}${hero(course, current)}
     <div class="metrics">${course.metrics.map(([metric, label]) => `<div class="metric"><strong>${boText(metric)}</strong><span>${boText(label)}</span></div>`).join("")}</div>
-    ${course.framework ? `${renderBoFlowchart()}<section class="framework">${heading(course.framework.heading)}${studyTable(course.framework)}${renderProvisionIndex(course.framework)}</section>` : ""}
-    ${course.framework ? "" : `<section class="course-workflow" aria-label="驗樓或驗窗流程圖">
+    ${course.framework ? renderBoFlowchart() : `<section class="course-workflow" aria-label="驗樓或驗窗流程圖">
       ${heading(current === "mbis" ? "強制驗樓流程圖" : "強制驗窗流程圖")}
       <div class="bo-flow-board">${renderWorkflow(boWorkflows[inspectionClause], inspectionClause)}</div>
     </section>`}
