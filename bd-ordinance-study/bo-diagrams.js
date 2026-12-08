@@ -929,6 +929,66 @@ const boDiagramCatalog = {
     }
   ],
 
+  "bd-cost-recovery-who-pays": [
+    {
+      caption: "一圖分清：屋宇署（BD）代辦費究竟向邊個 Party 收錢？（業主 vs 租客／商戶 vs 佔用人）",
+      ariaLabel: "兩步流程圖分清屋宇署代辦費向邊個收錢。第 1 步睇工程類別：一般僭建、危樓、斜坡、排水及驗樓驗窗一律追業主；招牌按三層次序先追豎牌商戶、次追收牌租人、最後先業主；非招牌簡化小型工程先追委託人如租客且走數唔轉業主；佔用人唔會單憑佔用人身份被追代辦費。第 2 步睇有冇釘契：未釘契或對象係租客商戶追原收令人，已釘契業主令則追代辦完工當日業主。",
+      viewBox: "0 0 460 444",
+      svg: `
+        <rect width="460" height="444" rx="12" fill="#f1f5f4"/>
+
+        <rect x="14" y="12" width="432" height="26" rx="6" fill="#344c5e"/>
+        <text x="230" y="29" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">第 1 步：先睇係邊類工程（決定 BD 向邊個 Party 收錢）</text>
+
+        <rect x="14" y="46" width="432" height="68" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.7"/>
+        <g font-family="sans-serif">
+          <text x="24" y="64" fill="#134263" font-size="11" font-weight="700">① 一般僭建／危樓／斜坡／排水／驗樓驗窗 → 一律追「業主」</text>
+          <text x="24" y="81" fill="#1e496b" font-size="10.5">包括：§24(2)(a)、§26/26A、§27A/C、§28、§29A、§30B、§30C、§31</text>
+          <text x="24" y="98" fill="#48615b" font-size="10.5">附：§27A 地契斜坡追保養人；§29 追臨街業主；業主可按 §33(5) 追租客</text>
+        </g>
+
+        <rect x="14" y="122" width="432" height="64" rx="8" fill="#fdf1dc" stroke="#b7791f" stroke-width="1.7"/>
+        <g font-family="sans-serif">
+          <text x="24" y="140" fill="#6b440c" font-size="11" font-weight="700">② 招牌（§24(2)(c)／§24AA(4)(b)／§30B(6)）→ 三層追數次序</text>
+          <text x="24" y="157" fill="#6b440c" font-size="10.5" font-weight="700">1. 豎牌人（商戶／租客） → 搵唔到 → 2. 收牌租人 → 再搵唔到 → 3. 業主</text>
+          <text x="24" y="174" fill="#7a531a" font-size="10.5">註：追第 1、2 層時唔會釘業主契，亦唔會因商戶走數自動轉追業主</text>
+        </g>
+
+        <rect x="14" y="194" width="432" height="64" rx="8" fill="#efe9fb" stroke="#6b4bb8" stroke-width="1.7"/>
+        <g font-family="sans-serif">
+          <text x="24" y="212" fill="#3f2678" font-size="11" font-weight="700">③ 簡化小型工程非招牌違規（§24AA(4)(a)）→ 先追委託人</text>
+          <text x="24" y="229" fill="#3f2678" font-size="10.5" font-weight="700">1. 委託工程人（可係租客） → 發令時搵唔到先後備 → 2. 業主</text>
+          <text x="24" y="246" fill="#553c91" font-size="10.5">註：租客收令後走數唔會自動轉業主；§24B(18) 優先拆可追業主或授權人</text>
+        </g>
+
+        <rect x="14" y="266" width="432" height="54" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.7"/>
+        <g font-family="sans-serif">
+          <text x="24" y="285" fill="#7a1f1c" font-size="11" font-weight="700">✗ 佔用人（Occupier）：BD 唔會單憑「佔用人」身份向佢追代辦費！</text>
+          <text x="24" y="303" fill="#6e3633" font-size="10.5">條例提 Occupier 只係叫停用(§25)、送通知(§27/35) 或用來鎖定邊個業主</text>
+        </g>
+
+        <path d="M230 320v12m-4-4 4 4 4-4" fill="none" stroke="#344c5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <rect x="14" y="334" width="432" height="98" rx="9" fill="#fff" stroke="#344c5e" stroke-width="1.6"/>
+        <text x="230" y="353" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">第 2 步：代辦期間如果賣咗樓，有冇「釘契」決定追上手定新買家</text>
+
+        <rect x="24" y="362" width="200" height="60" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.4"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="124" y="381" fill="#173328" font-size="10.6" font-weight="700">未釘契（或對象係租客／商戶）</text>
+          <text x="124" y="398" fill="#217154" font-size="10.5">→ 追原本收令嗰個人</text>
+          <text x="124" y="413" fill="#48615b" font-size="10.5">（配 §33(6) 民事追債）</text>
+        </g>
+
+        <rect x="236" y="362" width="200" height="60" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.4"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="336" y="381" fill="#7a1f1c" font-size="10.6" font-weight="700">已釘契（業主／地契責任人令）</text>
+          <text x="336" y="398" fill="#b83b36" font-size="10.5">→ 追「代辦完工當日」業主</text>
+          <text x="336" y="413" fill="#6e3633" font-size="10.5">（配 §33(9) 第一押記釘契）</text>
+        </g>`,
+      note: "<strong>點解唔會亂？</strong>記住兩條鐵律：① <strong>絕大多數情況追業主</strong>，只有「招牌」（§24(2)(c)／24AA(4)(b)／30B(6)）同「簡化小型工程」（§24AA(4)(a)）先會直接追商戶／委託租客（以及 §24B(18) 可追授權人）；② <strong>Occupier（佔用人）本身唔使畀代辦費</strong>，§24(2A)／§30B(5)／§30C(4) 提佔用人只係用來判斷個伸出物／窗歸邊個業主。"
+    }
+  ],
+
   "op-top-timelines": [
     {
       caption: "第 21(7) vs (8) 條：14 日「視為批出」點樣計起？",
@@ -2514,10 +2574,10 @@ const boProvisionDiagramMap = {
     "(1)(aa)": ["street-projections", "signboard-powers-combo"]
   },
   "§33": {
-    "": ["s33-cost-charge"],
-    "(1)": ["s33-cost-charge"],
+    "": ["bd-cost-recovery-who-pays", "s33-cost-charge"],
+    "(1)": ["bd-cost-recovery-who-pays", "s33-cost-charge"],
     "(4)": ["s33-cost-charge"],
-    "(5)": ["s33-private-recovery"],
+    "(5)": ["s33-private-recovery", "bd-cost-recovery-who-pays"],
     "(6)": ["s33-civil-vs-criminal"],
     "(9)": ["s33-9-cap-bonafide", "s33-cost-charge"],
     "(9)(a)": ["s33-9-cap-bonafide"],
@@ -2581,11 +2641,11 @@ const boGlossaryDiagramMap = {
   "sewage tunnel works": ["sewage-tunnel-conflict"],
   "drain": ["drain-vs-sewer"],
   "sewer": ["drain-vs-sewer"],
-  "owner": ["owner-vs-occupier"],
-  "occupier": ["owner-vs-occupier"],
+  "owner": ["owner-vs-occupier", "bd-cost-recovery-who-pays"],
+  "occupier": ["owner-vs-occupier", "bd-cost-recovery-who-pays"],
   "new building": ["new-building-threshold"],
   "land registration": ["registered-order-transfer"],
-  "recovery of costs": ["s33-cost-charge"],
+  "recovery of costs": ["bd-cost-recovery-who-pays", "s33-cost-charge"],
   "surcharge": ["s33-cost-charge"],
   "memorial": ["s33-cost-charge"],
   "first charge": ["s33-cost-charge"],
