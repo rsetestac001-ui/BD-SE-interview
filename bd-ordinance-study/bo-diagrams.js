@@ -698,7 +698,7 @@ const boDiagramCatalog = {
         <text x="180" y="172" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700">未釘契：唔轉嫁買家，向原收令人 A 追費</text>
         <rect x="14" y="192" width="332" height="26" rx="7" fill="#fff" stroke="#667980" stroke-width="1.5" stroke-dasharray="5 4"/>
         <text x="180" y="209" fill="#48615b" text-anchor="middle" font-family="sans-serif" font-size="11">A 唔遵令嘅刑事檢控唔受賣樓或釘契影響</text>`,
-      note: "已登記嘅命令／通知（第 24、24AA、26、26A、27A、27C、28、29A、30B、30C 條）喺代辦期間轉手，屋宇署一律向<strong>完工當日業主</strong>追費；買家找數後可按第 <strong>33(5)</strong> 條另向賣家追償。"
+      note: "已登記嘅命令／通知（第 24、24AA、26、26A、27A、27C、28、29A、30B、30C 條）喺代辦期間轉手，屋宇署一律向<strong>完工當日業主</strong>追費；若<strong>買賣合約寫明由賣家負責／彌償</strong>，買家找數後可按第 <strong>33(5)</strong> 條保留憑合約向賣家追討嘅權利（如合約寫明買家現狀自負則冇權向賣家追）。"
     }
   ],
 
@@ -761,6 +761,54 @@ const boDiagramCatalog = {
         <rect x="14" y="322" width="432" height="36" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
         <text x="230" y="344" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="10.6" font-weight="700">§33(10) 解釘：還清欠款、附加費同利息後，屋宇署向土地處交文件取消登記</text>`,
       note: "<strong>實例：</strong>屋宇署 1 月代拆完但 5 月先釘契，正常買家 3 月市價買入並辦妥註冊（當時查冊未見欠款），5 月張「第一押記」就釘唔到佢；但如果 2 月已釘契，3 月買入就要承受條數。另外，費用證明書（第 33(8) 條）係欠款事實嘅表面證據，除工料費外仲包<strong>監督費</strong>（第 33(2) 條）同最高 <strong>20% 附加費</strong>。"
+    }
+  ],
+
+  "s33-private-recovery": [
+    {
+      caption: "第 33(5) 條：交咗錢畀屋宇署，點解有得追／點解冇得追？",
+      ariaLabel: "第 33(5) 條分開公法與私法：屋宇署先按法例向法定對象收公帑；第 33(5) 條唔會憑空送追討權，只係保留原本合約、租約或公契嘅追討權。合約寫明賣家包底、租客違規僭建或公契共有人分攤時可追返；但買家明知有令並同意現狀自負時就無權向賣家追。",
+      viewBox: "0 0 460 342",
+      svg: `
+        <rect width="460" height="342" rx="12" fill="#f1f5f4"/>
+
+        <rect x="14" y="12" width="432" height="60" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.7"/>
+        <text x="230" y="31" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11.3" font-weight="700">公法（屋宇署追數）：只按法例搵法定對象先收公帑</text>
+        <text x="230" y="48" fill="#1e496b" text-anchor="middle" font-family="sans-serif" font-size="10.5">已釘契命令 → 追完工日業主 B；租客僭建 → 照追業主</text>
+        <text x="230" y="64" fill="#48615b" text-anchor="middle" font-family="sans-serif" font-size="10.5">（屋宇署唔會理買賣合約、租約或公契私底下點分帳）</text>
+
+        <path d="M230 72v10m-4-4 4 4 4-4" fill="none" stroke="#b7791f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <rect x="14" y="84" width="432" height="46" rx="8" fill="#fdf1dc" stroke="#b7791f" stroke-width="1.8"/>
+        <text x="230" y="103" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="11.3" font-weight="700">第 33(5) 條真正意思：唔係憑空送追討權！</text>
+        <text x="230" y="121" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="10.5">只係保住原本合約／租約／公契下嘅民事追討權</text>
+
+        <rect x="14" y="140" width="210" height="158" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="119" y="160" fill="#173328" font-size="11.2" font-weight="700">✓ 幾時有權追返對方？</text>
+          <text x="119" y="177" fill="#217154" font-size="10.5">（有合約／租約／公契依據）</text>
+          <text x="119" y="200" fill="#173328" font-size="10.5" font-weight="700">① 合約寫明賣家包底／彌償</text>
+          <text x="119" y="216" fill="#48615b" font-size="10.5">查冊見令，賣家簽承諾承擔</text>
+          <text x="119" y="239" fill="#173328" font-size="10.5" font-weight="700">② 租客私自違規僭建</text>
+          <text x="119" y="255" fill="#48615b" font-size="10.5">業主先交政府再憑租約追回</text>
+          <text x="119" y="277" fill="#173328" font-size="10.5" font-weight="700">③ 公契（DMC）共有人分攤</text>
+          <text x="119" y="292" fill="#48615b" font-size="10.5">墊支人按公契追法團或業主</text>
+        </g>
+
+        <rect x="236" y="140" width="210" height="158" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="341" y="160" fill="#7a1f1c" font-size="11.2" font-weight="700">✗ 幾時冇權向賣家 A 追？</text>
+          <text x="341" y="177" fill="#b83b36" font-size="10.5">（買家自承風險、無合約依據）</text>
+          <text x="341" y="206" fill="#7a1f1c" font-size="10.6" font-weight="700">明知查冊有拆改令</text>
+          <text x="341" y="224" fill="#7a1f1c" font-size="10.5" font-weight="700">合約寫「現狀買入買家自負」</text>
+          <text x="341" y="242" fill="#6e3633" font-size="10.5">（如賣家已經減價賣平層樓）</text>
+          <text x="341" y="268" fill="#7a1f1c" font-size="10.6" font-weight="700">→ 買家 B 要自己硬食條數</text>
+          <text x="341" y="286" fill="#6e3633" font-size="10.5">§33(5) 唔會變出追 A 權利</text>
+        </g>
+
+        <rect x="14" y="306" width="432" height="24" rx="6" fill="#fff" stroke="#667980" stroke-width="1.4"/>
+        <text x="230" y="322" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">口訣：公法對政府先找數止息；私法有冇得追，全睇合約點寫</text>`,
+      note: "<strong>重點：</strong>第 33(5) 條原文係 <em>without prejudice to his right to recover</em>（不損害原有追討權）。買樓見到土地註冊處有令，如果買賣合約寫明「現狀買入、買家自負」，B 冇得追 A；只有合約另外寫明由賣家負責／彌償，B 先可以憑合約追返。"
     }
   ],
 
@@ -2352,6 +2400,7 @@ const boProvisionDiagramMap = {
     "": ["s33-cost-charge"],
     "(1)": ["s33-cost-charge"],
     "(4)": ["s33-cost-charge"],
+    "(5)": ["s33-private-recovery"],
     "(9)": ["s33-cost-charge"],
     "(10)": ["s33-cost-charge"]
   },
