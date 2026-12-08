@@ -1055,6 +1055,66 @@ const boDiagramCatalog = {
     }
   ],
 
+  "exco-structure": [
+    {
+      caption: "香港行政會議（ExCo）架構與運作｜點解 Cap. 123 要「行政長官會同行政會議」",
+      ariaLabel: "香港行政會議架構與運作圖：根據基本法第54至56條，行政會議係協助行政長官決策嘅法定最高決策核心（內閣），並非私人智囊團（特首政策組）。標準38人架構包括主席行政長官1人、官守議員21人標準架構（3司3副司15局長）及非官守議員16人（設1位召集人）。實行保密及集體負責制，重要決策、法案及附屬法例必先徵詢行會意見。喺建築物條例中，發展局局長按第38(1)條訂一般技術規例，而收費規例第38(1A)、上訴規例第38(1B)及附表7定額罰款第40(1BG)條則由行政長官會同行政會議訂立。",
+      viewBox: "0 0 460 444",
+      svg: `
+        <rect width="460" height="444" rx="12" fill="#f1f5f4"/>
+
+        <rect x="14" y="12" width="432" height="36" rx="8" fill="#173328"/>
+        <text x="230" y="34" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.8" font-weight="700">香港行政會議 (ExCo) 架構與運作｜《基本法》第 54–56 條</text>
+
+        <rect x="14" y="56" width="432" height="44" rx="8" fill="#fdf1dc" stroke="#b7791f" stroke-width="1.7"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="75" fill="#6b440c" font-size="11.0" font-weight="700">主席（1 人）：行政長官（每 5 年換屆，標準約 38 人，非公務員）</text>
+          <text x="230" y="92" fill="#6b440c" font-size="10.5">法定「最高決策核心（內閣）」≠ 特首政策組（私人智囊團）｜通常每周開會</text>
+        </g>
+
+        <path d="M119 100v12 M341 100v12" fill="none" stroke="#667980" stroke-width="1.6"/>
+        <polygon points="115,110 119,116 123,110" fill="#667980"/>
+        <polygon points="337,110 341,116 345,110" fill="#667980"/>
+
+        <rect x="14" y="116" width="210" height="122" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="119" y="136" fill="#173328" font-size="11.1" font-weight="700">官守議員（21 人標準架構）</text>
+          <rect x="24" y="144" width="190" height="22" rx="5" fill="#fff" stroke="#217154" stroke-width="1.2"/>
+          <text x="119" y="159" fill="#217154" font-size="10.5" font-weight="700">問責官員（按實任／空缺微調）</text>
+          <text x="119" y="184" fill="#173328" font-size="10.5" font-weight="700">• 3 司司長 ＋ 3 副司長</text>
+          <text x="119" y="202" fill="#173328" font-size="10.5" font-weight="700">• 15 個政策局局長（含發展局）</text>
+          <text x="119" y="224" fill="#48615b" font-size="10.5">職責：提出政策、解釋與執行</text>
+        </g>
+
+        <rect x="236" y="116" width="210" height="122" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="341" y="136" fill="#134263" font-size="11.1" font-weight="700">非官守議員（現任 16 人）</text>
+          <rect x="246" y="144" width="190" height="22" rx="5" fill="#fff" stroke="#256fa1" stroke-width="1.2"/>
+          <text x="341" y="159" fill="#256fa1" font-size="10.5" font-weight="700">設 1 位非官守議員召集人</text>
+          <text x="341" y="184" fill="#134263" font-size="10.5" font-weight="700">• 立法會議員、政黨及專業界代表</text>
+          <text x="341" y="202" fill="#134263" font-size="10.5">• 無外國居留權之永久中國公民</text>
+          <text x="341" y="224" fill="#1e496b" font-size="10.5">職責：反映政商界意見兼立會護航</text>
+        </g>
+
+        <rect x="14" y="248" width="432" height="88" rx="8" fill="#fff" stroke="#667980" stroke-width="1.6"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="267" fill="#173328" font-size="10.9" font-weight="700">運作原則與現實制衡（《基本法》第 56 條）</text>
+          <text x="230" y="286" fill="#173328" font-size="10.5">① 法定必經：重要決策、法案、附屬法例必先諮詢（人事／紀律／緊急例外）</text>
+          <text x="230" y="304" fill="#173328" font-size="10.5">② 保密 &amp; 集體負責：閉門開會，個人身分發表意見，拍板後對外口徑一致</text>
+          <text x="230" y="322" fill="#6b440c" font-size="10.5">③ 最終拍板 vs 現實：不採納多數須記理由；實戰求共識免辭職或立會死火</text>
+        </g>
+
+        <rect x="14" y="344" width="432" height="88" rx="8" fill="#f6f8fa" stroke="#256fa1" stroke-width="1.6"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="363" fill="#134263" font-size="10.9" font-weight="700">與《建築物條例》（Cap. 123）分權：局長 vs 行政會議 vs 特首</text>
+          <text x="230" y="382" fill="#217154" font-size="10.5">• 發展局局長（§38(1)）：一般建築技術、圖則、小型工程及驗樓規例</text>
+          <text x="230" y="400" fill="#134263" font-size="10.5">• 特首會同行會：§38(1A)/(3A) 收費、§38(1B) 上訴 123L、§40(1BG) 附表 7</text>
+          <text x="230" y="418" fill="#48615b" font-size="10.5">• 單獨「特首」（人事免經行會）：§5A／11A／45／48 委任委員及審裁團</text>
+        </g>`,
+      note: "<strong>法例定義：</strong>《釋義及通則條例》（第 1 章）第 3 條訂明，「行政長官會同行政會議」即<strong>行政長官經徵詢行政會議的意見而行事</strong>。因為公眾收費（§38(1A)）、上訴程序獨立性（§38(1B) Cap. 123L）同驗窗定額罰款（§40(1BG)）關乎全港利益與獨立性，法例刻意唔由單一政策局局長決定，而要上呈行政會議把關；詳見 <a href=\"https://www.ceo.gov.hk/exco/chi/\" target=\"_blank\" rel=\"noopener noreferrer\">行政長官辦公室：香港特別行政區行政會議 ↗</a>。"
+    }
+  ],
+
   "op-top-timelines": [
     {
       caption: "第 21(7) vs (8) 條：14 日「視為批出」點樣計起？",
@@ -2654,8 +2714,9 @@ const boProvisionDiagramMap = {
     "": ["s38-ordinance-vs-regulation"],
     "(1)": ["s38-ordinance-vs-regulation"],
     "(1)(a)": ["s38-ordinance-vs-regulation"],
-    "(1A)": ["s38-ordinance-vs-regulation"],
-    "(1B)": ["s38-ordinance-vs-regulation"],
+    "(1A)": ["exco-structure", "s38-ordinance-vs-regulation"],
+    "(1B)": ["exco-structure", "s38-ordinance-vs-regulation"],
+    "(3A)": ["exco-structure"],
     "(4)": ["s38-ordinance-vs-regulation"]
   },
   "§39A": {
@@ -2670,7 +2731,8 @@ const boProvisionDiagramMap = {
     "(1A)": ["signboard-powers-combo"]
   },
   "§40": {
-    "": ["s40-penalty-ladder"]
+    "": ["s40-penalty-ladder"],
+    "(1BG)": ["exco-structure"]
   },
   "§41": {
     "(1)(ba)": ["slope-registration"],
@@ -2743,7 +2805,9 @@ const boGlossaryDiagramMap = {
   "ordinance": ["s38-ordinance-vs-regulation"],
   "buildings ordinance": ["s38-ordinance-vs-regulation"],
   "regulations": ["s38-ordinance-vs-regulation"],
-  "subsidiary legislation": ["s38-ordinance-vs-regulation"]
+  "subsidiary legislation": ["s38-ordinance-vs-regulation"],
+  "executive council": ["exco-structure"],
+  "chief executive in council": ["exco-structure"]
 };
 
 function renderDiagramEntries(ids) {
