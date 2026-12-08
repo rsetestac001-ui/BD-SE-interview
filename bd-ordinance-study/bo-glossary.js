@@ -4,7 +4,7 @@ const boGlossary = [
   ["Performance Review", "表現檢討", "由認可人士（AP）提交嘅工程報告。報告要用施工檢查同監測紀錄，交代兩樣嘢：工程有冇充分檢查同監測，同埋原先嘅岩土設計假設仲成唔成立。\n例如做深挖工程時，將實際見到嘅土層、地下水位同量到嘅地面移動，對返原先設計。發現差異，就交代點處理、點解原設計仍然適用，或者設計同圖則已點樣改。\n建築事務監督可以喺批圖或同意開工時要求交呢份報告。有呢個要求而報告交代不足，監督可以按第 21(6)(f) 條拒發 OP 或 TOP。", "§2(1)", ["工程表現檢討", "表現檢討報告"], ["屋宇署 APP-115 第 2 段", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP115.pdf"]],
   ["Geotechnical Design Assumptions", "岩土設計假設", "設計時用嚟計斜坡、擋土牆、地基等工程嘅假設。例如泥土有幾強、地下水位有幾高。施工時可以用現場見到嘅情況同監測數據，核對原先假設仲啱唔啱。", "§2(1)", ["岩土設計假定"]],
   ["Design Assumption", "設計假定", "工程設計計算或交畀建築事務監督嘅文件所採用嘅假設。例如計地基時用嘅泥土承載力。可以係文件明寫，亦可以係計算背後用到。", "§2(1)", ["設計假設"]],
-  ["Buildings Ordinance", "建築物條例", "香港法例第 123 章。訂明建築工程同街道工程嘅監管、樓宇安全責任、執法同上訴。", "§1", ["BO", "《建築物條例》"]],
+  ["Buildings Ordinance", "建築物條例", "香港法例第 123 章（Cap. 123），即「主體條例（Ordinance）」。要經立法會「三讀」制定／修訂，負責訂明大框架（建築及街道工程監管、註冊制度、樓宇安全責任、刑事罪行及上訴）。至於第 123A–123Q 章係按第 38 條訂立嘅附屬規例（Regulations），專責寫技術標準同程序細節。", "§1", ["BO", "《建築物條例》"]],
   ["Building Authority", "建築事務監督", "《建築物條例》下有權批圖、同意開工、發入伙紙同作出指定執法決定嘅法定角色。第 2(1) 條將呢個角色定義為屋宇署署長。", "§2(1)", ["BA"]],
   ["Buildings Department", "屋宇署", "執行樓宇監管嘅政府部門。法例入面講某項權力由邊個行使，通常用建築事務監督（BA）呢個法定稱呼。", "", ["BD"]],
   ["Building Works", "建築工程", "法例用語，範圍包括建樓、地盤平整、地基、修葺、拆卸、改動、加建同排水。指定地區內嘅土地勘測亦包括在內。", "§2(1)"],
@@ -45,8 +45,9 @@ const boGlossary = [
   ["Technical Memorandum", "技術備忘錄", "按法例發出嘅技術文件。就監工而言，交代點安排監工同準備監工計劃書。", "§39A", ["TM"]],
   ["Code of Practice", "作業守則", "交代某類工程或檢驗嘅技術要求同做法。遇到條文引用守則，要對返嗰份守則同適用段落。", "", ["Code of Practice for the Mandatory Building Inspection Scheme"]],
   ["Practice Notes and Circular Letters", "作業備考同通函", "屋宇署發布嘅實務指引或通知。作業備考通常解釋點理解、提交同處理某類工程。", "", ["PNAP", "作業備考"]],
-  ["Subsidiary Legislation", "附屬法例", "按主條例授權訂立嘅法律文件，例如規例。通常寫表格、程序或技術要求。", "§38"],
-  ["Regulations", "規例", "按條例授權訂立嘅附屬法例。例如《建築物（管理）規例》訂明部分圖則、表格同申請程序。", "§38", ["Regulation"]],
+  ["Ordinance", "主體條例", "香港立法機關經「三讀」制定嘅主體成文法（Primary Legislation）。以本法例而言，香港法例第 123 章（Cap. 123）《建築物條例》就係主體條例，負責訂立大框架、法定權力、專業註冊制度同較高罰則（如第 40 條）。與附屬規例（第 123A–123Q 章）最大分別：① 主體條例須立法會三讀先改到；② 規例可由局長按第 38 條經「先訂立後審議」更新；③ 兩者同樣有刑事法律效力，但規例刑罰受第 38(4) 條封頂（$100,000 及監禁 2 年）。", "§1", ["主體法例", "主條例"]],
+  ["Subsidiary Legislation", "附屬法例", "由主體條例（如第 123 章第 38 條）授權行政當局訂立嘅成文法，例如「規例（Regulations）」。喺建築物條例體系入面，第 123 章係主體條例（骨架），第 123A–123Q 章（例如管理、規劃、建造、上訴、小型工程及檢驗規例）就係附屬法例（血肉），多經立法會「先訂立後審議」制定或更新。同屬法律、同樣具有刑事法律效力（但罰則不可超越第 38(4) 條上限），有別於非法定嘅 CoP／PNAP 指引。", "§38"],
+  ["Regulations", "規例", "按第 123 章《建築物條例》第 38 條授權訂立嘅附屬法例，編號為第 123A–123Q 章（Cap. 123A–123Q，例如 123A《建築物（管理）規例》、123B 建造、123F 規劃、123L 上訴、123N 小型工程、123P 檢驗及修葺）。\n同「主體條例（Cap. 123 Ordinance）」四大分別：① 立法程序：主體條例改一次要立法會「三讀」，規例由局長（或行會）訂立後交立法會「先訂立後審議」即可更新技術細則；② 修改限制：第 38(1) 條只授權局長訂立／改「規例」，唔可以改 Cap. 123 主體條例；③ 刑事效力：兩者都係法律，同樣有刑事效力（唔同 CoP/PNAP 屬非法定指引）；④ 刑罰封頂：規例罰則受第 38(4) 條封頂（最高第 6 級罰款 $100,000 ＋ 日罰 $5,000 ＋ 監禁 2 年）。", "§38", ["Regulation", "附屬規例"]],
   ["Specified Form", "指明表格", "主管當局指明用於某項申請、通知或核證嘅表格。例如一般整幢新樓申請入伙紙用 BA13。", "§21(2)"],
   ["Written Approval", "書面批准", "建築事務監督用書面批准工程圖則。一般工程要另外攞書面開工同意。", "§14(1)(a)", ["Plan Approval", "圖則批准", "Approval", "批圖"]],
   ["Written Consent", "書面同意", "建築事務監督用書面同意展開及進行工程。一般工程批圖後要再過呢關。", "§14(1)(b)", ["Consent", "開工同意", "書面開工同意"]],
@@ -216,7 +217,7 @@ const boGlossary = [
 // Common words only become links when the English and Chinese labels appear together.
 const glossaryPairedOnly = new Set([
   "Building", "Chairman", "Domestic", "Exemptions", "Habitation", "Non-domestic",
-  "Offences", "Order", "Owner", "Plan", "Regulations", "Secretary", "Street",
+  "Offences", "Order", "Owner", "Plan", "Secretary", "Street",
 ]);
 const glossaryAliases = new Map(boGlossary.flatMap(entry => {
   const [english, chinese, , , aliases = []] = entry;
@@ -230,7 +231,7 @@ const glossaryAliasPattern = (english, paired) => [...glossaryAliases]
   .map(escapeGlossaryPattern)
   .join("|");
 const glossaryBilingualSuffix = String.raw`\s*[（(](?:[^()（）\n]{0,36}[\p{Script=Han}][^()（）\n]{0,36}|[A-Z]{2,6})[）)]`;
-const glossaryTermPattern = String.raw`\b(?:${glossaryAliasPattern(true, true)})(?![a-z0-9])${glossaryBilingualSuffix}|\b(?:${glossaryAliasPattern(true, false)})(?![a-z0-9])|(?:${glossaryAliasPattern(false, false)})`;
+const glossaryTermPattern = String.raw`\b(?:${glossaryAliasPattern(true, true)})(?![a-z0-9])${glossaryBilingualSuffix}|\b(?:${glossaryAliasPattern(true, false)})(?![a-z0-9])|(?:${glossaryAliasPattern(false, false)})(?!》)`;
 
 function glossaryEntry(label) {
   return glossaryAliases.get(label.split(/[（(]/u, 1)[0].trim().toLowerCase());
