@@ -870,6 +870,65 @@ const boDiagramCatalog = {
     }
   ],
 
+  "s33-civil-vs-criminal": [
+    {
+      caption: "第 33(6) 條：點解要民事追討？比起刑事檢控有咩好？",
+      ariaLabel: "左右對比第 40 條刑事檢控與第 33(6) 條民事追債：刑事只懲罰犯法，罰款入庫房唔抵工程費、舉證須毫無合理疑點、被告走佬審唔到、檢控時限 12 個月；民事追債可追足本金加附加費及 10% 年息、舉證只需相對可能性並配第 33(8) 條表面證據、失聯可缺席勝訴兼封戶口查封資產破產、時效一般 6 年且可與刑事及第 33(9) 條釘契並行。",
+      viewBox: "0 0 460 358",
+      svg: `
+        <rect width="460" height="358" rx="12" fill="#f1f5f4"/>
+
+        <rect x="14" y="12" width="432" height="36" rx="8" fill="#fdf1dc" stroke="#b7791f" stroke-width="1.6"/>
+        <text x="230" y="34" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="11.2" font-weight="700">刑事只係「罰犯法」，收唔返代墊公帑；民事先係「追返實數」</text>
+
+        <rect x="14" y="58" width="210" height="252" rx="9" fill="#fdeceb" stroke="#b83b36" stroke-width="1.7"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="119" y="79" fill="#7a1f1c" font-size="11.2" font-weight="700">刑事檢控（§40）</text>
+          <text x="119" y="96" fill="#b83b36" font-size="10.5">目的：懲罰唔遵令、起阻嚇</text>
+
+          <text x="119" y="122" fill="#7a1f1c" font-size="10.5" font-weight="700">① 罰款歸庫房，唔抵工程費</text>
+          <text x="119" y="138" fill="#6e3633" font-size="10.5">判罰 2 萬，仍蝕代拆費 20 萬</text>
+
+          <text x="119" y="165" fill="#7a1f1c" font-size="10.5" font-weight="700">② 舉證極嚴：毫無合理疑點</text>
+          <text x="119" y="181" fill="#6e3633" font-size="10.5">被告可拗「合理辯解」脫罪</text>
+
+          <text x="119" y="208" fill="#7a1f1c" font-size="10.5" font-weight="700">③ 被告走佬就審唔到</text>
+          <text x="119" y="224" fill="#6e3633" font-size="10.5">就算坐完監，公帑依然無收</text>
+
+          <text x="119" y="251" fill="#7a1f1c" font-size="10.5" font-weight="700">④ 檢控時限短（§40(8)）</text>
+          <text x="119" y="267" fill="#6e3633" font-size="10.5">犯法或發現起 12 個月內告</text>
+
+          <rect x="24" y="280" width="190" height="22" rx="5" fill="#fff" stroke="#b83b36" stroke-width="1.1"/>
+          <text x="119" y="295" fill="#7a1f1c" font-size="10.5" font-weight="700">結果：留案底／罰款／坐監</text>
+        </g>
+
+        <rect x="236" y="58" width="210" height="252" rx="9" fill="#ddf1e7" stroke="#217154" stroke-width="1.7"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="341" y="79" fill="#173328" font-size="11.2" font-weight="700">民事追債（§33(6)）</text>
+          <text x="341" y="96" fill="#217154" font-size="10.5">目的：實實在在收返代墊公帑</text>
+
+          <text x="341" y="122" fill="#173328" font-size="10.5" font-weight="700">① 追足本金＋20%＋10% 息</text>
+          <text x="341" y="138" fill="#48615b" font-size="10.5">例：實收 24 萬代拆連附加費</text>
+
+          <text x="341" y="165" fill="#173328" font-size="10.5" font-weight="700">② 門檻低：相對可能性衡量</text>
+          <text x="341" y="181" fill="#48615b" font-size="10.5">配 §33(8) 證明書當表面證據</text>
+
+          <text x="341" y="208" fill="#173328" font-size="10.5" font-weight="700">③ 失聯可缺席勝訴＋追資產</text>
+          <text x="341" y="224" fill="#48615b" font-size="10.5">封戶口、查封資產、申請破產</text>
+
+          <text x="341" y="251" fill="#173328" font-size="10.5" font-weight="700">④ 追討期長：一般 6 年</text>
+          <text x="341" y="267" fill="#48615b" font-size="10.5">涉土地押記更可達 12 年</text>
+
+          <rect x="246" y="280" width="190" height="22" rx="5" fill="#fff" stroke="#217154" stroke-width="1.1"/>
+          <text x="341" y="295" fill="#173328" font-size="10.5" font-weight="700">結果：冇樓價上限、追到清數</text>
+        </g>
+
+        <rect x="14" y="320" width="432" height="26" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+        <text x="230" y="337" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">兩線並行：§40 刑事罰犯法 ＋ §33(6) 民事追債 ＋ §33(9) 釘契排頭位</text>`,
+      note: "<strong>面試重點：</strong>刑事同民事唔係二選一，而係分工合作——<strong>第 40 條刑事</strong>負責懲罰唔遵令，<strong>第 33(6) 條民事</strong>負責用較低舉證門檻、較長時效兼直接郁資產嘅方式，實實在在收回納稅人公帑。"
+    }
+  ],
+
   "op-top-timelines": [
     {
       caption: "第 21(7) vs (8) 條：14 日「視為批出」點樣計起？",
@@ -2459,6 +2518,7 @@ const boProvisionDiagramMap = {
     "(1)": ["s33-cost-charge"],
     "(4)": ["s33-cost-charge"],
     "(5)": ["s33-private-recovery"],
+    "(6)": ["s33-civil-vs-criminal"],
     "(9)": ["s33-9-cap-bonafide", "s33-cost-charge"],
     "(9)(a)": ["s33-9-cap-bonafide"],
     "(9)(b)": ["s33-cost-charge"],
@@ -2531,6 +2591,7 @@ const boGlossaryDiagramMap = {
   "first charge": ["s33-cost-charge"],
   "bona fide purchaser": ["s33-9-cap-bonafide"],
   "valuable consideration": ["s33-9-cap-bonafide"],
+  "debt due to the government": ["s33-civil-vs-criminal"],
   "performance review": ["op-top-timelines"],
   "occupation permit": ["op-top-timelines"],
   "temporary occupation permit": ["op-top-timelines"],
