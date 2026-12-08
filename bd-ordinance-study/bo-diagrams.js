@@ -812,6 +812,64 @@ const boDiagramCatalog = {
     }
   ],
 
+  "s33-9-cap-bonafide": [
+    {
+      caption: "第 33(9) 條兩大重點圖解：「樓價封頂上限」同「真誠買家」實例",
+      ariaLabel: "上半部圖解第 33(9)(a) 條兩個封頂上限：50 萬爛地欠 80 萬時單靠此款最多追 50 萬且追足即解釘；200 萬聯名單位各佔一半時對乙封頂 100 萬。下半部對比真誠買家實例：普通市價買家或銀行於完工後未釘契前註冊受保障，而免費送契、1 蚊轉名避債、串謀接貨或釘契後先買均不受保障。",
+      viewBox: "0 0 460 390",
+      svg: `
+        <rect width="460" height="390" rx="12" fill="#f1f5f4"/>
+
+        <rect x="14" y="12" width="432" height="162" rx="9" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.7"/>
+        <text x="230" y="32" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11.2" font-weight="700">① 咩叫「上限」（§33(9)(a)）？＝ 最多追到你嗰份樓價，唔使倒貼身家</text>
+
+        <rect x="24" y="42" width="200" height="84" rx="7" fill="#fff" stroke="#256fa1" stroke-width="1.2"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="124" y="60" fill="#134263" font-size="10.6" font-weight="700">例 A：爛地只值 50 萬、債欠 80 萬</text>
+          <text x="124" y="78" fill="#1e496b" font-size="10.5">新業主接手 → 最多追 50 萬</text>
+          <text x="124" y="95" fill="#48615b" font-size="10.5">唔會靠呢款逼佢倒貼 30 萬</text>
+          <text x="124" y="113" fill="#217154" font-size="10.5" font-weight="700">追足 50 萬 → 第一押記即失效</text>
+        </g>
+
+        <rect x="236" y="42" width="200" height="84" rx="7" fill="#fff" stroke="#256fa1" stroke-width="1.2"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="336" y="60" fill="#134263" font-size="10.6" font-weight="700">例 B：聯名單位 200 萬（各佔一半）</text>
+          <text x="336" y="78" fill="#1e496b" font-size="10.5">甲乙各佔業權價值 100 萬</text>
+          <text x="336" y="95" fill="#48615b" font-size="10.5">就算公用債欠 150 萬</text>
+          <text x="336" y="113" fill="#134263" font-size="10.5" font-weight="700">靠 (9)(a) 追乙封頂 100 萬</text>
+        </g>
+
+        <rect x="24" y="134" width="412" height="30" rx="6" fill="#eef6fc" stroke="#9ec5e0" stroke-width="1"/>
+        <text x="230" y="153" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="10.5">註：欠剩尾數（如例 A 剩 30 萬），屋宇署要改按 §33(6) 告原本欠債人</text>
+
+        <rect x="14" y="186" width="432" height="28" rx="7" fill="#fdf1dc" stroke="#b7791f" stroke-width="1.6"/>
+        <text x="230" y="204" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="11.1" font-weight="700">② 咩叫「真誠買家」？＝ 唔知情、冇夾埋避債 ＋ 真金白銀正價買樓</text>
+
+        <rect x="14" y="222" width="210" height="156" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.7"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="119" y="242" fill="#173328" font-size="11" font-weight="700">✓ 受保障（釘唔到佢）</text>
+          <text x="119" y="260" fill="#217154" font-size="10.5">完工後、未釘契前註冊</text>
+          <text x="119" y="283" fill="#173328" font-size="10.5" font-weight="700">例 1：普通買家市價買樓</text>
+          <text x="119" y="299" fill="#48615b" font-size="10.5">1 月完工、3 月 600 萬買入</text>
+          <text x="119" y="315" fill="#48615b" font-size="10.5">5 月先釘契 → 對買家無效</text>
+          <text x="119" y="339" fill="#173328" font-size="10.5" font-weight="700">例 2：銀行正常批按揭</text>
+          <text x="119" y="355" fill="#48615b" font-size="10.5">3 月查冊乾淨借 400 萬註冊</text>
+        </g>
+
+        <rect x="236" y="222" width="210" height="156" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.7"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="341" y="242" fill="#7a1f1c" font-size="11" font-weight="700">✗ 唔受保障（照釘照追）</text>
+          <text x="341" y="260" fill="#b83b36" font-size="10.5">防範欠債人靠假轉名走數</text>
+          <text x="341" y="283" fill="#7a1f1c" font-size="10.5" font-weight="700">例 3：免費送契／1 蚊轉名</text>
+          <text x="341" y="299" fill="#6e3633" font-size="10.5">轉畀老婆或空殼公司避債</text>
+          <text x="341" y="315" fill="#6e3633" font-size="10.5">冇真金白銀（非有值代價）</text>
+          <text x="341" y="339" fill="#7a1f1c" font-size="10.5" font-weight="700">例 4：夾埋接貨／釘契後買</text>
+          <text x="341" y="355" fill="#6e3633" font-size="10.5">2 月已釘契、3 月買要硬食</text>
+        </g>`,
+      note: "<strong>一句記住：</strong>(a) 段「上限」防止事後接手或小份業主倒貼身家；「真誠買家」保護真金白銀買樓或批按揭嘅無辜者，但攔截送契、1 蚊轉名或夾埋走數。"
+    }
+  ],
+
   "op-top-timelines": [
     {
       caption: "第 21(7) vs (8) 條：14 日「視為批出」點樣計起？",
@@ -2401,7 +2459,9 @@ const boProvisionDiagramMap = {
     "(1)": ["s33-cost-charge"],
     "(4)": ["s33-cost-charge"],
     "(5)": ["s33-private-recovery"],
-    "(9)": ["s33-cost-charge"],
+    "(9)": ["s33-9-cap-bonafide", "s33-cost-charge"],
+    "(9)(a)": ["s33-9-cap-bonafide"],
+    "(9)(b)": ["s33-cost-charge"],
     "(10)": ["s33-cost-charge"]
   },
   "§39A": {
@@ -2469,6 +2529,8 @@ const boGlossaryDiagramMap = {
   "surcharge": ["s33-cost-charge"],
   "memorial": ["s33-cost-charge"],
   "first charge": ["s33-cost-charge"],
+  "bona fide purchaser": ["s33-9-cap-bonafide"],
+  "valuable consideration": ["s33-9-cap-bonafide"],
   "performance review": ["op-top-timelines"],
   "occupation permit": ["op-top-timelines"],
   "temporary occupation permit": ["op-top-timelines"],
