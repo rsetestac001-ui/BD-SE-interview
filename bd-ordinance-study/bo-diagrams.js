@@ -993,6 +993,68 @@ const boDiagramCatalog = {
     }
   ],
 
+  "s38-ordinance-vs-regulation": [
+    {
+      caption: "第 38 條：Cap. 123 主體條例 vs Cap. 123A–123Q 附屬規例（立法程序・刑事效力・§38(4) 封頂）",
+      ariaLabel: "對比圖：香港法例第 123 章《建築物條例》係主體條例，須經立法會三讀；按第 38 條訂立嘅第 123A 至 123Q 章係附屬規例，由發展局局長經先訂立後審議更新，唔可以改主體條例。兩者同樣係成文法並有刑事法律效力，有別於非法定實務守則及作業備考。規例刑罰受第 38(4) 條封頂，最高第 6 級罰款 10 萬元、每日罰 5 千元及監禁 2 年，而第 38(1B) 條則係行會訂立上訴規例。",
+      viewBox: "0 0 460 448",
+      svg: `
+        <rect width="460" height="448" rx="12" fill="#f1f5f4"/>
+
+        <rect x="14" y="12" width="432" height="36" rx="8" fill="#173328"/>
+        <text x="230" y="34" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.6" font-weight="700">Cap. 123 主體條例 (Ordinance) vs Cap. 123A–Q 附屬規例 (Regulations)</text>
+
+        <rect x="14" y="58" width="210" height="244" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="119" y="79" fill="#173328" font-size="11.3" font-weight="700">主體條例 Ordinance</text>
+          <text x="119" y="96" fill="#217154" font-size="10.5" font-weight="700">香港法例第 123 章（Cap. 123）</text>
+          <rect x="24" y="105" width="190" height="24" rx="5" fill="#fff" stroke="#217154" stroke-width="1.2"/>
+          <text x="119" y="121" fill="#173328" font-size="10.5" font-weight="700">Primary Legislation（主體法例）</text>
+          <text x="119" y="146" fill="#173328" font-size="10.5" font-weight="700">① 定法律骨架與基本權力</text>
+          <text x="119" y="162" fill="#48615b" font-size="10.5">註冊名冊制度、執法及上訴架構</text>
+          <text x="119" y="185" fill="#173328" font-size="10.5" font-weight="700">② 立法會「三讀」制定／修訂</text>
+          <text x="119" y="201" fill="#48615b" font-size="10.5">逐條審議表決，程序嚴謹較慢</text>
+          <text x="119" y="224" fill="#173328" font-size="10.5" font-weight="700">③ §38(1) 唔可以改主體條例</text>
+          <text x="119" y="240" fill="#48615b" font-size="10.5">只能改下面附屬規例，不跨級</text>
+          <text x="119" y="263" fill="#173328" font-size="10.5" font-weight="700">④ 刑事效力無規例封頂</text>
+          <text x="119" y="279" fill="#48615b" font-size="10.5">例如 §40 最高罰 $100 萬／200 萬</text>
+          <text x="119" y="295" fill="#217154" font-size="10.5">例：§3 註冊、§24 清拆令、§33 追數</text>
+        </g>
+
+        <rect x="236" y="58" width="210" height="244" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="341" y="79" fill="#134263" font-size="11.3" font-weight="700">附屬規例 Regulations</text>
+          <text x="341" y="96" fill="#256fa1" font-size="10.5" font-weight="700">第 123A–123Q 章（Cap. 123A–Q）</text>
+          <rect x="246" y="105" width="190" height="24" rx="5" fill="#fff" stroke="#256fa1" stroke-width="1.2"/>
+          <text x="341" y="121" fill="#134263" font-size="10.5" font-weight="700">Subsidiary Legislation（§38）</text>
+          <text x="341" y="146" fill="#134263" font-size="10.5" font-weight="700">① 寫技術標準、圖則及程序</text>
+          <text x="341" y="162" fill="#1e496b" font-size="10.5">表格、註冊細則、小型工程項目表</text>
+          <text x="341" y="185" fill="#134263" font-size="10.5" font-weight="700">② 「先訂立後審議」更新</text>
+          <text x="341" y="201" fill="#1e496b" font-size="10.5">局長訂立後交立法會省覽即可</text>
+          <text x="341" y="224" fill="#134263" font-size="10.5" font-weight="700">③ §38(1) 原文授權句</text>
+          <text x="341" y="240" fill="#1e496b" font-size="10.5">“The Secretary may by regulation…”</text>
+          <text x="341" y="263" fill="#134263" font-size="10.5" font-weight="700">④ 同樣有刑事效力但受封頂</text>
+          <text x="341" y="279" fill="#1e496b" font-size="10.5">上限受 §38(4) 限制，不可無限加刑</text>
+          <text x="341" y="295" fill="#256fa1" font-size="10.5">例：123A 管理、123B 建造、123N 小型</text>
+        </g>
+
+        <rect x="14" y="312" width="432" height="54" rx="8" fill="#fdf1dc" stroke="#b7791f" stroke-width="1.7"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="330" fill="#6b440c" font-size="11.0" font-weight="700">條例 &amp; 規例均屬法定成文法（有刑事效力）≠ CoP／PNAP</text>
+          <text x="230" y="346" fill="#6b440c" font-size="10.5">實務守則（CoP）及作業備考（PNAP）只屬非法定指引，無直接刑事效力</text>
+          <text x="230" y="361" fill="#6b440c" font-size="10.5">註冊制度「骨架」喺 Cap. 123 §3/8；申請細則及表格放喺 Cap. 123A/123N</text>
+        </g>
+
+        <rect x="14" y="374" width="432" height="62" rx="8" fill="#fff" stroke="#256fa1" stroke-width="1.6"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="393" fill="#134263" font-size="11.0" font-weight="700">「主體條例封頂」與常見條文混淆位（睇實 §38(4) vs §38(1B)）</text>
+          <text x="230" y="410" fill="#173328" font-size="10.5">✓ 第 38(4) 條：規例刑罰封頂 = 第 6 級罰款 $10 萬 ＋ 日罰 $5 千 ＋ 監禁 2 年</text>
+          <text x="230" y="427" fill="#48615b" font-size="10.5">ⓘ 第 38(1B) 條：另係授權行政長官會同行政會議訂立上訴規例（Cap. 123L）</text>
+        </g>`,
+      note: "<strong>實戰記法：</strong>考試／面試被問點解第 123 章講咗註冊仲要規例？記住「<strong>條例寫骨架（權力／名冊），規例寫手腳（表格／細則／技術標準），CoP／PNAP 係非法定實務參考</strong>」。違反規例一樣可以刑事檢控，只係最高罰則受<strong>第 38(4) 條</strong>封頂（第 6 級 $100,000 ＋ 日罰 $5,000 ＋ 監禁 2 年）。"
+    }
+  ],
+
   "op-top-timelines": [
     {
       caption: "第 21(7) vs (8) 條：14 日「視為批出」點樣計起？",
@@ -2588,6 +2650,14 @@ const boProvisionDiagramMap = {
     "(9)(b)": ["s33-cost-charge"],
     "(10)": ["s33-cost-charge"]
   },
+  "§38": {
+    "": ["s38-ordinance-vs-regulation"],
+    "(1)": ["s38-ordinance-vs-regulation"],
+    "(1)(a)": ["s38-ordinance-vs-regulation"],
+    "(1A)": ["s38-ordinance-vs-regulation"],
+    "(1B)": ["s38-ordinance-vs-regulation"],
+    "(4)": ["s38-ordinance-vs-regulation"]
+  },
   "§39A": {
     "": ["tm-legco-timeline"],
     "(2)": ["tm-legco-timeline"],
@@ -2669,7 +2739,11 @@ const boGlossaryDiagramMap = {
   "mandatory window inspection scheme": ["prescribed-inspection-flow"],
   "qualified person": ["qp-qualification-natural-person"],
   "natural person": ["qp-qualification-natural-person"],
-  "body corporate": ["qp-qualification-natural-person"]
+  "body corporate": ["qp-qualification-natural-person"],
+  "ordinance": ["s38-ordinance-vs-regulation"],
+  "buildings ordinance": ["s38-ordinance-vs-regulation"],
+  "regulations": ["s38-ordinance-vs-regulation"],
+  "subsidiary legislation": ["s38-ordinance-vs-regulation"]
 };
 
 function renderDiagramEntries(ids) {
