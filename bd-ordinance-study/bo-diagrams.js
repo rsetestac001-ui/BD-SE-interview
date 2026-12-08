@@ -704,41 +704,63 @@ const boDiagramCatalog = {
 
   "s33-cost-charge": [
     {
-      caption: "第 33 條：代辦費附加費、10% 年息及第一押記保護窗",
-      ariaLabel: "代辦完工後簽發費用證明書可加最多 20% 附加費，送達滿 1 個月計 10% 年息，註冊摘要成為優先於銀行按揭嘅第一押記；但喺完工後、證明書註冊前買入並註冊嘅真誠買家唔受該押記影響。",
-      viewBox: "0 0 360 246",
+      caption: "第 33 條：屋宇署點追代辦費？（附加費、利息、釘契排頭位同買家保障）",
+      ariaLabel: "代辦完工後屋宇署簽發費用證明書，可加最多 20% 附加費，送達滿 1 個月計 10% 年息，並喺土地註冊處釘契成為優先過銀行按揭嘅第一押記，有權強制賣樓、出租或搵接管人收數；但如果正常買家喺工程完工後、屋宇署未釘契前買入並註冊，事後補釘契對佢無效，唔使幫上手找數；還清全數後屋宇署交文件解釘。",
+      viewBox: "0 0 460 368",
       svg: `
-        <rect width="360" height="246" rx="12" fill="#f1f5f4"/>
+        <rect width="460" height="368" rx="12" fill="#f1f5f4"/>
         <g font-family="sans-serif" text-anchor="middle">
-          <rect x="14" y="16" width="72" height="54" rx="7" fill="#344c5e"/>
-          <text x="50" y="38" fill="#fff" font-size="12" font-weight="700">代辦完工</text>
-          <text x="50" y="56" fill="#fff" font-size="10.8">工＋料＋監</text>
-          <rect x="94" y="16" width="80" height="54" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
-          <text x="134" y="38" fill="#6b440c" font-size="12" font-weight="700">費用證明書</text>
-          <text x="134" y="56" fill="#6b440c" font-size="10.8">+最多 20%</text>
-          <rect x="182" y="16" width="88" height="54" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
-          <text x="226" y="38" fill="#134263" font-size="11.5" font-weight="700">送達後 1 個月</text>
-          <text x="226" y="56" fill="#134263" font-size="10.8">起計 10% 息</text>
-          <rect x="278" y="16" width="68" height="54" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
-          <text x="312" y="38" fill="#7a1f1c" font-size="12" font-weight="700">註冊摘要</text>
-          <text x="312" y="56" fill="#7a1f1c" font-size="10.8">第一押記</text>
+          <rect x="14" y="14" width="96" height="56" rx="7" fill="#344c5e"/>
+          <text x="62" y="36" fill="#fff" font-size="11" font-weight="700">① 代辦完工</text>
+          <text x="62" y="54" fill="#fff" font-size="10.5">工＋料＋監工費</text>
+
+          <rect x="120" y="14" width="104" height="56" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.8"/>
+          <text x="172" y="36" fill="#6b440c" font-size="11" font-weight="700">② 發追費證明書</text>
+          <text x="172" y="54" fill="#6b440c" font-size="10.5">加最多 20% 附加費</text>
+
+          <rect x="234" y="14" width="104" height="56" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+          <text x="286" y="36" fill="#134263" font-size="11" font-weight="700">③ 送達滿 1 個月</text>
+          <text x="286" y="54" fill="#134263" font-size="10.5">未還起計 10% 年息</text>
+
+          <rect x="348" y="14" width="98" height="56" rx="7" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
+          <text x="397" y="36" fill="#7a1f1c" font-size="11" font-weight="700">④ 土地處釘契</text>
+          <text x="397" y="54" fill="#7a1f1c" font-size="10.5">設「第一押記」</text>
         </g>
-        <path d="M86 43h8M174 43h8M270 43h8" stroke="#344c5e" stroke-width="2" stroke-linecap="round"/>
-        <rect x="14" y="82" width="166" height="66" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
-        <rect x="188" y="82" width="158" height="66" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.8"/>
-        <g font-family="sans-serif" text-anchor="middle" font-size="11">
-          <text x="97" y="102" fill="#173328" font-size="11.5" font-weight="700">真誠買家保護窗 §33(9)</text>
-          <text x="97" y="121" fill="#173328">完工後 → 註冊前買入登記</text>
-          <text x="97" y="139" fill="#217154" font-weight="700">✓ 第一押記對佢無效</text>
-          <text x="267" y="102" fill="#7a1f1c" font-size="11.5" font-weight="700">註冊摘要之後買入</text>
-          <text x="267" y="121" fill="#7a1f1c" font-weight="700">✗ 承受第一押記</text>
-          <text x="267" y="139" fill="#7a1f1c">優先於銀行按揭（可賣樓）</text>
+        <path d="M110 42h10M224 42h10M338 42h10" stroke="#344c5e" stroke-width="2" stroke-linecap="round"/>
+
+        <rect x="14" y="80" width="432" height="56" rx="8" fill="#fff" stroke="#b83b36" stroke-width="1.6"/>
+        <g font-family="sans-serif">
+          <text x="24" y="98" fill="#7a1f1c" font-size="11" font-weight="700">咩叫「第一押記」（§33(9)(b)）？＝ 釘契兼排最頭位（優先過銀行按揭！）</text>
+          <text x="24" y="115" fill="#3a2322" font-size="10.5">政府享有同銀行按揭一樣嘅權力（可強制賣樓、出租或搵接管人收租還債），</text>
+          <text x="24" y="130" fill="#3a2322" font-size="10.5">賣樓分錢時政府仲排喺銀行前面先攞返欠款；未還清就極難賣樓或轉按。</text>
         </g>
-        <rect x="14" y="156" width="332" height="36" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
-        <text x="180" y="178" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">§33(6)+(9)：民事追債（對人）＋ 押記（對物）並行</text>
-        <rect x="14" y="198" width="332" height="36" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
-        <text x="180" y="220" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700">§33(10)：清還全數後，監督交「清償註冊摘要」解釘</text>`,
-      note: "費用證明書本身（第 33(8) 條）係欠款事實嘅表面證據；除工程及材料費外，仲包政府<strong>監督費</strong>（第 33(2) 條）同最高 <strong>20% 附加費</strong>。"
+
+        <rect x="14" y="146" width="210" height="122" rx="9" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
+        <rect x="236" y="146" width="210" height="122" rx="9" fill="#fdeceb" stroke="#b83b36" stroke-width="1.6"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="119" y="166" fill="#173328" font-size="11.2" font-weight="700">買家幾時唔使幫上手還？</text>
+          <text x="119" y="183" fill="#2d4f43" font-size="10.5">（第 33(9) 條新買家保障）</text>
+          <rect x="24" y="191" width="190" height="36" rx="6" fill="#fff" stroke="#217154" stroke-width="1.2"/>
+          <text x="119" y="206" fill="#173328" font-size="10.5" font-weight="700">完工後 → 未釘契前 買入註冊</text>
+          <text x="119" y="221" fill="#2d4f43" font-size="10.5">畀足市價、查冊未見欠款</text>
+          <text x="119" y="245" fill="#217154" font-size="10.6" font-weight="700">✓ 事後補釘契對佢無效</text>
+          <text x="119" y="261" fill="#173328" font-size="10.5">✓ 唔使幫上手業主找數</text>
+
+          <text x="341" y="166" fill="#7a1f1c" font-size="11.2" font-weight="700">買家幾時要食埋條數？</text>
+          <text x="341" y="183" fill="#7a1f1c" font-size="10.5">（已經釘咗契先買樓）</text>
+          <rect x="246" y="191" width="190" height="36" rx="6" fill="#fff" stroke="#b83b36" stroke-width="1.2"/>
+          <text x="341" y="206" fill="#7a1f1c" font-size="10.5" font-weight="700">屋宇署釘契之後 先買入</text>
+          <text x="341" y="221" fill="#7a1f1c" font-size="10.5">土地查冊明明見到欠款紀錄</text>
+          <text x="341" y="245" fill="#7a1f1c" font-size="10.6" font-weight="700">✗ 層樓繼續背住第一押記</text>
+          <text x="341" y="261" fill="#7a1f1c" font-size="10.5">✗ 可追新業主或賣樓收數</text>
+        </g>
+
+        <rect x="14" y="278" width="432" height="36" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
+        <text x="230" y="300" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="10.6" font-weight="700">§33(6)+(9) 兩手追數：直接告欠債人還錢 ＋ 釘住層樓收數（可同時用）</text>
+
+        <rect x="14" y="322" width="432" height="36" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
+        <text x="230" y="344" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="10.6" font-weight="700">§33(10) 解釘：還清欠款、附加費同利息後，屋宇署向土地處交文件取消登記</text>`,
+      note: "<strong>實例：</strong>屋宇署 1 月代拆完但 5 月先釘契，正常買家 3 月市價買入並辦妥註冊（當時查冊未見欠款），5 月張「第一押記」就釘唔到佢；但如果 2 月已釘契，3 月買入就要承受條數。另外，費用證明書（第 33(8) 條）係欠款事實嘅表面證據，除工料費外仲包<strong>監督費</strong>（第 33(2) 條）同最高 <strong>20% 附加費</strong>。"
     }
   ],
 
@@ -2397,6 +2419,7 @@ const boGlossaryDiagramMap = {
   "recovery of costs": ["s33-cost-charge"],
   "surcharge": ["s33-cost-charge"],
   "memorial": ["s33-cost-charge"],
+  "first charge": ["s33-cost-charge"],
   "performance review": ["op-top-timelines"],
   "occupation permit": ["op-top-timelines"],
   "temporary occupation permit": ["op-top-timelines"],
