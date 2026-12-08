@@ -840,7 +840,7 @@ const boDiagramCatalog = {
         </g>
 
         <rect x="24" y="134" width="412" height="30" rx="6" fill="#eef6fc" stroke="#9ec5e0" stroke-width="1"/>
-        <text x="230" y="153" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="10.5">註：欠剩尾數（如例 A 剩 30 萬），屋宇署要改按 §33(6) 告原本欠債人</text>
+        <text x="230" y="153" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="10.5">註：§33(6) 追原欠債人冇上限！如 900 萬債、500 萬樓 → 剩 400 萬照追佢身家</text>
 
         <rect x="14" y="186" width="432" height="28" rx="7" fill="#fdf1dc" stroke="#b7791f" stroke-width="1.6"/>
         <text x="230" y="204" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="11.1" font-weight="700">② 咩叫「真誠買家」？＝ 唔知情、冇夾埋避債 ＋ 真金白銀正價買樓</text>
@@ -866,17 +866,17 @@ const boDiagramCatalog = {
           <text x="341" y="339" fill="#7a1f1c" font-size="10.5" font-weight="700">例 4：夾埋接貨／釘契後買</text>
           <text x="341" y="355" fill="#6e3633" font-size="10.5">2 月已釘契、3 月買要硬食</text>
         </g>`,
-      note: "<strong>一句記住：</strong>(a) 段「上限」防止事後接手或小份業主倒貼身家；「真誠買家」保護真金白銀買樓或批按揭嘅無辜者，但攔截送契、1 蚊轉名或夾埋走數。"
+      note: "<strong>一句記住：</strong>(a) 段「上限」防止事後接手或小份業主倒貼身家；「真誠買家」保護真金白銀買樓或批按揭嘅無辜者，但攔截送契、1 蚊轉名或夾埋走數。另外，<strong>§33(6) 追原欠債人冇樓價上限</strong>：例 900 萬工程、樓只值 500 萬，剩低 400 萬屋宇署照按 §33(6) 向原欠債人追其他身家或申請破產，唔會因 (9)(a) 封頂白蝕。"
     }
   ],
 
   "s33-civil-vs-criminal": [
     {
       caption: "第 33(6) 條：點解要民事追討？比起刑事檢控有咩好？",
-      ariaLabel: "左右對比第 40 條刑事檢控與第 33(6) 條民事追債：刑事只懲罰犯法，罰款入庫房唔抵工程費、舉證須毫無合理疑點、被告走佬審唔到、檢控時限 12 個月；民事追債可追足本金加附加費及 10% 年息、舉證只需相對可能性並配第 33(8) 條表面證據、失聯可缺席勝訴兼封戶口查封資產破產、時效一般 6 年且可與刑事及第 33(9) 條釘契並行。",
-      viewBox: "0 0 460 358",
+      ariaLabel: "左右對比第 40 條刑事檢控與第 33(6) 條民事追債：刑事只懲罰犯法，罰款入庫房唔抵工程費、舉證須毫無合理疑點、被告走佬審唔到、檢控時限 12 個月；民事追債可追足本金加附加費及 10% 年息、舉證只需相對可能性並配第 33(8) 條表面證據、失聯可缺席勝訴兼封戶口查封資產破產、時效一般 6 年且可與刑事及第 33(9) 條釘契並行。此外第 33(6) 條追原欠債人無第 33(9)(a) 條樓價上限：例做 900 萬工程但層樓值 500 萬，賣樓收 500 萬後，剩 400 萬仍可按第 33(6) 條追原欠債人其他身家或破產。",
+      viewBox: "0 0 460 416",
       svg: `
-        <rect width="460" height="358" rx="12" fill="#f1f5f4"/>
+        <rect width="460" height="416" rx="12" fill="#f1f5f4"/>
 
         <rect x="14" y="12" width="432" height="36" rx="8" fill="#fdf1dc" stroke="#b7791f" stroke-width="1.6"/>
         <text x="230" y="34" fill="#6b440c" text-anchor="middle" font-family="sans-serif" font-size="11.2" font-weight="700">刑事只係「罰犯法」，收唔返代墊公帑；民事先係「追返實數」</text>
@@ -924,8 +924,12 @@ const boDiagramCatalog = {
         </g>
 
         <rect x="14" y="320" width="432" height="26" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
-        <text x="230" y="337" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">兩線並行：§40 刑事罰犯法 ＋ §33(6) 民事追債 ＋ §33(9) 釘契排頭位</text>`,
-      note: "<strong>面試重點：</strong>刑事同民事唔係二選一，而係分工合作——<strong>第 40 條刑事</strong>負責懲罰唔遵令，<strong>第 33(6) 條民事</strong>負責用較低舉證門檻、較長時效兼直接郁資產嘅方式，實實在在收回納稅人公帑。"
+        <text x="230" y="337" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">兩線並行：§40 刑事罰犯法 ＋ §33(6) 民事追債 ＋ §33(9) 釘契排頭位</text>
+
+        <rect x="14" y="354" width="432" height="50" rx="8" fill="#eef6fc" stroke="#256fa1" stroke-width="1.5"/>
+        <text x="230" y="374" fill="#134263" text-anchor="middle" font-family="sans-serif" font-size="10.8" font-weight="700">§33(6) 有冇跟 §33(9)(a) 樓價封頂？冇！（追原欠債人冇上限）</text>
+        <text x="230" y="393" fill="#1e496b" text-anchor="middle" font-family="sans-serif" font-size="10.5">例：900 萬債、樓值 500 萬 → 賣樓收 500 萬，剩 400 萬按 §33(6) 照追原欠債人</text>`,
+      note: "<strong>面試重點：</strong>刑事同民事唔係二選一，而係分工合作——<strong>第 40 條刑事</strong>負責懲罰唔遵令，<strong>第 33(6) 條民事</strong>負責用較低舉證門檻、較長時效兼直接郁資產嘅方式追回公帑。<strong>第 33(6) 條冇樓價封頂</strong>：就算做咗 900 萬工程而層樓只值 500 萬，賣樓收返 500 萬後，剩低 400 萬仍可按第 33(6) 條追原欠債人其他身家或破產（除非佢真係無力償還破產）。"
     }
   ],
 
