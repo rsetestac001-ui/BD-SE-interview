@@ -1042,8 +1042,11 @@ function renderProvisionFlow(clause, options) {
   </section>`).join("");
   const comboDiagrams = isComparison && typeof boComboCatalog !== "undefined" && boComboCatalog[clause]?.diagramKeys?.length
     ? renderDiagramEntries(boComboCatalog[clause].diagramKeys) : "";
+  const commencementDiagram = ["§38", "§39A"].includes(clause)
+    ? renderDiagramEntries(["legislation-commencement"]) : "";
   return `<div class="provision-chart">
     ${picker}${switchBar}${comparisons.map(([, text]) => `<p class="provision-key-comparison">${renderProvisionText(text, clause)}</p>`).join("")}<p class="provision-chart-intro">${renderProvisionText(intro, clause)}</p>
+    ${commencementDiagram}
     ${workflow ? `
       ${renderWorkflow(workflow, clause)}
       ${comboDiagrams}
