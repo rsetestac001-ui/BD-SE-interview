@@ -1077,6 +1077,97 @@ const boDiagramCatalog = {
     }
   ],
 
+
+  "legislation-commencement": [
+    {
+      caption: "Ordinance、Regulation 同 TM｜訂立、刊憲同生效",
+      ariaLabel: "三條時間線比較主體條例、先訂立後審議嘅規例同第39A條技術備忘錄，分別列明立法會有冇通過修訂決議、再刊憲文件同生效時間。",
+      viewBox: "0 0 360 1475",
+      svg: `
+      <rect width="360" height="1475" rx="15" fill="#eff5f8"/>
+      <g font-family="'Noto Sans CJK TC', 'Microsoft JhengHei', sans-serif">
+
+        <text x="22" y="36" font-size="24" fill="#112f49" text-anchor="start" font-weight="700"><tspan x="22" dy="0">由訂立到生效</tspan></text>
+        <text x="22" y="63" font-size="15" fill="#23405a" text-anchor="start"><tspan x="22" dy="0">立法會幾時介入？修訂後要刊登咩？</tspan></text>
+        <rect x="10" y="82" width="340" height="381" rx="12" fill="#fff" stroke="#c2d1dd"/>
+        <text x="22" y="111" font-size="19" fill="#153751" text-anchor="start" font-weight="700"><tspan x="22" dy="0">Ordinance｜主體條例</tspan></text>
+        <text x="22" y="133" font-size="13" fill="#44627b" text-anchor="start"><tspan x="22" dy="0">《基本法》第 76 條 · Cap. 1 s.20</tspan></text>
+        <rect x="22" y="145" width="316" height="56" rx="8" fill="#edf4fa" stroke="#a8bfd5"/>
+        <text x="180" y="166" font-size="15" fill="#183d5b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">提交 Bill（條例草案）</tspan></text>
+        <text x="180" y="188" font-size="14" fill="#183d5b" text-anchor="middle"><tspan x="180" dy="0">立法會審議</tspan></text>
+        <path d="M180 201V212M98 212H262" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M98 212V219" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M94 218h8l-4 6z" fill="#55738a"/>
+        <path d="M262 212V219" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M258 218h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="224" width="152" height="75" rx="8" fill="#edf4fa" stroke="#a8bfd5"/>
+        <text x="98" y="245" font-size="15" fill="#183d5b" text-anchor="middle" font-weight="700"><tspan x="98" dy="0">冇通過修訂</tspan></text>
+        <text x="98" y="267" font-size="14" fill="#183d5b" text-anchor="middle"><tspan x="98" dy="0">原文交三讀</tspan></text>
+        <rect x="186" y="224" width="152" height="75" rx="8" fill="#edf4fa" stroke="#a8bfd5"/>
+        <text x="262" y="245" font-size="15" fill="#183d5b" text-anchor="middle" font-weight="700"><tspan x="262" dy="0">通過修訂</tspan></text>
+        <text x="262" y="267" font-size="14" fill="#183d5b" text-anchor="middle"><tspan x="262" dy="0">修訂後嘅草案交三讀</tspan></text>
+        <path d="M98 299v11h164v-11" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M180 310V318" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M176 317h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="323" width="316" height="56" rx="8" fill="#fff3dc" stroke="#cfad68"/>
+        <text x="180" y="344" font-size="15" fill="#69420b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">三讀通過 → 行政長官簽署及公布</tspan></text>
+        <text x="180" y="366" font-size="14" fill="#69420b" text-anchor="middle"><tspan x="180" dy="0">刊登通過嘅條例</tspan></text>
+        <path d="M180 379V386" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M176 385h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="391" width="316" height="56" rx="8" fill="#e7f5ec" stroke="#9cbea9"/>
+        <text x="180" y="412" font-size="15" fill="#18523b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">預設刊憲當日生效</tspan></text>
+        <text x="180" y="434" font-size="14" fill="#18523b" text-anchor="middle"><tspan x="180" dy="0">另定生效日可寫入條例或另刊公告</tspan></text>
+        <rect x="10" y="479" width="340" height="498" rx="12" fill="#fff" stroke="#c2d1dd"/>
+        <text x="22" y="508" font-size="19" fill="#153751" text-anchor="start" font-weight="700"><tspan x="22" dy="0">Regulation｜規例</tspan></text>
+        <text x="22" y="530" font-size="13" fill="#44627b" text-anchor="start"><tspan x="22" dy="0">先訂立後審議 · Cap. 1 ss.28、34</tspan></text>
+        <rect x="22" y="542" width="316" height="56" rx="8" fill="#fff3dc" stroke="#cfad68"/>
+        <text x="180" y="563" font-size="15" fill="#69420b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">獲授權者訂立 → 規例刊憲</tspan></text>
+        <text x="180" y="585" font-size="14" fill="#69420b" text-anchor="middle"><tspan x="180" dy="0">預設刊憲當日生效，可另定日期</tspan></text>
+        <path d="M180 598V611" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M176 610h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="616" width="316" height="76" rx="8" fill="#edf4fa" stroke="#a8bfd5"/>
+        <text x="180" y="637" font-size="15" fill="#183d5b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">刊憲後下次會議提交立法會</tspan></text>
+        <text x="180" y="659" font-size="14" fill="#183d5b" text-anchor="middle"><tspan x="180" dy="0">一般有 28 日審議期，可延展</tspan><tspan x="180" dy="20">規例可以已經生效</tspan></text>
+        <path d="M180 692V707M98 707H262" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M98 707V717" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M94 716h8l-4 6z" fill="#55738a"/>
+        <path d="M262 707V717" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M258 716h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="722" width="152" height="149" rx="8" fill="#e7f5ec" stroke="#9cbea9"/>
+        <text x="98" y="743" font-size="15" fill="#18523b" text-anchor="middle" font-weight="700"><tspan x="98" dy="0">冇修訂決議</tspan></text>
+        <text x="98" y="765" font-size="14" fill="#18523b" text-anchor="middle"><tspan x="98" dy="0">維持原定生效安排</tspan><tspan x="98" dy="20">如果已生效，照用</tspan><tspan x="98" dy="20">毋須因審議完</tspan><tspan x="98" dy="20">再刊憲</tspan></text>
+        <rect x="186" y="722" width="152" height="149" rx="8" fill="#fff3dc" stroke="#cfad68"/>
+        <text x="262" y="743" font-size="15" fill="#69420b" text-anchor="middle" font-weight="700"><tspan x="262" dy="0">通過修訂決議</tspan></text>
+        <text x="262" y="765" font-size="14" fill="#69420b" text-anchor="middle"><tspan x="262" dy="0">再刊憲：修訂決議</tspan><tspan x="262" dy="20">規例自刊憲日起</tspan><tspan x="262" dy="20">視為已修訂</tspan><tspan x="262" dy="20">已按規例做嘅事</tspan><tspan x="262" dy="20">照受保障</tspan></text>
+        <text x="22" y="902" font-size="14" fill="#23405a" text-anchor="start"><tspan x="22" dy="0">如果規例本身定咗較後生效日，</tspan><tspan x="22" dy="21">修訂決議刊憲後，規例仍按適用嘅</tspan><tspan x="22" dy="21">生效條文開始實施。</tspan></text>
+        <rect x="10" y="993" width="340" height="466" rx="12" fill="#fff" stroke="#c2d1dd"/>
+        <text x="22" y="1022" font-size="19" fill="#153751" text-anchor="start" font-weight="700"><tspan x="22" dy="0">Technical Memorandum｜TM</tspan></text>
+        <text x="22" y="1044" font-size="13" fill="#44627b" text-anchor="start"><tspan x="22" dy="0">監工計劃技術備忘錄 · BO s.39A</tspan></text>
+        <rect x="22" y="1056" width="316" height="56" rx="8" fill="#fff3dc" stroke="#cfad68"/>
+        <text x="180" y="1077" font-size="15" fill="#69420b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">發展局局長發出 → TM 全文刊憲</tspan></text>
+        <text x="180" y="1099" font-size="14" fill="#69420b" text-anchor="middle"><tspan x="180" dy="0">首次刊憲時仍未生效</tspan></text>
+        <path d="M180 1112V1125" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M176 1124h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="1130" width="316" height="56" rx="8" fill="#edf4fa" stroke="#a8bfd5"/>
+        <text x="180" y="1151" font-size="15" fill="#183d5b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">刊憲後下次會議提交立法會</tspan></text>
+        <text x="180" y="1173" font-size="14" fill="#183d5b" text-anchor="middle"><tspan x="180" dy="0">一般有 28 日審議期，可延展</tspan></text>
+        <path d="M180 1186V1201M98 1201H262" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M98 1201V1211" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M94 1210h8l-4 6z" fill="#55738a"/>
+        <path d="M262 1201V1211" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M258 1210h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="1216" width="152" height="120" rx="8" fill="#e7f5ec" stroke="#9cbea9"/>
+        <text x="98" y="1237" font-size="15" fill="#18523b" text-anchor="middle" font-weight="700"><tspan x="98" dy="0">冇修訂決議</tspan></text>
+        <text x="98" y="1259" font-size="14" fill="#18523b" text-anchor="middle"><tspan x="98" dy="0">審議期完結時生效</tspan><tspan x="98" dy="20">如有延展就等延展期完</tspan><tspan x="98" dy="20">毋須為原文再刊憲</tspan></text>
+        <rect x="186" y="1216" width="152" height="120" rx="8" fill="#fff3dc" stroke="#cfad68"/>
+        <text x="262" y="1237" font-size="15" fill="#69420b" text-anchor="middle" font-weight="700"><tspan x="262" dy="0">通過修訂決議</tspan></text>
+        <text x="262" y="1259" font-size="14" fill="#69420b" text-anchor="middle"><tspan x="262" dy="0">再刊憲：修訂決議</tspan><tspan x="262" dy="20">修訂後版本預設</tspan><tspan x="262" dy="20">決議刊憲當日生效</tspan></text>
+        <text x="22" y="1364" font-size="14" fill="#23405a" text-anchor="start"><tspan x="22" dy="0">兩邊都可以由局長指定較後生效日</tspan><tspan x="22" dy="21">可以直接寫入 TM，或另發生效公告。</tspan><tspan x="22" dy="21">立法會通過延展決議，該決議亦要刊憲。</tspan></text>
+      </g>
+      `,
+      note: "2009 年監工計劃 TM 首次刊憲後，立法會冇通過修訂決議。局長其後另刊生效公告，指定 2010 年 12 月 31 日生效。見 <a href=\"https://www.legco.gov.hk/yr10-11/english/hc/papers/hc0121cb2-852-e.pdf#page=24\" target=\"_blank\" rel=\"noopener noreferrer\">立法會文件</a>。法例依據係 <a href=\"https://www.elegislation.gov.hk/hk/cap1\" target=\"_blank\" rel=\"noopener noreferrer\">Cap. 1 ss.20、28、34</a> 同 <a href=\"https://www.elegislation.gov.hk/hk/cap123\" target=\"_blank\" rel=\"noopener noreferrer\">BO s.39A</a>。"
+    }
+  ],
   "s38-ordinance-vs-regulation": [
     {
       caption: "第 38 條：Cap. 123 主體條例 vs Cap. 123A–123Q 附屬規例（立法程序・刑事效力・§38(4) 封頂）",
@@ -2801,8 +2892,8 @@ const boProvisionDiagramMap = {
     "(10)": ["s33-cost-charge"]
   },
   "§38": {
-    "": ["s38-ordinance-vs-regulation"],
-    "(1)": ["s38-ordinance-vs-regulation"],
+    "": ["legislation-commencement", "s38-ordinance-vs-regulation"],
+    "(1)": ["legislation-commencement", "s38-ordinance-vs-regulation"],
     "(1)(a)": ["s38-ordinance-vs-regulation"],
     "(1A)": ["exco-structure", "s38-ordinance-vs-regulation"],
     "(1B)": ["exco-structure", "s38-ordinance-vs-regulation"],
@@ -2810,12 +2901,15 @@ const boProvisionDiagramMap = {
     "(4)": ["s38-ordinance-vs-regulation"]
   },
   "§39A": {
-    "": ["tm-legco-timeline"],
-    "(2)": ["tm-legco-timeline"],
-    "(3)": ["tm-legco-timeline"],
+    "": ["legislation-commencement", "tm-legco-timeline"],
+    "(2)": ["legislation-commencement", "tm-legco-timeline"],
+    "(3)": ["legislation-commencement", "tm-legco-timeline"],
     "(4)": ["tm-legco-timeline"],
     "(5)": ["tm-legco-timeline"],
-    "(9)": ["tm-legco-timeline"]
+    "(9)": ["legislation-commencement", "tm-legco-timeline"],
+    "(6)": ["legislation-commencement"],
+    "(9)(a)": ["legislation-commencement"],
+    "(9)(b)": ["legislation-commencement"]
   },
   "§39C": {
     "(1A)": ["signboard-powers-combo"]
