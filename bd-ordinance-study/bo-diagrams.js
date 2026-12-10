@@ -9,8 +9,8 @@ const boDiagramCatalog = {
   "s21-aa-new-building": [
     {
       caption: "同一地盤已有 A 座 OP，之後想起 B 座",
-      ariaLabel: "四個例子。第一，空地獨立起 B 座，B 座屬新建工程。第二，只改 A 座內部結構，無新增樓面，屬 A&A，一般用 BA14。第三，A 座加一層，工程屬加建，新一層亦可屬法定新建築物。第四，新建 B 座並用天橋接到 A 座，B 座仍可屬新建，A 座開口及加固屬 A&A，按核准圖則劃分工程。",
-      viewBox: "0 0 720 1150",
+      ariaLabel: "四個例子。第一，空地獨立起 B 座，B 座屬新建工程。第二，只改 A 座內部結構，無新增樓面，屬 A&A，一般用 BA14。第三，A 座加一層，新一層用 BA13 申請正式入伙紙。第四，新建 B 座並用天橋接到 A 座，B 座用 BA13；A 座另有無產生新建築物嘅改建工程就用 BA14。天橋同接駁歸邊份，對返核准圖則。",
+      viewBox: "0 0 720 1234",
       svg: `<style>
 .aa-new-building-figure text{font-family:'Noto Sans CJK HK','Noto Sans CJK TC','PingFang HK','Microsoft JhengHei',sans-serif;fill:#182743}
 .aa-new-building-figure .title{font-size:38px;font-weight:800}
@@ -29,7 +29,7 @@ const boDiagramCatalog = {
 .aa-new-building-figure .card{fill:#fff;stroke:#dce4ef;stroke-width:2}
 </style>
         <g class="aa-new-building-figure">
-<rect width="720" height="1150" rx="26" fill="#edf3fa"/>
+<rect width="720" height="1234" rx="26" fill="#edf3fa"/>
 <text x="32" y="65" class="title">同一地盤加建點分？</text>
 <text x="32" y="105" class="subtitle">A 座已有 OP（入伙紙） · 每格虛線代表地盤範圍</text>
 <g transform="translate(26 133)">
@@ -55,7 +55,7 @@ const boDiagramCatalog = {
   <text x="24" y="194" class="result">A&amp;A，無產生新建築物 → 一般 BA14</text>
 </g>
 <g transform="translate(26 605)">
-  <rect width="668" height="218" rx="18" class="card"/>
+  <rect width="668" height="260" rx="18" class="card"/>
   <text x="24" y="42" class="heading">3　喺 A 座樓頂加一層</text>
   <rect x="24" y="59" width="620" height="99" rx="10" class="site"/>
   <rect x="57" y="103" width="185" height="43" rx="3" class="old"/>
@@ -63,10 +63,11 @@ const boDiagramCatalog = {
   <text x="149" y="95" class="label light" text-anchor="middle">新一層</text>
   <text x="149" y="133" class="label" text-anchor="middle">現有 A 座</text>
   <text x="276" y="116" class="label muted">新增樓面同舊樓相連</text>
-  <text x="24" y="194" class="result">屬 A&amp;A 加建，新一層亦屬法定新建築物</text>
+  <text x="24" y="194" class="result">新一層屬法定新建築物 → BA13 申請 OP</text>
+  <text x="24" y="228" class="label muted">舊樓其他部分另有 A&amp;A → BA14*</text>
 </g>
-<g transform="translate(26 841)">
-  <rect width="668" height="246" rx="18" class="card"/>
+<g transform="translate(26 883)">
+  <rect width="668" height="272" rx="18" class="card"/>
   <text x="24" y="42" class="heading">4　新 B 座用天橋接去 A 座</text>
   <rect x="24" y="59" width="620" height="99" rx="10" class="site"/>
   <rect x="57" y="76" width="185" height="65" rx="5" class="old"/>
@@ -76,10 +77,12 @@ const boDiagramCatalog = {
   <text x="149" y="116" class="label" text-anchor="middle">現有 A 座</text>
   <text x="332" y="117" class="label" text-anchor="middle">新天橋</text>
   <text x="514" y="116" class="label light" text-anchor="middle">新 B 座</text>
-  <text x="24" y="192" class="result">B 座可屬新建　·　A 座開口加固屬 A&amp;A</text>
-  <text x="24" y="224" class="label muted">天橋及接駁範圍按設計同核准圖則處理</text>
+  <text x="24" y="192" class="result">新 B 座 → BA13 申請 OP</text>
+  <text x="24" y="224" class="label">A 座另做開口／加固 → BA14*</text>
+  <text x="24" y="252" class="label muted">天橋同接駁位歸邊份，對返核准圖則</text>
 </g>
-<text x="32" y="1127" class="foot">依據　BO s.2(1)、s.21 · 屋宇署 2013 年 7 月 29 日通告 · APP-13</text>
+<text x="32" y="1187" class="foot">* BA14 只適用於無產生新建築物嘅獨立改建範圍。</text>
+<text x="32" y="1214" class="foot">依據　BO s.2(1)、s.21 · 屋宇署 2013 年 7 月 29 日通告 · APP-13</text>
         </g>`,
       note: `A&amp;A 係講改建或加建工程；New building 係睇工程有冇產生第 2(1) 條所指嘅新建築物。<a href="https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/circular/CL_AABPe.pdf" target="_blank" rel="noopener noreferrer">屋宇署 2013 年 7 月 29 日通告 ↗</a>`
     }
