@@ -1047,6 +1047,7 @@ function renderProvisionFlow(clause, options) {
   return `<div class="provision-chart">
     ${picker}${switchBar}${comparisons.map(([, text]) => `<p class="provision-key-comparison">${renderProvisionText(text, clause)}</p>`).join("")}<p class="provision-chart-intro">${renderProvisionText(intro, clause)}</p>
     ${commencementDiagram}
+    ${clause === "§39C" ? renderValidationComparison() : ""}
     ${workflow ? `
       ${renderWorkflow(workflow, clause)}
       ${comboDiagrams}
@@ -1701,6 +1702,15 @@ function renderOccupationGuide() {
   </section>`;
 }
 
+function renderValidationComparison() {
+  return `<section aria-label="第 39C(1) 同 (1A) 款對照">
+    ${studyTable(boSection39CComparison)}
+    <p>如果係 2015 年裝嘅外牆冷氣機架，已過咗 (1) 嘅截數日。但只要符合第 4 部相應項目嘅全部條件，仍可用 (1A) 嘅小型適意設施路線做檢核。</p>
+    <p>Cap. 123N 附表 1 係 Minor Works（小型工程）項目清單。要幫已經存在嘅舊僭建物做檢核，兩款都要另外對附表 3 嘅適用清單、日期同條件。單憑「呢類新工程可以做 Minor Works」就判斷唔到件舊設施可唔可以檢核。</p>
+    <p>(1) 限制屋宇署單憑當年違反第 14(1) 條發第 24 條命令或第 24C 條通知。(1A) 亦涵蓋當年冇跟小型工程簡化規定。兩款都只係限制指定發令理由，件設施仍屬僭建物。</p>
+  </section>`;
+}
+
 function expandClause(clause, open = false) {
   const root = clause.match(/^§\d+[A-Z]*/)?.[0] ?? clause;
   const [, , , anchor, notes] = boPlainProvisions[root];
@@ -1729,6 +1739,7 @@ function expandClause(clause, open = false) {
       ${renderPrincipleButton(root)}${renderComboButton(root)}${renderEnglishButton(root)}${renderNewsButton(root)}
     </div>
     <ul class="provision-legend" aria-label="重點標記"><li class="provision-mark--key">條文重點</li><li class="provision-mark--rule">要求／例外</li><li class="provision-mark--time">時間／限期</li><li class="provision-mark--term">撳專有名詞睇解釋</li></ul>
+    ${clause === "§39C" ? renderValidationComparison() : ""}
     ${selected ? "" : renderSubmissionForms(root)}${renderProvisionTree(details, headings, root)}</details>`;
 }
 
