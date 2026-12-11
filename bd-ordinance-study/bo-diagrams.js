@@ -6,6 +6,50 @@ function escapeDiagramText(value) {
 }
 
 const boDiagramCatalog = {
+  "s39c-air-conditioner-frames": [{
+    caption: "外牆冷氣機架｜第 39C(1) 同 (1A) 點揀？",
+    ariaLabel: "2009 年裝嘅低位細架，冷氣機重 80 公斤、架高 2.5 米，在其餘條件符合時可查第 (1) 款，過唔到第 (1A) 款該項嘅高度要求。同樣係 2009 年裝嘅高位重架，冷氣機重 120 公斤、架為最多 150 公斤設計、架高 4 米，在其餘條件符合時可查第 (1A) 款。",
+    viewBox: "0 0 360 548",
+    svg: `
+      <rect width="360" height="548" rx="14" fill="#eef5f6"/>
+      <g font-family="'Noto Sans CJK TC', 'Microsoft JhengHei', sans-serif" fill="#15364a">
+        <text x="16" y="30" font-size="21" font-weight="700">外牆冷氣機架點分 (1) 同 (1A)？</text>
+        <text x="16" y="54" font-size="14">兩個例子假設伸出 ≤ 600 mm</text>
+
+        <rect x="12" y="69" width="336" height="213" rx="11" fill="#fff" stroke="#a9c9bb"/>
+        <text x="25" y="97" font-size="17" font-weight="700" fill="#19523e">低位細架｜2009 年裝</text>
+        <path d="M36 121V229H141" fill="none" stroke="#466575" stroke-width="3"/>
+        <path d="M38 177H95L38 207Z" fill="#c1dad0" stroke="#297158" stroke-width="2"/>
+        <rect x="43" y="144" width="49" height="31" rx="4" fill="#eff7f3" stroke="#297158" stroke-width="2"/>
+        <circle cx="67" cy="159" r="9" fill="none" stroke="#297158"/>
+        <path d="M100 177h23M111 177v51m-6-45 6-6 6 6m-12 39 6 6 6-6" fill="none" stroke="#466575" stroke-width="1.5"/>
+        <text x="128" y="209" font-size="13" font-weight="700">2.5 m</text>
+        <text x="182" y="131" font-size="15" font-weight="700">冷氣機重 80 kg</text>
+        <text x="182" y="154" font-size="13.5">冇伸出街道或公用部分</text>
+        <text x="182" y="184" font-size="14" font-weight="700" fill="#19523e">可查 (1) 家居舊設施</text>
+        <text x="182" y="208" font-size="13.5" fill="#803e25">(1A) 呢項要求高過 3 m</text>
+        <text x="25" y="259" font-size="13.5">截數日｜2010 年 12 月 31 日前</text>
+
+        <rect x="12" y="294" width="336" height="218" rx="11" fill="#fff" stroke="#abc4db"/>
+        <text x="25" y="322" font-size="17" font-weight="700" fill="#184f78">高位重架｜同樣 2009 年裝</text>
+        <path d="M36 345V461H141" fill="none" stroke="#466575" stroke-width="3"/>
+        <path d="M38 395H95L38 427Z" fill="#c6dbec" stroke="#28638d" stroke-width="2"/>
+        <rect x="43" y="353" width="49" height="40" rx="4" fill="#eef5fb" stroke="#28638d" stroke-width="2"/>
+        <circle cx="67" cy="373" r="10" fill="none" stroke="#28638d"/>
+        <path d="M100 395h23M111 395v65m-6-59 6-6 6 6m-12 53 6 6 6-6" fill="none" stroke="#466575" stroke-width="1.5"/>
+        <text x="128" y="435" font-size="13" font-weight="700">4 m</text>
+        <text x="182" y="354" font-size="15" font-weight="700">冷氣機重 120 kg</text>
+        <text x="182" y="376" font-size="13.5">架為 150 kg 冷氣機設計</text>
+        <text x="182" y="398" font-size="13.5">冇加荷載喺懸臂樓板</text>
+        <text x="182" y="421" font-size="14" font-weight="700" fill="#184f78">可查 (1A) 外牆支架</text>
+        <text x="182" y="446" font-size="13.5" fill="#803e25">(1) 超出重量限制</text>
+        <text x="25" y="488" font-size="13.5">截數日｜2020 年 9 月 1 日前</text>
+
+        <text x="16" y="533" font-size="12.5" fill="#405d6b">示意圖 · 高度由架最高點量起 · 須符合其他檢核條件</text>
+      </g>`,
+    note: "對外牆支架，(1) 睇冷氣設備重量，限 100 kg；(1A) 呢項睇支架為幾重嘅冷氣機設計，涵蓋不超過 100 kg 同超過 100 至 150 kg 兩類。最高點要離相鄰地面或屋頂超過 3 m。(1) 自 2010 年保留家居舊設施安排；(1A) 先用於舊招牌，2021 年再用嚟納入另一批指定支架，截數日按 2020 年小型工程清單擴展日期訂。合資格冷氣機架行 (1) 或 (1A) 都冇固定續檢期；5 年續檢要求適用於舊招牌。 <a href=\"https://www.bd.gov.hk/en/building-works/minor-works/minor-works-items/household-minor-works-validation-scheme/index.html\" target=\"_blank\" rel=\"noopener noreferrer\">睇 (1) 家居規格 ↗</a> · <a href=\"https://www.bd.gov.hk/en/building-works/minor-works/minor-amenity-feature-validation-scheme/minor-amenity-features-eligible-for-validation/index_mafvs_type3.html\" target=\"_blank\" rel=\"noopener noreferrer\">睇 (1A) 外牆支架規格 ↗</a>"
+  }],
+
   "s21-aa-new-building": [
     {
       caption: "同一地盤已有 A 座 OP，之後想起 B 座",
@@ -2912,7 +2956,9 @@ const boProvisionDiagramMap = {
     "(9)(b)": ["legislation-commencement"]
   },
   "§39C": {
-    "(1A)": ["signboard-powers-combo"]
+    "": ["s39c-air-conditioner-frames"],
+    "(1)": ["s39c-air-conditioner-frames"],
+    "(1A)": ["s39c-air-conditioner-frames", "signboard-powers-combo"]
   },
   "§40": {
     "": ["s40-penalty-ladder"],
