@@ -1712,6 +1712,7 @@ function renderValidationComparison() {
     </ul>
     <p>例如屋宇署列出部分舊簷篷對應小型工程項目 1.27 或 3.25。對到編號，就再查舊簷篷嘅檢核規格同安裝日期。 <a href="https://www.bd.gov.hk/en/building-works/minor-works/minor-amenity-feature-validation-scheme/minor-amenity-features-eligible-for-validation/index_mafvs_type8.html" target="_blank" rel="noopener noreferrer">睇屋宇署簷篷對照 ↗</a></p>
     ${studyTable(boSection39CComparison)}
+    ${renderDiagramEntries(["s39c-air-conditioner-frames"])}
     <p>如果係 2015 年裝嘅外牆冷氣機架，已過咗 (1) 嘅截數日。但只要符合第 4 部相應項目嘅全部條件，仍可用 (1A) 嘅小型適意設施路線做檢核。</p>
     <p>(1) 限制屋宇署單憑當年違反第 14(1) 條發第 24 條命令或第 24C 條通知。(1A) 亦涵蓋當年冇跟小型工程簡化規定。兩款都只係限制指定發令理由，件設施仍屬僭建物。</p>
   </section>`;
