@@ -2414,6 +2414,82 @@ const boDiagramCatalog = {
     }
   ],
 
+  "fine-levels-scale": [
+    {
+      caption: "香港法例第 1 至 6 級罰款對照表（第 221 章《刑事訴訟程序條例》附表 8）",
+      ariaLabel: "香港法例第 1 至 6 級罰款對照表（根據第 221 章《刑事訴訟程序條例》第 113B 條及附表 8）：第 1 級罰款 2,000 元，第 2 級罰款 5,000 元，第 3 級罰款 10,000 元，第 4 級罰款 25,000 元，第 5 級罰款 50,000 元，第 6 級罰款 100,000 元。超過十萬元罰款如第 40 條二十萬、四十萬及一百萬元直接以實數寫明；另設有監禁及每日持續罰款。",
+      viewBox: "0 0 460 398",
+      svg: `
+        <rect width="460" height="398" rx="12" fill="#f1f5f4"/>
+        <rect x="14" y="12" width="432" height="44" rx="8" fill="#173328"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="30" fill="#fff" font-size="11.5" font-weight="700">香港法例第 1 至 6 級罰款對照表（Cap. 221 附表 8）</text>
+          <text x="230" y="47" fill="#cbe5d8" font-size="10.5">《刑事訴訟程序條例》（第 221 章）第 113B 條｜法庭最高罰款上限</text>
+        </g>
+
+        <g font-family="sans-serif" font-size="10.5" font-weight="700" fill="#355148">
+          <text x="54" y="74" text-anchor="middle">級數</text>
+          <text x="128" y="74" text-anchor="middle">最高罰款</text>
+          <text x="174" y="74" text-anchor="start">《建築物條例》（Cap. 123）常見例子</text>
+        </g>
+
+        <rect x="14" y="84" width="432" height="36" rx="7" fill="#edf4f7" stroke="#628397" stroke-width="1.5"/>
+        <rect x="20" y="90" width="68" height="24" rx="5" fill="#46687c"/>
+        <g font-family="sans-serif">
+          <text x="54" y="106" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 1 級</text>
+          <text x="128" y="107" fill="#234357" text-anchor="middle" font-size="11.5" font-weight="700">$2,000</text>
+          <text x="174" y="106" fill="#173328" text-anchor="start" font-size="10.5">§40(1C) 撕優先拆令通知／違門牌令（＋6月）</text>
+        </g>
+
+        <rect x="14" y="126" width="432" height="36" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.5"/>
+        <rect x="20" y="132" width="68" height="24" rx="5" fill="#1a5c44"/>
+        <g font-family="sans-serif">
+          <text x="54" y="148" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 2 級</text>
+          <text x="128" y="149" fill="#144d39" text-anchor="middle" font-size="11.5" font-weight="700">$5,000</text>
+          <text x="174" y="148" fill="#173328" text-anchor="start" font-size="10.5">§40(1A) 拒查察／擅入 §27 封閉樓（＋6月）</text>
+        </g>
+
+        <rect x="14" y="168" width="432" height="36" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.5"/>
+        <rect x="20" y="174" width="68" height="24" rx="5" fill="#1a567f"/>
+        <g font-family="sans-serif">
+          <text x="54" y="190" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 3 級</text>
+          <text x="128" y="191" fill="#134263" text-anchor="middle" font-size="11.5" font-weight="700">$10,000</text>
+          <text x="174" y="190" fill="#173328" text-anchor="start" font-size="10.5">§40(2AAA)/(4B)/(1D)、§53B 阻執法／法團</text>
+        </g>
+
+        <rect x="14" y="210" width="432" height="36" rx="7" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.5"/>
+        <rect x="20" y="216" width="68" height="24" rx="5" fill="#5b3b83"/>
+        <g font-family="sans-serif">
+          <text x="54" y="232" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 4 級</text>
+          <text x="128" y="233" fill="#462b69" text-anchor="middle" font-size="11.5" font-weight="700">$25,000</text>
+          <text x="174" y="232" fill="#173328" text-anchor="start" font-size="10.5">§40(1BD) 驗窗續違；§40(4C) 拒夾法團費</text>
+        </g>
+
+        <rect x="14" y="252" width="432" height="36" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
+        <rect x="20" y="258" width="68" height="24" rx="5" fill="#925e12"/>
+        <g font-family="sans-serif">
+          <text x="54" y="274" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 5 級</text>
+          <text x="128" y="275" fill="#6e4409" text-anchor="middle" font-size="11.5" font-weight="700">$50,000</text>
+          <text x="174" y="274" fill="#173328" text-anchor="start" font-size="10.5">§40(1B)/(1BC) 危樓/斜坡/MBIS；(1BB) 24AA</text>
+        </g>
+
+        <rect x="14" y="294" width="432" height="36" rx="7" fill="#fde8e8" stroke="#b83b36" stroke-width="1.7"/>
+        <rect x="20" y="300" width="68" height="24" rx="5" fill="#7a1f1c"/>
+        <g font-family="sans-serif">
+          <text x="54" y="316" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 6 級</text>
+          <text x="128" y="317" fill="#7a1f1c" text-anchor="middle" font-size="11.5" font-weight="700">$100,000</text>
+          <text x="174" y="316" fill="#173328" text-anchor="start" font-size="10.5">§40(1) 無OP入伙(2年)；冒充專業；§38(4)封頂</text>
+        </g>
+
+        <rect x="14" y="338" width="432" height="48" rx="8" fill="#344c5e"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="357" fill="#fff" font-size="10.5" font-weight="700">點解用「級數」？方便立法會一次過改 Cap. 221 附表 8，唔使逐條改幾百部條例</text>
+          <text x="230" y="375" fill="#d9e8fa" font-size="10.5">超過 $10 萬（如 §40 $20萬/$40萬/$100萬）直接寫實數；監禁及每日罰款另計</text>
+        </g>`,
+      note: "<strong>快速記憶：</strong>2千 → 5千 → 1萬 → 2.5萬 → 5萬 → 10萬（全部屬最高上限，實際判罰由法庭量刑）；官方條文見 <a href=\"https://www.elegislation.gov.hk/hk/cap221\" target=\"_blank\" rel=\"noopener noreferrer\">《刑事訴訟程序條例》（Cap. 221）附表 8 ↗</a>。"
+    }
+  ],
+
   "five-orders-matrix": [
     {
       caption: "五大核心命令逐條對照｜第 23、24、24A、26、26A 條（可同時並發）",
@@ -3061,7 +3137,7 @@ const boProvisionDiagramMap = {
     "(1A)": ["s39c-air-conditioner-frames", "signboard-powers-combo"]
   },
   "§40": {
-    "": ["s40-penalty-ladder"],
+    "": ["s40-penalty-ladder", "fine-levels-scale"],
     "(1BG)": ["exco-structure"]
   },
   "§41": {
@@ -3139,7 +3215,13 @@ const boGlossaryDiagramMap = {
   "executive council": ["exco-structure"],
   "chief executive in council": ["exco-structure"],
   "building works": ["building-works-scope"],
-  "street works": ["street-works-scope"]
+  "street works": ["street-works-scope"],
+  "level 1 fine": ["fine-levels-scale"],
+  "level 2 fine": ["fine-levels-scale"],
+  "level 3 fine": ["fine-levels-scale"],
+  "level 4 fine": ["fine-levels-scale"],
+  "level 5 fine": ["fine-levels-scale"],
+  "level 6 fine": ["fine-levels-scale"]
 };
 
 function renderDiagramEntries(ids) {
