@@ -1334,6 +1334,104 @@ const boDiagramCatalog = {
     }
   ],
 
+  "building-works-scope": [
+    {
+      caption: "第 2(1) 條：甚麼是「建築工程 (Building Works)」？法定範圍・BD/APSEC・真實案例",
+      ariaLabel: "建築工程範圍與實例圖：第2(1)條包括建樓、地盤平整、附表5地區土地勘測、地基、修葺、拆卸、改動加建及排水工程，分流為第14(1)條入則、123N小型工程及第41(3)條受41(3D)約束之豁免。列出BD及APSEC討論論壇ADF 3/2026機電平台、1/2026有色地、2/2024豁免工程、2/2022地下改渠BA6、4/2023鐵路區及1/2024幕牆指引，以及終院Mariner案、日出康城、城大綠化屋頂同紅山半島實例。",
+      viewBox: "0 0 460 450",
+      svg: `
+        <rect width="460" height="450" rx="12" fill="#f1f5f4"/>
+
+        <rect x="14" y="12" width="432" height="36" rx="8" fill="#173328"/>
+        <text x="230" y="34" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.7" font-weight="700">甚麼是「建築工程 (Building Works)」？法定範圍・APSEC・實例</text>
+
+        <rect x="14" y="56" width="432" height="84" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="75" fill="#173328" font-size="10.9" font-weight="700">第 2(1) 條開放式定義 ＋ 三層合規分流</text>
+          <text x="230" y="94" fill="#173328" font-size="10.5">蓋括：建樓、平整、附表 5 地區土地勘測(GI)、地基、修葺、拆卸、改建、排水</text>
+          <text x="230" y="112" fill="#217154" font-size="10.5" font-weight="700">① 一般：§14(1) 批圖同意 ｜ ② 小型：123N 簡化 ｜ ③ 豁免：§41(3)/(3B)/(3C)</text>
+          <text x="230" y="130" fill="#7a1f1c" font-size="10.5" font-weight="700">紅線（§41(3D)）：即使非結構免批圖，工程亦絕不可違反任何《建築物規例》</text>
+        </g>
+
+        <rect x="14" y="148" width="432" height="132" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="167" fill="#134263" font-size="10.9" font-weight="700">BD 會議／APSEC 討論論壇（ADF）及 PNAP 實務演繹</text>
+          <text x="230" y="187" fill="#134263" font-size="10.5">• ADF 3/2026 機電檢修平台：非小型／豁免須 §14(1) 入則（可用 ADM-23 快審）</text>
+          <text x="230" y="205" fill="#134263" font-size="10.5">• ADF 1/2026 地契有色地：§41(1)(ba) 業主須保養官地即使移交仍受 BO 管</text>
+          <text x="230" y="223" fill="#1e496b" font-size="10.5">• ADF 2/2024 A&amp;A 夾豁免：除非阻礙施工，否則無須先完豁免才批 A&amp;A 同意</text>
+          <text x="230" y="241" fill="#1e496b" font-size="10.5">• ADF 2/2022 地下改渠臨時開挖：仍屬 A&amp;A 建築工程，AP 須交 Form BA6</text>
+          <text x="230" y="259" fill="#1e496b" font-size="10.5">• ADF 4/2023 &amp; 1/2024：鐵路區外深挖整體設條件；123Q §26 分幕牆與飾面</text>
+        </g>
+
+        <rect x="14" y="288" width="432" height="148" rx="8" fill="#fdeceb" stroke="#b83b36" stroke-width="1.7"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="307" fill="#7a1f1c" font-size="10.9" font-weight="700">終審法院判例 ＋ 香港真實新聞／紀律實例</text>
+          <text x="230" y="328" fill="#7a1f1c" font-size="10.5" font-weight="700">• 終院 Mariner (2007)：露天屋頂不屬「樓宇內」；涉結構失 §41(3)（催生 MWCS）</text>
+          <text x="230" y="349" fill="#6e3633" font-size="10.5">• 日出康城拆結構牆（2023–25）：非豁免亦非小型，業主/承建/設計師共罰 $44 萬</text>
+          <text x="230" y="370" fill="#6e3633" font-size="10.5">• 城大綠化屋頂倒塌（2017/20）：托盤連重鋪積水致塌；未批重鋪罰研訊費 $88 萬</text>
+          <text x="230" y="391" fill="#6e3633" font-size="10.5">• 紅山半島獨立屋（2023–26）：花園/平台/花棚/泳池僭建，控 30 幢已 24 宗定罪</text>
+          <rect x="24" y="402" width="412" height="24" rx="5" fill="#fff" stroke="#b83b36" stroke-width="1.2"/>
+          <text x="230" y="418" fill="#7a1f1c" font-size="10.5" font-weight="700">口訣：唔止睇叫唔叫「裝修」或「可移動」——睇地點、荷載結構、排水同規例</text>
+        </g>`,
+      note: "<strong>面試重點：</strong>判斷係咪受管 <strong>Building Works</strong>，唔好只背「起樓拆牆」：① 露天屋頂／天台加建睇 <em>Mariner</em> (2007)；② 綠化屋頂重鋪睇城大案及 BD《樓宇綠化簡易指引》；③ 地契界外有色官地睇 ADF 1/2026（§41(1)(ba)）；④ 室內唔郁主力牆但封死走火門一樣被 §41(3D) 攔截；詳見屋宇署 <a href=\"https://www.bd.gov.hk/tc/resources/codes-and-references/practice-notes-and-circular-letters/index_pnap.html\" target=\"_blank\" rel=\"noopener noreferrer\">PNAP 及業界通告函件 ↗</a>。"
+    }
+  ],
+
+  "street-works-scope": [
+    {
+      caption: "第 2(1) 條：甚麼是「街道工程 (Street Works)」？公私界線・APSEC・私家街實例",
+      ariaLabel: "街道工程範圍與實例圖：對比第123G章屋宇署監管嘅私家街道、通路及第30(4)條街道出入口，同按第41(1)(c)條豁免嘅公眾道路或純發展內EVA車路。列出BD及APSEC討論論壇ADF 3/2016、3/2021、2/2022、PNAP APP-124指明街道、1/2024後巷阻塞，以及香港木星街與熙和街私家街實例、第29(7)條退地門檻同臨街業主按闊度及面積分攤追費。",
+      viewBox: "0 0 460 458",
+      svg: `
+        <rect width="460" height="458" rx="12" fill="#f1f5f4"/>
+
+        <rect x="14" y="12" width="432" height="36" rx="8" fill="#173328"/>
+        <text x="230" y="34" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.7" font-weight="700">甚麼是「街道工程 (Street Works)」？公私界線・APSEC・私家街實例</text>
+
+        <rect x="14" y="56" width="210" height="128" rx="8" fill="#ddf1e7" stroke="#217154" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="119" y="76" fill="#173328" font-size="10.9" font-weight="700">受 BO 管（屋宇署 Cap. 123G）</text>
+          <rect x="24" y="84" width="190" height="22" rx="5" fill="#fff" stroke="#217154" stroke-width="1.2"/>
+          <text x="119" y="99" fill="#217154" font-size="10.5" font-weight="700">私家街道 / 通路 / §30(4) 出入口</text>
+          <text x="119" y="124" fill="#173328" font-size="10.5">• 建造、平整、鋪路、排水、照明</text>
+          <text x="119" y="142" fill="#173328" font-size="10.5">• 須按 §14(1) 委 AP + RGBC 批圖</text>
+          <text x="119" y="160" fill="#173328" font-size="10.5">• 鑿牆開新車路（§30(4)）同屬街工</text>
+          <text x="119" y="177" fill="#7a1f1c" font-size="10.5">• 配套街未起妥：§21(6)(b) 拒發 OP</text>
+        </g>
+
+        <rect x="236" y="56" width="210" height="128" rx="8" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.8"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="341" y="76" fill="#134263" font-size="10.9" font-weight="700">不屬 BO 街道工程（公眾／內路）</text>
+          <rect x="246" y="84" width="190" height="22" rx="5" fill="#fff" stroke="#256fa1" stroke-width="1.2"/>
+          <text x="341" y="99" fill="#256fa1" font-size="10.5" font-weight="700">公眾街 §41(1)(c) ／ 純內部 EVA</text>
+          <text x="341" y="124" fill="#134263" font-size="10.5">• 政府擁有兼保養：路政署 HyD 管</text>
+          <text x="341" y="142" fill="#134263" font-size="10.5">• 純屋苑內車路/EVA：免 123G §4</text>
+          <text x="341" y="160" fill="#1e496b" font-size="10.5">• 政府收回鋪路多按 Cap. 370 辦理</text>
+          <text x="341" y="177" fill="#6b440c" font-size="10.5">• 注意：公眾可行/掘頭路仍可屬私街</text>
+        </g>
+
+        <rect x="14" y="192" width="432" height="126" rx="8" fill="#fff" stroke="#667980" stroke-width="1.6"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="211" fill="#173328" font-size="10.9" font-weight="700">BD 會議／APSEC（ADF）及 PNAP APP-124 實務演繹</text>
+          <text x="230" y="231" fill="#173328" font-size="10.5">• ADF 3/2016 &amp; 3/2021：純 EVA 非私家街免 123G 行人路；兼作私街即必須跟</text>
+          <text x="230" y="250" fill="#173328" font-size="10.5">• ADF 2/2022（NDA 未來街）：載於 OZP/刊憲兼有地契進出權可批圖，OP 前交 HyD</text>
+          <text x="230" y="269" fill="#134263" font-size="10.5">• PNAP APP-124（指明街道）：未完工 §21(6) 拒 OP，建成後永久不可覆蓋取消</text>
+          <text x="230" y="288" fill="#48615b" font-size="10.5">• ADF 1/2024（後巷）&amp; 4/2021：塞閘後巷不當 MoE/FSAP；EVA 下構造計足荷載</text>
+          <text x="230" y="307" fill="#48615b" font-size="10.5">• ADF 2/2024：無高空墮物風險嘅建築／街道工程申請圍板可審視水馬替代</text>
+        </g>
+
+        <rect x="14" y="326" width="432" height="120" rx="8" fill="#fdf1dc" stroke="#b7791f" stroke-width="1.7"/>
+        <g font-family="sans-serif" text-anchor="middle">
+          <text x="230" y="345" fill="#6b440c" font-size="10.9" font-weight="700">香港私家街實例・§29(7) 退地門檻・臨街業主分攤追數</text>
+          <text x="230" y="365" fill="#6b440c" font-size="10.5">• 立法會實例（木星街/熙和街）：外伸露台＋業權碎剔出收回，保養仍歸業主</text>
+          <text x="230" y="384" fill="#6b440c" font-size="10.5">• 政府清潔 ≠ 接管：食環署約為 58 條私家街掃街，修路換渠仍係 §29 法定義務</text>
+          <text x="230" y="403" fill="#6b440c" font-size="10.5">• §29(7) 難退地：須零按揭零限制交還路地＋先清妥 §29(2)(a) 令＋不令地積超標</text>
+          <text x="230" y="422" fill="#7a1f1c" font-size="10.5" font-weight="700">• 追數（§24(2)(b)/§29(6)/§33）：私街按臨街闊度、通路按地段面積追臨街業主</text>
+        </g>`,
+      note: "<strong>實戰記法：</strong>遇到涉及行車道／巷仔／行人路嘅個案，先問三句：① 係咪<strong>政府地兼由政府保養</strong>（§41(1)(c) 豁免）？② 屋苑內條車路係<strong>純 EVA／內部車路</strong>定係法例所指<strong>私家街道／通路</strong>（ADF 3/2021）？③ 有冇未批准喺圍牆開新車口（§30(4) 視作街道工程）？詳見 <a href=\"https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP124.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">屋宇署 PNAP APP-124 ↗</a>。"
+    }
+  ],
+
   "op-top-timelines": [
     {
       caption: "第 21(7) vs (8) 條：14 日「視為批出」點樣計起？",
@@ -2660,6 +2758,8 @@ const boDiagramCatalog = {
 
 const boProvisionDiagramMap = {
   "§2": {
+    "(1)building works（建築工程）": ["building-works-scope"],
+    "(1)street works（街道工程）": ["street-works-scope"],
     "(1)frontagers（臨街處所擁有人）": ["frontagers"],
     "(1)private street（私家街道）": ["frontagers"],
     "(1)access road（通路）": ["frontagers"],
@@ -3037,7 +3137,9 @@ const boGlossaryDiagramMap = {
   "regulations": ["s38-ordinance-vs-regulation"],
   "subsidiary legislation": ["s38-ordinance-vs-regulation"],
   "executive council": ["exco-structure"],
-  "chief executive in council": ["exco-structure"]
+  "chief executive in council": ["exco-structure"],
+  "building works": ["building-works-scope"],
+  "street works": ["street-works-scope"]
 };
 
 function renderDiagramEntries(ids) {
