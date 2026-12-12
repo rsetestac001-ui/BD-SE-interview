@@ -2365,6 +2365,7 @@ const boDiagramCatalog = {
   ],
 
   "s40-penalty-guide": [section40PenaltyLadder()],
+  "minor-works-order-penalties": [minorWorksOrderPenalties()],
 
   "fine-levels-scale": [
     {
@@ -2895,7 +2896,11 @@ const boProvisionDiagramMap = {
     "(4A)": ["registered-order-transfer"],
     "(4B)": ["street-apportionment"]
   },
+  "§24A": {
+    "(1)": ["minor-works-order-penalties"]
+  },
   "§24AA": {
+    "(1)": ["minor-works-order-penalties"],
     "(4)": ["signboard-cascade"],
     "(4)(a)(i)": ["signboard-cascade"],
     "(4)(a)(ii)": ["signboard-cascade"],
@@ -3086,7 +3091,9 @@ const boProvisionDiagramMap = {
     "(1A)": ["s39c-air-conditioner-frames", "signboard-powers-combo"]
   },
   "§40": {
-    "": ["s40-penalty-guide", "fine-levels-scale"],
+    "": ["s40-penalty-guide", "minor-works-order-penalties", "fine-levels-scale"],
+    "(1BB)": ["minor-works-order-penalties"],
+    "(2C)(b)": ["minor-works-order-penalties"],
     "(1BG)": ["exco-structure"]
   },
   "§41": {
@@ -3173,6 +3180,61 @@ const boGlossaryDiagramMap = {
   "level 6 fine": ["fine-levels-scale"]
 };
 
+function minorWorksOrderPenalties() {
+  const caption = "同一項小型工程，點解差十倍？";
+  const cases = [
+    {
+      y: 90, ink: "#943425", fill: "#fff0ea",
+      fine: "$50 萬", order: "第 24A 條  危險工程補救令",
+      question: "施工做法會唔會整傷人或整壞嘢？",
+      example: ["冷氣機架固定失當，有跌落街嘅風險。", "屋宇署可限期要求加固，消除危險。"],
+      sentence: "最多監禁 18 個月｜每日再罰最高 $10 萬",
+      offence: "違令罰則  第 40(2C)(b) 條",
+    },
+    {
+      y: 286, ink: "#23487a", fill: "#ebf3ff",
+      fine: "$5 萬", order: "第 24AA 條  違例小型工程拆改令",
+      question: "按簡化規定開工，但有冇違規？",
+      example: ["同款機架夠穩，但欠法定完工文件。", "屋宇署可按情況要求拆走或改正。"],
+      sentence: "最多監禁 3 個月｜每日再罰最高 $5,000",
+      offence: "違令罰則  第 40(1BB) 條｜第 5 級",
+    },
+  ];
+  return {
+    caption,
+    ariaLabel: [caption, "同一款冷氣機架。無合理辯解而唔遵從命令，定罪後先適用以下上限。",
+      ...cases.map(item => [item.order, item.question, ...item.example, "最高罰款 " + item.fine, item.sentence, item.offence].join("。")),
+      "第 24A 條針對施工造成嘅傷人或損物風險，違令罰則較重。兩種命令可以同時適用。",
+    ].join("。"),
+    viewBox: "0 0 400 573",
+    svg: `<rect width="400" height="573" rx="14" fill="#f5f7fa"/>
+      <g font-family="Noto Sans CJK HK, PingFang HK, Microsoft JhengHei, sans-serif">
+        <rect x="8" y="8" width="384" height="68" rx="10" fill="#152b40"/>
+        <text x="21" y="34" fill="#fff" font-size="19" font-weight="700">同一項小型工程，點解差十倍？</text>
+        <text x="21" y="59" fill="#e3eef9" font-size="13">冷氣機架例子｜以下係無合理辯解違令嘅罰則</text>
+        ${cases.map(({ y, ink, fill, fine, order, question, example, sentence, offence }) => `
+        <g transform="translate(8 ${y})">
+          <rect width="384" height="184" rx="11" fill="${fill}" stroke="${ink}"/>
+          <path d="M11 0h362a11 11 0 0 1 11 11v31H0V11A11 11 0 0 1 11 0Z" fill="${ink}"/>
+          <text x="13" y="27" fill="#fff" font-size="15" font-weight="700">${order}</text>
+          <text x="371" y="28" text-anchor="end" fill="#fff" font-size="22" font-weight="700">${fine}</text>
+          <text x="13" y="66" fill="${ink}" font-size="16" font-weight="700">${question}</text>
+          <text x="13" y="91" fill="#152b40" font-size="15">${example[0]}</text>
+          <text x="13" y="114" fill="#152b40" font-size="15">${example[1]}</text>
+          <path d="M13 129H371" stroke="${ink}" stroke-opacity=".28"/>
+          <text x="13" y="150" fill="${ink}" font-size="14" font-weight="700">${sentence}</text>
+          <text x="13" y="171" fill="#152b40" font-size="13">${offence}</text>
+        </g>`).join("")}
+        <rect x="8" y="485" width="384" height="79" rx="10" fill="#e4ebf2"/>
+        <text x="21" y="508" fill="#152b40" font-size="15" font-weight="700">危險工程補救令要消除傷人或損物風險。</text>
+        <text x="21" y="530" fill="#152b40" font-size="14">同一工程又違規、又致危，可以同時出兩種令。</text>
+        <text x="21" y="551" fill="#334b62" font-size="12.5">金額及監禁係定罪後上限。每日另罰須證明違令持續。</text>
+      </g>`,
+    references: ["(2C)(b)", "(1BB)"],
+    note: "先睇命令寫第 24A 定第 24AA 條。第 24A 條睇施工做法帶來嘅傷人或損物風險，做完嘅工程亦適用。第 24AA 條睇按簡化規定展開嘅小型工程有冇違規，毋須等到有危險先出令。圖中兩款罰則都要已送達相應命令，兼無合理辯解而唔遵從。階梯入面同屬 $50 萬嘅第 40(2B)(d) 條，係另一項關於危險施工等行為嘅罪行，可以按本身要件追究，毋須先出第 24A 條命令。<br><a href=\"https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/MW/MWGGc.pdf#page=45\" target=\"_blank\" rel=\"noopener\">屋宇署《小型工程監管制度一般指引》第 9.1.4–9.1.5 段</a>"
+  };
+}
+
 function section40PenaltyLadder() {
   const tiers = [
     ["$100 萬", null, "#fde8e8", "#8c312a", [
@@ -3185,7 +3247,7 @@ function section40PenaltyLadder() {
       ["(2AF)(b)", "訂明修葺安全違責（小型）", "18 個月"],
       ["(2A)(e)", "例：重大偏離小型工程圖則", "18 個月"],
       ["(2B)(d)", "例：小型工程施工造成危險", "18 個月"],
-      ["(2C)(b)", "唔跟補救令（小型工程）", "18 個月", "$10 萬"]
+      ["(2C)(b)", "唔跟第 24A 條危險工程補救令", "18 個月", "$10 萬"]
     ]],
     ["$40 萬", null, "#fff0d7", "#875412", [
       ["(1AA)", "知批圖／開工同意未齊仍施工", "2 年", "$2 萬"]
@@ -3200,7 +3262,7 @@ function section40PenaltyLadder() {
     ["$5 萬", 5, "#e6edf9", "#3a5484", [
       ["(1B)", "例：唔跟停工令或危樓令", "1 年", "$5,000¹"],
       ["(1BC)", "唔跟強制驗樓通知", "1 年", "$5,000"],
-      ["(1BB)", "唔跟小型工程命令", "3 個月", "$5,000"]
+      ["(1BB)", "唔跟第 24AA 條小型工程拆改令", "3 個月", "$5,000"]
     ]],
     ["$25,000", 4, "#e2eef9", "#205d82", [
       ["(1BD)", "唔跟強制驗窗通知（MWIS）", "3 個月", "$2,000"],
