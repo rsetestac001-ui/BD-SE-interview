@@ -2443,7 +2443,7 @@ const boDiagramCatalog = {
   "five-orders-matrix": [
     {
       caption: "五大核心命令逐條對照｜第 23、24、24A、26、26A 條（可同時並發）",
-      ariaLabel: "五大命令唔係五揀一，可就同一幢樓重疊使用：第 23 條停工令針對施工中違規叫停手，送承建商或施工者；第 24 條拆改令針對違反 BO 工程令拆改，一般送業主；第 24A 條補救令針對施工或已完工程致傷亡財損風險，要求做補救工程且重罰最高一百萬及三年；第 26 條危樓令針對已危險或可變危險樓宇，獨有緊急搶修權；第 26A 條欠妥令針對檢查發現破舊欠妥未達危險，先令 AP 勘測交建議再令修葺。",
+      ariaLabel: "五大命令唔係五揀一，可就同一幢樓重疊使用：第 23 條停工令針對施工中違例或出現法定危險而叫停，送承建商或施工者；第 24 條拆改令針對違反 BO 工程令拆改，一般送業主；第 24A 條補救令針對施工或已完工程致傷亡財損風險，要求做補救工程且重罰最高一百萬及三年；第 26 條危樓令針對已危險或可變危險樓宇，獨有緊急搶修權；第 26A 條欠妥令針對檢查發現破舊或缺陷，可指定修葺或要求 AP 勘測同提交方案。",
       viewBox: "0 0 440 282",
       svg: `
         <rect width="440" height="282" rx="12" fill="#f1f5f4"/>
@@ -2454,19 +2454,19 @@ const boDiagramCatalog = {
         <rect x="12" y="202" width="416" height="42" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
         <g font-family="sans-serif">
           <text x="24" y="29" fill="#134263" font-size="11.5" font-weight="700">§23 停工令｜施工中急煞車</text>
-          <text x="24" y="45" fill="#173328" font-size="10.5">送承建商／施工者 · 違規或偏離監工計劃書 → 淨係停手（第5級＋1年）</text>
+          <text x="24" y="45" fill="#173328" font-size="10.5">送承建商／施工者 · 違例或有法定危險 → 盡快安全停工</text>
           <text x="24" y="77" fill="#7a1f1c" font-size="11.5" font-weight="700">§24 拆改令｜糾正違例工程（UBW）</text>
           <text x="24" y="93" fill="#173328" font-size="10.5">一般送業主（小型工程改 §24AA）· 拆改回復合規（$20萬＋1年）</text>
           <text x="24" y="125" fill="#4a247a" font-size="11.5" font-weight="700">§24A 補救令｜工程致傷亡財損風險</text>
           <text x="24" y="141" fill="#173328" font-size="10.5">未完送委託人／代理人、已完送業主 · 就算已批圖亦可用（重罰 $100萬＋3年）</text>
           <text x="24" y="173" fill="#6b440c" font-size="11.5" font-weight="700">§26 危樓令｜樓宇已危險或可變危險</text>
           <text x="24" y="189" fill="#173328" font-size="10.5">送樓宇業主 · 可令拆、加固、撐柱或封樓 · 獨有 (4) 緊急免通知搶修（不可上訴）</text>
-          <text x="24" y="221" fill="#173328" font-size="11.5" font-weight="700">§26A 欠妥令｜破舊欠妥（未達危險）</text>
-          <text x="24" y="237" fill="#173328" font-size="10.5">送樓宇業主 · 常先令 AP 勘測交建議再令修葺 · 無緊急免令搶修權</text>
+          <text x="24" y="221" fill="#173328" font-size="11.5" font-weight="700">§26A 欠妥令｜檢查發現破舊或缺陷</text>
+          <text x="24" y="237" fill="#173328" font-size="10.5">送樓宇業主 · 可指定修葺，或要求 AP 勘測同提交修葺方案</text>
         </g>
         <rect x="12" y="250" width="416" height="22" rx="6" fill="#344c5e"/>
-        <text x="220" y="265" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">切忌用「工程有冇完工」區分 §24A 同 §26！十年前拆柱致危可同時並發</text>`,
-      note: "<strong>實戰例子：</strong>安全但無批圖的僭建只用 <code>§24</code>；自然老化致外牆危墜只用 <code>§26</code>（危險）或 <code>§26A</code>（未達危險）；深挖工程危及鄰樓則可並發 <code>§23</code>（停工）＋ <code>§24A</code>（強制加固）＋ <code>§26</code>（鄰樓安全）。"
+        <text x="220" y="265" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">§26 要處理危險；§26A 可查缺陷及要求修葺。出令冇固定先後。</text>`,
+      note: "地庫開挖後，鄰樓牆身有裂縫而成因未明，可用 <code>§26A</code> 要求勘測。現場資料已顯示鄰樓危險或可能變危險，可直接用 <code>§26</code> 要求令樓宇回復安全。"
     }
   ],
 
