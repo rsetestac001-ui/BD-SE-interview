@@ -2340,7 +2340,7 @@ const boDiagramCatalog = {
           <text x="113" y="49" fill="#173328" font-size="10.5">先求同意；緊急可免手令 (1A)</text>
           <text x="113" y="67" fill="#134263" font-size="10.8" font-weight="700">被拒或 2 日入唔到 → 裁判官手令</text>
           <text x="113" y="85" fill="#173328" font-size="10.5">手令表內不含額外附表編號 (1B)</text>
-          <text x="113" y="103" fill="#7a1f1c" font-size="10.5" font-weight="700">阻 BD：§40(2AAA) 3級＋6月</text>
+          <text x="113" y="103" fill="#7a1f1c" font-size="10.5" font-weight="700">§40(2AAA) 第 3 級，監禁最多 6 個月</text>
           <text x="327" y="30" fill="#6b440c" font-size="11.5" font-weight="700">② 鄰樓臨時撐柱｜§18–18A</text>
           <text x="327" y="49" fill="#173328" font-size="10.5">地盤施工方為鄰樓架設撐柱</text>
           <text x="327" y="67" fill="#6b440c" font-size="10.8" font-weight="700">受阻憑授權 → 附表 3 手令 (6)</text>
@@ -2355,7 +2355,7 @@ const boDiagramCatalog = {
           <text x="327" y="167" fill="#173328" font-size="10.5">§27 區域法院封閉令（警方協助）</text>
           <text x="327" y="185" fill="#4a247a" font-size="10.8" font-weight="700">§39B(1) 禁業主阻法團入場遵令</text>
           <text x="327" y="203" fill="#173328" font-size="10.5">§39B(1A) 禁拒夾公用命令費用</text>
-          <text x="327" y="221" fill="#7a1f1c" font-size="10.5" font-weight="700">罰 §40(4B) 3級+6月／(4C) 4級</text>
+          <text x="327" y="221" fill="#7a1f1c" font-size="10.5" font-weight="700">(4B) 最多監禁 6 個月｜(4C) 只訂罰款</text>
         </g>
         <rect x="12" y="246" width="416" height="38" rx="6" fill="#fff" stroke="#344c5e" stroke-width="1.3"/>
         <text x="220" y="262" fill="#173328" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">手令分三途：§22（無附表）／§18（附表 3）／§28C（附表 6）</text>
@@ -2400,7 +2400,7 @@ const boDiagramCatalog = {
           <rect x="18" y="200" width="98" height="26" rx="5" fill="#1a567f"/>
           <text x="67" y="217" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第3–5級/3–6月</text>
           <text x="124" y="208" fill="#173328" font-size="10.5" font-weight="700">(1BB) 不遵 §24AA 小型令：第5級＋3月（＋$5千/日）</text>
-          <text x="124" y="225" fill="#48615b" font-size="10.5">(2AAA)/(4B) 阻 BD/法團：3級＋6月｜(4C) 拒夾錢：4級</text>
+          <text x="124" y="225" fill="#48615b" font-size="10.5">(2AAA)/(4B) 第3級、監禁最多6個月｜(4C) 第4級罰款</text>
 
           <rect x="18" y="248" width="98" height="26" rx="5" fill="#1a5c44"/>
           <text x="67" y="265" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">先罰 $1,500</text>
@@ -2416,77 +2416,74 @@ const boDiagramCatalog = {
 
   "fine-levels-scale": [
     {
-      caption: "香港法例第 1 至 6 級罰款對照表（第 221 章《刑事訴訟程序條例》附表 8）",
-      ariaLabel: "香港法例第 1 至 6 級罰款對照表（根據第 221 章《刑事訴訟程序條例》第 113B 條及附表 8）：第 1 級罰款 2,000 元，第 2 級罰款 5,000 元，第 3 級罰款 10,000 元，第 4 級罰款 25,000 元，第 5 級罰款 50,000 元，第 6 級罰款 100,000 元。超過十萬元罰款如第 40 條二十萬、四十萬及一百萬元直接以實數寫明；另設有監禁及每日持續罰款。",
-      viewBox: "0 0 460 398",
+      caption: "第 1 至 6 級最高罰款同個別罪行嘅監禁上限",
+      ariaLabel: "第 1 至 6 級只表示最高罰款。法庭按個別罪行嘅罰則決定可唔可以判監。第 1 級最高罰款 $2,000。§40(1C) 例如無合理辯解而唔跟門牌令，最多可判監 6 個月。 第 2 級最高罰款 $5,000。§40(1A) 例如擅自進入已封閉樓宇，最多可判監 6 個月。 第 3 級最高罰款 $10,000。§40(2AAA) 例如阻礙屋宇署執法，最多可判監 6 個月。§40(1D)、§40(4B)、§53B，最多可判監 6 個月。 第 4 級最高罰款 $25,000。§40(1BD) 無合理辯解而唔跟驗窗通知，最多可判監 3 個月。§40(4C) 無合理辯解而拒付指定法團費用，只訂罰款。 第 5 級最高罰款 $50,000。§40(1B) 例如唔跟危樓令，最多可判監 1 年。§40(1BC) 無合理辯解而唔跟驗樓通知，最多可判監 1 年。§40(1BB) 無合理辯解而唔跟 §24AA 命令，最多可判監 3 個月。 第 6 級最高罰款 $100,000。§40(1) 例如未有入伙紙就佔用新樓，最多可判監 2 年。§40(1AB) 明知冇委任指定小型工程人員，只訂罰款。",
+      viewBox: "0 0 460 416",
       svg: `
-        <rect width="460" height="398" rx="12" fill="#f1f5f4"/>
-        <rect x="14" y="12" width="432" height="44" rx="8" fill="#173328"/>
-        <g font-family="sans-serif" text-anchor="middle">
-          <text x="230" y="30" fill="#fff" font-size="11.5" font-weight="700">香港法例第 1 至 6 級罰款對照表（Cap. 221 附表 8）</text>
-          <text x="230" y="47" fill="#cbe5d8" font-size="10.5">《刑事訴訟程序條例》（第 221 章）第 113B 條｜法庭最高罰款上限</text>
+        <rect width="460" height="416" rx="12" fill="#f1f5f4"/>
+        <rect x="10" y="9" width="440" height="32" rx="7" fill="#173328"/>
+        <text x="230" y="29" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700">罰款級數只話你知最多罰幾多錢</text>
+        <g font-family="sans-serif" font-size="11.5" fill="#173328">
+        <g font-weight="700">
+          <text x="40" y="59" text-anchor="middle">級數</text>
+          <text x="104" y="59" text-anchor="middle">最高罰款</text>
+          <text x="142" y="59">《建築物條例》罪行例子</text>
+          <text x="406" y="59" text-anchor="middle">監禁上限</text>
         </g>
 
-        <g font-family="sans-serif" font-size="10.5" font-weight="700" fill="#355148">
-          <text x="54" y="74" text-anchor="middle">級數</text>
-          <text x="128" y="74" text-anchor="middle">最高罰款</text>
-          <text x="174" y="74" text-anchor="start">《建築物條例》（Cap. 123）常見例子</text>
-        </g>
+        <rect x="10" y="71" width="440" height="34" rx="7" fill="#edf4f7" stroke="#628397"/>
+        <rect x="16" y="77" width="49" height="22" rx="5" fill="#46687c"/>
+        <text x="40" y="92" fill="#fff" text-anchor="middle" font-weight="700">第 1 級</text>
+        <text x="104" y="92" fill="#234357" text-anchor="middle" font-weight="700">$2,000</text>
+        <text x="142" y="92">§40(1C) 例如無合理辯解而唔跟門牌令</text>
+        <text x="406" y="92" fill="#234357" text-anchor="middle" font-weight="700">6 個月</text>
 
-        <rect x="14" y="84" width="432" height="36" rx="7" fill="#edf4f7" stroke="#628397" stroke-width="1.5"/>
-        <rect x="20" y="90" width="68" height="24" rx="5" fill="#46687c"/>
-        <g font-family="sans-serif">
-          <text x="54" y="106" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 1 級</text>
-          <text x="128" y="107" fill="#234357" text-anchor="middle" font-size="11.5" font-weight="700">$2,000</text>
-          <text x="174" y="106" fill="#173328" text-anchor="start" font-size="10.5">§40(1C) 撕優先拆令通知／違門牌令（＋6月）</text>
-        </g>
+        <rect x="10" y="111" width="440" height="34" rx="7" fill="#ddf1e7" stroke="#217154"/>
+        <rect x="16" y="117" width="49" height="22" rx="5" fill="#1a5c44"/>
+        <text x="40" y="132" fill="#fff" text-anchor="middle" font-weight="700">第 2 級</text>
+        <text x="104" y="132" fill="#144d39" text-anchor="middle" font-weight="700">$5,000</text>
+        <text x="142" y="132">§40(1A) 例如擅自進入已封閉樓宇</text>
+        <text x="406" y="132" fill="#144d39" text-anchor="middle" font-weight="700">6 個月</text>
 
-        <rect x="14" y="126" width="432" height="36" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.5"/>
-        <rect x="20" y="132" width="68" height="24" rx="5" fill="#1a5c44"/>
-        <g font-family="sans-serif">
-          <text x="54" y="148" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 2 級</text>
-          <text x="128" y="149" fill="#144d39" text-anchor="middle" font-size="11.5" font-weight="700">$5,000</text>
-          <text x="174" y="148" fill="#173328" text-anchor="start" font-size="10.5">§40(1A) 拒查察／擅入 §27 封閉樓（＋6月）</text>
-        </g>
+        <rect x="10" y="151" width="440" height="54" rx="7" fill="#e2f1fb" stroke="#256fa1"/>
+        <rect x="16" y="167" width="49" height="22" rx="5" fill="#1a567f"/>
+        <text x="40" y="182" fill="#fff" text-anchor="middle" font-weight="700">第 3 級</text>
+        <text x="104" y="182" fill="#134263" text-anchor="middle" font-weight="700">$10,000</text>
+        <text x="142" y="172">§40(2AAA) 例如阻礙屋宇署執法</text>
+        <text x="406" y="172" fill="#134263" text-anchor="middle" font-weight="700">6 個月</text>
+        <text x="142" y="192">§40(1D)、§40(4B)、§53B</text>
+        <text x="406" y="192" fill="#134263" text-anchor="middle" font-weight="700">6 個月</text>
 
-        <rect x="14" y="168" width="432" height="36" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.5"/>
-        <rect x="20" y="174" width="68" height="24" rx="5" fill="#1a567f"/>
-        <g font-family="sans-serif">
-          <text x="54" y="190" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 3 級</text>
-          <text x="128" y="191" fill="#134263" text-anchor="middle" font-size="11.5" font-weight="700">$10,000</text>
-          <text x="174" y="190" fill="#173328" text-anchor="start" font-size="10.5">§40(2AAA)/(4B)/(1D)、§53B 阻執法／法團</text>
-        </g>
+        <rect x="10" y="211" width="440" height="54" rx="7" fill="#f1eafa" stroke="#6b4b8f"/>
+        <rect x="16" y="227" width="49" height="22" rx="5" fill="#5b3b83"/>
+        <text x="40" y="242" fill="#fff" text-anchor="middle" font-weight="700">第 4 級</text>
+        <text x="104" y="242" fill="#462b69" text-anchor="middle" font-weight="700">$25,000</text>
+        <text x="142" y="232">§40(1BD) 無合理辯解而唔跟驗窗通知</text>
+        <text x="406" y="232" fill="#462b69" text-anchor="middle" font-weight="700">3 個月</text>
+        <text x="142" y="252">§40(4C) 無合理辯解而拒付指定法團費用</text>
+        <text x="406" y="252" fill="#462b69" text-anchor="middle" font-weight="700">只訂罰款</text>
 
-        <rect x="14" y="210" width="432" height="36" rx="7" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.5"/>
-        <rect x="20" y="216" width="68" height="24" rx="5" fill="#5b3b83"/>
-        <g font-family="sans-serif">
-          <text x="54" y="232" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 4 級</text>
-          <text x="128" y="233" fill="#462b69" text-anchor="middle" font-size="11.5" font-weight="700">$25,000</text>
-          <text x="174" y="232" fill="#173328" text-anchor="start" font-size="10.5">§40(1BD) 驗窗續違；§40(4C) 拒夾法團費</text>
-        </g>
+        <rect x="10" y="271" width="440" height="74" rx="7" fill="#fef5de" stroke="#b7791f"/>
+        <rect x="16" y="297" width="49" height="22" rx="5" fill="#925e12"/>
+        <text x="40" y="312" fill="#fff" text-anchor="middle" font-weight="700">第 5 級</text>
+        <text x="104" y="312" fill="#6e4409" text-anchor="middle" font-weight="700">$50,000</text>
+        <text x="142" y="292">§40(1B) 例如唔跟危樓令</text>
+        <text x="406" y="292" fill="#6e4409" text-anchor="middle" font-weight="700">1 年</text>
+        <text x="142" y="312">§40(1BC) 無合理辯解而唔跟驗樓通知</text>
+        <text x="406" y="312" fill="#6e4409" text-anchor="middle" font-weight="700">1 年</text>
+        <text x="142" y="332">§40(1BB) 無合理辯解而唔跟 §24AA 命令</text>
+        <text x="406" y="332" fill="#6e4409" text-anchor="middle" font-weight="700">3 個月</text>
 
-        <rect x="14" y="252" width="432" height="36" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
-        <rect x="20" y="258" width="68" height="24" rx="5" fill="#925e12"/>
-        <g font-family="sans-serif">
-          <text x="54" y="274" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 5 級</text>
-          <text x="128" y="275" fill="#6e4409" text-anchor="middle" font-size="11.5" font-weight="700">$50,000</text>
-          <text x="174" y="274" fill="#173328" text-anchor="start" font-size="10.5">§40(1B)/(1BC) 危樓/斜坡/MBIS；(1BB) 24AA</text>
-        </g>
-
-        <rect x="14" y="294" width="432" height="36" rx="7" fill="#fde8e8" stroke="#b83b36" stroke-width="1.7"/>
-        <rect x="20" y="300" width="68" height="24" rx="5" fill="#7a1f1c"/>
-        <g font-family="sans-serif">
-          <text x="54" y="316" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 6 級</text>
-          <text x="128" y="317" fill="#7a1f1c" text-anchor="middle" font-size="11.5" font-weight="700">$100,000</text>
-          <text x="174" y="316" fill="#173328" text-anchor="start" font-size="10.5">§40(1) 無OP入伙(2年)；冒充專業；§38(4)封頂</text>
-        </g>
-
-        <rect x="14" y="338" width="432" height="48" rx="8" fill="#344c5e"/>
-        <g font-family="sans-serif" text-anchor="middle">
-          <text x="230" y="357" fill="#fff" font-size="10.5" font-weight="700">點解用「級數」？方便立法會一次過改 Cap. 221 附表 8，唔使逐條改幾百部條例</text>
-          <text x="230" y="375" fill="#d9e8fa" font-size="10.5">超過 $10 萬（如 §40 $20萬/$40萬/$100萬）直接寫實數；監禁及每日罰款另計</text>
+        <rect x="10" y="351" width="440" height="54" rx="7" fill="#fde8e8" stroke="#b83b36"/>
+        <rect x="16" y="367" width="49" height="22" rx="5" fill="#7a1f1c"/>
+        <text x="40" y="382" fill="#fff" text-anchor="middle" font-weight="700">第 6 級</text>
+        <text x="104" y="382" fill="#7a1f1c" text-anchor="middle" font-weight="700">$100,000</text>
+        <text x="142" y="372">§40(1) 例如未有入伙紙就佔用新樓</text>
+        <text x="406" y="372" fill="#7a1f1c" text-anchor="middle" font-weight="700">2 年</text>
+        <text x="142" y="392">§40(1AB) 明知冇委任指定小型工程人員</text>
+        <text x="406" y="392" fill="#7a1f1c" text-anchor="middle" font-weight="700">只訂罰款</text>
         </g>`,
-      note: "<strong>快速記憶：</strong>2千 → 5千 → 1萬 → 2.5萬 → 5萬 → 10萬（全部屬最高上限，實際判罰由法庭量刑）；官方條文見 <a href=\"https://www.elegislation.gov.hk/hk/cap221\" target=\"_blank\" rel=\"noopener noreferrer\">《刑事訴訟程序條例》（Cap. 221）附表 8 ↗</a>。"
+      note: "<strong>罰款級數只話你知最多罰幾多錢。可唔可以判監、最多判幾耐，要睇嗰項罪行嘅條文。</strong><br><br>例如唔跟驗窗通知同拒付指定法團費用，都係第 4 級罰款（最高 $25,000）。驗窗嗰條另外訂明最高監禁 3 個月。拒付指定法團費用嗰條只訂罰款。<br><br>條文寫「可處罰款及監禁」時，定罪後法庭可只判罰款、只判監，或者兩樣一齊判。個別罪行如另訂持續違例嘅每日罰款，要再睇返嗰條。<br><br><a href=\"https://www.elegislation.gov.hk/hk/cap123\" target=\"_blank\" rel=\"noopener noreferrer\">《建築物條例》第 40、53B 條 ↗</a> · <a href=\"https://www.elegislation.gov.hk/hk/cap221\" target=\"_blank\" rel=\"noopener noreferrer\">《刑事訴訟程序條例》第 101H、113B 條及附表 8 ↗</a>"
     }
   ],
 
