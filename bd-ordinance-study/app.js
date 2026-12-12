@@ -1075,7 +1075,13 @@ function renderProvisionIndex(framework) {
     }).join("")}</details>`;
 }
 
-const provisionEmphasis = new RegExp(String.raw`(?<reference>第\s*\d+[A-Z]*(?:\s*\([\dA-Za-z]+\))*\s*條|附表\s*\d+)|(?<local>第\s*(?:\([\dA-Za-z]+\)\s*)+(?:(?:、|及|或|至|與|和)\s*(?:\([\dA-Za-z]+\)\s*)+)*[款段節])|(?<term>${glossaryTermPattern})|(?<time>(?:\d+(?:\.\d+)?|[一二兩三四五六七八九十百]+)\s*(?:(?:個\s*)?月|日|年|星期|小時)(?:\s*(?:之?內|屆滿|期滿|前|後))?(?![\d年月日]))|(?<rule>唔可以|唔准|唔需要|不得|不准|毋須|無須|無需|必須|要先|須先|須在|須於|須由|須向|須按|須以|須將|要喺|要由|要向|要按|除非|除外|但書|例外)`, "giu");
+const provisionSubsectionPath = String.raw`(?:\s*\([\dA-Za-z]+\))+`;
+const provisionSectionNumber = String.raw`\d+[A-Z]*`;
+const provisionSectionReference = String.raw`${provisionSectionNumber}(?:${provisionSubsectionPath})?`;
+const provisionSectionList = String.raw`${provisionSectionReference}(?:\s*(?:、|及|或|至|與|和|／|/)\s*(?:${provisionSectionReference}|${provisionSubsectionPath}))*`;
+const provisionSectionEntry = new RegExp(String.raw`(?<number>${provisionSectionNumber})(?<path>${provisionSubsectionPath})?|(?<shorthand>${provisionSubsectionPath})`, "gi");
+
+const provisionEmphasis = new RegExp(String.raw`(?<reference>第\s*${provisionSectionList}\s*條|附表\s*\d+)|(?<local>第\s*(?:\([\dA-Za-z]+\)\s*)+(?:(?:、|及|或|至|與|和)\s*(?:\([\dA-Za-z]+\)\s*)+)*[款段節])|(?<term>${glossaryTermPattern})|(?<time>(?:\d+(?:\.\d+)?|[一二兩三四五六七八九十百]+)\s*(?:(?:個\s*)?月|日|年|星期|小時)(?:\s*(?:之?內|屆滿|期滿|前|後))?(?![\d年月日]))|(?<rule>唔可以|唔准|唔需要|不得|不准|毋須|無須|無需|必須|要先|須先|須在|須於|須由|須向|須按|須以|須將|要喺|要由|要向|要按|除非|除外|但書|例外)`, "giu");
 
 function renderReferenceButton(clause, label, section, path) {
   const source = section ? ` data-reference-source-section="${escapeText(section)}"` : "";
@@ -1095,11 +1101,39 @@ function isBuildingsOrdinanceReference(prefix) {
 }
 
 function renderInlineReference(label, section, path) {
-  const reference = label.startsWith("第")
-    ? "§" + label.replace(/[第條\s]/g, "")
-    : "Schedule " + label.replace(/[^0-9]/g, "");
-  const root = reference.split("(")[0];
-  return Object.hasOwn(boPlainProvisions, root) ? renderReferenceButton(reference, label, section, path) : escapeText(label);
+  if (!label.startsWith("第")) {
+    const reference = "Schedule " + label.replace(/[^0-9]/g, "");
+    return Object.hasOwn(boPlainProvisions, reference)
+      ? renderReferenceButton(reference, label, section, path)
+      : escapeText(label);
+  }
+
+  const entries = [...label.matchAll(provisionSectionEntry)];
+  let root = "";
+  let previousPath = "";
+  let offset = 0;
+  let html = "";
+  for (const [index, entry] of entries.entries()) {
+    const { number, path: explicitPath, shorthand } = entry.groups;
+    if (number) {
+      root = "§" + number.toUpperCase();
+      previousPath = (explicitPath ?? "").replace(/\s+/g, "");
+    } else {
+      const abbreviatedPath = shorthand.replace(/\s+/g, "");
+      // A grouped citation omits a repeated section or parent subsection.
+      const parent = /^\(\d/.test(abbreviatedPath) ? "" : previousPath.slice(0, previousPath.lastIndexOf("("));
+      previousPath = parent + abbreviatedPath;
+    }
+    const start = index === 0 ? 0 : entry.index;
+    const end = index === entries.length - 1 ? label.length : entry.index + entry[0].length;
+    const text = label.slice(start, end);
+    html += escapeText(label.slice(offset, start));
+    html += Object.hasOwn(boPlainProvisions, root)
+      ? renderReferenceButton(root + previousPath, text, section, path)
+      : escapeText(text);
+    offset = end;
+  }
+  return html + escapeText(label.slice(offset));
 }
 
 function renderLocalReference(label, clause, currentPath) {
