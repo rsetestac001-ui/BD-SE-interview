@@ -858,21 +858,9 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   font-size: 0.94em;
   line-height: 1.55;
 }
-.penalty-guide { font-size: 1rem; line-height: 1.55; }
-.penalty-guide h3 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
-.penalty-guide p { margin: 0.4rem 0 0.65rem; }
-.penalty-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
-.penalty-cards > li { padding: 0.7rem; border: 1px solid var(--line); border-radius: 9px; }
-.penalty-cards dl {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.3rem 0.65rem;
-  margin: 0.45rem 0 0;
-}
-.penalty-cards dt { color: var(--muted); font-size: 0.9rem; }
-.penalty-cards dd { margin: 0; font-weight: 750; overflow-wrap: anywhere; }
-.penalty-cards .penalty-daily { grid-column: 1 / -1; }
-.penalty-guide .reference-cross { margin-inline-end: 0.2rem; }
+.penalty-diagram-references { margin-top: 6px; }
+.penalty-diagram-references summary { color: var(--green); cursor: pointer; }
+.penalty-diagram-references > div { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 5px; }
 
 .course-diagrams .principle-diagrams svg { max-width: 560px; }
 .course-diagrams .table-wrap { margin-top: 14px; }
