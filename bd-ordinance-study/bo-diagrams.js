@@ -2364,53 +2364,10 @@ const boDiagramCatalog = {
     }
   ],
 
-  "s40-penalty-ladder": [
+  "s40-penalty-guide": [
     {
-      caption: "第 40 條刑事罰則與檢控時限階梯圖（§40 ＋ 附表 7）",
-      ariaLabel: "第 40 條罰則由重至輕排序：第一級罰款一百萬及監禁三年包括第 40(2C) 條不遵從第 24A 條補救令、第 40(2A) 條嚴重偏離圖則或失實陳述及第 40(2B) 條施工致傷亡財損危險；第二級罰款四十萬及監禁兩年為第 40(1AA) 條無批圖開工；第三級罰款二十萬及監禁一年為第 40(1BA) 條不遵從第 24 條清拆令；第四級第 6 級罰款及兩年為第 40(1) 條無入伙紙佔用；第五級第 5 級罰款及一年為第 40(1B) 及 (1BC) 條各類命令及強制驗樓；第六級為第 40(1BB) 小型令第 5 級及三個月、阻礙執法或法團第 3 至 4 級；最後強制驗窗須先經第 40(1BE) 及附表 7 送 $1,500 定額罰款通知書再視乎情況按第 40(1BD) 條檢控。並附第 40(6) 條董事責任及第 40(8) 條 12 個月檢控期限。",
-      viewBox: "0 0 440 342",
-      svg: `
-        <rect width="440" height="342" rx="12" fill="#f1f5f4"/>
-        <rect x="12" y="10" width="416" height="42" rx="7" fill="#fde8e8" stroke="#b83b36" stroke-width="1.8"/>
-        <rect x="12" y="58" width="416" height="32" rx="7" fill="#feeae6" stroke="#c2492d" stroke-width="1.6"/>
-        <rect x="12" y="96" width="416" height="42" rx="7" fill="#fef5de" stroke="#b7791f" stroke-width="1.6"/>
-        <rect x="12" y="144" width="416" height="42" rx="7" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.6"/>
-        <rect x="12" y="192" width="416" height="42" rx="7" fill="#e2f1fb" stroke="#256fa1" stroke-width="1.6"/>
-        <rect x="12" y="240" width="416" height="42" rx="7" fill="#ddf1e7" stroke="#217154" stroke-width="1.6"/>
-        <g font-family="sans-serif">
-          <rect x="18" y="18" width="98" height="26" rx="5" fill="#7a1f1c"/>
-          <text x="67" y="35" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">$100萬 ＋ 3年</text>
-          <text x="124" y="26" fill="#7a1f1c" font-size="10.5" font-weight="700">(2C) 不遵 §24A（＋$20萬/日）｜(2A) 假料/大改圖/失實</text>
-          <text x="124" y="43" fill="#173328" font-size="10.5">(2B) 致傷亡財損危｜(2AF) 修葺不安全（小型 $50萬/18月）</text>
-
-          <rect x="18" y="61" width="98" height="26" rx="5" fill="#9b341b"/>
-          <text x="67" y="78" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">$40萬 ＋ 2年</text>
-          <text x="124" y="78" fill="#173328" font-size="10.5" font-weight="700">(1AA) 明知違 §14(1) 未批圖＋同意施工（＋$2萬/日）</text>
-
-          <rect x="18" y="104" width="98" height="26" rx="5" fill="#925e12"/>
-          <text x="67" y="121" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">$20萬 / 第6級</text>
-          <text x="124" y="112" fill="#173328" font-size="10.5" font-weight="700">(1BA) 不遵 §24(1) 一般拆改令：$20萬＋1年＋$2萬/日</text>
-          <text x="124" y="129" fill="#48615b" font-size="10.5">(1) 違 §21(1) 無入伙紙佔用：第6級＋2年＋$5千/日</text>
-
-          <rect x="18" y="152" width="98" height="26" rx="5" fill="#5b3b83"/>
-          <text x="67" y="169" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第 5 級 ＋ 1年</text>
-          <text x="124" y="160" fill="#173328" font-size="10.5" font-weight="700">(1B) 違 §23/25/26/26A/27A/27C/28/29/29A/30/31</text>
-          <text x="124" y="177" fill="#48615b" font-size="10.5">(1BC) 不遵 §30B 強制驗樓通知（均另每日 $5,000）</text>
-
-          <rect x="18" y="200" width="98" height="26" rx="5" fill="#1a567f"/>
-          <text x="67" y="217" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">第3–5級/3–6月</text>
-          <text x="124" y="208" fill="#173328" font-size="10.5" font-weight="700">(1BB) 不遵 §24AA 小型令：第5級＋3月（＋$5千/日）</text>
-          <text x="124" y="225" fill="#48615b" font-size="10.5">(2AAA)/(4B) 第3級、監禁最多6個月｜(4C) 第4級罰款</text>
-
-          <rect x="18" y="248" width="98" height="26" rx="5" fill="#1a5c44"/>
-          <text x="67" y="265" fill="#fff" text-anchor="middle" font-size="10.5" font-weight="700">先罰 $1,500</text>
-          <text x="124" y="256" fill="#173328" font-size="10.5" font-weight="700">(1BE) ＋ 附表 7：檢控 MWIS 驗窗前先送定額罰款通知書</text>
-          <text x="124" y="273" fill="#48615b" font-size="10.5">未繳／續違轉 (1BD) 檢控：最高第4級＋3月＋$2千/日</text>
-        </g>
-        <rect x="12" y="290" width="416" height="42" rx="7" fill="#344c5e"/>
-        <text x="220" y="306" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">兩條跨罪行通則：§40(6) 公司董事／經理同意、縱容或疏忽須一併入罪</text>
-        <text x="220" y="323" fill="#d9e8fa" text-anchor="middle" font-family="sans-serif" font-size="10.5">§40(8) 檢控期限：罪行發生後 12 個月內，或 BD 發覺／獲悉該罪行後 12 個月內</text>`,
-      note: "<strong>面試常問對比：</strong>點解 <code>§24A</code>（$100 萬＋3 年）重罰過 <code>§24</code>（$20 萬＋1 年）同 <code>§26</code>（第 5 級＋1 年）咁多？因為 <code>§24A</code> 針對正在構成傷亡或財產損毀風險嘅施工／工程！亦留意唯有 <code>§30C</code> 驗窗有附表 7 定額罰款前置程序。"
+      caption: "第 40 條常見罪行同判罰上限",
+      render: renderSection40Penalties
     }
   ],
 
@@ -3134,7 +3091,7 @@ const boProvisionDiagramMap = {
     "(1A)": ["s39c-air-conditioner-frames", "signboard-powers-combo"]
   },
   "§40": {
-    "": ["s40-penalty-ladder", "fine-levels-scale"],
+    "": ["s40-penalty-guide", "fine-levels-scale"],
     "(1BG)": ["exco-structure"]
   },
   "§41": {
@@ -3221,6 +3178,63 @@ const boGlossaryDiagramMap = {
   "level 6 fine": ["fine-levels-scale"]
 };
 
+function renderSection40Penalties() {
+  const mwisPenalty = ["(1BD)", "無合理辯解而唔跟強制驗窗通知", "$25,000", "3 個月", "$2,000"];
+  const rows = [
+    ["(2AF)(a)", "訂明修葺唔屬於小型工程", "$1,000,000", "3 年"],
+    ["(2AF)(b)", "訂明修葺屬於小型工程", "$500,000", "18 個月"],
+    ["(2A)(d)", "例如重大偏離一般建築工程嘅核准圖則", "$1,000,000", "3 年"],
+    ["(2A)(e)", "例如重大偏離按簡化規定須交嘅小型工程圖則", "$500,000", "18 個月"],
+    ["(2B)(c)", "例如非小型建築工程嘅施工方式造成傷亡或財損風險", "$1,000,000", "3 年"],
+    ["(2B)(d)", "例如小型工程嘅施工方式造成傷亡或財損風險", "$500,000", "18 個月"],
+    ["(2C)(a)", "唔跟第 24A 條補救令，涉及非小型建築工程或街道工程", "$1,000,000", "3 年", "$200,000"],
+    ["(2C)(b)", "唔跟第 24A 條補救令，涉及小型工程", "$500,000", "18 個月", "$100,000"],
+    ["(1AA)", "明知違反第 14(1) 條，涉及非小型建築工程或街道工程", "$400,000", "2 年", "$20,000"],
+    ["(1)", "例如未有入伙紙就佔用新樓", "$100,000", "2 年", "$5,000"],
+    ["(1BA)", "唔跟第 24(1) 條拆改令", "$200,000", "1 年", "$20,000"],
+    ["(1BB)", "唔跟第 24AA(1) 條小型工程命令", "$50,000", "3 個月", "$5,000"],
+    ["(1B)", "例如唔跟停工令或危樓令", "$50,000", "1 年", "$5,000（只適用於第 (ii) 段列明嘅命令）"],
+    ["(1BC)", "唔跟強制驗樓通知", "$50,000", "1 年", "$5,000"],
+    ["(2AAA)", "阻礙屋宇署等公職人員行使條例權力", "$10,000", "6 個月"],
+    ["(4B)", "無合理辯解而阻礙法團人員入場遵令", "$10,000", "6 個月"],
+    ["(4C)", "無合理辯解而拒付指定法團費用", "$25,000", "條文只訂罰款"]
+  ];
+  const section = "§40";
+  const cards = entries => `<ul class="penalty-cards">${entries.map(([path, offence, fine, custody, daily]) => `
+    <li>
+      <div>${renderReferenceButton(section + path, "第 40" + path + " 條", section, "")} ${escapeDiagramText(offence)}</div>
+      <dl>
+        <div><dt>最高罰款</dt><dd>${escapeDiagramText(fine)}</dd></div>
+        <div><dt>監禁上限</dt><dd>${escapeDiagramText(custody)}</dd></div>
+        ${daily ? `<div class="penalty-daily"><dt>最高額外每日罰款</dt><dd>${escapeDiagramText(daily)}</dd></div>` : ""}
+      </dl>
+    </li>`).join("")}</ul>`;
+  const reference = path => renderReferenceButton(section + path, "第 40" + path + " 條", section, "");
+  return `<div class="penalty-guide">
+    <p>下列金額同期數係定罪後嘅法定上限。條文同時訂明罰款同監禁時，法庭可只判罰款、只判監，或者兩樣一齊判。</p>
+    <h3>第 40(2AF) 條點揀刑罰上限？</h3>
+    <p>例如註冊承建商做完訂明修葺，未有確保負責修葺嘅部分安全。如果構成第 40(2AF) 條罪行，就睇嗰項修葺依法屬唔屬於小型工程，揀下面其中一行。</p>
+    ${cards(rows.slice(0, 2))}
+    <h3>MWIS 驗窗交咗 $1,500，仲要做乜？</h3>
+    <p><strong>交咗定額罰款，仍然要跟原本張驗窗通知。</strong> 要安排合資格人士驗窗，有需要就修葺，再由合資格人士按規定交表。單靠罰款收據，張驗窗通知仍然未跟妥。</p>
+    <ol>
+      <li>${reference("(1BE)")} 屋宇署如要檢控，須先送達定額罰款通知書。由罰款通知書日期起 21 日內交 $1,500，或者喺同一期限內書面提出爭議。</li>
+      <li>交咗錢但繼續無合理辯解唔跟驗窗通知，屋宇署可按附表 7 第 18 段喺前一張罰款通知到期後再發罰款通知，或者按 ${reference("(1BD)")} 檢控。</li>
+    </ol>
+    <p>如被檢控並定罪，法庭可判罰款及監禁，並可按證實持續違例嘅日子判額外每日罰款。</p>
+    ${cards([mwisPenalty])}
+    <h3>其他常見罪行</h3>
+    <p>額外每日罰款只喺條文有訂明，而且法庭信納違例持續嘅日子先適用。</p>
+    ${cards(rows.slice(2))}
+    <h3>公司責任同檢控時限</h3>
+    <ul>
+      <li>${reference("(6)")} 公司犯罪，如證明董事、經理或其他管理人員同意、縱容、疏忽或失責，相關人員同公司都可以有刑責。</li>
+      <li>${reference("(8)")} 可以喺罪行發生後 12 個月內，或者屋宇監督發現或得悉罪行後 12 個月內提出檢控。</li>
+    </ul>
+    <p><a href="https://www.elegislation.gov.hk/hk/cap123" target="_blank" rel="noopener noreferrer">《建築物條例》第 40 條及附表 7 ↗</a> · <a href="https://www.elegislation.gov.hk/hk/cap221" target="_blank" rel="noopener noreferrer">《刑事訴訟程序條例》第 101H 條 ↗</a></p>
+  </div>`;
+}
+
 function renderDiagramEntries(ids) {
   if (!ids?.length) return "";
   const figures = [];
@@ -3230,11 +3244,11 @@ function renderDiagramEntries(ids) {
     seen.add(id);
     const list = boDiagramCatalog[id];
     if (!list) continue;
-    for (const { caption, ariaLabel, viewBox, svg, note } of list) {
+    for (const { caption, ariaLabel, viewBox, svg, note, render } of list) {
       figures.push(`<figure>
       <figcaption>${escapeDiagramText(caption)}</figcaption>
-      <svg viewBox="${escapeDiagramText(viewBox)}" role="img" aria-label="${escapeDiagramText(ariaLabel)}">${svg}</svg>
-      <p>${note}</p>
+      ${render ? render() : `<svg viewBox="${escapeDiagramText(viewBox)}" role="img" aria-label="${escapeDiagramText(ariaLabel)}">${svg}</svg>
+      <p>${note}</p>`}
     </figure>`);
     }
   }
