@@ -1042,8 +1042,12 @@ function renderProvisionFlow(clause, options) {
   </section>`).join("");
   const comboDiagrams = isComparison && typeof boComboCatalog !== "undefined" && boComboCatalog[clause]?.diagramKeys?.length
     ? renderDiagramEntries(boComboCatalog[clause].diagramKeys) : "";
+  const commencementDiagram = ["§38", "§39A"].includes(clause)
+    ? renderDiagramEntries(["legislation-commencement"]) : "";
   return `<div class="provision-chart">
     ${picker}${switchBar}${comparisons.map(([, text]) => `<p class="provision-key-comparison">${renderProvisionText(text, clause)}</p>`).join("")}<p class="provision-chart-intro">${renderProvisionText(intro, clause)}</p>
+    ${commencementDiagram}
+    ${clause === "§39C" ? renderValidationComparison() : ""}
     ${workflow ? `
       ${renderWorkflow(workflow, clause)}
       ${comboDiagrams}
@@ -1698,6 +1702,22 @@ function renderOccupationGuide() {
   </section>`;
 }
 
+function renderValidationComparison() {
+  return `<section aria-label="第 39C(1) 同 (1A) 款對照">
+    <h3>現場快篩</h3>
+    <p class="provision-key-comparison"><strong>先問自己「如果今日新做同類設施，有冇相應嘅 Minor Works item（小型工程項目）？」</strong></p>
+    <ul>
+      <li><strong>有相應項目就值得再查第 39C 條。</strong>先喺 Cap. 123N 附表 1 搵相應類別，再用下面嘅檢核清單核對舊設施本身嘅規格、截數日同其他條件。</li>
+      <li><strong>連相應類別都搵唔到，通常機會低。</strong>要落實結論，就查舊設施有冇落入下面嘅第 39C 條檢核清單。</li>
+    </ul>
+    <p>例如屋宇署列出部分舊簷篷對應小型工程項目 1.27 或 3.25。對到編號，就再查舊簷篷嘅檢核規格同安裝日期。 <a href="https://www.bd.gov.hk/en/building-works/minor-works/minor-amenity-feature-validation-scheme/minor-amenity-features-eligible-for-validation/index_mafvs_type8.html" target="_blank" rel="noopener noreferrer">睇屋宇署簷篷對照 ↗</a></p>
+    ${studyTable(boSection39CComparison)}
+    ${renderDiagramEntries(["s39c-air-conditioner-frames"])}
+    <p>如果係 2015 年裝嘅外牆冷氣機架，已過咗 (1) 嘅截數日。但只要符合第 4 部相應項目嘅全部條件，仍可用 (1A) 嘅小型適意設施路線做檢核。</p>
+    <p>(1) 限制屋宇署單憑當年違反第 14(1) 條發第 24 條命令或第 24C 條通知。(1A) 亦涵蓋當年冇跟小型工程簡化規定。兩款都只係限制指定發令理由，件設施仍屬僭建物。</p>
+  </section>`;
+}
+
 function expandClause(clause, open = false) {
   const root = clause.match(/^§\d+[A-Z]*/)?.[0] ?? clause;
   const [, , , anchor, notes] = boPlainProvisions[root];
@@ -1726,6 +1746,7 @@ function expandClause(clause, open = false) {
       ${renderPrincipleButton(root)}${renderComboButton(root)}${renderEnglishButton(root)}${renderNewsButton(root)}
     </div>
     <ul class="provision-legend" aria-label="重點標記"><li class="provision-mark--key">條文重點</li><li class="provision-mark--rule">要求／例外</li><li class="provision-mark--time">時間／限期</li><li class="provision-mark--term">撳專有名詞睇解釋</li></ul>
+    ${clause === "§39C" ? renderValidationComparison() : ""}
     ${selected ? "" : renderSubmissionForms(root)}${renderProvisionTree(details, headings, root)}</details>`;
 }
 

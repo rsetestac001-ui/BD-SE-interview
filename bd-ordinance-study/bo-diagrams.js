@@ -6,6 +6,134 @@ function escapeDiagramText(value) {
 }
 
 const boDiagramCatalog = {
+  "s39c-air-conditioner-frames": [{
+    caption: "外牆冷氣機架｜第 39C(1) 同 (1A) 點揀？",
+    ariaLabel: "2009 年裝嘅低位細架，冷氣機重 80 公斤、架高 2.5 米，在其餘條件符合時可查第 (1) 款，過唔到第 (1A) 款該項嘅高度要求。同樣係 2009 年裝嘅高位重架，冷氣機重 120 公斤、架為最多 150 公斤設計、架高 4 米，在其餘條件符合時可查第 (1A) 款。",
+    viewBox: "0 0 360 548",
+    svg: `
+      <rect width="360" height="548" rx="14" fill="#eef5f6"/>
+      <g font-family="'Noto Sans CJK TC', 'Microsoft JhengHei', sans-serif" fill="#15364a">
+        <text x="16" y="30" font-size="21" font-weight="700">外牆冷氣機架點分 (1) 同 (1A)？</text>
+        <text x="16" y="54" font-size="14">兩個例子假設伸出 ≤ 600 mm</text>
+
+        <rect x="12" y="69" width="336" height="213" rx="11" fill="#fff" stroke="#a9c9bb"/>
+        <text x="25" y="97" font-size="17" font-weight="700" fill="#19523e">低位細架｜2009 年裝</text>
+        <path d="M36 121V229H141" fill="none" stroke="#466575" stroke-width="3"/>
+        <path d="M38 177H95L38 207Z" fill="#c1dad0" stroke="#297158" stroke-width="2"/>
+        <rect x="43" y="144" width="49" height="31" rx="4" fill="#eff7f3" stroke="#297158" stroke-width="2"/>
+        <circle cx="67" cy="159" r="9" fill="none" stroke="#297158"/>
+        <path d="M100 177h23M111 177v51m-6-45 6-6 6 6m-12 39 6 6 6-6" fill="none" stroke="#466575" stroke-width="1.5"/>
+        <text x="128" y="209" font-size="13" font-weight="700">2.5 m</text>
+        <text x="182" y="131" font-size="15" font-weight="700">冷氣機重 80 kg</text>
+        <text x="182" y="154" font-size="13.5">冇伸出街道或公用部分</text>
+        <text x="182" y="184" font-size="14" font-weight="700" fill="#19523e">可查 (1) 家居舊設施</text>
+        <text x="182" y="208" font-size="13.5" fill="#803e25">(1A) 呢項要求高過 3 m</text>
+        <text x="25" y="259" font-size="13.5">截數日｜2010 年 12 月 31 日前</text>
+
+        <rect x="12" y="294" width="336" height="218" rx="11" fill="#fff" stroke="#abc4db"/>
+        <text x="25" y="322" font-size="17" font-weight="700" fill="#184f78">高位重架｜同樣 2009 年裝</text>
+        <path d="M36 345V461H141" fill="none" stroke="#466575" stroke-width="3"/>
+        <path d="M38 395H95L38 427Z" fill="#c6dbec" stroke="#28638d" stroke-width="2"/>
+        <rect x="43" y="353" width="49" height="40" rx="4" fill="#eef5fb" stroke="#28638d" stroke-width="2"/>
+        <circle cx="67" cy="373" r="10" fill="none" stroke="#28638d"/>
+        <path d="M100 395h23M111 395v65m-6-59 6-6 6 6m-12 53 6 6 6-6" fill="none" stroke="#466575" stroke-width="1.5"/>
+        <text x="128" y="435" font-size="13" font-weight="700">4 m</text>
+        <text x="182" y="354" font-size="15" font-weight="700">冷氣機重 120 kg</text>
+        <text x="182" y="376" font-size="13.5">架為 150 kg 冷氣機設計</text>
+        <text x="182" y="398" font-size="13.5">冇加荷載喺懸臂樓板</text>
+        <text x="182" y="421" font-size="14" font-weight="700" fill="#184f78">可查 (1A) 外牆支架</text>
+        <text x="182" y="446" font-size="13.5" fill="#803e25">(1) 超出重量限制</text>
+        <text x="25" y="488" font-size="13.5">截數日｜2020 年 9 月 1 日前</text>
+
+        <text x="16" y="533" font-size="12.5" fill="#405d6b">示意圖 · 高度由架最高點量起 · 須符合其他檢核條件</text>
+      </g>`,
+    note: "對外牆支架，(1) 睇冷氣設備重量，限 100 kg；(1A) 呢項睇支架為幾重嘅冷氣機設計，涵蓋不超過 100 kg 同超過 100 至 150 kg 兩類。最高點要離相鄰地面或屋頂超過 3 m。(1) 自 2010 年保留家居舊設施安排；(1A) 先用於舊招牌，2021 年再用嚟納入另一批指定支架，截數日按 2020 年小型工程清單擴展日期訂。合資格冷氣機架行 (1) 或 (1A) 都冇固定續檢期；5 年續檢要求適用於舊招牌。 <a href=\"https://www.bd.gov.hk/en/building-works/minor-works/minor-works-items/household-minor-works-validation-scheme/index.html\" target=\"_blank\" rel=\"noopener noreferrer\">睇 (1) 家居規格 ↗</a> · <a href=\"https://www.bd.gov.hk/en/building-works/minor-works/minor-amenity-feature-validation-scheme/minor-amenity-features-eligible-for-validation/index_mafvs_type3.html\" target=\"_blank\" rel=\"noopener noreferrer\">睇 (1A) 外牆支架規格 ↗</a>"
+  }],
+
+  "s21-aa-new-building": [
+    {
+      caption: "同一地盤已有 A 座 OP，之後想起 B 座",
+      ariaLabel: "四個例子。第一，空地獨立起 B 座，B 座屬新建工程。第二，只改 A 座內部結構，無新增樓面，屬 A&A，一般用 BA14。第三，A 座加一層，新一層用 BA13 申請正式入伙紙。第四，新建 B 座並用天橋接到 A 座，B 座用 BA13；A 座另有無產生新建築物嘅改建工程就用 BA14。天橋同接駁歸邊份，對返核准圖則。",
+      viewBox: "0 0 720 1234",
+      svg: `<style>
+.aa-new-building-figure text{font-family:'Noto Sans CJK HK','Noto Sans CJK TC','PingFang HK','Microsoft JhengHei',sans-serif;fill:#182743}
+.aa-new-building-figure .title{font-size:38px;font-weight:800}
+.aa-new-building-figure .subtitle{font-size:22px;fill:#475973}
+.aa-new-building-figure .heading{font-size:27px;font-weight:800}
+.aa-new-building-figure .label{font-size:22px;font-weight:700}
+.aa-new-building-figure .light{fill:#fff}
+.aa-new-building-figure .muted{fill:#475973}
+.aa-new-building-figure .result{font-size:24px;font-weight:700}
+.aa-new-building-figure .foot{font-size:19px;fill:#475973}
+.aa-new-building-figure .site{fill:#f8fafd;stroke:#8090a9;stroke-width:2;stroke-dasharray:7 6}
+.aa-new-building-figure .old{fill:#dce5f0;stroke:#60748f;stroke-width:2}
+.aa-new-building-figure .new{fill:#126bcb}
+.aa-new-building-figure .change{fill:#a45018}
+.aa-new-building-figure .link{fill:#ede6f9;stroke:#7140a7;stroke-width:3}
+.aa-new-building-figure .card{fill:#fff;stroke:#dce4ef;stroke-width:2}
+</style>
+        <g class="aa-new-building-figure">
+<rect width="720" height="1234" rx="26" fill="#edf3fa"/>
+<text x="32" y="65" class="title">同一地盤加建點分？</text>
+<text x="32" y="105" class="subtitle">A 座已有 OP（入伙紙） · 每格虛線代表地盤範圍</text>
+<g transform="translate(26 133)">
+  <rect width="668" height="218" rx="18" class="card"/>
+  <text x="24" y="42" class="heading">1　空地起獨立 B 座</text>
+  <rect x="24" y="59" width="620" height="99" rx="10" class="site"/>
+  <rect x="57" y="76" width="185" height="65" rx="5" class="old"/>
+  <text x="149" y="116" class="label" text-anchor="middle">現有 A 座</text>
+  <rect x="422" y="76" width="185" height="65" rx="5" class="new"/>
+  <text x="514" y="116" class="label light" text-anchor="middle">新 B 座</text>
+  <text x="24" y="194" class="result">B 座係新建築物 → BA13 申請 OP</text>
+</g>
+<g transform="translate(26 369)">
+  <rect width="668" height="218" rx="18" class="card"/>
+  <text x="24" y="42" class="heading">2　只改 A 座入面</text>
+  <rect x="24" y="59" width="620" height="99" rx="10" class="site"/>
+  <rect x="57" y="76" width="185" height="65" rx="5" class="old"/>
+  <path d="M155 77v19m0 25v20" stroke="#a45018" stroke-width="6"/>
+  <path d="M155 96v25" stroke="#a45018" stroke-width="3" stroke-dasharray="4 4"/>
+  <text x="104" y="116" class="label" text-anchor="middle">A 座</text>
+  <path d="M161 108h104" stroke="#a45018" stroke-width="2"/>
+  <text x="276" y="116" class="label muted">局部開結構牆門口</text>
+  <text x="24" y="194" class="result">A&amp;A，無產生新建築物 → 一般 BA14</text>
+</g>
+<g transform="translate(26 605)">
+  <rect width="668" height="260" rx="18" class="card"/>
+  <text x="24" y="42" class="heading">3　喺 A 座樓頂加一層</text>
+  <rect x="24" y="59" width="620" height="99" rx="10" class="site"/>
+  <rect x="57" y="103" width="185" height="43" rx="3" class="old"/>
+  <rect x="57" y="69" width="185" height="35" rx="3" class="new"/>
+  <text x="149" y="95" class="label light" text-anchor="middle">新一層</text>
+  <text x="149" y="133" class="label" text-anchor="middle">現有 A 座</text>
+  <text x="276" y="116" class="label muted">新增樓面同舊樓相連</text>
+  <text x="24" y="194" class="result">新一層屬法定新建築物 → BA13 申請 OP</text>
+  <text x="24" y="228" class="label muted">舊樓其他部分另有 A&amp;A → BA14*</text>
+</g>
+<g transform="translate(26 883)">
+  <rect width="668" height="272" rx="18" class="card"/>
+  <text x="24" y="42" class="heading">4　新 B 座用天橋接去 A 座</text>
+  <rect x="24" y="59" width="620" height="99" rx="10" class="site"/>
+  <rect x="57" y="76" width="185" height="65" rx="5" class="old"/>
+  <rect x="422" y="76" width="185" height="65" rx="5" class="new"/>
+  <rect x="242" y="94" width="180" height="30" class="link"/>
+  <rect x="232" y="93" width="10" height="32" class="change"/>
+  <text x="149" y="116" class="label" text-anchor="middle">現有 A 座</text>
+  <text x="332" y="117" class="label" text-anchor="middle">新天橋</text>
+  <text x="514" y="116" class="label light" text-anchor="middle">新 B 座</text>
+  <text x="24" y="192" class="result">新 B 座 → BA13 申請 OP</text>
+  <text x="24" y="224" class="label">A 座另做開口／加固 → BA14*</text>
+  <text x="24" y="252" class="label muted">天橋同接駁位歸邊份，對返核准圖則</text>
+</g>
+<text x="32" y="1187" class="foot">* BA14 只適用於無產生新建築物嘅獨立改建範圍。</text>
+<text x="32" y="1214" class="foot">依據　BO s.2(1)、s.21 · 屋宇署 2013 年 7 月 29 日通告 · APP-13</text>
+        </g>`,
+      note: `A&amp;A 係講改建或加建工程；New building 係睇工程有冇產生第 2(1) 條所指嘅新建築物。<a href="https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/circular/CL_AABPe.pdf" target="_blank" rel="noopener noreferrer">屋宇署 2013 年 7 月 29 日通告 ↗</a>`
+    }
+  ],
+  "s24-vs-s31-signboards": [{"caption":"同樣係拆招牌，點解要有 s.24 同 s.31？","ariaLabel":"三個案例：違例貼牆招牌用24；違例伸出街道且公眾利益需要拆改兩條可能重疊；合法伸出街道但因公共工程需拆改用31。","viewBox":"0 0 340 430","svg":"<rect width=\"340\" height=\"430\" rx=\"10\" fill=\"#f1f5f4\"/>\n<g font-family=\"sans-serif\" font-size=\"12\" fill=\"#173328\">\n<rect x=\"8\" y=\"8\" width=\"324\" height=\"125\" rx=\"8\" fill=\"#fff\" stroke=\"#a0b5af\"/>\n<rect x=\"8\" y=\"143\" width=\"324\" height=\"125\" rx=\"8\" fill=\"#fff\" stroke=\"#a0b5af\"/>\n<rect x=\"8\" y=\"278\" width=\"324\" height=\"144\" rx=\"8\" fill=\"#fff\" stroke=\"#a0b5af\"/>\n<g fill=\"#ced8df\" stroke=\"#607789\"><rect x=\"20\" y=\"35\" width=\"48\" height=\"78\"/><rect x=\"20\" y=\"170\" width=\"48\" height=\"78\"/><rect x=\"20\" y=\"306\" width=\"48\" height=\"91\"/></g>\n<g fill=\"#dde3e7\"><rect x=\"83\" y=\"35\" width=\"44\" height=\"78\"/><rect x=\"83\" y=\"170\" width=\"44\" height=\"78\"/><rect x=\"83\" y=\"306\" width=\"44\" height=\"91\"/></g>\n<g stroke=\"#7890a0\" stroke-dasharray=\"5 4\"><path d=\"M105 36v76M105 171v76M105 307v89\"/></g>\n<g stroke=\"#217154\" stroke-dasharray=\"4 3\"><path d=\"M76 35v78M76 170v78M76 306v91\"/></g>\n<g fill=\"#fee2e2\" stroke=\"#b94b42\"><rect x=\"28\" y=\"54\" width=\"32\" height=\"18\" rx=\"2\"/><rect x=\"62\" y=\"189\" width=\"54\" height=\"19\" rx=\"2\"/></g>\n<rect x=\"62\" y=\"326\" width=\"54\" height=\"19\" rx=\"2\" fill=\"#d9eee1\" stroke=\"#217154\"/>\n<g font-size=\"10\" text-anchor=\"middle\"><text x=\"44\" y=\"67\" fill=\"#952d2b\">招牌</text><text x=\"89\" y=\"202\" fill=\"#952d2b\">招牌</text><text x=\"89\" y=\"339\" fill=\"#17563d\">招牌</text><text x=\"104\" y=\"106\">街道</text><text x=\"104\" y=\"241\">街道</text><text x=\"104\" y=\"388\">街道</text></g>\n<g font-size=\"13\" font-weight=\"700\"><text x=\"139\" y=\"27\">A｜違例貼牆招牌</text><text x=\"139\" y=\"162\">B｜違例伸出式招牌</text><text x=\"139\" y=\"297\">C｜合法伸出式招牌</text></g>\n<text x=\"139\" y=\"49\">冇伸出街道</text><text x=\"139\" y=\"68\">但工程本身違例</text><rect x=\"138\" y=\"80\" width=\"179\" height=\"34\" rx=\"5\" fill=\"#dcebf6\"/><text x=\"149\" y=\"101\" font-size=\"13\" font-weight=\"700\" fill=\"#174b73\">s.24：糾正違例</text>\n<text x=\"139\" y=\"184\">工程違例，亦妨礙交通</text><text x=\"139\" y=\"203\">如公眾利益需要拆改</text><rect x=\"138\" y=\"214\" width=\"179\" height=\"34\" rx=\"5\" fill=\"#fff0d9\"/><text x=\"149\" y=\"235\" font-size=\"12\" font-weight=\"700\" fill=\"#89500b\">s.24／s.31 可能重疊</text>\n<text x=\"139\" y=\"320\">原本合法，政府要擴路</text><text x=\"139\" y=\"339\">單憑呢點唔能用 s.24</text><rect x=\"138\" y=\"350\" width=\"179\" height=\"44\" rx=\"5\" fill=\"#def1e6\"/><text x=\"149\" y=\"367\" font-size=\"12\" font-weight=\"700\" fill=\"#17563d\">s.31(2)：公眾利益</text><text x=\"149\" y=\"383\" font-size=\"11\" fill=\"#17563d\">另有 (3)(b) 法定補償</text>\n<text x=\"170\" y=\"411\" font-size=\"11\" text-anchor=\"middle\">圖例：綠色虛線＝示意樓宇地界</text></g>","note":"<strong>最重要：</strong>s.31(1) 訂街道空間嘅建造限制；s.24 係違例工程嘅一般執法機制；s.31(2) 係公眾利益所需嘅伸出物拆改權，唔要求工程本身違例。s.24(1A) 排除按簡化規定展開嘅小型工程，另睇 s.24AA。"}],
+  "s31-leased-street": [{"caption":"政府批租街道係咩？｜地界平面示意圖","ariaLabel":"私人屋苑地契範圍以綠色虛線表示，屋苑大廈嘅簷篷伸到屋苑私家街道上空，右邊另一條公家馬路假設位於未批租政府土地。","viewBox":"0 0 340 258","svg":"<rect width=\"340\" height=\"258\" rx=\"10\" fill=\"#f1f5f4\"/>\n<rect x=\"10\" y=\"31\" width=\"218\" height=\"187\" rx=\"5\" fill=\"#e4f4e9\" stroke=\"#217154\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n<text x=\"119\" y=\"21\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#17563d\">私人屋苑 Lot Boundary</text>\n<rect x=\"23\" y=\"67\" width=\"78\" height=\"115\" rx=\"4\" fill=\"#cbd5df\" stroke=\"#64748b\"/>\n<rect x=\"120\" y=\"46\" width=\"92\" height=\"159\" rx=\"3\" fill=\"#e0e5e9\" stroke=\"#81929d\"/>\n<path d=\"M166 48V203\" stroke=\"#fff\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/>\n<rect x=\"244\" y=\"31\" width=\"86\" height=\"187\" rx=\"3\" fill=\"#e0e5e9\" stroke=\"#81929d\"/>\n<path d=\"M287 34V215\" stroke=\"#fff\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/>\n<rect x=\"101\" y=\"84\" width=\"47\" height=\"24\" rx=\"2\" fill=\"#f9c46a\" stroke=\"#a65b09\" stroke-width=\"1.5\"/>\n<text x=\"124\" y=\"76\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#874704\">伸出物</text>\n<g text-anchor=\"middle\" fill=\"#173328\" font-size=\"13\" font-family=\"sans-serif\">\n<text x=\"62\" y=\"121\" font-weight=\"700\">屋苑</text><text x=\"62\" y=\"139\" font-weight=\"700\">大廈</text>\n<rect x=\"122\" y=\"123\" width=\"88\" height=\"58\" rx=\"5\" fill=\"#f8faf9\" stroke=\"#217154\"/>\n<text x=\"166\" y=\"141\" font-weight=\"700\">屋苑街道</text><text x=\"166\" y=\"158\">（私家街道）</text><text x=\"166\" y=\"174\" fill=\"#17563d\" font-size=\"12\">已批租土地</text>\n<rect x=\"247\" y=\"112\" width=\"80\" height=\"58\" rx=\"5\" fill=\"#f8faf9\" stroke=\"#81929d\"/>\n<text x=\"287\" y=\"132\" font-weight=\"700\">公家馬路</text><text x=\"287\" y=\"150\" font-size=\"12\">未批租</text><text x=\"287\" y=\"164\" font-size=\"12\">政府土地</text>\n<text x=\"119\" y=\"235\" font-size=\"12\" fill=\"#17563d\" font-weight=\"700\">Government Lease（政府地契）</text>\n<text x=\"170\" y=\"250\" font-size=\"11\">示意例子：實際土地身份須查地契及地界</text></g>","note":"<strong>重點：</strong>唔係睇條路有冇閘、邊個保養或者公眾可唔可以行；而係睇街道所在土地有冇政府地契。圖中假設屋苑街道屬地契範圍、公家馬路屬未批租土地；唔係所有私家街道都必然係已批租街道。"}],
+  "s31-removal-cost-routes": [{"caption":"同一伸出物，兩條代拆追費路線｜s.31(2)／(2A)","ariaLabel":"為公眾利益拆伸出物，左邊直接按二款b段拆，已批租街道不可按本款追費，其他可追費；右邊先出命令，業主不遵從或找不到業主，按二A款可代做及追費。","viewBox":"0 0 340 310","svg":"<rect width=\"340\" height=\"310\" rx=\"10\" fill=\"#f1f5f4\"/>\n<rect x=\"49\" y=\"11\" width=\"242\" height=\"39\" rx=\"7\" fill=\"#d9e8f4\" stroke=\"#496d91\"/>\n<text x=\"170\" y=\"35\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#173b5a\">BD 為公眾利益要移走伸出物</text>\n<g fill=\"none\" stroke=\"#526575\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M170 50V60H84V72M170 60H256V72\"/><path d=\"M80 68l4 5 4-5m164 0 4 5 4-5\"/><path d=\"M84 115V137m-4-5 4 5 4-5M256 115V137m-4-5 4 5 4-5M256 191V214m-4-5 4 5 4-5\"/></g>\n<g font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#173328\" font-size=\"13\">\n<rect x=\"8\" y=\"74\" width=\"152\" height=\"41\" rx=\"6\" fill=\"#fff\" stroke=\"#526575\"/><text x=\"84\" y=\"91\" font-weight=\"700\">(2)(b)</text><text x=\"84\" y=\"107\">BD 直接安排拆除</text>\n<rect x=\"180\" y=\"74\" width=\"152\" height=\"41\" rx=\"6\" fill=\"#fff\" stroke=\"#526575\"/><text x=\"256\" y=\"91\" font-weight=\"700\">(2)(a)</text><text x=\"256\" y=\"107\">BD 先出命令</text>\n<rect x=\"8\" y=\"139\" width=\"152\" height=\"63\" rx=\"6\" fill=\"#e0f1e8\" stroke=\"#217154\"/><text x=\"84\" y=\"158\" font-weight=\"700\">已批租街道上空</text><text x=\"84\" y=\"179\" font-weight=\"700\" fill=\"#17603f\">不可按本款追費</text>\n<rect x=\"8\" y=\"210\" width=\"152\" height=\"59\" rx=\"6\" fill=\"#fff0dd\" stroke=\"#ad691d\"/><text x=\"84\" y=\"229\" font-weight=\"700\">其他街道／</text><text x=\"84\" y=\"244\">未批租政府土地</text><text x=\"84\" y=\"260\" font-weight=\"700\" fill=\"#984313\">可按本款追費</text>\n<rect x=\"180\" y=\"139\" width=\"152\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#526575\"/><text x=\"256\" y=\"158\">業主唔遵從命令</text><text x=\"256\" y=\"178\">或搵唔到業主</text>\n<rect x=\"180\" y=\"216\" width=\"152\" height=\"53\" rx=\"6\" fill=\"#fff0dd\" stroke=\"#ad691d\"/><text x=\"256\" y=\"232\" font-weight=\"700\">(2A) BD 代做</text><text x=\"256\" y=\"250\" font-weight=\"700\" fill=\"#984313\">可向業主追費</text><text x=\"256\" y=\"263\" font-size=\"10\">本款冇批租街道例外</text>\n<text x=\"170\" y=\"287\" font-size=\"11\" font-weight=\"700\">原本依法建造？另查 (3)(b) 法定補償</text><text x=\"170\" y=\"301\" font-size=\"11\">追費同補償係兩件事</text></g>","note":"<strong>分清權力來源：</strong>(2)(b) 係政府直接做，已批租街道有追費例外；(2A) 係業主唔遵從 (2)(a) 命令或搵唔到業主後代做，原文冇重複呢項例外。原本合法伸出物涉及 (3)(b) 補償，須另行判斷。"}],
   frontagers: [
     {
       caption: "私家街道（Private Street）",
@@ -993,6 +1121,97 @@ const boDiagramCatalog = {
     }
   ],
 
+
+  "legislation-commencement": [
+    {
+      caption: "Ordinance、Regulation 同 TM｜訂立、刊憲同生效",
+      ariaLabel: "三條時間線比較主體條例、先訂立後審議嘅規例同第39A條技術備忘錄，分別列明立法會有冇通過修訂決議、再刊憲文件同生效時間。",
+      viewBox: "0 0 360 1475",
+      svg: `
+      <rect width="360" height="1475" rx="15" fill="#eff5f8"/>
+      <g font-family="'Noto Sans CJK TC', 'Microsoft JhengHei', sans-serif">
+
+        <text x="22" y="36" font-size="24" fill="#112f49" text-anchor="start" font-weight="700"><tspan x="22" dy="0">由訂立到生效</tspan></text>
+        <text x="22" y="63" font-size="15" fill="#23405a" text-anchor="start"><tspan x="22" dy="0">立法會幾時介入？修訂後要刊登咩？</tspan></text>
+        <rect x="10" y="82" width="340" height="381" rx="12" fill="#fff" stroke="#c2d1dd"/>
+        <text x="22" y="111" font-size="19" fill="#153751" text-anchor="start" font-weight="700"><tspan x="22" dy="0">Ordinance｜主體條例</tspan></text>
+        <text x="22" y="133" font-size="13" fill="#44627b" text-anchor="start"><tspan x="22" dy="0">《基本法》第 76 條 · Cap. 1 s.20</tspan></text>
+        <rect x="22" y="145" width="316" height="56" rx="8" fill="#edf4fa" stroke="#a8bfd5"/>
+        <text x="180" y="166" font-size="15" fill="#183d5b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">提交 Bill（條例草案）</tspan></text>
+        <text x="180" y="188" font-size="14" fill="#183d5b" text-anchor="middle"><tspan x="180" dy="0">立法會審議</tspan></text>
+        <path d="M180 201V212M98 212H262" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M98 212V219" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M94 218h8l-4 6z" fill="#55738a"/>
+        <path d="M262 212V219" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M258 218h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="224" width="152" height="75" rx="8" fill="#edf4fa" stroke="#a8bfd5"/>
+        <text x="98" y="245" font-size="15" fill="#183d5b" text-anchor="middle" font-weight="700"><tspan x="98" dy="0">冇通過修訂</tspan></text>
+        <text x="98" y="267" font-size="14" fill="#183d5b" text-anchor="middle"><tspan x="98" dy="0">原文交三讀</tspan></text>
+        <rect x="186" y="224" width="152" height="75" rx="8" fill="#edf4fa" stroke="#a8bfd5"/>
+        <text x="262" y="245" font-size="15" fill="#183d5b" text-anchor="middle" font-weight="700"><tspan x="262" dy="0">通過修訂</tspan></text>
+        <text x="262" y="267" font-size="14" fill="#183d5b" text-anchor="middle"><tspan x="262" dy="0">修訂後嘅草案交三讀</tspan></text>
+        <path d="M98 299v11h164v-11" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M180 310V318" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M176 317h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="323" width="316" height="56" rx="8" fill="#fff3dc" stroke="#cfad68"/>
+        <text x="180" y="344" font-size="15" fill="#69420b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">三讀通過 → 行政長官簽署及公布</tspan></text>
+        <text x="180" y="366" font-size="14" fill="#69420b" text-anchor="middle"><tspan x="180" dy="0">刊登通過嘅條例</tspan></text>
+        <path d="M180 379V386" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M176 385h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="391" width="316" height="56" rx="8" fill="#e7f5ec" stroke="#9cbea9"/>
+        <text x="180" y="412" font-size="15" fill="#18523b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">預設刊憲當日生效</tspan></text>
+        <text x="180" y="434" font-size="14" fill="#18523b" text-anchor="middle"><tspan x="180" dy="0">另定生效日可寫入條例或另刊公告</tspan></text>
+        <rect x="10" y="479" width="340" height="498" rx="12" fill="#fff" stroke="#c2d1dd"/>
+        <text x="22" y="508" font-size="19" fill="#153751" text-anchor="start" font-weight="700"><tspan x="22" dy="0">Regulation｜規例</tspan></text>
+        <text x="22" y="530" font-size="13" fill="#44627b" text-anchor="start"><tspan x="22" dy="0">先訂立後審議 · Cap. 1 ss.28、34</tspan></text>
+        <rect x="22" y="542" width="316" height="56" rx="8" fill="#fff3dc" stroke="#cfad68"/>
+        <text x="180" y="563" font-size="15" fill="#69420b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">獲授權者訂立 → 規例刊憲</tspan></text>
+        <text x="180" y="585" font-size="14" fill="#69420b" text-anchor="middle"><tspan x="180" dy="0">預設刊憲當日生效，可另定日期</tspan></text>
+        <path d="M180 598V611" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M176 610h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="616" width="316" height="76" rx="8" fill="#edf4fa" stroke="#a8bfd5"/>
+        <text x="180" y="637" font-size="15" fill="#183d5b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">刊憲後下次會議提交立法會</tspan></text>
+        <text x="180" y="659" font-size="14" fill="#183d5b" text-anchor="middle"><tspan x="180" dy="0">一般有 28 日審議期，可延展</tspan><tspan x="180" dy="20">規例可以已經生效</tspan></text>
+        <path d="M180 692V707M98 707H262" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M98 707V717" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M94 716h8l-4 6z" fill="#55738a"/>
+        <path d="M262 707V717" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M258 716h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="722" width="152" height="149" rx="8" fill="#e7f5ec" stroke="#9cbea9"/>
+        <text x="98" y="743" font-size="15" fill="#18523b" text-anchor="middle" font-weight="700"><tspan x="98" dy="0">冇修訂決議</tspan></text>
+        <text x="98" y="765" font-size="14" fill="#18523b" text-anchor="middle"><tspan x="98" dy="0">維持原定生效安排</tspan><tspan x="98" dy="20">如果已生效，照用</tspan><tspan x="98" dy="20">毋須因審議完</tspan><tspan x="98" dy="20">再刊憲</tspan></text>
+        <rect x="186" y="722" width="152" height="149" rx="8" fill="#fff3dc" stroke="#cfad68"/>
+        <text x="262" y="743" font-size="15" fill="#69420b" text-anchor="middle" font-weight="700"><tspan x="262" dy="0">通過修訂決議</tspan></text>
+        <text x="262" y="765" font-size="14" fill="#69420b" text-anchor="middle"><tspan x="262" dy="0">再刊憲：修訂決議</tspan><tspan x="262" dy="20">規例自刊憲日起</tspan><tspan x="262" dy="20">視為已修訂</tspan><tspan x="262" dy="20">已按規例做嘅事</tspan><tspan x="262" dy="20">照受保障</tspan></text>
+        <text x="22" y="902" font-size="14" fill="#23405a" text-anchor="start"><tspan x="22" dy="0">如果規例本身定咗較後生效日，</tspan><tspan x="22" dy="21">修訂決議刊憲後，規例仍按適用嘅</tspan><tspan x="22" dy="21">生效條文開始實施。</tspan></text>
+        <rect x="10" y="993" width="340" height="466" rx="12" fill="#fff" stroke="#c2d1dd"/>
+        <text x="22" y="1022" font-size="19" fill="#153751" text-anchor="start" font-weight="700"><tspan x="22" dy="0">Technical Memorandum｜TM</tspan></text>
+        <text x="22" y="1044" font-size="13" fill="#44627b" text-anchor="start"><tspan x="22" dy="0">監工計劃技術備忘錄 · BO s.39A</tspan></text>
+        <rect x="22" y="1056" width="316" height="56" rx="8" fill="#fff3dc" stroke="#cfad68"/>
+        <text x="180" y="1077" font-size="15" fill="#69420b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">發展局局長發出 → TM 全文刊憲</tspan></text>
+        <text x="180" y="1099" font-size="14" fill="#69420b" text-anchor="middle"><tspan x="180" dy="0">首次刊憲時仍未生效</tspan></text>
+        <path d="M180 1112V1125" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M176 1124h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="1130" width="316" height="56" rx="8" fill="#edf4fa" stroke="#a8bfd5"/>
+        <text x="180" y="1151" font-size="15" fill="#183d5b" text-anchor="middle" font-weight="700"><tspan x="180" dy="0">刊憲後下次會議提交立法會</tspan></text>
+        <text x="180" y="1173" font-size="14" fill="#183d5b" text-anchor="middle"><tspan x="180" dy="0">一般有 28 日審議期，可延展</tspan></text>
+        <path d="M180 1186V1201M98 1201H262" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M98 1201V1211" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M94 1210h8l-4 6z" fill="#55738a"/>
+        <path d="M262 1201V1211" fill="none" stroke="#55738a" stroke-width="1.5"/>
+        <path d="M258 1210h8l-4 6z" fill="#55738a"/>
+        <rect x="22" y="1216" width="152" height="120" rx="8" fill="#e7f5ec" stroke="#9cbea9"/>
+        <text x="98" y="1237" font-size="15" fill="#18523b" text-anchor="middle" font-weight="700"><tspan x="98" dy="0">冇修訂決議</tspan></text>
+        <text x="98" y="1259" font-size="14" fill="#18523b" text-anchor="middle"><tspan x="98" dy="0">審議期完結時生效</tspan><tspan x="98" dy="20">如有延展就等延展期完</tspan><tspan x="98" dy="20">毋須為原文再刊憲</tspan></text>
+        <rect x="186" y="1216" width="152" height="120" rx="8" fill="#fff3dc" stroke="#cfad68"/>
+        <text x="262" y="1237" font-size="15" fill="#69420b" text-anchor="middle" font-weight="700"><tspan x="262" dy="0">通過修訂決議</tspan></text>
+        <text x="262" y="1259" font-size="14" fill="#69420b" text-anchor="middle"><tspan x="262" dy="0">再刊憲：修訂決議</tspan><tspan x="262" dy="20">修訂後版本預設</tspan><tspan x="262" dy="20">決議刊憲當日生效</tspan></text>
+        <text x="22" y="1364" font-size="14" fill="#23405a" text-anchor="start"><tspan x="22" dy="0">兩邊都可以由局長指定較後生效日</tspan><tspan x="22" dy="21">可以直接寫入 TM，或另發生效公告。</tspan><tspan x="22" dy="21">立法會通過延展決議，該決議亦要刊憲。</tspan></text>
+      </g>
+      `,
+      note: "2009 年監工計劃 TM 首次刊憲後，立法會冇通過修訂決議。局長其後另刊生效公告，指定 2010 年 12 月 31 日生效。見 <a href=\"https://www.legco.gov.hk/yr10-11/english/hc/papers/hc0121cb2-852-e.pdf#page=24\" target=\"_blank\" rel=\"noopener noreferrer\">立法會文件</a>。法例依據係 <a href=\"https://www.elegislation.gov.hk/hk/cap1\" target=\"_blank\" rel=\"noopener noreferrer\">Cap. 1 ss.20、28、34</a> 同 <a href=\"https://www.elegislation.gov.hk/hk/cap123\" target=\"_blank\" rel=\"noopener noreferrer\">BO s.39A</a>。"
+    }
+  ],
   "s38-ordinance-vs-regulation": [
     {
       caption: "第 38 條：Cap. 123 主體條例 vs Cap. 123A–123Q 附屬規例（立法程序・刑事效力・§38(4) 封頂）",
@@ -2622,8 +2841,8 @@ const boProvisionDiagramMap = {
     "(1)": ["consent-3month-lapse"]
   },
   "§21": {
-    "": ["op-top-timelines"],
-    "(1)": ["op-top-timelines"],
+    "": ["s21-aa-new-building", "op-top-timelines"],
+    "(1)": ["s21-aa-new-building", "op-top-timelines"],
     "(2)": ["op-top-timelines"],
     "(4)": ["op-top-timelines"],
     "(5)": ["op-top-timelines"],
@@ -2638,10 +2857,12 @@ const boProvisionDiagramMap = {
     "(1)(b)(iii)": ["stop-work-hazards"]
   },
   "§24": {
+    "": ["s24-vs-s31-signboards"],
+    "(1)": ["s24-vs-s31-signboards"],
     "(2)": ["signboard-cascade"],
     "(2)(a)": ["connected-premises", "signboard-cascade"],
     "(2)(b)": ["frontagers"],
-    "(2)(c)": ["signboard-cascade", "signboard-powers-combo"],
+    "(2)(c)": ["s24-vs-s31-signboards", "signboard-cascade", "signboard-powers-combo"],
     "(2A)": ["connected-premises"],
     "(2B)": ["signboard-cascade"],
     "(2C)": ["registered-order-transfer"],
@@ -2795,9 +3016,13 @@ const boProvisionDiagramMap = {
     "": ["mbis-repair-forms-order"]
   },
   "§31": {
-    "": ["street-projections"],
-    "(1)": ["street-projections"],
-    "(1)(aa)": ["street-projections", "signboard-powers-combo"]
+    "": ["s24-vs-s31-signboards", "street-projections", "s31-leased-street", "s31-removal-cost-routes"],
+    "(1)": ["s24-vs-s31-signboards", "street-projections"],
+    "(1)(aa)": ["s24-vs-s31-signboards", "street-projections", "signboard-powers-combo"],
+    "(2)": ["s24-vs-s31-signboards", "s31-leased-street", "s31-removal-cost-routes"],
+    "(2)(a)": ["s24-vs-s31-signboards", "s31-removal-cost-routes"],
+    "(2)(b)": ["s31-leased-street", "s31-removal-cost-routes"],
+    "(2A)": ["s31-removal-cost-routes"]
   },
   "§33": {
     "": ["bd-cost-recovery-who-pays", "s33-cost-charge"],
@@ -2811,8 +3036,8 @@ const boProvisionDiagramMap = {
     "(10)": ["s33-cost-charge"]
   },
   "§38": {
-    "": ["s38-ordinance-vs-regulation"],
-    "(1)": ["s38-ordinance-vs-regulation"],
+    "": ["legislation-commencement", "s38-ordinance-vs-regulation"],
+    "(1)": ["legislation-commencement", "s38-ordinance-vs-regulation"],
     "(1)(a)": ["s38-ordinance-vs-regulation"],
     "(1A)": ["exco-structure", "s38-ordinance-vs-regulation"],
     "(1B)": ["exco-structure", "s38-ordinance-vs-regulation"],
@@ -2820,15 +3045,20 @@ const boProvisionDiagramMap = {
     "(4)": ["s38-ordinance-vs-regulation"]
   },
   "§39A": {
-    "": ["tm-legco-timeline"],
-    "(2)": ["tm-legco-timeline"],
-    "(3)": ["tm-legco-timeline"],
+    "": ["legislation-commencement", "tm-legco-timeline"],
+    "(2)": ["legislation-commencement", "tm-legco-timeline"],
+    "(3)": ["legislation-commencement", "tm-legco-timeline"],
     "(4)": ["tm-legco-timeline"],
     "(5)": ["tm-legco-timeline"],
-    "(9)": ["tm-legco-timeline"]
+    "(9)": ["legislation-commencement", "tm-legco-timeline"],
+    "(6)": ["legislation-commencement"],
+    "(9)(a)": ["legislation-commencement"],
+    "(9)(b)": ["legislation-commencement"]
   },
   "§39C": {
-    "(1A)": ["signboard-powers-combo"]
+    "": ["s39c-air-conditioner-frames"],
+    "(1)": ["s39c-air-conditioner-frames"],
+    "(1A)": ["s39c-air-conditioner-frames", "signboard-powers-combo"]
   },
   "§40": {
     "": ["s40-penalty-ladder"],
