@@ -3175,56 +3175,57 @@ const boGlossaryDiagramMap = {
 
 function section40PenaltyLadder() {
   const tiers = [
-    ["$100 萬", "#fde8e8", "#8c312a", [
+    ["$100 萬", null, "#fde8e8", "#8c312a", [
       ["(2AF)(a)", "訂明修葺安全違責（非小型）", "3 年"],
       ["(2A)(d)", "例：重大偏離一般工程核准圖", "3 年"],
       ["(2B)(c)", "例：非小型工程施工造成危險", "3 年"],
       ["(2C)(a)", "唔跟補救令（非小型／街道）", "3 年", "$20 萬"]
     ]],
-    ["$50 萬", "#feece4", "#99451e", [
+    ["$50 萬", null, "#feece4", "#99451e", [
       ["(2AF)(b)", "訂明修葺安全違責（小型）", "18 個月"],
       ["(2A)(e)", "例：重大偏離小型工程圖則", "18 個月"],
       ["(2B)(d)", "例：小型工程施工造成危險", "18 個月"],
       ["(2C)(b)", "唔跟補救令（小型工程）", "18 個月", "$10 萬"]
     ]],
-    ["$40 萬", "#fff0d7", "#875412", [
+    ["$40 萬", null, "#fff0d7", "#875412", [
       ["(1AA)", "知批圖／開工同意未齊仍施工", "2 年", "$2 萬"]
     ]],
-    ["$20 萬", "#f9efd7", "#795817", [
+    ["$20 萬", null, "#f9efd7", "#795817", [
       ["(1BA)", "唔跟一般拆改令", "1 年", "$2 萬"]
     ]],
-    ["$10 萬", "#f1eafa", "#624182", [
+    ["$10 萬", 6, "#f1eafa", "#624182", [
       ["(1)", "例：冇入伙紙就佔用新樓", "2 年", "$5,000"],
       ["(1AB)", "明知冇委任指定小型工程人員", "只訂罰款"]
     ]],
-    ["$5 萬", "#e6edf9", "#3a5484", [
+    ["$5 萬", 5, "#e6edf9", "#3a5484", [
       ["(1B)", "例：唔跟停工令或危樓令", "1 年", "$5,000¹"],
       ["(1BC)", "唔跟強制驗樓通知", "1 年", "$5,000"],
       ["(1BB)", "唔跟小型工程命令", "3 個月", "$5,000"]
     ]],
-    ["$25,000", "#e2eef9", "#205d82", [
+    ["$25,000", 4, "#e2eef9", "#205d82", [
       ["(1BD)", "唔跟強制驗窗通知（MWIS）", "3 個月", "$2,000"],
       ["(4C)", "無合理辯解拒付指定法團費用", "只訂罰款"]
     ]],
-    ["$10,000", "#dff1e9", "#26644d", [
+    ["$10,000", 3, "#dff1e9", "#26644d", [
       ["(2AAA)", "阻礙屋宇署等公職人員執法", "6 個月"],
       ["(4B)", "無合理辯解阻礙法團入場遵令", "6 個月"]
     ]],
-    ["$5,000", "#e6f2ed", "#2b6955", [
+    ["$5,000", 2, "#e6f2ed", "#2b6955", [
       ["(1A)", "例：擅入封閉樓宇", "6 個月"]
     ]],
-    ["$2,000", "#edf3ef", "#426454", [
+    ["$2,000", 1, "#edf3ef", "#426454", [
       ["(1C)", "例：無合理辯解唔跟門牌令", "6 個月"]
     ]]
   ];
 
-  let y = 98;
-  const groups = tiers.map(([fine, fill, ink, rows]) => {
+  let y = 118;
+  const groups = tiers.map(([fine, level, fill, ink, rows]) => {
     const height = 29 + 24 * rows.length;
     const group = `<g transform="translate(7 ${y})">
       <rect width="376" height="${height}" rx="8" fill="${fill}" stroke="${ink}" stroke-opacity=".65"/>
       <rect x="2" y="2" width="372" height="23" rx="6" fill="${ink}"/>
       <text x="10" y="18" fill="#fff" font-size="14" font-weight="700">最高罰款 ${escapeDiagramText(fine)}</text>
+      <text x="366" y="18" text-anchor="end" fill="#fff" font-size="13" font-weight="700">${level ? "第 " + level + " 級" : "條文直接列金額"}</text>
       ${rows.map(([path, label, custody, daily], index) => {
         const baseline = 43 + 24 * index;
         return `<g font-size="13">
@@ -3243,22 +3244,23 @@ function section40PenaltyLadder() {
   return {
     caption: "第 40 條罰則階梯｜由高到低",
     viewBox: `0 0 390 ${height}`,
-    ariaLabel: "按最高罰款由高至低排，同額按監禁上限排。罰款同監禁都係定罪後法定上限。" + tiers.map(([fine, , , rows]) =>
-      `最高罰款 ${fine}。` + rows.map(([path, label, custody, daily]) =>
+    ariaLabel: "按最高罰款由高至低排，同額按監禁上限排。罰款同監禁都係定罪後法定上限。" + tiers.map(([fine, level, , , rows]) =>
+      `最高罰款 ${fine}，${level ? "第 " + level + " 級" : "超過第 6 級上限，由條文直接列金額"}。` + rows.map(([path, label, custody, daily]) =>
         `第 40${path} 條，${label}，${custody === "只訂罰款" ? custody : "監禁上限 " + custody}${daily ? "，最高額外每日罰款 " + daily : ""}。`
       ).join(" ")
     ).join(" ") + "第 40(2AF) 條按訂明修葺類別揀一行。MWIS 交咗一千五百元定額罰款仍然要驗窗、有需要就修葺、由合資格人士交表。繼續無合理辯解唔跟通知可再發罰款通知或檢控。由罰款通知書日期起二十一日內交錢或書面爭議。",
     svg: `
       <rect width="390" height="${height}" rx="12" fill="#f1f5f4"/>
       <g font-family="sans-serif">
-        <rect x="7" y="7" width="376" height="59" rx="8" fill="#173328"/>
+        <rect x="7" y="7" width="376" height="79" rx="8" fill="#173328"/>
         <text x="195" y="29" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">最高罰款由高至低，同額按監禁上限排</text>
         <text x="195" y="50" text-anchor="middle" fill="#e1f1e8" font-size="13">§40(2AF) 按修葺屬唔屬小型工程，揀其中一行</text>
+        <text x="195" y="71" text-anchor="middle" fill="#e1f1e8" font-size="13">第 1 至 6 級銀碼對照見第 221 章附表 8</text>
         <g font-size="12" fill="#173328" font-weight="700">
-          <text x="17" y="87">罪行例子</text>
-          <text x="224" y="87" text-anchor="middle">§40 款次</text>
-          <text x="283" y="87" text-anchor="middle">監禁上限</text>
-          <text x="373" y="87" text-anchor="end">每日罰款</text>
+          <text x="17" y="107">罪行例子</text>
+          <text x="224" y="107" text-anchor="middle">§40 款次</text>
+          <text x="283" y="107" text-anchor="middle">監禁上限</text>
+          <text x="373" y="107" text-anchor="end">每日罰款</text>
         </g>
         ${groups}
         <rect x="7" y="${y}" width="376" height="96" rx="8" fill="#def1e6" stroke="#2d6b54"/>
@@ -3269,8 +3271,8 @@ function section40PenaltyLadder() {
           <text x="17" y="${y + 83}">由罰款通知書日期起 21 日內交錢或書面爭議</text>
         </g>
       </g>`,
-    references: [...tiers.flatMap(([, , , rows]) => rows.map(([path]) => path)), "(1BE)", "(6)", "(8)"],
-    note: "罰款同監禁都係定罪後嘅法定上限。法庭可只判罰款、只判監，或者兩樣一齊判。每日罰款一欄係額外每日最高罰款，須證實違例持續。驗窗檢控前須先送達定額罰款通知書。¹ 第 40(1B) 條嘅每日罰款只適用於第 (ii) 段列明嘅命令。"
+    references: [...tiers.flatMap(([, , , , rows]) => rows.map(([path]) => path)), "(1BE)", "(6)", "(8)"],
+    note: "第 40 條寫罰款級數時，要用第 221 章附表 8 換算金額。例如第 5 級即最高 $50,000。第 6 級最高 $100,000，圖中 $20 萬至 $100 萬都由第 40 條直接列明。罰款級數只管罰款金額。罰款同監禁都係定罪後嘅法定上限。法庭可只判罰款、只判監，或者兩樣一齊判。每日罰款同 MWIS $1,500 定額罰款按各自條文列明。每日罰款須證實違例持續。驗窗檢控前須先送達定額罰款通知書。¹ 第 40(1B) 條嘅每日罰款只適用於第 (ii) 段列明嘅命令。"
   };
 }
 
