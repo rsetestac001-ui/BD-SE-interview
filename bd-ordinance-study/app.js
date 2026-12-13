@@ -498,7 +498,7 @@ function createReferenceWindow(dialog) {
     if (!dialog.open || !dialog.contains(trigger) || trigger.hidden) return false;
     raise();
     referenceContent.scrollTop = scrollTop;
-    trigger.focus({ preventScroll: true });
+    trigger.focus?.({ preventScroll: true });
     return true;
   }
 
@@ -723,6 +723,14 @@ function createReferenceWindow(dialog) {
     }
     const jump = event.target.closest("[data-occupation-jump]");
     if (jump) jumpToSubsection(jump.dataset.occupationJump, jump.closest(".occupation-guide").parentElement);
+  });
+
+  referenceContent.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const trigger = event.target.closest('[role="button"][data-principle-section]');
+    if (!trigger) return;
+    event.preventDefault();
+    openProvisionPrinciple(trigger, controller);
   });
 
   const controller = {
@@ -1637,14 +1645,19 @@ function openProvisionPrinciple(trigger, parent) {
     ? `<p class="detail-label">${escapeText(describePrincipleTarget(section, note.scope))} 嘅整體原理</p>` : "";
   const [lead, ...details] = (explanation ?? "").split("\n").filter(Boolean);
   const paragraph = value => `<p>${renderProvisionText(value, section, note.scope)}</p>`;
+  const fromDiagram = Boolean(trigger.closest(".principle-diagrams"));
   const diagrams = !inactive ? renderProvisionDiagrams(section, path) : "";
   const comboJump = !inactive && getProvisionCombos(section, path).length
-    ? `<div class="combo-actions"><button type="button" class="combo-jump-button" data-combo-section="${escapeText(section)}" data-combo-path="${escapeText(path)}">⇄ 睇呢條嘅「組合拳」對照</button></div>` : "";
-  const body = `<div class="reference-item provision-principle">${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${details.map(paragraph).join("")}${inactive ? "" : renderSubmissionForms(section, path)}${comboJump}
+    ? `<button type="button" class="combo-jump-button" data-combo-section="${escapeText(section)}" data-combo-path="${escapeText(path)}">⇄ 睇呢條嘅「組合拳」對照</button>` : "";
+  const clauseJump = fromDiagram && path && !inactive
+    ? `<button type="button" class="source-chip" data-reference-clause="${escapeText(section + path)}" data-reference-source-section="${escapeText(section)}" data-reference-source-path="${escapeText(path)}">睇 ${escapeText(provisionLabel)} 條文</button>` : "";
+  const actionsRow = clauseJump || comboJump
+    ? `<div class="combo-actions">${clauseJump}${comboJump}</div>` : "";
+  const body = `<div class="reference-item provision-principle">${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${details.map(paragraph).join("")}${inactive ? "" : renderSubmissionForms(section, path)}${actionsRow}
     <a href="${source}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
   </div>`;
   const origin = parent?.captureOrigin(trigger, false);
-  if (origin) origin.label = provisionLabel;
+  if (origin && !fromDiagram) origin.label = provisionLabel;
   const key = `principle:${parent?.dialog.id ?? "page"}:${section}:${path}`;
   openReferenceWindow(key, (window, anchorWindow) => {
     window.showFrameworkDialog(`${provisionLabel}｜背後原理`, body, null, anchorWindow);
@@ -1652,7 +1665,7 @@ function openProvisionPrinciple(trigger, parent) {
     window.dialog.addEventListener("keydown", event => {
       if (event.key === "Escape") window.dialog.close();
     });
-    if (!origin) window.dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }), { once: true });
+    if (!origin) window.dialog.addEventListener("close", () => trigger.focus?.({ preventScroll: true }), { once: true });
   }, parent);
 }
 
@@ -1848,6 +1861,11 @@ window.addEventListener("storage", event => {
 });
 
 page.addEventListener("click", event => {
+  const diagramPrinciple = event.target.closest('[role="button"][data-principle-section]');
+  if (diagramPrinciple) {
+    openProvisionPrinciple(diagramPrinciple);
+    return;
+  }
   const button = event.target.closest("button");
   if (!button) return;
   if (button.dataset.boTerm) {
@@ -1942,6 +1960,14 @@ page.addEventListener("click", event => {
 });
 
 page.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    const diagramPrinciple = event.target.closest('[role="button"][data-principle-section]');
+    if (diagramPrinciple) {
+      event.preventDefault();
+      openProvisionPrinciple(diagramPrinciple);
+      return;
+    }
+  }
   if (!event.target.matches("[data-step]")) return;
   const count = courses[current].steps.length;
   const destinations = { ArrowRight:(selectedStep + 1) % count, ArrowLeft:(selectedStep + count - 1) % count, Home:0, End:count - 1 };
