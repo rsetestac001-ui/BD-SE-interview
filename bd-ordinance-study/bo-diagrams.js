@@ -3313,24 +3313,28 @@ function section40PenaltyLadder() {
     ]]
   ];
 
-  let y = 108;
+  const rowStep = 27;
+  let y = 118;
   const groups = tiers.map(([fine, level, fill, ink, rows]) => {
-    const height = 26 + 24 * rows.length + 6;
+    const height = 26 + rowStep * rows.length + 6;
     const group = `<g transform="translate(8 ${y})">
       <rect width="444" height="${height}" rx="8" fill="${fill}" stroke="${ink}" stroke-opacity=".65"/>
       <rect x="2" y="2" width="440" height="24" rx="6" fill="${ink}"/>
       <text x="10" y="18" fill="#fff" font-size="13.5" font-weight="700">最高罰款 ${escapeDiagramText(fine)}</text>
       <text x="434" y="18" text-anchor="end" fill="#fff" font-size="12.5" font-weight="700">${level ? "第 " + level + " 級" : "條文直接列金額"}</text>
       ${rows.map(([path, label, custody, daily], index) => {
-        const baseline = 45 + 24 * index;
+        const rowTop = 29 + rowStep * index;
+        const baseline = rowTop + 17;
         const divider = index > 0
-          ? `<line x1="10" y1="${28 + 24 * index}" x2="434" y2="${28 + 24 * index}" stroke="${ink}" stroke-opacity="0.14" stroke-width="1"/>`
+          ? `<line x1="10" y1="${rowTop - 1}" x2="434" y2="${rowTop - 1}" stroke="${ink}" stroke-opacity="0.14" stroke-width="1"/>`
           : "";
-        return `${divider}<g font-size="12">
+        return `${divider}<g class="penalty-row-trigger" role="button" tabindex="0" aria-haspopup="dialog" data-principle-section="§40" data-principle-path="${escapeDiagramText(path)}" aria-label="睇第 40${escapeDiagramText(path)} 條實例同背後原理：${escapeDiagramText(label)}" font-size="12">
+          <rect class="penalty-row-hit" x="3" y="${rowTop}" width="438" height="${rowStep - 2}" rx="5" fill="transparent"/>
           <text x="10" y="${baseline}" fill="#173328">${escapeDiagramText(label)}</text>
-          <text x="284" y="${baseline}" text-anchor="middle" fill="${ink}" font-size="11.5" font-weight="700">${escapeDiagramText(path)}</text>
-          <text x="356" y="${baseline}" text-anchor="middle" fill="#173328" font-weight="700">${escapeDiagramText(custody)}</text>
-          <text x="434" y="${baseline}" text-anchor="end" fill="#173328">${escapeDiagramText(daily || "—")}</text>
+          <text x="278" y="${baseline}" text-anchor="middle" fill="${ink}" font-size="11.5" font-weight="700">${escapeDiagramText(path)}</text>
+          <text x="348" y="${baseline}" text-anchor="middle" fill="#173328" font-weight="700">${escapeDiagramText(custody)}</text>
+          <text x="424" y="${baseline}" text-anchor="end" fill="#173328">${escapeDiagramText(daily || "—")}</text>
+          <text x="436" y="${baseline}" text-anchor="middle" fill="${ink}" font-size="13" font-weight="700" aria-hidden="true">›</text>
         </g>`;
       }).join("")}
     </g>`;
@@ -3338,11 +3342,39 @@ function section40PenaltyLadder() {
     return group;
   }).join("");
 
-  const height = y + 214;
+  const nonPenaltyItems = [
+    ["(1BE)", "驗窗先發罰款書"],
+    ["(1BF)", "附表 7 定額罰款效力"],
+    ["(1BG)", "行會憲報修附表 7"],
+    ["(2AAAB)", "小型通報免責辯護"],
+    ["(5)", "直接人士容許犯罪"],
+    ["(6)", "公司董事經理刑責"],
+    ["(6A)", "合夥人同意疏忽刑責"],
+    ["(7)", "聯名建築物業主辯護"],
+    ["(7A)", "土地／斜坡業主辯護"],
+    ["(8)", "發覺後 12 個月檢控"]
+  ];
+
+  const nonPenaltyPills = nonPenaltyItems.map(([npPath, npLabel], idx) => {
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const px = col === 0 ? 16 : 232;
+    const py = y + 126 + row * 28;
+    return `<g class="penalty-row-trigger penalty-pill-trigger" role="button" tabindex="0" aria-haspopup="dialog" data-principle-section="§40" data-principle-path="${escapeDiagramText(npPath)}" aria-label="睇第 40${escapeDiagramText(npPath)} 條實例同背後原理：${escapeDiagramText(npLabel)}">
+      <rect class="penalty-pill-bg" x="${px}" y="${py}" width="212" height="24" rx="5" fill="#ffffff" stroke="#8ea3b5" stroke-opacity="0.7"/>
+      <rect class="penalty-row-hit" x="${px}" y="${py}" width="212" height="24" rx="5" fill="transparent"/>
+      <text x="${px + 7}" y="${py + 16}" fill="#1c3b52" font-size="11" font-weight="700">${escapeDiagramText(npPath)}</text>
+      <text x="${px + 66}" y="${py + 16}" fill="#173328" font-size="11">${escapeDiagramText(npLabel)}</text>
+      <text x="${px + 203}" y="${py + 16}" text-anchor="middle" fill="#3a5484" font-size="12.5" font-weight="700" aria-hidden="true">›</text>
+    </g>`;
+  }).join("");
+
+  const height = y + 280;
   return {
+    interactive: true,
     caption: "第 40 條罰則完整總表｜全 37 個罰則款次（由高到低）",
     viewBox: `0 0 460 ${height}`,
-    ariaLabel: "第 40 條完整總表涵蓋全數 37 個有罰則款次共 44 檔，按最高罰款由高至低及監禁上限排列。罰款同監禁均為定罪後法定上限。" + tiers.map(([fine, level, , , rows]) =>
+    ariaLabel: "第 40 條完整總表涵蓋全數 37 個有罰則款次共 44 檔，按最高罰款由高至低及監禁上限排列。按任何一行或底部任何一格，可開啟獨立視窗查看實例同背後原理。罰款同監禁均為定罪後法定上限。" + tiers.map(([fine, level, , , rows]) =>
       `最高罰款 ${fine}，${level ? "第 " + level + " 級" : "超過第 6 級上限或條文直接列明金額"}。` + rows.map(([path, label, custody, daily]) =>
         `第 40${path} 條，${label}，${custody === "只訂罰款" ? custody : "監禁上限 " + custody}${daily ? "，最高額外每日罰款 " + daily : ""}。`
       ).join(" ")
@@ -3350,35 +3382,34 @@ function section40PenaltyLadder() {
     svg: `
       <rect width="460" height="${height}" rx="12" fill="#f1f5f4"/>
       <g font-family="sans-serif">
-        <rect x="8" y="8" width="444" height="72" rx="8" fill="#173328"/>
+        <rect x="8" y="8" width="444" height="82" rx="8" fill="#173328"/>
         <text x="230" y="29" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="700">第 40 條罰則完整總表｜由高至低（全 37 款／44 檔）</text>
-        <text x="230" y="49" text-anchor="middle" fill="#e1f1e8" font-size="11.5">涵蓋全部罰則款次（按最高罰款排，同額按監禁上限排）</text>
-        <text x="230" y="68" text-anchor="middle" fill="#e1f1e8" font-size="11.5">第 1 至 6 級銀碼對照見第 221 章附表 8；條文直列銀碼另標明</text>
+        <text x="230" y="49" text-anchor="middle" fill="#e1f1e8" font-size="11.5">按最高罰款及監禁上限排｜第 1–6 級見第 221 章附表 8</text>
+        <text x="230" y="71" text-anchor="middle" fill="#ffe69c" font-size="12" font-weight="700">▸ 按任何一行，彈出獨立視窗睇該款實例同背後原理</text>
         <g font-size="11.5" fill="#173328" font-weight="700">
-          <text x="18" y="98">罪行內容</text>
-          <text x="292" y="98" text-anchor="middle">§40 款次</text>
-          <text x="364" y="98" text-anchor="middle">監禁上限</text>
-          <text x="442" y="98" text-anchor="end">每日罰款</text>
+          <text x="18" y="108">罪行內容</text>
+          <text x="286" y="108" text-anchor="middle">§40 款次</text>
+          <text x="356" y="108" text-anchor="middle">監禁上限</text>
+          <text x="432" y="108" text-anchor="end">每日罰款</text>
         </g>
         ${groups}
-        <rect x="8" y="${y}" width="444" height="88" rx="8" fill="#def1e6" stroke="#2d6b54"/>
-        <g fill="#173328" font-size="12">
-          <text x="18" y="${y + 20}" font-size="13" font-weight="700">MWIS 交咗 $1,500 定額罰款，仍然要跟原本張通知</text>
-          <text x="18" y="${y + 41}">驗窗 → 有需要就修葺 → 由 QP 交 WI 證明書或完工表格</text>
-          <text x="18" y="${y + 60}">繼續無合理辯解唔跟，可再發 $1,500 罰款通知或轉按 (1BD) 檢控</text>
-          <text x="18" y="${y + 79}">由罰款通知書日期起計 21 日內繳款或以書面通知監督爭議法律責任</text>
+        <g class="penalty-row-trigger penalty-card-trigger" role="button" tabindex="0" aria-haspopup="dialog" data-principle-section="§40" data-principle-path="(1BE)" aria-label="睇第 40(1BE) 條 MWIS 定額罰款實例同背後原理">
+          <rect class="penalty-card-bg" x="8" y="${y}" width="444" height="88" rx="8" fill="#def1e6" stroke="#2d6b54"/>
+          <rect class="penalty-row-hit" x="9" y="${y + 1}" width="442" height="86" rx="7" fill="transparent"/>
+          <g fill="#173328" font-size="12">
+            <text x="18" y="${y + 20}" font-size="13" font-weight="700">MWIS 交咗 $1,500 定額罰款，仍然要跟原本張通知</text>
+            <text x="442" y="${y + 20}" text-anchor="end" fill="#205d45" font-size="11.5" font-weight="700" aria-hidden="true">睇實例 ›</text>
+            <text x="18" y="${y + 41}">驗窗 → 有需要就修葺 → 由 QP 交 WI 證明書或完工表格</text>
+            <text x="18" y="${y + 60}">繼續無合理辯解唔跟，可再發 $1,500 罰款通知或轉按 (1BD) 檢控</text>
+            <text x="18" y="${y + 79}">由罰款通知書日期起計 21 日內繳款或以書面通知監督爭議法律責任</text>
+          </g>
         </g>
-        <rect x="8" y="${y + 96}" width="444" height="108" rx="8" fill="#edf2f7" stroke="#4a6378"/>
-        <g fill="#173328" font-size="11.5">
-          <text x="18" y="${y + 117}" font-size="12.5" font-weight="700" fill="#1c3b52">其餘 10 個非獨立罰則款次（連同上表 37 款＝第 40 條全 47 款）</text>
-          <text x="18" y="${y + 138}">• (1BE)–(1BG)：MWIS 檢控前先送定額罰款通知書及行會修訂附表 7</text>
-          <text x="18" y="${y + 157}">• (2AAAB)：第 (2AAAA) 款免責辯護（唔知情且不能合理發現）</text>
-          <text x="18" y="${y + 176}">• (5) 容許犯罪同罪｜(6)/(6A) 公司董事、經理及合夥人一併負刑責</text>
-          <text x="18" y="${y + 195}">• (7)/(7A) 聯名業主／土地業主免責辯護｜(8) 12 個月檢控期限</text>
-        </g>
+        <rect x="8" y="${y + 96}" width="444" height="176" rx="8" fill="#edf2f7" stroke="#4a6378"/>
+        <text x="18" y="${y + 116}" font-size="12" font-weight="700" fill="#1c3b52">其餘 10 個非獨立罰則款次（全 47 款｜按任何一格睇實例）</text>
+        ${nonPenaltyPills}
       </g>`,
     references: [...tiers.flatMap(([, , , , rows]) => rows.map(([path]) => path)), "(1BE)", "(1BF)", "(1BG)", "(2AAAB)", "(5)", "(6)", "(6A)", "(7)", "(7A)", "(8)"],
-    note: "本表已收錄《建築物條例》<strong>第 40 條全部 37 個有罰則款次（共 44 檔）</strong>，連同底部 <strong>10 個程序／免責／責任延伸款次＝第 40 條全 47 款</strong>（亦納入先前遺漏嘅 <code>(1D)</code>、<code>(1E)</code>、<code>(2)</code>、<code>(2AA)–(2AE)</code>、<code>(2D)–(2I)</code>、<code>(3)–(4A)</code>）。第 1 至 6 級按《刑事訴訟程序條例》（Cap. 221）附表 8 換算，<code>$35,000</code>（(2AB)(b)）及 <code>$15 萬–$100 萬</code>則由第 40 條直接列明。罰款與監禁均為定罪後法定上限（法庭可單判或並判）；每日罰款須證實罪行持續；第 <code>(2AA)</code> 款設不知情但書、第 <code>(2AAAB)</code> 款設免責辯護；MWIS 檢控前須先按第 <code>(1BE)</code> 款送 $1,500 定額罰款通知書。¹ 第 40(1B) 條嘅每日 $5,000 罰款只適用於第 (ii) 段列明嘅命令。"
+    note: "<strong>直接按表內任何一行（或底部任何一格）均可彈出獨立視窗睇該款實例同背後原理</strong>；本表已收錄《建築物條例》<strong>第 40 條全部 37 個有罰則款次（共 44 檔）</strong>，連同底部 <strong>10 個程序／免責／責任延伸款次＝第 40 條全 47 款</strong>（亦納入先前遺漏嘅 <code>(1D)</code>、<code>(1E)</code>、<code>(2)</code>、<code>(2AA)–(2AE)</code>、<code>(2D)–(2I)</code>、<code>(3)–(4A)</code>）。第 1 至 6 級按《刑事訴訟程序條例》（Cap. 221）附表 8 換算，<code>$35,000</code>（(2AB)(b)）及 <code>$15 萬–$100 萬</code>則由第 40 條直接列明。罰款與監禁均為定罪後法定上限（法庭可單判或並判）；每日罰款須證實罪行持續；第 <code>(2AA)</code> 款設不知情但書、第 <code>(2AAAB)</code> 款設免責辯護；MWIS 檢控前須先按第 <code>(1BE)</code> 款送 $1,500 定額罰款通知書。¹ 第 40(1B) 條嘅每日 $5,000 罰款只適用於第 (ii) 段列明嘅命令。"
   };
 }
 
@@ -3391,10 +3422,10 @@ function renderDiagramEntries(ids) {
     seen.add(id);
     const list = boDiagramCatalog[id];
     if (!list) continue;
-    for (const { caption, ariaLabel, viewBox, svg, note, references } of list) {
+    for (const { caption, ariaLabel, viewBox, svg, note, references, interactive } of list) {
       figures.push(`<figure>
       <figcaption>${escapeDiagramText(caption)}</figcaption>
-      <svg viewBox="${escapeDiagramText(viewBox)}" role="img" aria-label="${escapeDiagramText(ariaLabel)}">${svg}</svg>
+      <svg viewBox="${escapeDiagramText(viewBox)}" role="${interactive ? "group" : "img"}" aria-label="${escapeDiagramText(ariaLabel)}">${svg}</svg>
       ${note ? `<p>${note}</p>` : ""}
       ${references?.length ? `<details class="penalty-diagram-references"><summary>睇相關條文</summary>
         <div>${references.map(path => renderReferenceButton("§40" + path, "第 40" + path + " 條", "§40", "")).join("")}</div>

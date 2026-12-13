@@ -861,6 +861,24 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
 .penalty-diagram-references { margin-top: 6px; }
 .penalty-diagram-references summary { color: var(--green); cursor: pointer; }
 .penalty-diagram-references > div { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 5px; }
+.principle-diagrams svg .penalty-row-trigger {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.principle-diagrams svg .penalty-row-trigger .penalty-row-hit { transition: fill 120ms ease; }
+.principle-diagrams svg .penalty-row-trigger:hover .penalty-row-hit { fill: rgba(23, 51, 40, 0.09); }
+.principle-diagrams svg .penalty-row-trigger:active .penalty-row-hit { fill: rgba(23, 51, 40, 0.16); }
+.principle-diagrams svg .penalty-row-trigger:focus-visible .penalty-row-hit {
+  fill: rgba(23, 51, 40, 0.11);
+  stroke: #173328;
+  stroke-width: 1.5;
+}
+.principle-diagrams svg .penalty-pill-trigger:hover .penalty-pill-bg,
+.principle-diagrams svg .penalty-pill-trigger:focus-visible .penalty-pill-bg {
+  stroke: #1c3b52;
+  stroke-opacity: 1;
+}
 
 .course-diagrams .principle-diagrams svg { max-width: 560px; }
 .course-diagrams .table-wrap { margin-top: 14px; }
