@@ -1,6 +1,8 @@
 const references = {
   bo: ["Buildings Ordinance（《建築物條例》Cap. 123）", "呢份係主法例。打開後可以用畫面上嘅條號，例如 §14，搵返原文。", "https://www.elegislation.gov.hk/hk/cap123"],
   admin: ["Building (Administration) Regulations（《建築物（管理）規例》Cap. 123A）", "想知圖則、通知同完工證明點交，可以查呢份規例。", "https://www.elegislation.gov.hk/hk/cap123A"],
+  professionals: ["Authorized Persons, Structural/Geotechnical Engineers & Inspectors（專業人士註冊及表格）", "查 BA1、BA1A、BA1B、BA24 等專業人士註冊、保留、復名同更改營業地址表格。", "https://www.bd.gov.hk/en/resources/forms/form_regp.html"],
+  contractors: ["Registered Contractors（註冊承建商指南及 BA2 系列表格）", "查 RGBC／RSC 註冊要求、技術董事（TD）／獲授權簽署人（AS）審查同 BA2／BA2A／BA2B／BA2C／RR2。", "https://www.bd.gov.hk/en/resources/registration-guides/index_RGBS_RSC.html"],
   regulation: ["Building (Inspection and Repair) Regulation（《建築物（檢驗及修葺）規例》Cap. 123P）", "想知邊個要驗、點驗、點監督修理，就查呢份規例。", "https://www.elegislation.gov.hk/hk/cap123P"],
   practice: ["Practice Notes and Circular Letters（作業備考同通函）", "屋宇署講明平時點處理申請、要交咩資料。可以按工程種類搵返相關 PNAP（作業備考）。", "https://www.bd.gov.hk/en/resources/codes-and-references/practice-notes-and-circular-letters/index.html"],
   minor: ["Minor Works Control System（小型工程監管制度）", "用嚟查工程屬於邊一級、要搵邊類承建商、開工同完工要交咩。", "https://www.bd.gov.hk/en/building-works/minor-works/index.html"],
