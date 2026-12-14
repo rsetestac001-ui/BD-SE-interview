@@ -2371,7 +2371,7 @@ function renderProvisionTree(entries, headings, section) {
     }
     const isSubsection = depth === 0 && /^\(\d/.test(item.number);
     const label = isSubsection ? `第 ${item.number} 款` : section === "Schedule 7" ? item.number.replace(/^舊例第/, "第") : item.number;
-    const heading = isSubsection ? headings?.[item.number.replace(" 至 ", "-")] : "";
+    const heading = depth === 0 && typeof headings === "object" ? headings?.[item.number.replace(" 至 ", "-")] : "";
     const path = parentPath + item.number;
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
     const caption = `<div class="provision-caption">${number}${isSubsection ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
