@@ -362,10 +362,10 @@
       enTitle: "Citation",
       headings: "規例叫咩名？",
       entries: [
-        ["(1)", "呢套規例叫做《建築物（管理）規例》（Building (Administration) Regulations），編號係香港法例第 123A 章（Cap. 123A），係根據《建築物條例》第 38 條訂立嘅附屬法例。"]
+        ["(1)", "呢套規例正式叫做《建築物（管理）規例》，英文係 Building (Administration) Regulations，即係香港法例 Cap. 123A，係根據《建築物條例》第 38 條訂立嘅附屬法例。"]
       ],
       english: [["(1)", "These regulations may be cited as the Building (Administration) Regulations."]],
-      principle: "主體《建築物條例》（BO）定大框同權力，Cap. 123A 就係落實執行嘅「行政手冊」：管點考牌入冊、圖則交邊幾份同邊個簽、幾多日要批、開工換人點交表、完工點核證，同埋樣樣收幾錢。\n不過要留意第 48 條：如果係跟 BO 第 14AA 條簡化規定做嘅小型工程，整套 Cap. 123A 都唔適用，改歸 Cap. 123N 管。",
+      principle: "主體《建築物條例》（BO）定立整體框架同監管權力，而 Cap. 123A 就係每日落實執行嘅行政手冊：由邊個夠資格考牌入冊、入則要交幾多張圖同邊個簽名、屋宇署幾多日內要批、開工同換人點報備，到地盤監工、完工核證同各項收費都寫明。\n不過記住第 48 條嘅分界：只要係跟 BO 第 14AA 條簡化規定做嘅小型工程，成套 Cap. 123A 都唔適用，改歸 Cap. 123N 管。",
       boRefs: ["§38", "§14AA"],
       otherRegRefs: ["cap123n"]
     },
@@ -375,12 +375,12 @@
       enTitle: "Interpretation",
       headings: "規例入面幾個關鍵詞點解？",
       entries: [
-        ["(1)", "除非條文上下文另有要求，否則呢套規例講到下面幾個詞，一律跟呢度嘅定義："],
-        ["(1)｜bulk excavation（大型挖掘工程）", "幾乎所有挖泥工程都計，**但專為下面六樣嘢而挖嘅坑就唔計**：\n土地勘測（GI）、公用設施坑道（例如電纜、煤氣坑）、排水渠、污水渠、樁柱或者沉箱。"],
-        ["(1)｜geotechnical design assumption（岩土設計假定）", "交上屋宇署證明樓宇、街道或者斜坡／土地有足夠安全度（Margin of Safety）嘅文件入面，有關岩土條件嘅各項設計假設。範圍覆蓋 9 方面：\n(a) 地質狀況；\n(b) 地下水同地面水狀況；\n(c) 地盤歷史；\n(d) 地下公用設施、水渠同污水渠嘅位置同性質；\n(e) 現有地盤平整情況；\n(f) 地盤入面、貼住或者附近現有樓宇嘅地基；\n(g) 泥土同岩石物料嘅剪切強度（Shear Strength）；\n(h) 擬建工程會帶嚟乜嘢影響；\n(i) 其他相關岩土事項。"],
-        ["(1)｜hard copy form（印本形式）", "指紙張文件，或者唔使靠電子器材都可以直接睇到內容嘅類似形式（2021 年配合電子呈交系統 ESH 加入呢個定義）。"],
-        ["(1)｜site formation plans（地盤平整工程圖則）", "指第 8 條講明、要交上嚟批嘅地盤平整工程圖則。"],
-        ["(1)｜四份專業名冊", "分別指屋宇署按 BO 第 3(1) 條備存嘅認可人士名冊、第 3(3) 條嘅結構工程師名冊、第 3(3A) 條嘅岩土工程師名冊，同第 3(3B) 條嘅檢驗人員名冊。"],
+        ["(1)", "除非條文上文下理另有要求，否則規例入面提到以下幾個詞彙嗰陣，一律跟呢度嘅定義解釋："],
+        ["(1)｜bulk excavation（大型挖掘工程）", "幾乎所有挖泥工程都計做大型挖掘，只有專為以下六類工作而挖嘅坑例外：土地勘測（GI）、電纜或煤氣等公用設施坑道、排水渠、污水渠、樁柱或者沉箱。"],
+        ["(1)｜geotechnical design assumption（岩土設計假定）", "交去屋宇署證明樓宇、街道或者斜坡／土地有足夠安全度（Margin of Safety）嘅文件入面，所有關於泥土同地下狀況嘅設計假設都計數。\n呢個範圍具體涵蓋九個方面：地質狀況、地下水同地面水情況、地盤歷史、地下公用喉管同排水污水渠嘅位置性質、現有地盤平整情況、地盤內或附近現有樓宇嘅地基、泥石物料剪切強度、擬建工程帶嚟嘅影響，以及任何其他相關岩土事項。"],
+        ["(1)｜hard copy form（印本形式）", "指傳統紙張文件，又或者唔使靠電子器材都可以直接睇到內容嘅實體形式。呢個定義係 2021 年配合電子呈交系統 ESH 而加入去嘅。"],
+        ["(1)｜site formation plans（地盤平整工程圖則）", "指第 8 條訂明、做地盤平整工程時要交去屋宇署審批嘅圖則。"],
+        ["(1)｜四份專業名冊", "分別指屋宇署按 BO 第 3(1) 條備存嘅認可人士名冊、第 3(3) 條嘅結構工程師名冊、第 3(3A) 條嘅岩土工程師名冊，同埋第 3(3B) 條嘅檢驗人員名冊。"],
         ["(1)｜water authority / waterworks（水務監督／水務設施）", "直接採用《水務設施條例》（Cap. 102）第 2 條嘅定義，用嚟接駁第 25A 條新樓供水證明書。"]
       ],
       english: [
@@ -392,7 +392,7 @@
         ["(1)｜四份專業名冊", "authorized persons' register / structural engineers' register / geotechnical engineers' register / inspectors' register kept under section 3(1), (3), (3A) and (3B) of the Ordinance respectively."],
         ["(1)｜water authority / waterworks（水務監督／水務設施）", "water authority and waterworks have the meanings assigned to them by section 2 of the Waterworks Ordinance (Cap. 102)."]
       ],
-      principle: "SE 面試最常問「咩叫 Geotechnical Design Assumption（岩土設計假定）？」好多考生只記得泥土強度（(g)）同地下水位（(b)），漏咗原來連 **(c) 地盤歷史、(d) 地下公用喉管位置、同 (f) 鄰近舊樓地基** 都包在內！\n實戰例子：地盤開挖隔離有條舊水務主喉，當初設計假定喉管距離夠遠兼無漏水，點知掘落去發現喉管原來近好多（即係 (d) 假定唔成立）。RGE 同 AP 就要即刻跟第 8(1)(bc) 條預早寫定嘅應變方案變通，申請入伙紙（OP）前仲要喺表現檢討（Performance Review，見 BO §21(6)(f)）寫清楚點解原先假定錯咗同點補救。",
+      principle: "SE 面試最常問「咩叫 Geotechnical Design Assumption（岩土設計假定）？」好多考生只記得泥土強度同地下水位，漏咗原來連地盤歷史、地下公用喉管位置，同埋鄰近舊樓地基都包在內！\n舉個實戰例子：地盤開挖隔離有條舊水務主喉，當初設計假定條喉夠遠又無漏水，點知挖落去先發現條喉原來近好多。RGE 同 AP 就要即刻跟第 8(1)(bc) 條預早寫定嘅應變方案變通，申請入伙紙（OP）前仲要按 BO §21(6)(f) 交表現檢討，寫清楚點解原先假定錯咗同點樣補救。",
       boRefs: ["§2", "§3", "§21"]
     },
     r3: {
@@ -416,20 +416,20 @@
         "(10)": "屋宇裝備／土木／材料工程師／QS 測量師考 RI 經驗"
       },
       entries: [
-        ["(1)", "想入認可人士（AP）名冊嘅建築師名單，要同時係香港註冊建築師（RA），同埋符合第 (6) 款嘅本地經驗要求。"],
-        ["(2)", "想入認可人士（AP）名冊嘅工程師名單，要係土木或者結構界別嘅註冊專業工程師（RPE Civil 或 Structural），並符合第 (6) 款。"],
-        ["(3)", "想入認可人士（AP）名冊嘅測量師名單，要係註冊專業測量師（RPS），並符合第 (6) 款。"],
-        ["(4)", "想入註冊結構工程師（RSE）名冊，要過兩關：\n(a) 要係結構界別 RPE；如果係土木界別 RPE，就要另外有結構工程師註冊事務委員會批准嘅結構工程實務經驗；同埋\n(b) 要符合第 (6) 款嘅本地經驗要求。"],
-        ["(4A)", "想入註冊岩土工程師（RGE）名冊，要同時係：\n(a) 岩土界別嘅註冊專業工程師（RPE Geotechnical）；同埋\n(b) 符合第 (6) 款嘅本地經驗要求。"],
-        ["(4B)", "想入註冊檢驗人員（RI）名冊嘅建築師名單，要符合下面其中一條路：\n(a) 本身已經係 AP（建築師名單），並符合第 (8) 款 7 年內有香港修葺項目經驗；或者\n(b) 係註冊建築師（RA），並符合第 (9) 款 3 年內累計至少 1 年經驗；或者\n(c) 按 BO 第 3(7AA)(b)(i) 條過渡安排獲建築師註冊管理局提名（2011 年引入制度頭 12 個月適用）。"],
-        ["(4C)", "想入註冊檢驗人員（RI）名冊嘅工程師名單，可以行下面其中一條路：\n(a) 本身係 AP（工程師名單）或者 RSE，並符合第 (8) 款；或者\n(b) 係屋宇（Building）或結構界別 RPE，並符合第 (9) 款；或者\n(c) 係屋宇裝備（屋宇）、土木或材料（建築）界別 RPE，並符合第 (10) 款（3 年經驗）；或者\n(d) 按 BO 第 3(7AA)(b)(ii) 條獲工程師註冊管理局提名。"],
-        ["(4D)", "想入註冊檢驗人員（RI）名冊嘅測量師名單，可以行下面其中一條路：\n(a) 本身係 AP（測量師名單），並符合第 (8) 款；或者\n(b) 係建築測量組（BS）RPS，並符合第 (9) 款；或者\n(c) 係工料測量組（QS）RPS，並符合第 (10) 款（3 年經驗）；或者\n(d) 按 BO 第 3(7AA)(b)(iii) 條獲測量師註冊管理局提名。"],
-        ["(4E)", "如果申請人已經屬於第 (4B)(a)／(c)、(4C)(a)／(d) 或者 (4D)(a)／(d) 類（即係現職 AP、RSE 或者過渡期獲管理局提名嘅資深專才），就**唔使經過檢驗人員註冊事務委員會推薦**，可以直接由建築事務監督批核入冊（對應 BO 第 3(7AA) 條）。"],
-        ["(6)", "除咗第 (7) 款講明唔適用嘅情況外，申請入 AP、RSE 或 RGE 名冊嘅人，喺交表當日之前 3 年之內，一定要有一段**連續 1 年**嘅香港本地實務經驗，而且相關註冊事務委員會覺得呢份經驗啱要求。"],
-        ["(7)", "第 (6) 款「連續 1 年」規矩唔適用於 RI（檢驗人員）申請——RI 改睇第 (8)、(9) 同 (10) 款。"],
-        ["(8)", "本身已經係 AP 或 RSE 想轉考 RI：只要喺交表前 7 年內，曾以 AP、RSE、RA、RPE 或 RPS 身分參與過香港樓宇嘅修葺保養項目，令建築事務監督確認就過關。"],
-        ["(9)", "RA、屋宇／結構界別 RPE，或者建築測量（BS）組 RPS 考 RI：交表前 3 年內，喺香港做過樓宇建造、修葺同保養嘅實務經驗夾埋要有**最少 1 年**（唔使連續，可以累計），令委員會確認合適。"],
-        ["(10)", "屋宇裝備（屋宇）／土木／材料（建築）界別 RPE，或者工料測量（QS）組 RPS 考 RI：經驗門檻高啲——喺香港做過樓宇建造、修葺同保養嘅經驗夾埋要**最少 3 年**，而且當中至少 1 年要喺交表前 3 年內。"]
+        ["(1)", "想入認可人士（AP）名冊嘅建築師名單，一定要同時具備香港註冊建築師（Registered Architect，簡稱 RA）資格，同埋符合第 (6) 款嘅香港本地實務經驗要求。"],
+        ["(2)", "想入認可人士（AP）名冊嘅工程師名單，一定要係土木或者結構界別嘅註冊專業工程師，並且符合第 (6) 款嘅本地經驗要求。"],
+        ["(3)", "想入認可人士（AP）名冊嘅測量師名單，一定要係註冊專業測量師（Registered Professional Surveyor，簡稱 RPS），並且符合第 (6) 款嘅本地經驗要求。"],
+        ["(4)", "想入註冊結構工程師（RSE）名冊，要過兩關：第一，必須係結構界別註冊專業工程師（RPE）；如果係土木界別 RPE，就要另外有結構工程師註冊事務委員會批准嘅結構工程實務經驗。第二，必須符合第 (6) 款嘅香港本地經驗要求。"],
+        ["(4A)", "想入註冊岩土工程師（RGE）名冊，申請人一定要係岩土界別嘅註冊專業工程師（RPE），同時符合第 (6) 款嘅香港本地經驗要求。"],
+        ["(4B)", "想入註冊檢驗人員（RI）名冊嘅建築師名單，申請人要符合以下其中一條途徑：已經係 AP（建築師名單）兼符合第 (8) 款、屬於註冊建築師兼符合第 (9) 款 3 年內累計至少 1 年經驗，或者按 BO 第 3(7AA)(b)(i) 條過渡安排獲建築師註冊管理局提名。"],
+        ["(4C)", "想入註冊檢驗人員（RI）名冊嘅工程師名單，可以行以下四條路之一：本身係 AP（工程師名單）或 RSE 兼符合第 (8) 款；屬於屋宇或結構界別 RPE 兼符合第 (9) 款；屬於屋宇裝備（屋宇）、土木或材料（建築）界別 RPE 兼符合第 (10) 款；或者按 BO 第 3(7AA)(b)(ii) 條獲工程師註冊管理局提名。"],
+        ["(4D)", "想入註冊檢驗人員（RI）名冊嘅測量師名單，可以行以下四條路之一：本身係 AP（測量師名單）兼符合第 (8) 款；屬於建築測量組（BS）RPS 兼符合第 (9) 款；屬於工料測量組（QS）RPS 兼符合第 (10) 款；或者按 BO 第 3(7AA)(b)(iii) 條獲測量師註冊管理局提名。"],
+        ["(4E)", "如果申請人已經屬於第 (4B)(a)／(c)、(4C)(a)／(d) 或者 (4D)(a)／(d) 類，即係本身係現職 AP、RSE 或者過渡期獲管理局提名嘅資深專才，就可以對應 BO 第 3(7AA) 條，**唔使經過檢驗人員註冊事務委員會推薦**，直接由建築事務監督批核入冊。"],
+        ["(6)", "除咗第 (7) 款講明唔適用嘅情況之外，想入 AP、RSE 或 RGE 名冊嘅人，喺交表當日之前 3 年之內，一定要有一段**連續 1 年**嘅香港本地實務經驗，而且相關註冊事務委員會覺得呢份經驗啱要求。"],
+        ["(7)", "第 (6) 款「連續 1 年」嘅經驗規矩唔適用於 RI（檢驗人員）申請，RI 申請改為按第 (8)、(9) 同 (10) 款計算經驗。"],
+        ["(8)", "本身已經係 AP 或 RSE 想轉考 RI：只要交表前 7 年內曾經以 AP、RSE、註冊建築師、RPE 或 RPS 身分參與過香港樓宇嘅修葺保養項目，而建築事務監督覺得滿意，就過到關。"],
+        ["(9)", "註冊建築師、屋宇／結構界別 RPE，或者建築測量（BS）組 RPS 想考 RI：交表前 3 年內喺香港做過樓宇建造、修葺同保養嘅實務經驗，夾埋要有**最少 1 年**（可以累計，唔使連續），並獲委員會確認合適。"],
+        ["(10)", "屋宇裝備（屋宇）／土木／材料（建築）界別 RPE，或者工料測量（QS）組 RPS 想考 RI：經驗門檻高一級，喺香港做過樓宇建造、修葺同保養嘅實務經驗夾埋要**最少 3 年**，當中至少 1 年要喺交表前 3 年內完成。"]
       ],
       english: [
         ["(1)", "A person shall not be included in the list of architects in the authorized persons' register unless he is a registered architect and complies with paragraph (6)."],
@@ -447,11 +447,11 @@
         ["(9)", "Applicant under (4B)(b), (4C)(b) or (4D)(b) must satisfy the Registration Committee that within the 3 years preceding application he has had aggregate practical experience of not less than 1 year in building construction, repair and maintenance gained in Hong Kong."],
         ["(10)", "Applicant under (4C)(c) or (4D)(c) must satisfy the Registration Committee that he has had aggregate practical experience of not less than 3 years (at least 1 year within preceding 3 years) in building construction, repair and maintenance gained in Hong Kong."]
       ],
-      principle: "第 3 條講清楚「邊啲專業資格可以考牌入邊本名冊」，有三個考場常見誤解要拆開睇：\n① **土木界別 RPE（RPE Civil）一樣考到 RSE 同 AP**：只要考 RSE 嗰陣，結構工程師註冊事務委員會批准佢做過嘅結構工程實務經驗就可以（唔係只限 RPE Structural）。\n② **一定要有香港本地經驗**：AP、RSE、RGE 都要喺交表前 3 年內有「連續 1 年」香港實務經驗——喺英國或者內地做足十年樓，如果呢三年完全冇香港項目經驗，都過唔到第 (6) 款。\n③ **RI（檢驗人員）分流較寬**：已經係 AP 或 RSE 嘅人，只要過去 7 年內有份做過一單香港修葺保養項目，按第 (4E) 同 (8) 款可以免經委員會推薦（即係唔使再排隊見板面試），交 BA1 同費用就轉到入 RI 名冊。",
+      principle: "第 3 條講清楚「邊啲專業資格可以考牌入邊本名冊」，有三個考場常見誤解要拆開記：\n① **土木界別 RPE（RPE Civil）一樣考到 RSE 同 AP**：只要考 RSE 嗰陣，結構工程師註冊事務委員會批准佢做過嘅結構工程實務經驗就得，唔係只限結構界別 RPE。\n② **一定要有香港本地經驗**：AP、RSE、RGE 都要喺交表前 3 年內有「連續 1 年」香港實務經驗。就算喺外地做足十年樓，如果近三年完全冇香港項目經驗，都過唔到第 (6) 款。\n③ **RI（檢驗人員）設有免見板通道**：已經係 AP 或 RSE 嘅人，只要過去 7 年內有份做過香港樓宇修葺保養項目，按第 (4E) 同 (8) 款就唔使再見委員會面試，交 Form BA1 同費用就可以直接批核入冊。",
       clausePrinciples: {
-        "(4)": "唔少人以為只有結構界別 RPE 先可以考 RSE，其實第 (4)(a) 款明文容許土木界別 RPE 申請——只係委員會會特別嚴格審視佢做過幾多「真正樓宇結構設計同施工監督」經驗，而非純粹做道路、渠務工程。",
-        "(4E)": "2011 年推強制驗樓（MBIS）嗰陣，為咗快啲有足夠合資格人手驗樓，政府喺第 (4E) 款設咗「快速通道」：現職 AP 同 RSE 已經過過一輪高門檻審核，只要過去 7 年參與過香港樓宇維修保養項目（第 (8) 款），就唔使再見檢驗人員註冊事務委員會（IRC）。",
-        "(6)": "「連續 1 年」呢個字眼好關鍵：如果中間斷開半年再做半年，拼埋夠 12 個月但唔「連續」，委員會可以唔接納；一定要 3 年內有一段完整連續 12 個月香港實務經驗。"
+        "(4)": "唔少人以為只有結構界別 RPE 先可以考 RSE，其實第 (4)(a) 段明文容許土木界別 RPE 申請，只係委員會會特別嚴格審視申請人有幾多「真正樓宇結構設計同施工監督」經驗，而唔係純粹做道路、渠務工程。",
+        "(4E)": "2011 年推強制驗樓嗰陣，為咗加快儲備足夠合資格人手驗樓，政府喺第 (4E) 款設咗快速通道：現職 AP 同 RSE 已經過過一輪高門檻審核，只要過去 7 年參與過香港樓宇維修保養項目（見第 (8) 款），就唔使再見檢驗人員委員會 IRC。",
+        "(6)": "「連續 1 年」呢個條件好關鍵：如果申請人中間斷開半年再做半年，雖然夾埋夠 12 個月但唔算連續，委員會一樣可以唔接納。一定要 3 年內有一段完整連續 12 個月嘅香港實務經驗。"
       },
       forms: [
         ["BA1", "申請加入 AP、RSE、RGE 或 RI 名冊", "professionals"],
@@ -474,10 +474,10 @@
         "(2)": "面試由邊個委員會主持？"
       },
       entries: [
-        ["(1)", "除咗第 (1A) 款講明免推薦嘅 RI 申請人之外，想入 AP、RSE、RGE 或 RI 名冊嘅人都要做齊兩件事："],
-        ["(1)(a)", "向有關註冊事務委員會交出文件證據（例如學歷、註冊證同工作經驗證明），證明符合第 3 條嘅資格同經驗規定；同埋"],
-        ["(1)(b)", "令委員會確認佢適合入冊；如果委員會要求，就要去出席專業面試。"],
-        ["(1A)", "屬第 3(4B)(a)／(c)、(4C)(a)／(d) 或 (4D)(a)／(d) 款免委員會推薦嘅 RI 申請人，唔經委員會，直接向建築事務監督交證明文件證明合符第 3 條要求就得。"],
+        ["(1)", "除咗第 (1A) 款講明免推薦嘅 RI 申請人之外，想申請加入 AP、RSE、RGE 或 RI 名冊嘅人，一定要做到下面兩件事："],
+        ["(1)(a)", "申請人要向有關註冊事務委員會交出文件證據（例如學歷、註冊證同工作經驗證明），證明自己符合第 3 條嘅資格同經驗規定。"],
+        ["(1)(b)", "申請人亦要令委員會確認佢適合入冊；如果委員會要求面試，申請人就必須去出席專業面試。"],
+        ["(1A)", "屬第 3(4B)(a)／(c)、(4C)(a)／(d) 或 (4D)(a)／(d) 款免委員會推薦嘅 RI 申請人，唔經委員會，直接向建築事務監督交證明文件證明符合第 3 條要求就得。"],
         ["(2)", "所有專業面試都要由相應嘅註冊事務委員會主持。"]
       ],
       english: [
@@ -487,7 +487,7 @@
         ["(1A)", "A person mentioned in regulation 3(4B)(a) or (c), (4C)(a) or (d) or (4D)(a) or (d) applying for inclusion in the inspectors' register must produce, to the Building Authority, documentary evidence to prove compliance with regulation 3."],
         ["(2)", "Every professional interview shall be conducted by the Registration Committee."]
       ],
-      principle: "第 4 條落實 BO 第 3(5A) 條註冊事務委員會嘅評核工作：交齊 BA1 同年資證明只係入場券，之後委員會仲要透過面試確定申請人真係熟悉香港建築法規、守則同工程責任（除咗免推薦嗰批 RI 申請人直接由建築事務監督審批之外）。",
+      principle: "第 4 條落實 BO 第 3(5A) 條註冊事務委員會嘅評核工作：交齊 Form BA1 同年資證明只係入場券，之後委員會仲要透過面試確定申請人真係熟悉香港建築法規、守則同工程責任（除咗免推薦嗰批 RI 申請人直接由建築事務監督審批之外）。",
       forms: [["BA1", "連同經驗及學歷證明向有關註冊事務委員會秘書提交入冊申請（配 PNAP APP-7）", "professionals"]],
       boRefs: ["§3"]
     },
@@ -500,10 +500,10 @@
         "(2)": "委員會要求面試就要出席"
       },
       entries: [
-        ["(1)", "申請註冊做一般建築承建商（RGBC）或者專門承建商（RSC）嘅人或公司，要做到以下三點："],
-        ["(1)(a)", "向承建商註冊事務委員會交出文件，證明自己喺資格、經驗同施工能力方面都夠格註冊；"],
-        ["(1)(b)", "如果申請人係公司（法人團體），仲要交出各位董事、高級人員，以及獲公司委任代表公司做條例下工作嘅人（即係技術董事 TD 同獲授權簽署人 AS）嘅資格、經驗同能力文件；同埋"],
-        ["(1)(c)", "令委員會確認申請人（或申請公司）適合註冊。"],
+        ["(1)", "申請註冊成為一般建築承建商（RGBC）或者專門承建商（RSC）嘅個人或公司，必須過齊以下三關："],
+        ["(1)(a)", "申請人要向承建商註冊事務委員會交出證明文件，證明自己喺資格、經驗同施工能力方面都夠格註冊。"],
+        ["(1)(b)", "如果申請人係公司（法人團體），仲要交出各位董事、高級人員，以及獲公司委任代表公司做條例下工作嘅人（即係技術董事 TD 同獲授權簽署人 AS）嘅資格、經驗同能力文件。"],
+        ["(1)(c)", "最後，申請人要令委員會確認佢自己（或申請公司）適合獲得註冊。"],
         ["(2)", "只要委員會叫到，申請人——如果係公司，就包括董事、高級人員同代表公司行事嘅 TD／AS——都要出席委員會面試。"]
       ],
       english: [
@@ -513,7 +513,7 @@
         ["(1)(c)", "satisfy the relevant Contractors Registration Committee that he or it is suitable to be registered."],
         ["(2)", "If so required by the relevant Contractors Registration Committee, the applicant or, where the applicant is a body corporate, the directors, other officers and persons appointed to act for it shall attend an interview before the Committee."]
       ],
-      principle: "點解一間大建築公司想註冊做 RGBC 或 RSC，唔可以淨係交商業登記同資產證明就算？\n因為根據第 4A(1)(b) 同 (2) 條（配合 BO §8B），法律要睇「公司背後真正做決策同簽紙嗰個人」夠唔夠料——即係技術董事（TD）同獲授權簽署人（AS），佢哋本人要交經驗證明，仲要親身去見承建商註冊事務委員會面試過關。\n表格對照：首次註冊用 BA2、3 年續期用 BA2A 連 RR2 聲明、申請加多或更換 TD／AS 用 BA2C。",
+      principle: "點解一間大建築公司想註冊做 RGBC 或 RSC，唔可以淨係交商業登記同資產證明就算？\n因為根據第 4A(1)(b) 同 (2) 條並配合 BO 第 8B 條，法律要睇「公司背後真正做決策同簽紙嗰個人」夠唔夠料，即係技術董事（TD）同獲授權簽署人（AS）。佢哋本人要交經驗證明，仲要親身去見承建商註冊事務委員會面試過關。\n表格對照：首次註冊用 Form BA2、每 3 年續期用 BA2A 連 RR2 聲明、申請加多或更換 TD／AS 就用 BA2C。",
       forms: [
         ["BA2", "首次申請註冊做一般建築承建商（RGBC）或專門承建商（RSC）", "contractors"],
         ["BA2C", "註冊後申請批准新增或更換技術董事（TD）或獲授權簽署人（AS）", "contractors"]
@@ -526,10 +526,10 @@
       enTitle: "Authorized person, registered structural engineer or registered geotechnical engineer not to act as contractor, etc. without disclosure to client",
       headings: "AP／RSE／RGE 有利益關係要先書面話畀業主知",
       entries: [
-        ["(1)", "認可人士（AP）、註冊結構工程師（RSE）或者註冊岩土工程師（RGE），如果**無先用書面將實情話畀委託人（業主）知**，就唔可以做下面任何一件事："],
-        ["(1)(a)", "自己兼任承建商；"],
-        ["(1)(b)", "做建築物料買賣交易；或者"],
-        ["(1)(c)", "直接或者間接向任何建築工程或街道工程嘅承建商、分判商或者建材供應商，收取任何錢、佣金、利益或者好處。"]
+        ["(1)", "認可人士（AP）、註冊結構工程師（RSE）或者註冊岩土工程師（RGE），如果**無事先用書面將實情話畀委託人（業主）知**，就唔可以做下面任何一件事："],
+        ["(1)(a)", "佢唔可以自己兼任承建商。"],
+        ["(1)(b)", "佢唔可以做建築物料買賣交易。"],
+        ["(1)(c)", "佢亦唔可以直接或者間接向任何建築工程或街道工程嘅承建商、分判商或者建材供應商，收取任何錢、佣金、利益或者好處。"]
       ],
       english: [
         ["(1)", "No authorized person, registered structural engineer or registered geotechnical engineer shall, without disclosing the fact in writing to his client—"],
@@ -537,7 +537,7 @@
         ["(1)(b)", "deal in building materials; or"],
         ["(1)(c)", "receive any payment, commission, advantage or benefit of any kind whatsoever, either directly or indirectly, from any contractor, sub-contractor or supplier of building materials or other goods used in or in connexion with any building works or street works."]
       ],
-      principle: "面試超常問嘅「利益衝突紅線」！記得將呢條同第 5A 條、BO §30D(7) 拍埋一齊記：\n• **一般工程（第 5 條）**：AP、RSE、RGE 本身係業主請嚟監管承建商嘅，如果自己又做承建商、又賣料或者收分判回佣，就會角色衝突；但法例採取「強制事前書面披露」模式——只要事先書面同委託人講明實情，Cap. 123A 唔算完全禁死（當然仍要遵守防賄條例同專業操守）。\n• **強制驗樓（BO §30D(7) ＋ 第 5A 條）**：嚴好多！監督強制驗樓修葺嘅 RI，BO §30D(7) 係**絕對禁止**兼任同幢樓嘅訂明修葺承建商，就算業主書面同意都唔得；至於賣建材同收利益，第 5A 條就同樣規定要先書面披露。",
+      principle: "面試超常問嘅「利益衝突紅線」！記得將呢條同第 5A 條、BO §30D(7) 拍埋一齊記：\n• **一般工程（第 5 條）**：AP、RSE、RGE 本身係業主請嚟監管承建商嘅，如果自己又做承建商、又賣料或者收分判回佣，就會角色衝突；但法例採取「強制事前書面披露」模式——只要事先書面同委託人講明實情，Cap. 123A 唔算完全禁死（當然仍要遵守防賄條例同專業操守）。\n• **強制驗樓（見 BO §30D(7) 及第 5A 條）**：規管嚴格好多！監督強制驗樓修葺嘅 RI，BO §30D(7) 係**絕對禁止**兼任同幢樓嘅訂明修葺承建商，就算業主書面同意都唔得；至於賣建材同收利益，第 5A 條就同樣規定要先書面披露。",
       boRefs: ["§4", "§7", "§30D"]
     },
     r5A: {
@@ -546,7 +546,7 @@
       enTitle: "Registered inspector not to deal in building materials etc. without disclosure to client",
       headings: "RI 唔可以暗中賣建材或者收承建商好處",
       entries: [
-        ["(1)", "註冊檢驗人員（RI）如果無先用書面將實情話畀委託人（業主或法團）知，就唔可以做建築物料買賣交易，亦唔可以直接或間接向任何建築工程嘅承建商、分判商或者供應商，收取任何錢、佣金、利益或者好處。"]
+        ["(1)", "註冊檢驗人員（RI）如果無先用書面將實情話畀委託人（業主或業主立案法團）知，就唔可以做建築物料買賣交易，亦唔可以直接或間接向任何建築工程嘅承建商、分判商或者供應商，收取任何錢、佣金、利益或者好處。"]
       ],
       english: [
         ["(1)", "A registered inspector must not deal in building materials or receive any payment, commission, advantage or benefit of any kind, whether directly or indirectly, from any contractor, sub-contractor or supplier of building materials or other goods used in or in connection with any building works without disclosing the fact, in writing, to the registered inspector's client."]
@@ -564,14 +564,14 @@
         "(2)": "唔合例圖則重交時點樣計收費？"
       },
       entries: [
-        ["(1)", "《建築物條例》同規例規定要交畀建築事務監督嘅每一份通知、表格、證明書、圖則或者其他文件，都要寄信或者喺辦公時間親身交去屋宇署辦事處（而家亦配合屋宇署電子呈交系統 ESH 網上遞交）。"],
-        ["(2)", "如果你交上去批嘅圖則（或者圖上面顯示嘅工程）唔符合條例或規例要求，之後每一次重新交圖，建築事務監督原本都有權向申請人收訂明費用。\n不過有個豁免但書：如果監督確認你今次重交圖則，係因為你之前對法例條文有誠實誤解（Bona fide misinterpretation），就唔使收呢筆錢。"]
+        ["(1)", "《建築物條例》同規例規定要交畀建築事務監督嘅每一份通知、表格、證明書、圖則或者其他文件，都要用郵遞或者喺辦公時間內親身交去屋宇署辦事處，而家亦配合電子呈交系統 ESH 網上遞交。"],
+        ["(2)", "如果你交上去申請批准嘅圖則，或者圖則上顯示嘅工程，唔符合條例或規例要求，之後每一次重新交圖，建築事務監督原本都有權向申請人收訂明費用。\n不過呢度設咗豁免但書：如果監督確認你今次重交圖則，係因為之前對條文有誠實誤解（Bona fide misinterpretation），就唔會收呢筆錢。"]
       ],
       english: [
         ["(1)", "Every notice, form, certificate, plan or other document required by the Ordinance or regulations made thereunder to be sent to the Building Authority shall be sent to him by post or by delivering the same to his office during office hours."],
         ["(2)", "Where any plans submitted to the Building Authority for his approval or the building works or street works shown thereon do not comply with the provisions of the Ordinance or regulations, the Building Authority may charge the applicant the prescribed fee in respect of every further submission to the Building Authority of such plans: Provided that such fee shall not be chargeable where the Building Authority is satisfied that a further submission of any plans was occasioned by a bona fide misinterpretation of the provisions of the Ordinance or regulations."]
       ],
-      principle: "睇呢條要連第 42 條收費表第 7 同 7A 項一齊理解！\n第 6(2) 條本身畀咗監督一個權力：如果有人亂交半製成品「試水溫」浪費審圖資源，監督可以逐次再交收費，但又留咗「誠實誤解（Bona fide misinterpretation）」免收門路。\n去到現行實務，第 42 條第 7 項直頭把按第 6(2) 條做嘅一般重交（Resubmission）定做「免費」；真正要另外大額收費嘅，係改動大到變成第 7A 項嘅「重大修訂（Major Revision）」。",
+      principle: "睇呢條要連第 42 條收費表第 7 同 7A 項一齊理解！\n第 6(2) 條本身畀咗監督一個權力：如果有人亂交半製成品「試水溫」浪費審圖資源，監督可以逐次再交收費，但又留咗「誠實誤解（Bona fide misinterpretation）」免收門路。\n去到現行實務，第 42 條第 7 項直頭將按第 6(2) 條做嘅一般重交（Resubmission）定做「免費」；真正要另外大額收費嘅，係改動大到變成第 7A 項嘅「重大修訂（Major Revision）」。",
       boRefs: ["§14", "§16", "§22"]
     },
     r6A: {
@@ -579,7 +579,7 @@
       title: "已廢除（電子方式交付）",
       enTitle: "(Repealed L.N. 222 of 2021)",
       headings: "已由 2021 年第 222 號法律公告廢除",
-      entries: [["(1)", "原文註明第 6A 條已經喺 2021 年廢除（當年為配合屋宇署電子呈交系統 ESH 分階段啟用而更新規例）。"]],
+      entries: [["(1)", "原文註明第 6A 條已經喺 2021 年廢除，當年係為咗配合屋宇署電子呈交系統 ESH 分階段啟用而更新規例。"]],
       english: [["(1)", "(Repealed L.N. 222 of 2021)"]],
       principle: "已廢除條文。現行透過屋宇署電子呈交系統（ESH）交電子表格同圖則，係跟 2021 年修訂規例同《電子交易條例》（Cap. 553）喺 2022–2024 年分三階段全面推行。"
     },
@@ -594,7 +594,7 @@
       english: [
         ["(1)", "Every notice, form, certificate or other document prescribed or specified for the purposes of the Ordinance and regulations shall be clearly and correctly completed to supply the information required therein and shall be duly signed."]
       ],
-      principle: "呢條睇落簡單，其實直接影響 60／30／28 日審批死線！\n根據 BO §15(1) 同 §16(1)(c)、(2)(b)，如果你交份 BA5 或 BA8 漏填地段編號、錯漏資料，或者漏咗 AP／RSE／RC 簽名，份表就唔算妥善交齊，**視為批准／同意個時鐘根本唔會開動**，屋宇署仲可以直接用呢個理由拒批。",
+      principle: "呢條睇落簡單，其實直接影響 60／30／28 日審批死線！\n根據 BO §15(1) 同 §16(1)(c)、(2)(b)，如果你交份 BA5 或 BA8 漏填地段編號、錯漏資料，或者漏咗 AP、RSE、RC 簽名，份表就唔算妥善交齊，**視為批准／同意個時鐘根本唔會開動**，屋宇署仲可以直接用呢個理由拒批。",
       boRefs: ["§15", "§16", "§22"]
     },
     r8: {
@@ -602,43 +602,43 @@
       title: "就建築工程訂明的圖則",
       enTitle: "Prescribed plans in respect of building works",
       headings: {
-        "(1)": "一般建築工程要交邊幾類「訂明圖則」同報告？",
+        "(1)": "一般建築工程要交邊幾類訂明圖則同報告？",
         "(2)": "便溺同廢水設備用語跟 Cap. 123I",
-        "(3)": "拆卸工程要交邊 6 樣圖則？",
+        "(3)": "拆卸工程要交邊 6 類圖則？",
         "(4)": "拆卸工程必附嘅 4 份穩定性報告同計算書"
       },
       entries: [
-        ["(1)", "按《建築物條例》同規例，做建築工程要交嘅「訂明圖則」（Prescribed Plans）包括下面各項："],
-        ["(1)(a)", "**樓面圖同屋頂圖**：畫清楚每層樓面同天台嘅尺寸、牆身厚度、窗戶、便溺污水同廢水設備、水缸位置，同埋每個部分打算做咩用途。"],
-        ["(1)(b)", "**立面圖、水平基準、街闊同井**：畫晒所有立面圖，標明鄰接街道水平基準同地盤高度、街道闊度，同埋第 (iv) 項——任何井嘅深度同構造方法。"],
-        ["(1)(ba)", "**岩土評估**：如果建築事務監督要求，就要交一份岩土評估（Geotechnical Assessment）。"],
-        ["(1)(bb)", "**地盤平整圖則（Site Formation Plan）**：\n• 圖上要標明：斜坡同地面排水、現況測量同地盤等高線、地下公用設施、暴雨安全措施、岩土設計假定（Geotechnical Design Assumptions）附表、施工次序，同埋位於附表第 1 區嘅大型挖掘（Bulk Excavation）包絡面；\n• 仲要夾埋 5 份支持報告（(A) 說明指南、(B) 地形地質水文及地盤歷史報告、(C) 土地勘測（GI）報告、(D) 地下水監測報告、(E) 審視報告＋設計假定＋萬一假定出錯時點變通工程嚟繼續符合 Cap. 123Q 第 21 條（斜坡／地盤平整穩定）嘅應變大綱），連同編好頁碼同總目錄嘅穩定性同岩土計算書。"],
-        ["(1)(bc)", "**挖掘與側向承托圖則（ELS Plan）**：\n• 如果建築事務監督要求（配 PNAP APP-57），圖上要標明開挖、側向承托、灌漿同降水做法、周邊樓宇地基同含水喉管嘅確實位置尺寸、岩土設計假定附表、地下施工次序同分階段步驟，以及監測樓宇／地面移動同水壓（I&M）嘅詳情；\n• 同樣要夾埋 (A)–(E) 五份報告同「假定出錯應變大綱」證明符合 Cap. 123Q 第 14 條，連同編好頁碼目錄嘅支撐結構同地下水影響計算書。"],
-        ["(1)(c)", "**剖面圖（Sections）**：畫出地基、地盤同最低樓層水平、樓宇總高度同每層淨高、窗戶位置、隔離樓嘅樓層同屋頂水平、橫跨地盤最大坡度、最大開挖深度、最大填土厚度，同埋挖泥填土總體積。"],
-        ["(1)(d)(i)", "**基礎圖則（一般要求）**：畫出地基尺寸同位置，夾埋完整地盤勘測（SI）報告，同埋擬進行嘅地基灌漿詳情。"],
-        ["(1)(d)(ii)", "**基礎圖則（附表第 2 號或第 4 號地區額外要求）**：地盤如果落喺半山（第 2 號）或者馬鞍山（第 4 號）溶洞／複雜地質區，仲要交齊全套 (A)–(E) 岩土支持文件同基礎設計計算書。"],
-        ["(1)(e)", "**排水圖則**：畫明渠管尺寸同深度、點樣接駁公共污水渠或明渠，以及隔氣彎管同通風喉做法。"],
-        ["(1)(f)", "**區劃圖（Block Plan）**：畫清楚地盤入面擬建樓宇、貼住嘅鄰樓同周邊街道位置。"],
-        ["(1)(g)", "**位置圖（Key Plan）**：如果單睇區劃圖仲未清楚認到個地盤喺邊，就要補交一張大範圍位置圖。"],
-        ["(1)(h)", "**圖解表（Diagrammatic Plan）**：標齊尺寸同計算數式，證明樓高、上蓋面積（SC）、地積比率（PR）同布局符合 Cap. 123F 第 19–21 條，空地亦符合第 25、27、28 條。"],
-        ["(1)(i)", "**結構詳圖同計算書**：結構構件詳圖，連同**一套結構計算書**。"],
-        ["(1)(j)", "**街道伸出物詳圖**：任何伸出街道或者未批租政府地上空嘅簷篷、天橋等構築物詳圖。"],
-        ["(1)(k)", "**衞生設備資料**：標明按 Cap. 123I 計出嚟嘅實用樓面面積（UFA），同埋要裝幾多、咩類型嘅便溺污水同廢水設備。"],
-        ["(1)(l)", "**土地勘測圖則（GI Plan）**：喺附表第 5 號所列地區做工程時，要交土地勘測圖則。"],
-        ["(1)(m)", "**無障礙通道詳圖**：如果工程要跟 Cap. 123F 第 72 條，就要交齊傷健人士通道同設施詳圖。"],
+        ["(1)", "按《建築物條例》同規例，做建築工程申請批准嗰陣，要交齊以下幾類訂明圖則（Prescribed Plans）："],
+        ["(1)(a)", "申請人要交每層樓面同天台嘅平面圖則，畫清楚尺寸、牆身厚度、窗戶、便溺污水同廢水設備、水缸位置，同埋每個部分打算做咩用途。"],
+        ["(1)(b)", "申請人要交全部外牆方向嘅立面圖，標明鄰接街道水平基準、地盤高度同街道闊度；如果地盤有水井，亦要喺第 (iv) 項下標明水井深度同構造方法。"],
+        ["(1)(ba)", "如果建築事務監督認為有需要並提出要求，就要補交一份岩土評估報告。"],
+        ["(1)(bb)", "如果工程涉及地盤平整，就要交地盤平整工程圖則，畫清楚斜坡同地面排水、現況測量同地盤等高線、地下公用設施、暴雨安全措施、岩土設計假定附表同施工次序；喺附表 5 第 1 號地區亦要標明大型挖掘包絡面。\n遞交呢份圖則時，仲要夾齊 A 至 E 五份支持報告（包括萬一設計假定出錯時點變通工程嚟繼續符合 Cap. 123Q 第 21 條斜坡穩定標準嘅應變大綱），以及編好頁碼同總目錄嘅岩土計算書。"],
+        ["(1)(bc)", "如果建築事務監督要求提交深層開挖設計（配 PNAP APP-57），就要交挖掘與側向承托（ELS）圖則，標明開挖、側向承托、灌漿同降水做法、鄰近樓宇地基同含水喉管嘅確實位置尺寸、岩土設計假定附表、地下施工次序同監測詳情。\n遞交 ELS 圖則時，同樣要夾齊 A 至 E 五份報告同假定出錯應變大綱，證明符合 Cap. 123Q 第 14 條要求，連同編好頁碼目錄嘅支撐結構同地下水影響計算書。"],
+        ["(1)(c)", "申請人要交建築剖面圖，畫清楚地基、地盤同最低樓層水平、樓宇總高度同每層樓高、窗戶位置、隔離樓嘅樓層同屋頂水平、橫跨地盤最大坡度、最大開挖深度、最大填土厚度，同埋挖泥填土總體積。"],
+        ["(1)(d)(i)", "一般情況下要交基礎圖則，畫清楚地基尺寸同位置，並夾埋完整地盤勘測（SI）報告同擬進行嘅地基灌漿詳情。"],
+        ["(1)(d)(ii)", "如果地盤位於附表 5 第 2 號（半山區部分地段）或者第 4 號（馬鞍山）地區，交基礎圖則嗰陣仲要附上全套 A 至 E 岩土支持文件同基礎設計計算書。"],
+        ["(1)(e)", "申請人要交排水圖則，畫清楚渠管尺寸同深度、點樣接駁公共污水渠或明渠，以及隔氣彎管同通風喉做法。"],
+        ["(1)(f)", "申請人要交區劃圖（Block Plan），畫清楚地盤界線、擬建樓宇、貼住嘅鄰近樓宇同周邊街道位置。"],
+        ["(1)(g)", "如果單靠區劃圖仲未清楚認到個地盤喺邊，就要補交一張大範圍嘅位置圖（Key Plan）。"],
+        ["(1)(h)", "申請人要交圖解表（Diagrammatic Plan），標齊尺寸同計算數式，證明樓高、上蓋面積（SC）、地積比率（PR）同布局符合 Cap. 123F 第 19 至 21 條，空地亦符合第 25、27 同 28 條。"],
+        ["(1)(i)", "申請人要交齊各項結構構件詳圖，並連同**一套結構計算書**。"],
+        ["(1)(j)", "如果有任何伸出街道或者未批租政府地上空嘅簷篷、天橋等構築物，就要交埋相關詳圖。"],
+        ["(1)(k)", "申請人要交資料圖則，列明按 Cap. 123I 計出嚟嘅實用樓面面積（UFA），同埋打算裝幾多、咩類型嘅便溺污水同廢水設備。"],
+        ["(1)(l)", "如果地盤落喺附表 5 所列地區，入則時要交一份土地勘測圖則（GI Plan）。"],
+        ["(1)(m)", "如果工程需要跟 Cap. 123F 第 72 條，就要交齊傷健人士無障礙通道同設施詳圖。"],
         ["(2)", "呢條講嘅「便溺污水設備（Soil Fitment）」同「廢水設備（Waste Fitment）」，意思同 Cap. 123I 入面定義嘅一樣。"],
-        ["(3)", "申請拆樓（拆卸工程）要交齊下面 6 類圖則："],
-        ["(3)(a)", "現況建築構造圖，畫明待拆樓點起、佢承托住邊幅斜坡，同埋有邊啲隔離樓宇同公用設施受影響；"],
-        ["(3)(b)", "地盤現況測量圖，標明地面水平同所有等高線；"],
-        ["(3)(c)", "拆樓步驟、用咩重型機械同施工次序；"],
-        ["(3)(d)", "拆樓期間每個階段點樣為待拆樓、斜坡同鄰近樓宇加裝臨時支撐（Shoring）；"],
-        ["(3)(e)", "公眾保護措施詳圖，例如防塵網、斜柵、圍板同有蓋行人道；"],
-        ["(3)(f)", "任何受影響構築物（例如共用牆、毗連樓）喺拆樓各階段點樣支撐住。"],
-        ["(4)", "交上面第 (3) 款拆樓圖則嗰陣，必須一併附上下面 4 份報告同計算書："],
-        ["(4)(a)", "待拆樓、受承托斜坡同鄰近樓宇嘅穩定性報告；"],
-        ["(4)(b)", "各項臨時支撐結構嘅設計計算書；"],
-        ["(4)(c)", "穩定性報告同計算書，證明拆樓過程唔會令鄰樓、街道、土地同地下設施失穩或者失去足夠安全度；"],
-        ["(4)(d)", "報告同計算書，證明吊重機、挖泥機等機械設備放喺樓面運作嗰陣，唔會壓穿樓板或者危及結構安全。"]
+        ["(3)", "申請拆樓（拆卸工程）嗰陣，要交齊下面六類圖則："],
+        ["(3)(a)", "申請人要交現況建築構造圖，畫明待拆樓宇點樣興建、承托住邊幅斜坡，同埋有邊啲隔離樓宇同公用設施會受影響。"],
+        ["(3)(b)", "申請人要交地盤現況測量圖，標明地面水平同所有等高線。"],
+        ["(3)(c)", "申請人要交拆樓步驟圖，寫清楚所用重型機械類型同施工次序。"],
+        ["(3)(d)", "申請人要交分階段臨時支撐圖，畫明拆樓期間每個階段點樣為待拆樓、斜坡同鄰近樓宇加裝臨時支撐（Shoring）。"],
+        ["(3)(e)", "申請人要交公眾保護措施詳圖，畫明防塵網、斜柵、圍板同有蓋行人道等防護設計。"],
+        ["(3)(f)", "如果有共用牆或者毗連樓宇等受影響構築物，就要交分階段支撐圖，說明拆樓各階段點樣托實呢啲構築物。"],
+        ["(4)", "交上面第 (3) 款拆樓圖則嗰陣，必須同時附上以下四份報告同計算書："],
+        ["(4)(a)", "要附上待拆樓、受承托斜坡同鄰近樓宇嘅穩定性報告。"],
+        ["(4)(b)", "要附上各項臨時支撐結構嘅設計計算書。"],
+        ["(4)(c)", "要附上穩定性報告同計算書，證明拆樓過程唔會令鄰樓、街道、土地同地下設施失穩或者失去足夠安全度。"],
+        ["(4)(d)", "要附上報告同計算書，證明吊重機、挖泥機等動力機械設備放喺樓面運作嗰陣，唔會壓穿樓板或者危及結構安全。"]
       ],
       english: [
         ["(1)", "The plans set out hereunder are prescribed, for the purposes of the Ordinance and regulations, in respect of building works—"],
@@ -673,12 +673,12 @@
         ["(4)(c)", "stability report and calculations demonstrating adequate margin of safety for adjoining buildings, land, streets and services;"],
         ["(4)(d)", "report and calculations demonstrating safe operation of mechanical plant."]
       ],
-      principle: "第 8 條就係屋宇署審圖嘅「總清單（Master Checklist）」。面試官問你「做 BD SE 審一份樓宇／地基／ELS／拆樓 submission 要睇咩？」，照第 8 條拆開講就最穩陣：\n• **點解第 (1)(bb) 同 (bc) 款要指明 Cap. 123Q 第 21 條同第 14 條？** 2021 年政府將舊建造規例 Cap. 123B 改制做性能為本嘅 Cap. 123Q 後，規例就將程序同技術標準直接對口：ELS 穩唔穩睇 Cap. 123Q §14，地盤平整同斜坡穩唔穩睇 Cap. 123Q §21。\n• **點解交圖前就要寫定「假定出錯應變方案」？** 地下水位同泥層好多時開挖先見真章。規例要求 RGE 預早寫好「萬一實際狀況同假定唔同點樣改撐／灌漿」，地盤一有異樣就即刻有案可跟，日後交表現檢討（Performance Review）亦可以對返。\n• **半山（第 2 號）同馬鞍山（第 4 號）特別嚴**：因為有半山岩土風險同馬鞍山大理岩溶洞，打樁基礎圖（(1)(d)(ii)）都要交齊全套岩土報告，其他區反而唔使全部跟到咁盡。",
+      principle: "第 8 條就係屋宇署審圖嘅「總清單（Master Checklist）」。面試官問你「做 BD SE 審一份樓宇／地基／ELS／拆樓 submission 要睇咩？」，照第 8 條拆開講就最穩陣：\n• **點解第 (1)(bb) 同 (bc) 款要指明 Cap. 123Q 第 21 條同第 14 條？** 2021 年政府將舊建造規例 Cap. 123B 改制做性能為本嘅 Cap. 123Q 後，規例就將程序同技術標準直接對口：ELS 穩唔穩睇 Cap. 123Q §14，地盤平整同斜坡穩唔穩睇 Cap. 123Q §21。\n• **點解交圖前就要寫定「假定出錯應變方案」？** 地下水位同泥層好多時開挖先見真章。規例要求 RGE 預早寫好「萬一實際狀況同假定唔同點樣改撐／灌漿」，地盤一有異樣就即刻有案可跟，日後交表現檢討亦可以對返。\n• **半山（第 2 號）同馬鞍山（第 4 號）特別嚴**：因為有半山岩土風險同馬鞍山大理岩溶洞，第 (1)(d)(ii) 段要求連打樁基礎圖都要交齊全套岩土報告，其他區反而唔使跟到咁盡。",
       clausePrinciples: {
-        "(1)(bb)": "地盤平整圖要交足 5 份 (A)–(E) 報告加應變方案，確保開山削坡、填土同地下水引導符合 Cap. 123Q 第 21 條斜坡安全標準；如果地盤喺半山第 1 區，仲要按第 11A 條同基礎圖一併呈交。",
-        "(1)(bc)": "深層開挖（ELS）極易牽連隔籬舊樓沉降或者爆地下大水喉（所以條文特別點名要標示 water-bearing services），審圖時要核對支撐次序、I&M 監測警界線（AAA triggers）同應變方案。",
-        "(1)(d)": "一般地區交基礎圖主要交地基尺寸、SI 報告同灌漿詳情；但落入附表 5 第 2 號（半山區部分地段）或第 4 號（馬鞍山）地區，就即刻升級要 RGE 簽全套 (A)–(E) 岩土報告。",
-        "(4)": "拆舊樓唔係逐層鑿爛咁簡單：好多舊樓靠樓板同間隔牆互相拉住，甚至頂住後面幅斜坡，再加上吊重型挖泥機上天台拆樓，好容易壓冧樓板！所以第 (4)(a)–(d) 段強制拆樓圖一定要跟齊支撐計算同機械運作安全計算。"
+        "(1)(bb)": "地盤平整圖要交足 5 份 A 至 E 報告加應變方案，確保開山削坡、填土同地下水引導符合 Cap. 123Q 第 21 條斜坡安全標準；如果地盤喺半山第 1 區，仲要按第 11A 條同基礎圖一併呈交。",
+        "(1)(bc)": "深層開挖（ELS）極易牽連隔籬舊樓沉降或者爆地下大水喉（所以條文特別點名要標示含水喉管），審圖時要核對支撐次序、I&M 監測警界線（AAA triggers）同應變方案。",
+        "(1)(d)": "一般地區交基礎圖主要交地基尺寸、SI 報告同灌漿詳情；但落入附表 5 第 2 號（半山區部分地段）或第 4 號（馬鞍山）地區，就即刻升級要 RGE 簽全套 A 至 E 岩土報告。",
+        "(4)": "拆舊樓唔係逐層鑿爛咁簡單：好多舊樓靠樓板同間隔牆互相拉住，甚至頂住後面幅斜坡，再加上吊重型挖泥機上天台拆樓好容易壓冧樓板！所以第 (4)(a)–(d) 段強制拆樓圖一定要跟齊支撐計算同機械運作安全計算。"
       },
       forms: [
         ["BA5", "連同第 8 條訂明圖則同計算書一齊交去申請批圖（配 PNAP APP-57 / APP-53）", "works"]
@@ -687,7 +687,7 @@
       otherRegRefs: ["cap123q", "cap123c", "cap123f", "cap123i"],
       quiz: [
         ["根據 Cap. 123A 第 8(1)(bc) 條，ELS 圖則連同岩土報告同計算書要證明符合《建築物（建造）規例》（Cap. 123Q）邊一條？", "Cap. 123Q 第 14 條（挖掘工程要求）", "Cap. 123Q 第 21 條（只限地盤平整）", "Cap. 123F 第 19 條（只限上蓋面積）", "第 8(1)(bc) 條講 ELS，對應 Cap. 123Q 第 14 條；第 8(1)(bb) 條講地盤平整同斜坡，先係對應 Cap. 123Q 第 21 條。", "(1)(bc)"],
-        ["根據 Cap. 123A 第 8(1)(d)(ii) 條，邊兩個附表所列地區嘅基礎圖則一定要附上完整 (A)–(E) 岩土研究、勘測同監測支持文件？", "附表 5 第 2 號（半山區指定地段）同第 4 號地區（馬鞍山）", "只限附表 5 第 1 號地區（港島半山區）", "只限附表 5 第 3 號鐵路保護區", "第 8(1)(d)(ii) 條特別針對第 2 號及第 4 號地區嘅基礎圖則；第 1 號地區大型挖掘同基礎平整捆綁交圖則見第 8(1)(bb) 條及第 11A 條。", "(1)(d)"]
+        ["根據 Cap. 123A 第 8(1)(d)(ii) 條，邊兩個附表所列地區嘅基礎圖則一定要附上完整 A 至 E 岩土研究、勘測同監測支持文件？", "附表 5 第 2 號（半山區指定地段）同第 4 號地區（馬鞍山）", "只限附表 5 第 1 號地區（港島半山區）", "只限附表 5 第 3 號鐵路保護區", "第 8(1)(d)(ii) 條特別針對第 2 號及第 4 號地區嘅基礎圖則；第 1 號地區大型挖掘同基礎平整捆綁交圖則見第 8(1)(bb) 條及第 11A 條。", "(1)(d)"]
       ]
     },
     r9: {
@@ -695,6 +695,7 @@
       title: "就街道工程訂明的圖則",
       enTitle: "Prescribed plans in respect of street works",
       headings: {
+        "開頭段": "做私家街道或屋苑通路工程要交邊 6 類圖則？",
         "(a)": "街道位置圖（Key Plan）",
         "(b)": "平面配置圖（Layout Plan）",
         "(c)": "水平及垂直縱截面圖",
@@ -703,14 +704,16 @@
         "(f)": "街道基礎同結構圖則及計算書"
       },
       entries: [
-        ["(a)", "畫清楚條私家街道或者屋苑通路喺邊個位置嘅位置圖（Key Plan，比例最少 1:2 500）。"],
-        ["(b)", "整條街道嘅平面配置圖（Layout Plan，比例最少 1:200）。"],
-        ["(c)", "街道嘅水平同垂直縱截面圖（Longitudinal Sections）。"],
-        ["(d)", "街道嘅橫截面圖（Cross Sections）。"],
-        ["(e)", "標準道路截面圖（Typical Road Sections），睇清楚路面結構層同排水細節（比例最少 1:50）。"],
-        ["(f)", "如果條街牽涉地基同結構工程（例如要起橋台、高架車路或者擋土路基），就要交基礎圖（標明尺寸、位置、完整地盤勘測報告同灌漿詳情）、結構詳圖，同埋一套結構計算書（要按第 12(2) 條由 RSE 簽名）。"]
+        ["開頭段", "為私家街道或者屋苑通路入圖申請批准嗰陣，要跟足規例交齊以下六類圖則同計算書："],
+        ["(a)", "申請人要交一張街道位置圖（Key Plan），畫清楚條私家街道或者屋苑通路喺邊個位置，比例最少 1:2 500。"],
+        ["(b)", "申請人要交整條街道嘅平面配置圖（Layout Plan），比例最少 1:200。"],
+        ["(c)", "申請人要交街道嘅水平同垂直縱截面圖，展示沿路走線同坡度變化。"],
+        ["(d)", "申請人要交街道嘅橫截面圖（Cross Sections）。"],
+        ["(e)", "申請人要交標準道路截面圖（Typical Road Sections），畫清楚路面結構層同排水細節，比例最少 1:50。"],
+        ["(f)", "如果條街牽涉地基或者結構工程（例如要起橋台、高架車路或者擋土路基），就要交基礎圖、結構詳圖同一套結構計算書；基礎圖要標明尺寸、位置、完整地盤勘測報告同灌漿詳情，而且按第 12(2) 條要由 RSE 簽名負責。"]
       ],
       english: [
+        ["開頭段", "The plans set out hereunder are prescribed, for the purposes of the Ordinance and regulations, in respect of street works—"],
         ["(a)", "a key plan showing the site of the private street or access road;"],
         ["(b)", "a layout plan;"],
         ["(c)", "longitudinal sections, both vertical and horizontal;"],
@@ -718,7 +721,7 @@
         ["(e)", "typical road sections; and"],
         ["(f)", "in respect of any foundation and structural works for a street, a foundation plan showing the size and position of foundations together with a full report of the site investigation work undertaken and details of any grouting work proposed, and plans showing structural details together with one set of calculations for the structural works."]
       ],
-      principle: "屋苑發展如果會起私家街道或者通路，除咗要按第 8 條交樓宇圖則，仲要按第 9 條交齊 6 樣街道工程圖則（對應 BO §16(2) 同 Cap. 123G）。\n最常中伏係第 (f) 段：好多屋苑車路其實係起喺地下室頂板或者擋土牆上面，唔單止靠泥土承托，呢類街道結構同計算書就必須由 RSE 負責（Reg. 12(2)）；仲有如果新樓賴呢條私家街出入但條街到申請入伙紙（OP）時仲未鋪好，BD 有權按 BO §21(6)(b) 拒發入伙紙！",
+      principle: "屋苑發展如果會起私家街道或者通路，除咗要按第 8 條交樓宇圖則，仲要按第 9 條交齊 6 樣街道工程圖則（對應 BO §16(2) 同 Cap. 123G）。\n最常中伏係第 (f) 段：好多屋苑車路其實係起喺地下室頂板或者擋土牆上面，唔單止靠泥土承托，呢類街道結構同計算書就必須由 RSE 負責（Reg. 12(2)）；仲有如果新樓賴呢條私家街出入但條街到申請 OP 時仲未鋪好，BD 有權按 BO §21(6)(b) 拒發入伙紙！",
       forms: [["BA5", "交街道工程圖則申請批圖", "works"]],
       boRefs: ["§2", "§14", "§16", "§29"],
       otherRegRefs: ["cap123g"]
@@ -729,12 +732,12 @@
       enTitle: "Power of Building Authority to require additional plans, etc.",
       headings: "屋宇署有權要求補交放大詳圖同特別物料資料",
       entries: [
-        ["(1)", "第 8 同第 9 條只係基本清單；只要建築事務監督覺得審批有需要，就可以要求你額外補交：\n• 更多圖則或者放大詳圖（Enlarged Details）；\n• 有關供水安排嘅補充文件同資料；\n• 任何特別物料（Special Materials）嘅規格同用法說明，或者監督覺得要睇清楚嘅其他細節。"]
+        ["(1)", "第 8 同第 9 條只係基本清單；只要建築事務監督覺得審批有需要，都可以要求你額外補交其他圖則或者放大詳圖（Enlarged Details）、關於供水安排嘅補充文件同資料、任何特別物料嘅規格同用法說明，或者監督覺得要睇清楚嘅其他細節。"]
       ],
       english: [
         ["(1)", "The Building Authority may, where he considers it necessary, require additional plans, enlarged details, other documents and information regarding the supply of water, specifications of and the use of any special materials, or such other particulars as he may consider necessary."]
       ],
-      principle: "BD SE 審圖日常極常用第 10 條！當遇到非一般做法——例如高強鋼筋機械接駁器、MiC 預製組件接縫、預應力錨頭區、結構玻璃幕牆五金配件、或者新型防火材料——標準圖紙唔夠睇清楚受力同細節，SE 就可以引用第 10 條要求顧問交放大接駁詳圖、廠方規格同測試報告，亦配合 BO §16(1)(i) 作為批圖前要求補料嘅依據。",
+      principle: "BD SE 審圖日常極常用第 10 條！當遇到非一般做法——例如高強鋼筋機械接駁器、MiC 預製組件接縫、預應力錨頭區、結構玻璃幕牆五金配件、或者新型防火材料——標準圖紙唔夠睇清楚受力同細節，SE 就可以引用第 10 條要求顧問交放大接駁詳圖、廠方規格同測試報告，亦配合 BO §16(1)(i) 作為正式批准前要求補料嘅依據。",
       boRefs: ["§16"]
     },
     r11: {
@@ -747,11 +750,11 @@
         "(3)": "咩叫做「相關文件」？"
       },
       entries: [
-        ["(1)", "如果圖則或者相關文件係用**印本形式**（即係交紙本）送去屋宇署批，一定要交齊**一式兩份**。"],
-        ["(2)", "無論份圖定文件最初係交紙本定係經電子呈交系統（ESH）上載，只要建築事務監督覺得有需要，都可以要求你補交佢認為需要嘅額外紙本副本。"],
-        ["(3)", "呢條講嘅「相關文件」（Related Document），係指下面兩樣："],
-        ["(3)(a)", "同份圖則有關嘅所有擬議地基改良／土地處理工程（Ground Treatment Work）詳情；或者"],
-        ["(3)(b)", "同份圖則有關嘅地盤勘測報告（Site Investigation Report）。"]
+        ["(1)", "如果圖則或者相關文件係以紙本（即係法例講嘅印本形式）送去屋宇署審批，一定要交齊**一式兩份**。"],
+        ["(2)", "無論份圖則定文件最初係交紙本定係經電子呈交系統（ESH）上載，只要建築事務監督覺得有需要，都可以要求你補交佢認為需要嘅額外紙本副本。"],
+        ["(3)", "呢條講嘅「相關文件」（Related Document），係指下面兩樣文件之一："],
+        ["(3)(a)", "第一，同份圖則有關嘅所有擬議地基改良或土地處理工程詳情。"],
+        ["(3)(b)", "第二，同份圖則有關嘅地盤勘測報告（Site Investigation Report）。"]
       ],
       english: [
         ["(1)", "A plan or a related document that is submitted in hard copy form to the Building Authority for approval must be submitted in duplicate."],
@@ -769,7 +772,7 @@
       enTitle: "Foundation plan to be submitted with site formation plan",
       headings: "半山區（第 1 號地區）交地基圖一定要連埋平整圖一齊交",
       entries: [
-        ["(1)", "如果地盤落喺附表 5 第 1 號地區（即港島半山區），交第 8(1)(d) 條嘅基礎圖則去批嗰陣，一定要連同第 8(1)(bb) 條嘅地盤平整工程圖則**打包一齊交**，唔可以分兩輪分開交（呢條限制咗第 29(2) 條原本准分開交圖嘅安排）。"]
+        ["(1)", "如果地盤落喺附表 5 第 1 號地區（即港島半山區），交第 8(1)(d) 條嘅基礎圖則去批嗰陣，一定要連同第 8(1)(bb) 條嘅地盤平整工程圖則**打包一齊交**，唔可以分兩輪分開交。呢條正正限制咗第 29(2) 條原本准分開交圖嘅安排。"]
       ],
       english: [
         ["(1)", "In respect of building works in area number 1 of the scheduled areas, the foundation plan prescribed in regulation 8(1)(d) shall be submitted to the Building Authority for his approval with the site formation plan prescribed in regulation 8(1)(bb)."]
@@ -789,21 +792,21 @@
         "(5)": "所有岩土圖則、評估同報告一律要 RGE 簽名"
       },
       entries: [
-        ["(1)", "除咗第 (2) 同 (5) 款講明歸結構或岩土工程師簽嘅文件之外，交上屋宇署批嘅所有圖則、詳圖同計算書，都要由認可人士（AP）製備同簽名。一簽名，法律就當佢**承擔晒嗰份圖則或計算書嘅全部責任**。"],
-        ["(2)", "除咗第 (3) 款講嘅簡易結構例外之外，第 8(1)(d) 條（基礎圖則）、第 8(1)(i) 條（結構詳圖同計算書）同第 9(f) 條（街道基礎同結構圖）要求嘅所有圖則同計算書，都要由註冊結構工程師（RSE）製備同簽名，佢嘅簽名同樣當作承擔晒全部責任。"],
-        ["(3)", "如果工程符合晒第 (4) 款列出嘅條件，第 8(1)(d) 同 (i) 條嘅基礎圖、結構詳圖同計算書，就可以改由 AP 自己製備同簽名，唔使另外委任 RSE。"],
-        ["(4)", "想用第 (3) 款免請 RSE，工程**必須同時符合晒下面 5 個條件**（少一個都唔得）："],
-        ["(4)(a)", "成個建造物高度唔超過 **10 米**；"],
-        ["(4)(b)", "入面任何結構構件嘅跨度唔超過 **6 米**；"],
-        ["(4)(c)", "所有結構構件只可以用呢 5 種物料起：木材、磚石、鋼材、素混凝土，或者鋼筋混凝土（唔包預應力混凝土或結構玻璃）；"],
-        ["(4)(d)", "地基一定要係**擴展基腳（Spread Footing）**，地面承載壓力唔超過 **300 kPa**，而且基腳底唔可以深過現有地面以下 **2 米**；同埋"],
-        ["(4)(e)", "完全冇對任何現有由 RSE 設計嘅結構構件做結構改動。"],
-        ["(5)", "所有根據第 8(1)(b)(iv)（井深度同構造）、(ba)（岩土評估）、(bb)（地盤平整）、(bc)（ELS）、(d)（基礎及岩土文件）、(l)（附表區 GI 圖）、(3) 同 (4)(c)（拆樓岩土穩定性報告）要求嘅岩土圖則、評估、詳圖、計算書、地盤勘測或土地勘測報告，**一律要由註冊岩土工程師（RGE）製備同簽名**，簽名當作承擔晒全部責任，**完全冇簡易結構豁免**。"]
+        ["(1)", "除咗第 (2) 同 (5) 款講明歸結構或岩土工程師簽嘅文件之外，交上屋宇署審批嘅所有圖則、詳圖同計算書，都要由認可人士（AP）製備同簽名。一簽名，法律就當佢**承擔晒嗰份圖則或計算書嘅全部責任**。"],
+        ["(2)", "除咗第 (3) 款講嘅簡易結構例外之外，第 8(1)(d) 條規定嘅基礎圖則、第 8(1)(i) 條規定嘅結構詳圖同計算書，同埋第 9(f) 條規定嘅街道基礎同結構圖，都要由註冊結構工程師（RSE）製備同簽名；佢嘅簽名同樣當作承擔晒全部責任。"],
+        ["(3)", "如果工程符合晒第 (4) 款列出嘅條件，第 8(1)(d) 同 (i) 條要求嘅基礎圖、結構詳圖同計算書，就可以改由 AP 自己製備同簽名，唔使另外委任 RSE。"],
+        ["(4)", "想用第 (3) 款免請 RSE，工程**必須同時符合晒下面五個條件**（少一個都唔得）："],
+        ["(4)(a)", "第一，成個建造物嘅高度唔超過 **10 米**。"],
+        ["(4)(b)", "第二，入面任何結構構件嘅跨度唔超過 **6 米**。"],
+        ["(4)(c)", "第三，所有結構構件只可以用木材、磚石、鋼材、素混凝土，或者鋼筋混凝土建造，唔包括預應力混凝土或結構玻璃。"],
+        ["(4)(d)", "第四，地基一定要係**擴展基腳**，地面承載壓力唔超過 **300 kPa**，而且基腳底唔可以深過現有地面以下 **2 米**。"],
+        ["(4)(e)", "第五，工程完全無對任何現有由 RSE 設計嘅結構構件做結構改動。"],
+        ["(5)", "所有根據第 8 條提交嘅岩土圖則同報告——包括第 8(1)(b)(iv) 項水井深度同構造、(ba) 岩土評估、(bb) 地盤平整、(bc) ELS 開挖支撐、(d) 基礎同岩土文件、(l) 附表地區 GI 圖，以及第 8(3) 同 (4)(c) 款拆樓岩土穩定性報告——**一律要由註冊岩土工程師（RGE）製備同簽名**，簽名即承擔全部責任，而且**完全冇簡易結構豁免**。"]
       ],
       english: [
         ["(1)", "Subject to paragraphs (2) and (5), all plans, structural details and calculations submitted to the Building Authority for approval shall be prepared and signed by an authorized person, and his signature shall be deemed to be his assumption of all responsibility in respect of the plans, structural details or calculations, as the case may be."],
         ["(2)", "Subject to paragraph (3), all foundation plans, structural details and calculations required under regulations 8(1)(d) and (i) and 9(f) shall be prepared and signed by a registered structural engineer, and his signature shall be deemed to be his assumption of all responsibility in respect of the foundation plans, structural details or calculations, as the case may be."],
-        ["(3)", "In the case of building works to which paragraph (4) applies, all foundation plans, structural details and calculations required under regulation 8(1)(d) and (i) may be prepared and signed by an authorized person, and his signature shall be deemed to be his assumption of all responsibility in respect of such foundation plans, structural details and calculations, as the case may be."],
+        ["(3)", "In the case of building works to which paragraph (4) applies, all foundation plans, structural details and calculations required under regulation 8(1)(d) and (i) may be prepared and signed by an authorized person, and his signature shall be deemed to be his assumption of all responsibility in respect of such foundation plans, structural details or calculations, as the case may be."],
         ["(4)", "Paragraph (3) applies to any building works where—"],
         ["(4)(a)", "the height of the construction does not exceed 10 m;"],
         ["(4)(b)", "the span of any structural element of the construction does not exceed 6 m;"],
@@ -812,11 +815,11 @@
         ["(4)(e)", "there is no structural alteration to any existing structural elements designed by a registered structural engineer."],
         ["(5)", "All geotechnical plans, geotechnical assessment, geotechnical details and calculations, geotechnical reports, site investigation reports or ground investigation reports required under or pursuant to regulation 8(1)(b)(iv), (ba), (bb), (bc), (d) and (l), (3) and (4)(c) shall be prepared and signed by a registered geotechnical engineer, and his signature shall be deemed to be his assumption of all responsibility in respect of them."]
       ],
-      principle: "第 12 條係 BD 結構工程師面試第一必背條文！重點記三個：\n① **「簽名＝法律上食晒全部責任」**：就算張圖係公司初級工程師或者畫圖員畫、計算書係同事跑電腦出，只要 AP／RSE／RGE 簽咗個名，日後出事法律就追究簽名嗰位個人責任。\n② **第 (4) 款五道門檻要全中先免到 RSE**：例如舊商廈天台加個 3 米高、4 米跨度嘅鋼水箱架，雖然矮過 10 米、短過 6 米又用鋼做，但佢唔係獨立落喺泥地嘅擴展基腳（(4)(d)），仲搭落現有由 RSE 設計嘅大廈主結構樑柱（(4)(e)），所以 AP 絕對唔可以自簽，必須委任 RSE 簽圖同簽 BA6！\n③ **岩土（第 (5) 款）無免死金牌**：就算一間兩層高細屋，如果涉及削斜坡（第 8(1)(bb) 條）或者做開挖支撐 ELS（第 8(1)(bc) 條），依然一定要另請 RGE 簽名，AP 同 RSE 都唔可以代簽。",
+      principle: "第 12 條係 BD 結構工程師面試第一必背條文！重點記三個：\n① **「簽名＝法律上食晒全部責任」**：就算張圖係公司初級工程師或者畫圖員畫、計算書係同事跑電腦出，只要 AP／RSE／RGE 簽咗個名，日後出事法律就追究簽名嗰位個人責任。\n② **第 (4) 款五道門檻要全中先免到 RSE**：例如舊商廈天台加個 3 米高、4 米跨度嘅鋼水箱架，雖然矮過 10 米、短過 6 米又用鋼做，但佢唔係第 (4)(d) 段要求、直接落喺泥地嘅擴展基腳，仲搭落現有由 RSE 設計嘅大廈主結構樑柱（踩中第 (4)(e) 段限制），所以 AP 絕對唔可以自簽，必須委任 RSE 簽圖同簽 BA6！\n③ **岩土（第 (5) 款）無免死金牌**：就算一間兩層高細屋，如果涉及按第 8(1)(bb) 條削斜坡或者按第 8(1)(bc) 條做開挖支撐 ELS，依然一定要另請 RGE 簽名，AP 同 RSE 都唔可以代簽。",
       clausePrinciples: {
-        "(1)": "確立 AP 係整體圖則（GBP、排水圖、非結構建築詳圖）嘅簽署同總負責人，亦呼應 BO §4(1)(a) 統籌工程嘅定位。",
+        "(1)": "確立 AP 係整體圖則（例如 GBP、排水圖、非結構建築詳圖）嘅簽署同總負責人，亦呼應 BO 第 4(1)(a) 條統籌工程嘅定位。",
         "(2)": "把基礎同結構設計從 AP 抽起交由專業註冊結構工程師（RSE）簽名承責；記住第 9(f) 條嘅街道結構圖都要跟呢款由 RSE 簽。",
-        "(4)": "五個條件係「AND（全中）」關係：高度 ≤ 10m、跨度 ≤ 6m、五類指定傳統物料（不包預應力／結構玻璃／FRP）、淺層擴展基腳（≤ 300 kPa 且深 ≤ 2m）、無改動 RSE 原設計構件。破任何一關就要委任 RSE。",
+        "(4)": "五個條件係「AND（全中）」關係：高度 ≤ 10m、跨度 ≤ 6m、五類指定傳統物料（不包預應力、結構玻璃或 FRP）、承壓 ≤ 300 kPa 且深 ≤ 2m 嘅淺層擴展基腳、無改動 RSE 原設計構件。破任何一關就要委任 RSE。",
         "(5)": "2004 年引入 RGE 制度時寫入第 (5) 款，將斜坡、ELS、第 2／4 區地基報告、GI 同拆樓岩土報告全部鎖死由 RGE 簽名，防止結構工程師或建築師越界處理高風險泥土問題。"
       },
       forms: [["BA5", "連同各專業人士簽名嘅圖則及製備圖則合規證明一齊遞交", "works"]],
@@ -837,13 +840,13 @@
       },
       entries: [
         ["(1)", "建築工程圖則同剖面圖嘅比例最少要 **1:100**（即係唔可以縮到仲細過 1:100，例如 1:50 得，1:200 唔得）。\n不過如果項目非常龐大，建築事務監督可以破例接納 **1:200** 比例。"],
-        ["(2)", "街道工程各類圖則嘅比例最少要達到下面標準："],
-        ["(2)(a)", "位置圖（Key Plan）：最少 **1:2 500**；"],
-        ["(2)(b)", "平面配置圖（Layout Plan）：最少 **1:200**；"],
-        ["(2)(c)", "縱截面圖（Longitudinal Sections）：水平方向最少 **1:500**、垂直方向最少 **1:200**；"],
-        ["(2)(d)", "橫截面圖（Cross Sections）：最少 **1:200**；"],
-        ["(2)(e)", "標準道路截面圖（Typical Road Sections）：最少 **1:50**。"],
-        ["(3)", "每一份區劃圖（Block Plan）嘅比例最少要 **1:500**（亦即係第 47 條交 BA15 改用途通知時附交嘅區劃圖都要守呢個比例）。"]
+        ["(2)", "街道工程各類圖則嘅比例最少要達到下面各項標準："],
+        ["(2)(a)", "位置圖（Key Plan）嘅比例最少要 **1:2 500**。"],
+        ["(2)(b)", "平面配置圖（Layout Plan）嘅比例最少要 **1:200**。"],
+        ["(2)(c)", "縱截面圖（Longitudinal Sections）嘅比例，水平方向最少要 **1:500**、垂直方向最少要 **1:200**。"],
+        ["(2)(d)", "橫截面圖（Cross Sections）嘅比例最少要 **1:200**。"],
+        ["(2)(e)", "標準道路截面圖（Typical Road Sections）嘅比例最少要 **1:50**。"],
+        ["(3)", "每一份區劃圖（Block Plan）嘅比例最少要 **1:500**，包括按第 47 條交 Form BA15 通知重大更改用途時夾附嘅區劃圖亦要守呢個比例。"]
       ],
       english: [
         ["(1)", "Plans and sections of building works shall be drawn to a ratio of not less than 1:100: Provided that, in the case of very extensive building works, the Building Authority may accept plans drawn to a ratio of not less than 1:200."],
@@ -869,10 +872,10 @@
       },
       entries: [
         ["(1)", "交去屋宇署批嘅圖則必須做到以下兩點："],
-        ["(1)(a)", "畫得或者印得清清楚楚、容易睇明；同埋"],
-        ["(1)(b)", "如果係交紙本，要用合適同耐用唔易爛嘅紙料印製（因為批出後要存檔備查幾十年）。"],
+        ["(1)(a)", "圖則一定要畫得或者印得清清楚楚、容易睇明。"],
+        ["(1)(b)", "如果係交紙本，要用合適而且耐用唔易爛嘅紙料印製，因為批出後要存檔備查幾十年。"],
         ["(2)", "工程繪圖唔可以用舊式容易甩色嘅鐵氰藍圖（Ferro-prussic prints，即以前嘅藍底白線曬圖）複製遞交。"],
-        ["(3)", "每一套圖則都要有**最少一份著色副本（Coloured Plan）**，用唔同顏色清楚區分邊啲係現有工程、邊啲係新做工程，以及新工程裡面唔同部分（屋宇署一般跟 PNAP ADM-9 規格上色，例如粉紅／洋紅表示擬建、黃色表示擬拆）。"]
+        ["(3)", "每一套圖則都要有**最少一份著色副本（Coloured Plan）**，用唔同顏色清楚區分邊啲係現有工程、邊啲係新做工程，以及新工程裡面唔同部分；實務上一般跟屋宇署 PNAP ADM-9 規格上色，例如粉紅或洋紅代表擬建、黃色代表擬拆。"]
       ],
       english: [
         ["(1)", "A plan submitted to the Building Authority for approval must be drawn or reproduced—"],
@@ -925,14 +928,14 @@
         "(2)": "原樓要 RSE 起嘅話，BA6 要 RSE 簽＋AP 副署"
       },
       entries: [
-        ["(1)", "如果工程屬於對現有樓宇進行修葺、改動或加建（A&A），負責畫圖嘅 AP 喺交圖申請批圖（BA5）嗰陣，要**同時**交埋一份穩定性證明書（Form BA6）。\n呢份證明書要確認兩件事：第一，佢已經實地檢查過幢樓；第二，佢認為幢樓承受得住呢啲修葺或 A&A 工程可能增加或者改變嘅荷載同應力。"],
+        ["(1)", "如果工程屬於對現有樓宇進行修葺、改動或加建（A&A），負責畫圖嘅 AP 喺遞交 Form BA5 申請批准嗰陣，要**同時**向屋宇署交埋一份穩定性證明書 Form BA6。\n呢份證明書要確認兩件事：第一，佢已經實地檢查過幢樓；第二，佢認為幢樓承受得住呢啲修葺或 A&A 工程可能增加或者改變嘅荷載同應力。"],
         ["(2)", "如果嗰幢現有樓宇本身嘅建造方式係需要註冊結構工程師（RSE）服務嘅（例如一般多層鋼筋混凝土大廈），咁份穩定性證明書就要由 **RSE 簽名**，再由就呢單工程獲委任嘅 **AP 副署（Countersign）**。"]
       ],
       english: [
         ["(1)", "Where any building works consist of repairs, alterations or additions to any building, the authorized person who has prepared the plans in respect of such building works shall, at the time such plans are submitted to the Building Authority for his approval, send to the Building Authority a certificate, in the specified form, that he has inspected such building and that it is, in his opinion, capable of bearing the loads and stresses which may be increased or altered in any way by reason of such repairs, alterations or additions."],
         ["(2)", "Where such building has been constructed in such a manner as to require the services of a registered structural engineer such certificate shall be signed by the registered structural engineer and countersigned by the authorized person appointed in respect of the building works."]
       ],
-      principle: "Form BA6 係 BD SE 審批 A&A 圖則每日必對嘅關鍵文件，考點主要有三個：\n① **唔可以後補，交圖嗰刻就要齊**：第 (1) 款寫明「交圖申請批圖嗰陣」就交埋（即係跟 BA5 一齊交），唔係等批咗圖開工前先補交。\n② **唔係普通行政紙，代表實地檢查過**：簽 BA6 等同向屋宇署擔保已經親自去現場睇過幢舊樓（唔係淨係睇舊圖paperwork），確認就算加咗新荷載或者改咗受力路徑，幢樓都依然穩陣。\n③ **一定要雙簽（RSE 簽＋AP 副署）**：只要幢大廈當年設計係需要 RSE（幾乎全港多層石屎樓、工廈、商廈都係），就算今次 A&A 好似好簡單，BA6 都唔可以淨係由 AP 自己簽，一定要 RSE 簽名加 AP 副署！",
+      principle: "Form BA6 係 BD SE 審批 A&A 圖則每日必對嘅關鍵文件，考點主要有三個：\n① **唔可以後補，交圖嗰刻就要齊**：第 (1) 款寫明交圖申請批准嗰陣就要同時交埋（即係跟 Form BA5 一齊交），唔係等批咗圖開工前先補交。\n② **唔係普通行政紙，代表實地檢查過**：簽 BA6 等同向屋宇署擔保已經親自去現場睇過幢舊樓（唔係淨係睇舊圖文件），確認就算加咗新荷載或者改咗受力路徑，幢樓都依然穩陣。\n③ **一定要雙簽（RSE 簽＋AP 副署）**：只要幢大廈當年設計係需要 RSE（幾乎全港多層石屎樓、工廈、商廈都係），就算今次 A&A 好似好簡單，BA6 都唔可以淨係由 AP 自己簽，一定要 RSE 簽名加 AP 副署！",
       clausePrinciples: {
         "(1)": "實務上面屋宇署亦提醒過（見 ADF 討論）：就算改動只係地下開坑改排水渠，只要屬於樓宇嘅改動加建工程，交圖時一樣要交 BA6 證明唔會影響樓宇結構穩定性。",
         "(2)": "點解要 RSE 簽＋AP 副署兩個人簽？因為 RSE 負責結構計算同評估荷載應力，AP 負責整體建築協調（兩份簽名互鎖，避免各自推卸責任）。"
@@ -940,7 +943,7 @@
       forms: [["BA6", "A&A 或修葺工程交 BA5 批圖時同步提交之結構穩定性證明書（RSE 簽、AP 副署）", "works"]],
       boRefs: ["§4", "§14", "§16"],
       quiz: [
-        ["為一幢 20 層高鋼筋混凝土商業大廈做 A&A 改建，按 Cap. 123A 第 18 條交穩定性證明書（Form BA6）嘅正確時間同簽署人係？", "交圖申請批圖（BA5）嗰陣一齊交；由 RSE 簽名同由 AP 副署", "等批咗圖、準備開工申請 BA8 先交，只由 AP 自己簽名就得", "開工前 7 日由承建商連同 BA10 一齊簽交", "第 18(1) 條規定交圖申請批准嗰陣同時交；第 (2) 款規定只要原樓建造方式須 RSE 服務，BA6 就一定要由 RSE 簽名同由 AP 副署。", "(1)-(2)"]
+        ["為一幢 20 層高鋼筋混凝土商業大廈做 A&A 改建，按 Cap. 123A 第 18 條交穩定性證明書 Form BA6 嘅正確時間同簽署人係？", "用 Form BA5 交圖申請批准嗰陣一齊交；由 RSE 簽名同由 AP 副署", "等批咗圖、準備開工申請 BA8 先交，只由 AP 自己簽名就得", "開工前 7 日由承建商連同 BA10 一齊簽交", "第 18(1) 條規定交圖申請批准嗰陣同時交；第 (2) 款規定只要原樓建造方式須 RSE 服務，BA6 就一定要由 RSE 簽名同由 AP 副署。", "(1)-(2)"]
       ]
     },
     r18A: {
@@ -949,16 +952,16 @@
       enTitle: "Certificate by authorized person, etc. to be submitted with plans",
       headings: "交圖時要簽埋「圖則係我製備兼合例」證明（併入 BA5）",
       entries: [
-        ["(1)", "每次交建築工程或街道工程圖則去屋宇署批，都要夾埋一份證明書（已經併入 Form BA5 入面），由負責畫圖（或者監督指導畫圖）嘅 AP、RSE 或者 RGE 簽名核證下面兩件事："],
-        ["(1)(a)", "呢批圖則係由佢本人製備，或者喺佢嘅監督／指示之下製備；同埋"],
-        ["(1)(b)", "盡佢所知所信，呢批圖則喺各方面都符合《建築物條例》同相關規例。"]
+        ["(1)", "每次交建築工程或街道工程圖則去屋宇署申請批准，都要夾埋一份聲明證明（已經併入 Form BA5 入面），由負責畫圖或者監督指導畫圖嘅 AP、RSE 或者 RGE 簽名核證下面兩件事："],
+        ["(1)(a)", "第一，呢套圖則係由佢本人製備，或者喺佢嘅監督同指示之下製備。"],
+        ["(1)(b)", "第二，盡佢所知所信，呢套圖則喺各方面都符合《建築物條例》同相關規例。"]
       ],
       english: [
         ["(1)", "Where plans of any building works or street works are submitted to the Building Authority for his approval there shall be submitted, together with the plans, a certificate, which shall be in the specified form, by the authorized person, registered structural engineer or registered geotechnical engineer, as the case may be, who prepared the plans or under whose supervision the plans were prepared, that—"],
         ["(1)(a)", "the plans were prepared by him or under his supervision or direction; and"],
         ["(1)(b)", "to the best of his knowledge and belief the plans comply in all respects with the Ordinance and the regulations made thereunder."]
       ],
-      principle: "點解 Form BA5 個全名咁長，叫「批圖申請兼製備圖則證明書」？因為屋宇署將第 29 條「申請批圖」同第 18A 條「合規證明」放埋同一張 BA5 表格！\n簽 BA5 唔係例行公事：如果專業人士交「無睇過嘅外判圖」、或者明知有嚴重違規（例如故意報細荷載、隱瞞現有結構改動）照簽話合例，除咗會面臨紀律研訊（BO §7），如果涉及喺證明書作嚴重失實陳述，仲可能觸犯 BO §40(2A)(c) 刑事罪（最高罰款 $1,000,000 及監禁 3 年）！",
+      principle: "點解 Form BA5 個全名咁長，叫「批圖申請兼製備圖則證明書」？因為屋宇署將第 29 條申請批准同第 18A 條合規聲明放埋同一張 BA5 表格！\n簽 BA5 唔係例行公事：如果專業人士交無睇過嘅外判圖，或者明知有嚴重違規（例如故意報細荷載、隱瞞現有結構改動）照簽話合例，除咗會面臨紀律研訊（BO §7），如果喺聲明作嚴重失實陳述仲可能觸犯 BO §40(2A)(c) 刑事罪（最高罰款 $1,000,000 及監禁 3 年）！",
       forms: [["BA5", "批圖申請兼製備圖則及合規證明書", "works"]],
       boRefs: ["§14", "§40"]
     },
@@ -968,12 +971,12 @@
       enTitle: "Authorized person, registered structural engineer or registered geotechnical engineer who has prepared plans submitted to Building Authority to notify Building Authority if he ceases to be engaged",
       headings: "入咗圖但未批／未開工時唔再跟進，7 日內要通知 BD",
       entries: [
-        ["(1)", "已經畫好建築或街道工程圖則並交咗去屋宇署批嘅 AP、RSE 或者 RGE，如果因為任何原因唔再代表業主跟呢單工程，就要喺唔再受聘之後 **7 日內**，用書面通知建築事務監督佢已經唔再行事。"]
+        ["(1)", "已經畫好建築或街道工程圖則並交咗去屋宇署審批嘅 AP、RSE 或者 RGE，如果因為任何原因唔再代表業主跟呢單工程，就要喺唔再受聘之後 **7 日內**，用書面通知建築事務監督佢已經唔再行事。"]
       ],
       english: [
         ["(1)", "Where an authorized person, registered structural engineer or registered geotechnical engineer who has prepared any plans or other details of any building works or street works, which have been submitted to the Building Authority for his approval, ceases, for any reason, to act on behalf of the person for whom such building works or street works are to be carried out, he shall, in writing, within 7 days thereof, notify the Building Authority that he has so ceased to act."]
       ],
-      principle: "好多考生會問第 19 條同第 23(1) 條有咩分別，兩條都要 7 日內書面報 BD？\n• **第 19 條**：專管「設計／入則階段」——圖則交咗上 BD 批，仲未到開工或者業主中途換顧問，「畫圖嗰位」唔再受聘時，7 日內通知 BD 撇清關係；\n• **第 23(1) 條**：管根據 BO §4(1) 正式委任落場嘅整個工程 AP／RSE／RGE 離任（通常交咗 BA4 之後）。\n實務上，兩者都係為咗令屋宇署即時知道「而家份圖／個地盤無咗主事人」，唔會出現掛羊頭賣狗肉繼續審圖或開工嘅真空期。",
+      principle: "好多考生會問第 19 條同第 23(1) 條有咩分別，兩條都要 7 日內書面報 BD？\n• **第 19 條**：專管「設計／入則階段」——圖則交咗上 BD 審批，仲未到開工或者業主中途換顧問，「畫圖嗰位」唔再受聘時，7 日內通知 BD 撇清關係；\n• **第 23(1) 條**：管根據 BO §4(1) 正式委任落場嘅整個工程 AP／RSE／RGE 離任（通常交咗 Form BA4 之後）。\n實務上，兩者都係為咗令屋宇署即時知道「而家份圖／個地盤無咗主事人」，唔會出現掛羊頭賣狗肉繼續審圖或開工嘅真空期。",
       boRefs: ["§4", "§14"]
     },
     r20: {
@@ -986,19 +989,19 @@
         "(3)": "開工最少 7 日前交承建商 TCP 資料"
       },
       entries: [
-        ["(1)", "喺任何建築工程或者街道工程開工前**最少 7 日**，獲委任嘅 AP 一定要用 Form BA10 向建築事務監督交齊以下兩部分：\n(a) 由 AP 簽名嘅通知，寫明已經為工程委任註冊一般建築承建商（RGBC）、註冊專門承建商（RSC）或註冊小型工程承建商（RMWC），同埋打算幾時開工；\n(b) 由嗰位註冊承建商簽名確認接受委任、確認開工日期，並承諾會負起責任嚴格遵守《建築物條例》同相關規例。"],
-        ["(2)", "如果工程規定要備有監工計劃書（Supervision Plan，見 BO §14A & §39A），獲委任嘅 AP、RSE 或者 RGE 都要喺開工前**最少 7 日**：\n(a) 書面通知屋宇署自己按第 37 條委任咗邊位適任技術人員（TCP）；同埋\n(b) 交埋該名 TCP 嘅個人資料、資格同工作經驗。"],
-        ["(3)", "同樣道理，如果要交監工計劃書，獲委任嘅 RGBC 或者 RSC 都要喺開工前**最少 7 日**：\n(a) 書面通知屋宇署自己按第 41 條委任咗邊位 TCP；同埋\n(b) 交埋該名 TCP 嘅個人資料、資格同工作經驗。"]
+        ["(1)", "喺任何建築工程或者街道工程開工前**最少 7 日**，獲委任嘅 AP 一定要用 Form BA10 向建築事務監督交齊兩部分資料。\n第一部分係由 AP 簽名嘅通知書，寫明已經為工程委任邊間 RGBC、RSC 或 RMWC 承建商，同埋打算幾時開工；第二部分係由該註冊承建商簽名確認接受委任同開工日期，並且承諾會負起責任嚴格遵守《建築物條例》同相關規例。"],
+        ["(2)", "如果工程按 BO §14A 及 §39A 規定需要備有監工計劃書，獲委任嘅 AP、RSE 或者 RGE 都要喺開工前**最少 7 日**，用書面通知屋宇署自己按第 37 條委任咗邊位適任技術人員（TCP），並交齊該名 TCP 嘅個人資料、資格同工作經驗。"],
+        ["(3)", "同樣道理，如果工程需要監工計劃書，獲委任嘅 RGBC 或者 RSC 都要喺開工前**最少 7 日**，用書面通知屋宇署自己按第 41 條委任咗邊位 TCP，並交齊該名 TCP 嘅個人資料、資格同工作經驗。"]
       ],
       english: [
         ["(1)", "Not less than 7 days before the commencement of any building works or street works, the authorized person appointed in respect of the building works or street works shall, in the specified form, furnish to the Building Authority— (a) a notification, signed by the authorized person, of the appointment of the registered general building contractor, registered specialist contractor or registered minor works contractor in respect thereof and of the date upon which the building works or street works are to be commenced; and (b) an acceptance of such appointment, a confirmation of the date upon which the building works or street works are to be commenced and an undertaking of responsibility for strict compliance with the provisions of the Ordinance and regulations, signed by the registered general building contractor, registered specialist contractor or registered minor works contractor."],
         ["(2)", "Not less than 7 days before the commencement of any building works or street works, the authorized person, registered structural engineer or registered geotechnical engineer appointed in respect of the building works or street works shall, where a supervision plan is required— (a) notify the Building Authority in writing of the appointment of any technically competent person under regulation 37; and (b) provide the Building Authority with the personal particulars, qualifications and experience of the technically competent person."],
         ["(3)", "Not less than 7 days before the commencement of any building works or street works, the registered general building contractor or registered specialist contractor appointed in respect of the building works or street works shall, where a supervision plan is required— (a) notify the Building Authority in writing of the appointment of any technically competent person under regulation 41; and (b) provide the Building Authority with the personal particulars, qualifications and experience of the technically competent person."]
       ],
-      principle: "好多地盤新手以為「攞到 BA5 批圖同 BA8 開工同意書，聽朝就可以開機動工」——錯！仲要過第 20 條呢一關：\n① **開工前最少 7 日交 BA10**：由 AP 同註冊承建商雙簽，等屋宇署知邊間公司落場起樓、邊日開工，兼攞埋承建商嘅守法承諾書。\n② **雙線報齊 TCP 資料**：只要工程要交監工計劃書（SP / SPA），專業團隊（AP/RSE/RGE 嗰邊）同承建商嗰邊各自派邊幾個 T1–T5 級 TCP 睇場，一樣要喺開工最少 7 日前報齊（拆樓另外仲有專用表格 BA20）。\n記住時序方向：第 20 條係「事前 ≥7 日」，唔係事後 7 日！",
+      principle: "好多地盤新手以為「攞到 BA5 批圖同 BA8 開工同意書，聽朝就可以開機動工」——錯！仲要過第 20 條呢一關：\n① **開工前最少 7 日交 BA10**：由 AP 同承建商雙簽，等屋宇署知邊間公司落場起樓、邊日開工，兼攞埋承建商嘅守法承諾書。\n② **雙線報齊 TCP 資料**：只要工程要交 SP 或 SPA 監工計劃書，專業團隊（AP／RSE／RGE 嗰邊）同承建商嗰邊各自派邊幾個 T1–T5 級 TCP 睇場，一樣要喺開工最少 7 日前報齊（拆樓另外仲有專用表格 BA20）。\n記住時序方向：第 20 條係「事前 ≥7 日」，唔係事後 7 日！",
       clausePrinciples: {
-        "(1)": "BA10 係將承建商綁入法定責任網嘅入場券：一日未交妥 BA10，就算攞咗 BA8 開工同意都仲未算通知開工，亦無正式記錄邊間承建商負起施工責任。",
-        "(2)": "專業團隊（AP/RSE/RGE）同承建商嘅監工鏈係獨立分開嘅，所以 TCP 都要分兩條線呈報（(2) 款報專業方 TCP，(3) 款報承建商 TCP），等屋宇署審核雙方人手同資歷有冇重疊或不足。"
+        "(1)": "Form BA10 係將承建商綁入法定責任網嘅入場券：一日未交妥 BA10，就算攞咗 BA8 開工同意都仲未算通知開工，亦無正式記錄邊間承建商負起施工責任。",
+        "(2)": "專業團隊（AP／RSE／RGE）同承建商嘅監工鏈係獨立分開嘅，所以 TCP 都要分兩條線呈報（第 (2) 款報專業方 TCP，第 (3) 款報承建商 TCP），等屋宇署審核雙方人手同資歷有冇重疊或不足。"
       },
       forms: [
         ["BA10", "開工前最少 7 日提交：承建商委任通知、開工日期及承建商守法承諾書", "works"],
@@ -1015,9 +1018,9 @@
       title: "已廢除（舊街道工程通知）",
       enTitle: "(Repealed L.N. 438 of 1990)",
       headings: "已由 1990 年第 438 號法律公告廢除",
-      entries: [["(1)", "原文註明第 21 條已經喺 1990 年廢除（街道工程開工前通知而家統一由第 20 條管轄）。"]],
+      entries: [["(1)", "原文註明第 21 條已經喺 1990 年廢除，街道工程開工前通知而家統一由第 20 條管轄。"]],
       english: [["(1)", "(Repealed L.N. 438 of 1990)"]],
-      principle: "已廢除條文；街道工程而家同建築工程一樣，跟第 20 條喺開工前最少 7 日交 BA10。"
+      principle: "已廢除條文；街道工程而家同建築工程一樣，跟第 20 條喺開工前最少 7 日交 Form BA10。"
     },
     r22: {
       part: "3",
@@ -1033,12 +1036,12 @@
         "(7)": "拆樓換重型機械操作員 7 日內要報"
       },
       entries: [
-        ["(1)", "如果業主就單工程另外委任咗新嘅 AP、RSE、RGE、RGBC、RSC 或者 RMWC 接手，業主（委託做工程嘅人）要喺委任新人士之後 **7 日內**，書面通知建築事務監督新人個名（專業人士用 BA4；承建商用 BA10）。"],
-        ["(2)", "施工期間如果本身委任咗嘅人唔能夠或者唔肯再做，無須等屋宇署出命令，法律即刻要求對應嘅工程**自動停工**，直到搵到新人接替並按第 (1) 款通知咗監督先可以再開工：\n• 如果離任嘅係 **AP**：**全部工程**都要停；\n• 如果離任嘅係 **RSE**：**任何結構工程**都要停；\n• 如果離任嘅係 **RGE**：**任何岩土工程**都要停；\n• 如果離任嘅係 **RGBC／RSC／RMWC**：由佢負責做嗰批**建築或者街道工程**都要停。"],
+        ["(1)", "如果業主就單工程另外委任咗新嘅 AP、RSE、RGE、RGBC、RSC 或者 RMWC 接手，業主（委託做工程嘅人）要喺委任新人士之後 **7 日內**，書面通知建築事務監督新人個名（專業人士用 Form BA4，承建商用 Form BA10）。"],
+        ["(2)", "施工期間如果原本委任咗嘅人唔能夠或者唔肯再做，無須等屋宇署出命令，法律即刻要求對應嘅工程**自動停工**，直到搵到新人接替並按第 (1) 款通知咗監督先可以再開工。\n停工範圍按角色劃分：如果離任嘅係 AP，全部工程都要停；如果係 RSE 離任，任何結構工程都要停；如果係 RGE 離任，任何岩土工程都要停；如果係 RGBC、RSC 或者 RMWC 離任，就停止由佢負責做嗰批建築或者街道工程。"],
         ["(3)", "專業團隊（AP、RSE 或 RGE）如果更換咗按第 37 條委任嘅 TCP，要喺更改後 **7 日內**書面通知監督，並交埋新 TCP 嘅個人資料、資格同經驗。"],
-        ["(4)", "註冊承建商（RGBC、RSC 或 RMWC）如果更換咗按第 41 條委任嘅 TCP，同樣要喺更改後 **7 日內**書面通知監督，並交新 TCP 嘅資料、資格同經驗。"],
+        ["(4)", "負責工程嘅 RGBC、RSC 或 RMWC 承建商如果更換咗按第 41 條委任嘅 TCP，同樣要喺更改後 **7 日內**書面通知監督，並交新 TCP 嘅資料、資格同經驗。"],
         ["(5)", "只要專業團隊按第 37 條委任嘅 TCP 終止受委任，有關嘅 AP、RSE 或 RGE 必須即刻停止**由嗰位 TCP 負責監督嗰部分工程**，直至委任到新 TCP 頂上。"],
-        ["(6)", "同樣道理，只要承建商按第 41 條委任嘅 TCP 終止受委任，有關嘅註冊承建商必須即刻停止**由嗰位 TCP 負責監督嗰部分工程**，直至委任到新 TCP 頂上。"],
+        ["(6)", "同樣道理，只要承建商按第 41 條委任嘅 TCP 終止受委任，有關嘅 RGBC、RSC 或 RMWC 承建商必須即刻停止**由嗰位 TCP 負責監督嗰部分工程**，直至委任到新 TCP 頂上。"],
         ["(7)", "做拆卸工程嗰陣，如果有改動使用動力機械裝置或裝備嘅操作員，負責拆樓嘅 RSC 要喺更換後 **7 日內**書面通知監督，並交埋新操作員嘅個人詳情、資格同經驗。"]
       ],
       english: [
@@ -1050,10 +1053,10 @@
         ["(6)", "An RGBC, RSC or RMWC is required to cease that part of the works, which in accordance with the supervision plan, is under the supervision of the TCP appointed under regulation 41, on the cessation of such appointment until a new TCP is appointed."],
         ["(7)", "Where there is any change of operator of any powered mechanical plant or equipment used in demolition works, the RSC shall notify the Building Authority in writing within 7 days of the change with the new operator's personal particulars, qualifications and experience."]
       ],
-      principle: "BD 面試超高頻情境題：「起緊一幢新樓，做緊石屎上蓋同時地下砌緊磚牆，RSE 突然辭職，個地盤要唔要全盤停工？」\n用第 22(2) 條答得精準就即刻加分：\n• **AP 唔做** → 總指揮冇咗，**全地盤所有工程**即停；\n• **RSE 唔做** → 停**所有結構工程**（砌磚牆、抹灰等純非結構如果本身唔靠 RSE 監督就另計，但紮鐵倒石屎搭鋼架一定即停）；\n• **RGE 唔做** → 停**所有岩土工程**（例如 ELS 開挖、打樁、斜坡工程）；\n• **承建商唔做** → 停由佢接手嗰批工程；\n• **TCP 唔做**（第 (5)/(6) 款）→ 停**由嗰位 TCP 負責睇住嗰部分工程**！\n記住：呢條係**法定自動停工**，唔係等屋宇署出 BO §23 停工令先停！而且換人後新委任要 7 日內通知 BD（BA4／BA10），卸任承建商仲要按第 24 條經 AP 交 BA11。",
+      principle: "BD 面試超高頻情境題：「起緊一幢新樓，做緊石屎上蓋同時地下砌緊磚牆，RSE 突然辭職，個地盤要唔要全盤停工？」\n用第 22(2) 條答得精準就即刻加分：\n• **AP 唔做** → 總指揮冇咗，**全地盤所有工程**即停；\n• **RSE 唔做** → 停**所有結構工程**（砌磚牆、抹灰等純非結構如果本身唔靠 RSE 監督就另計，但紮鐵倒石屎搭鋼架一定即停）；\n• **RGE 唔做** → 停**所有岩土工程**（例如 ELS 開挖、打樁、斜坡工程）；\n• **承建商唔做** → 停由佢接手嗰批工程；\n• **TCP 唔做**（見第 (5)、(6) 款）→ 停**由嗰位 TCP 負責睇住嗰部分工程**！\n記住：呢條係**法定自動停工**，唔係等屋宇署出 BO §23 停工令先停！而且換人後新委任要 7 日內通知 BD（BA4／BA10），卸任承建商仲要按第 24 條經 AP 交 BA11。",
       clausePrinciples: {
-        "(2)": "點解停工範圍按角色畫得咁細？因為法例既要守住無人監督唔准開工嘅安全底線，又唔想因為一個專科人員離任就無辜拖死無關嘅其他非結構／非岩土工序——AP 管全局所以停全部，RSE/RGE 管專科所以停專科。",
-        "(5)": "TCP 離任一樣要即停嗰一截工程，堵塞「有 AP/RSE 掛名但實際落場監工嘅 T1–T5 走咗佬照起樓」嘅安全漏洞（無論 T1–T5 邊一級 TCP 離任都觸發）。"
+        "(2)": "點解停工範圍按角色畫得咁細？因為法例既要守住無人監督唔准開工嘅安全底線，又唔想因為一個專科人員離任就無辜拖死無關嘅其他非結構／非岩土工序——AP 管全局所以停全部，RSE／RGE 管專科所以停專科。",
+        "(5)": "TCP 離任一樣要即停嗰一截工程，堵塞「有 AP／RSE 掛名但實際落場監工嘅 T1–T5 走咗佬照起樓」嘅安全漏洞（無論 T1–T5 邊一級 TCP 離任都觸發）。"
       },
       forms: [
         ["BA4", "通知委任接手嘅新 AP、RSE 或 RGE 兼確認接受委任", "works"],
@@ -1076,9 +1079,9 @@
         "(2)": "因病或離港搵同業暫代，7 日內要交 BA21"
       },
       entries: [
-        ["開頭段", "當業主（委託做工程嘅人）按 BO 第 4(1) 條為工程委任 AP、RSE 或 RGE 嗰陣，就要用指明表格（Form BA4）通知建築事務監督，入面仲要有埋嗰位 AP、RSE 或 RGE 確認接受委任嘅簽署聲明。"],
+        ["開頭段", "當業主（委託做工程嘅人）按 BO 第 4(1) 條為工程委任 AP、RSE 或 RGE 嗰陣，就要用 Form BA4 呢份指明表格通知建築事務監督，入面仲要有埋嗰位 AP、RSE 或 RGE 確認接受委任嘅簽署聲明。"],
         ["(1)", "已經受委任嘅 AP、RSE 或 RGE，之後如果因為任何原因唔再受委任，就要喺離任後 **7 日內**，書面通知建築事務監督佢已經唔再獲委任。"],
-        ["(2)", "如果受委任嘅 AP、RSE 或 RGE 因為生病或者唔喺香港，按 BO 第 4(2) 條提名另一位同類註冊人士喺嗰段期間代佢頂檔，就要喺作出提名後**唔遲過 7 日**，用指明表格（Form BA21）通知建築事務監督，並夾埋暫代人士確認接受提名嘅聲明。"]
+        ["(2)", "如果受委任嘅 AP、RSE 或 RGE 因為生病或者唔喺香港，按 BO 第 4(2) 條提名另一位同類註冊人士喺嗰段期間代佢頂檔，就要喺作出提名後**唔遲過 7 日**，用 Form BA21 呢份指明表格通知建築事務監督，並夾埋暫代人士確認接受提名嘅聲明。"]
       ],
       english: [
         ["開頭段", "Where an authorized person, registered structural engineer or registered geotechnical engineer is appointed in respect of any building works or street works under section 4(1) of the Ordinance, the person for whom the building works or street works, as the case may be, are to be carried out shall furnish to the Building Authority in the specified form, a notice of the appointment and the confirmation by the authorized person, registered structural engineer or registered geotechnical engineer of his acceptance of the appointment."],
@@ -1088,7 +1091,7 @@
       principle: "分清「正式換人」同「病假／離港暫代」兩套手續：\n• **正式換人（第 (1) 款 ＋ 第 22 條）**：舊人 7 日內書面報離任；業主請新人交新 BA4（7 日內報 BD）；中間冇接上會觸發第 22(2) 條**自動停工**。\n• **短期暫代（第 (2) 款 ＋ BO §4(2)）**：由**原任專業人士本人**提名另一位同類註冊人士（AP 代 AP、RSE 代 RSE）短期代做，唔當作終止委任，所以**唔會觸發停工**，只要 7 日內交 **Form BA21**（連暫代人簽署確認）就得。",
       clausePrinciples: {
         "(1)": "要求離任者本人親自書面報 BD，唔好純靠業主單方面通知，避免業主炒咗原任 RSE 之後拖住唔報、照樣偷偷施工。",
-        "(2)": "短期去外地公幹或入醫院做手術，只要搵同級註冊同業簽 BA21 頂上，地盤就唔使因為第 22(2) 條停工。"
+        "(2)": "短期去外地公幹或入醫院做手術，只要搵同級註冊同業簽 Form BA21 頂上，地盤就唔使因為第 22(2) 條停工。"
       },
       forms: [
         ["BA4", "業主通知委任 AP、RSE 或 RGE 兼附對方接受確認", "works"],
@@ -1102,12 +1105,12 @@
       enTitle: "Duties of registered contractor who ceases to be appointed",
       headings: "承建商卸任後 7 日內交 BA11 畀 AP，並核證自己做到嗰截工程合例",
       entries: [
-        ["(1)", "受委任做建築或街道工程嘅 RGBC、RSC 或 RMWC 如果因為任何原因唔再做落去，要喺卸任後 **7 日內**，交 Form BA11 畀單工程嘅 **AP**（等 AP 按第 38 條喺收到後 7 日內轉交屋宇署）。\n承建商喺 BA11 入面要做兩件事：第一，通知自己唔再獲委任；第二，簽名核證截至離場為止由佢做嘅工程，係符合《建築物條例》同規例規定。"]
+        ["(1)", "受委任做建築或街道工程嘅 RGBC、RSC 或 RMWC 如果因為任何原因唔再做落去，要喺卸任後 **7 日內**，交 Form BA11 畀單工程嘅 **AP**（等 AP 按第 38 條喺收到後 7 日內轉交屋宇署）。\n承建商喺 Form BA11 入面要做兩件事：第一，通知自己唔再獲委任；第二，簽名核證截至離場為止由佢做嘅工程，係符合《建築物條例》同規例規定。"]
       ],
       english: [
         ["(1)", "Where a registered general building contractor, registered specialist contractor or registered minor works contractor appointed in respect of building works or street works ceases, for any reason, to be so appointed, he shall, within 7 days thereof, deliver to the authorized person appointed in respect of the building works or street works for submission to the Building Authority in accordance with the provisions of regulation 38 notice, in the specified form, that he has so ceased to be appointed, and shall, in such form, certify that the building works or street works, as the case may be, carried out by him have been carried out in accordance with the provisions of the Ordinance and regulations."]
       ],
-      principle: "點解卸任承建商交 BA11 係**「先交畀 AP、唔係自己直接交畀 BD」**？\n呢度配第 38 條形成雙重把關（兩棒「7 日＋7 日」）：\n① **劃清責任界線**：舊承建商 7 日內交 BA11 畀 AP，講明「我做到呢步為止嗰截都合規」，免得以後新承建商接手出問題嗰陣兩邊互相推卸（例如基礎由舊承建商打、上蓋由新承建商起）；\n② **確保 AP 即時知情同停工**：AP 係統籌人，收到 BA11 起 **7 日內**要按第 38 條轉交 BD，同時確保地盤落實第 22(2) 條停工，等業主搵到新承建商交新 BA10 先復工。",
+      principle: "點解卸任承建商交 BA11 係**「先交畀 AP、唔係自己直接交畀 BD」**？\n呢度配第 38 條形成雙重把關（兩棒「7 日＋7 日」）：\n① **劃清責任界線**：舊承建商 7 日內交 Form BA11 畀 AP，講明「我做到呢步為止嗰截都合規」，免得以後新承建商接手出問題嗰陣兩邊互相推卸（例如基礎由舊承建商打、上蓋由新承建商起）；\n② **確保 AP 即時知情同停工**：AP 係統籌人，收到 BA11 起 **7 日內**要按第 38 條轉交 BD，同時確保地盤落實第 22(2) 條停工，等業主搵到新承建商交新 BA10 先復工。",
       forms: [["BA11", "卸任承建商 7 日內交 AP 通知離任及核證已做部分（AP 依第 38 條再 7 日內轉交 BD）", "works"]],
       boRefs: ["§9"]
     },
@@ -1122,13 +1125,13 @@
         "(4)": "拆卸工程：AP／RSE／RGE 完工 14 日內直接交 BD"
       },
       entries: [
-        ["(1)", "任何建築工程一完工，註冊承建商（RGBC、RSC 或 RMWC）要喺 **7 日內**簽妥指明表格（視乎係咪產生新建築物而用 BA12/13，或者 BA14/14C），證明新樓係按條例、規例同已批圖則起好（或工程合規做完），並喺嗰 **7 日內**將表格交畀單工程嘅 AP、RSE 或者 RGE。"],
-        ["(2)", "（拆卸工程除外）如果無交去 RSE 或 RGE 嗰度，AP 要喺建築工程完工後 **14 日內**，喺承建商交嚟嗰張表上面再核證兩件事：工程已經按條例、規例同已批圖則做妥，同埋佢認為幢新樓或者該項工程喺**結構上安全**，然後喺同一 14 日限期內交去屋宇署。"],
-        ["(3)", "（拆卸工程除外）如果承建商將張表交咗畀 RSE 或 RGE：\n• 該 **RSE 或 RGE** 要喺收到表格後 **7 日內**，核證工程已經按條例、規例同已批圖則做好，並確認喺結構上（或者岩土方面）安全，然後交畀 AP；\n• **AP** 要喺收到 RSE／RGE 份證明後 **7 日內**，交埋上屋宇署。"],
-        ["(4)", "如果係**拆卸工程**，獲委任嘅 AP、RSE 同 RGE 要喺拆樓完工後 **14 日內**，交 Form BA14A（或精簡程序 BA14B）上屋宇署，核證以下三點："],
-        ["(4)(a)", "拆卸工程已經完全按照批准圖則做完；"],
-        ["(4)(b)", "仲留喺地盤嘅任何構築物或者樓宇，喺結構上係安全嘅；同埋"],
-        ["(4)(c)", "受拆樓影響嘅任何土地或者街道，依然有足夠安全度（Adequate Margin of Safety）。"]
+        ["(1)", "任何建築工程一完工，負責嘅 RGBC、RSC 或 RMWC 承建商要喺 **7 日內**簽妥指明表格（視乎工程有冇產生新建築物而用 Form BA12/13，或者 BA14/14C），證明新樓係按條例、規例同已批准圖則起好（或工程已經合規做完），並喺嗰 **7 日內**將表格交畀單工程嘅 AP、RSE 或者 RGE。"],
+        ["(2)", "除拆卸工程外，如果表格無交去 RSE 或 RGE 嗰度，AP 要喺建築工程完工後 **14 日內**，喺承建商交嚟嗰張表上面再核證兩件事：工程已經按條例、規例同已批准圖則做妥，同埋佢認為幢新樓或者該項工程喺**結構上安全**，然後喺同一 14 日限期內交去屋宇署。"],
+        ["(3)", "除拆卸工程外，如果承建商將張表交咗畀 RSE 或 RGE，該位 **RSE 或 RGE** 要喺收到表格後 **7 日內**核證工程已經按條例、規例同已批准圖則做好，並確認喺結構上或者岩土方面安全，然後交畀 AP。\n**AP** 收到 RSE 或 RGE 份證明之後，要喺 **7 日內**交埋上屋宇署。"],
+        ["(4)", "如果係**拆卸工程**，獲委任嘅 AP、RSE 同 RGE 要喺拆樓完工後 **14 日內**，交 Form BA14A（或精簡程序 BA14B）上屋宇署，核證以下三件事："],
+        ["(4)(a)", "第一，要核證拆卸工程已經完全按照批准圖則做完。"],
+        ["(4)(b)", "第二，要核證仲留喺地盤嘅任何構築物或者樓宇，喺結構上係安全嘅。"],
+        ["(4)(c)", "第三，要核證受拆樓影響嘅任何土地或者街道，依然有足夠安全度（Adequate Margin of Safety）。"]
       ],
       english: [
         ["(1)", "Within 7 days of the completion of any building works (including building works resulting in a new building), the RGBC, RSC and RMWC appointed in respect thereof shall, in the form specified for building works resulting in a new building or not so resulting, certify that the new building has been erected or such building works carried out in accordance with the Ordinance, regulations and approved plans, and shall, within the said 7 days, deliver such certificate to the AP, RSE or RGE."],
@@ -1139,11 +1142,11 @@
         ["(4)(b)", "any structure or building remaining on the site is, in his opinion, structurally safe; and"],
         ["(4)(c)", "any land or street affected by the demolition works has an adequate margin of safety."]
       ],
-      principle: "第 25 條係成部 Cap. 123A 最核心嘅「完工接力鏈」，考場最鍾意問三個問題：\n① **點解有 7 日 + 7 日 + 7 日接力？**\n承建商（RC）做完工程 7 日內交表。如果無 RSE/RGE 參與，AP 由完工計 14 日內核證交上 BD；如果有 RSE 或 RGE，就變成接力賽：RC 7 日內交 RSE/RGE → RSE/RGE 收到後 7 日內核證結構或岩土安全交 AP → AP 收到後 7 日內核證交 BD。\n② **新樓 BA13/BA12 同 A&A BA14 點揀？**\n只要結果產生咗 BO 第 2(1) 條講嘅「新建築物」（New Building），就交 BA13（申請 OP 入伙紙）或 BA12（申請 TOP 臨時入伙紙），跟住先會觸發 BO §21(7)/(8) 屋宇署 14 日批證時鐘；唔產生新樓嘅 A&A 用 BA14（或精簡程序 BA14C）。\n③ **拆樓 BA14A 要保三樣嘢**：唔係拆平就交功課，第 (4) 款要同時確認地盤內仲有嘅結構（例如保留嘅護土牆、地下室）安全，同埋隔籬地／馬路無因為拆樓卸荷而失穩。",
+      principle: "第 25 條係成部 Cap. 123A 最核心嘅「完工接力鏈」，考場最鍾意問三個問題：\n① **點解有 7 日 + 7 日 + 7 日接力？**\n承建商（RC）做完工程 7 日內交表。如果無 RSE／RGE 參與，AP 由完工計 14 日內核證交上 BD；如果有 RSE 或 RGE，就變成接力賽：RC 7 日內交 RSE／RGE → RSE／RGE 收到後 7 日內核證結構或岩土安全交 AP → AP 收到後 7 日內核證交 BD。\n② **新樓 BA13／BA12 同 A&A BA14 點揀？**\n只要結果產生咗 BO 第 2(1) 條講嘅「新建築物」（New Building），就交 BA13（申請 OP 入伙紙）或 BA12（申請 TOP 臨時入伙紙），跟住先會觸發 BO §21(7)/(8) 屋宇署 14 日批證時鐘；唔產生新樓嘅 A&A 用 BA14（或精簡程序 BA14C）。\n③ **拆樓 BA14A 要保三樣嘢**：唔係拆平就交功課，第 (4) 款要同時確認地盤內仲有嘅結構（例如保留嘅護土牆、地下室）安全，同埋隔籬地／馬路無因為拆樓卸荷而失穩。",
       clausePrinciples: {
         "(1)": "第一棒一定係落手起樓嘅承建商簽名交證，確認現場施工跟足條例、規例同已批圖則，唔可以由 AP 跳過承建商自己交。",
         "(3)": "要注意「7 日」嘅起計點：RSE／RGE 嗰 7 日係由「收到承建商份表嗰日」起計；AP 嗰 7 日係由「收到 RSE／RGE 份表嗰日」起計，而唔係一齊由完工嗰日開始倒數。",
-        "(4)": "拆卸工程特別容易留低安全手尾（例如半拆危牆、臨時支撐拆走後斜坡或鄰樓受力改變），所以第 (4)(b) 同 (c) 段專登要求 AP、RSE 同 RGE 一齊向 BD 擔保剩餘結構同鄰地安全。"
+        "(4)": "拆卸工程特別容易留低安全手尾（例如半拆危牆，或者拆走臨時支撐後斜坡同鄰樓受力改變），所以第 (4)(b) 同 (c) 段專登要求 AP、RSE 同 RGE 一齊向 BD 擔保剩餘結構同鄰地安全。"
       },
       forms: [
         ["BA13", "新建築物完工證明兼申請入伙紙（OP）", "works"],
@@ -1167,7 +1170,7 @@
         "(3)": "水務監督收到申請後 10 日內要發證"
       },
       entries: [
-        ["(1)", "如果新建樓宇按 Cap. 123I 裝有水廁、尿廁等便溺污水設備，AP 喺按第 25(2) 條交完工證明書（BA13）嗰陣，要一併交埋下面其中一份證明書：\n(a) **水務監督**發出嘅證明書，證明已按 Cap. 123I 第 10A 條由水務設施接駁永久供水；或者\n(b)–(c) 如經建築事務監督批准改由地盤水井或者其他水源供水，就由 AP 按第 10A 條出證明書。"],
+        ["(1)", "如果新建樓宇按 Cap. 123I 裝有水廁、尿廁等便溺污水設備，AP 喺按第 25(2) 條交 Form BA13 完工證明書嗰陣，要一併交埋永久供水證明書。\n一般情況下，要交**水務監督**按 Cap. 123I 第 10A 條發出嘅證明書，證明已經由水務設施接駁永久供水；如果經建築事務監督批准改由地盤水井或者其他水源供水，就改由 AP 按第 10A 條出證明書。"],
         ["(2)", "如果新建樓宇按 Cap. 123I 裝有廢水設備或者淋浴設備，同樣要喺交 BA13 嗰陣一併夾附水務監督（或獲准例外下由 AP）發出嘅永久供水證明書。"],
         ["(3)", "水務監督收到書面申請之後，必須喺 **10 日內**發出呢條規定嘅供水證明書（實務上即水務署簽發嘅「水紙」／完工接駁證明）。"]
       ],
@@ -1176,7 +1179,7 @@
         ["(2)", "On the completion of any new building in which any waste fitment or shower has been provided in accordance with Cap. 123I, the AP shall send together with the regulation 25(2) certificate a like water supply certificate."],
         ["(3)", "The water authority shall issue a certificate required under this regulation within 10 days of receiving an application in writing therefor."]
       ],
-      principle: "點解新樓起好晒石屎裝好玻璃，無「水紙」一樣攞唔到入伙紙（OP）？\n就係因為 BO §21(6)(e) 授權屋宇署：如果「規例規定嘅供水仲未妥善接駁」，就可以拒發 OP 或 TOP！而嗰條規例正正就係 Cap. 123A 第 25A 條聯同 Cap. 123I 第 10A 條。水務署出證有 10 日法定時限，AP 攞齊水紙同消防處證明（BO §21(6)(d)）先好連 BA13 遞上 BD。",
+      principle: "點解新樓起好晒石屎裝好玻璃，無「水紙」一樣攞唔到入伙紙（OP）？\n就係因為 BO §21(6)(e) 授權屋宇署喺規例規定嘅供水仲未妥善接駁時，拒發 OP 或 TOP！而嗰條規例正正就係 Cap. 123A 第 25A 條聯同 Cap. 123I 第 10A 條。水務署出證有 10 日法定時限，AP 攞齊水紙同按 BO §21(6)(d) 取得嘅消防處證明先好連 BA13 遞上 BD。",
       forms: [["BA13", "申請新樓 OP 時須一併附交第 25A 條永久供水證明書", "works"]],
       boRefs: ["§21"],
       otherRegRefs: ["cap123i"]
@@ -1191,13 +1194,13 @@
       },
       entries: [
         ["(1)", "負責私家街道或屋苑通路工程嘅 RGBC 或 RSC，要喺街道工程做完後 **7 日內**，用 Form BA14 證明工程係跟足《建築物條例》同規例去做，並喺嗰 7 日內將張表交畀工程嘅 AP。"],
-        ["(2)", "單街道工程嘅 AP 要喺工程做完後 **14 日內**，喺承建商交嚟嗰張 BA14 上面核證工程係按照建築事務監督批准嘅圖則做好，並喺同一 14 日限期內交上屋宇署。"]
+        ["(2)", "負責嗰單街道工程嘅 AP 要喺工程做完後 **14 日內**，喺承建商交嚟嗰張 BA14 上面核證工程係按照建築事務監督批准嘅圖則做好，並喺同一 14 日限期內交上屋宇署。"]
       ],
       english: [
         ["(1)", "Within 7 days of the completion of any street works, the RGBC or RSC appointed in respect thereof shall, in the specified form, certify that such works have been carried out in accordance with the provisions of the Ordinance and regulations and shall, within the said 7 days, deliver such certificate to the AP."],
         ["(2)", "Within 14 days of the completion of any street works, the AP appointed in respect thereof shall, in the specified form delivered to him under paragraph (1), certify that such works have been carried out in accordance with the plans approved in respect thereof by the Building Authority and shall, within the said 14 days, send such certificate to the Building Authority."]
       ],
-      principle: "屋苑項目入面新起嘅私家街道或者屋苑通路做完一樣要交 BA14 核證！\n仲要記得配合 BO §21(6)(b) 一齊睇：如果屋苑大樓本身起好晒，但條必需經過嘅新私家街／通路仲未做完交 BA14 過關，屋宇署一樣有權唔批新樓嘅入伙紙（OP）！",
+      principle: "屋苑項目入面新起嘅私家街道或者屋苑通路做完一樣要交 Form BA14 核證！\n仲要記得配合 BO §21(6)(b) 一齊睇：如果屋苑大樓本身起好晒，但條必需經過嘅新私家街／通路仲未做完交 BA14 過關，屋宇署一樣有權唔批新樓嘅入伙紙！",
       forms: [["BA14", "街道工程完工證明書（RC 7 日交 AP；AP 14 日內交 BD）", "works"]],
       boRefs: ["§2", "§21", "§29"],
       otherRegRefs: ["cap123g"]
@@ -1207,7 +1210,7 @@
       title: "已廢除（舊通知送達）",
       enTitle: "(Repealed L.N. 438 of 1990)",
       headings: "已由 1990 年第 438 號法律公告廢除",
-      entries: [["(1)", "原文註明第 27 條已經喺 1990 年廢除（通知同命令點樣送達已經統一寫喺《建築物條例》第 35 條）。"]],
+      entries: [["(1)", "原文註明第 27 條已經喺 1990 年廢除，通知同命令點樣送達已經統一寫喺《建築物條例》第 35 條。"]],
       english: [["(1)", "(Repealed L.N. 438 of 1990)"]],
       principle: "已廢除條文；送達通知同命令嘅規則去返主條例 BO 第 35 條睇。",
       boRefs: ["§35"]
@@ -1223,7 +1226,7 @@
       english: [
         ["(1)", "Every authorized person, registered structural engineer and registered geotechnical engineer engaged to supervise, and registered general building contractor, registered specialist contractor and registered minor works contractor engaged to carry out, any work of emergency shall, within 48 hours thereof, certify, on the form specified for the purposes of section 19 of the Ordinance, that he has been so engaged."]
       ],
-      principle: "記住緊急工程（BO §19）係「兩條腿行」嘅通報機制：\n遇到山泥傾瀉、外牆或者護土牆就快冧落街等急事，法例准業主先落手搶險唔使等 BA8 開工同意，但同時要做到：\n① 業主或負責人士要按 BO §19(1)(b) 盡快交 BA7 通知屋宇署做咗咩緊急工程同原因；\n② 所有受聘睇場監督或者落手搶修嘅 AP／RSE／RGE 同註冊承建商，必須喺 **48 小時內**按本條喺 BA7 簽名確認自己接手負責，之後仲要喺緊急情況完結後 14 日內向 BD 報備同補交圖則。",
+      principle: "遇上 BO §19 講嘅緊急工程時，通報係兩條腿並行嘅機制：\n遇到山泥傾瀉、外牆或者護土牆就快冧落街等急事，法例准業主先落手搶險唔使等 BA8 開工同意，但同時要做到：\n① 業主或負責人士要按 BO §19(1)(b) 盡快交 Form BA7 通知屋宇署做咗咩緊急工程同原因；\n② 所有受聘睇場監督或者落手搶修嘅 AP／RSE／RGE 同承建商，必須喺 **48 小時內**按本條喺 Form BA7 簽名確認自己接手負責，之後仲要喺緊急情況完結後 14 日內向 BD 報備同補交圖則。",
       forms: [["BA7", "緊急工程報備，以及受聘 AP／RSE／RGE／RC 於 48 小時內核證受聘", "works"]],
       boRefs: ["§19"],
       quiz: [
@@ -1241,10 +1244,10 @@
         "(3)": "欠資料被拒之後補交，當作一項新申請"
       },
       entries: [
-        ["(1)", "除咗第 33 條（已批同意開工嘅工程改圖加建）另有安排之外，申請批准建築工程或者街道工程圖則，都要用 Form BA5 遞交，並夾埋規例要交嘅文件（例如第 18 條嘅 BA6、第 18A 條嘅合規聲明、第 8/9 條計算書）。"],
+        ["(1)", "除咗第 33 條講嘅已開工工程改圖加建之外，申請批准建築工程或者街道工程圖則，都要用 Form BA5 遞交，並夾埋規例要交嘅文件（例如第 18 條嘅 Form BA6、第 18A 條嘅合規聲明、第 8 或第 9 條嘅計算書）。"],
         ["(1A)", "建築事務監督有權就呢份批圖申請收取訂明費用（見第 42 條第 7 及 7A 項）。"],
-        ["(2)", "受第 11A 條（半山區地基同平整圖一定要打包一齊交）規限之外，第 8 或第 9 條要求嘅任何一份或者幾份圖則（例如先交打樁地基圖、幾個月後再交上蓋結構圖），都可以分開逐次申請批准。"],
-        ["(3)", "如果屋宇署之前因為圖則唔夠資料而按 BO §16(1)(i) 或 §16(2)(f) 拒批，之後你補交資料或者再入圖，法例會**當作你重新提出一份新申請**（唔會影響第 30(3) 條重新起計審批限期）。"]
+        ["(2)", "受第 11A 條半山區地基同平整圖必須一併呈交嘅規則規限之外，第 8 或第 9 條要求嘅任何一份或者幾份圖則（例如先交打樁地基圖、幾個月後再交上蓋結構圖），都可以分開逐次申請批准。"],
+        ["(3)", "如果屋宇署之前因為圖則唔夠資料而按 BO §16(1)(i) 或 §16(2)(f) 拒批，之後你補交資料或者再入圖，法例會**當作你重新提出一份新申請**，唔會影響第 30(3) 條重新起計審批限期。"]
       ],
       english: [
         ["(1)", "Save as provided in regulation 33, application for approval of plans of building works or street works shall be made in the specified form and shall be accompanied by such documents as are required under these regulations."],
@@ -1252,7 +1255,7 @@
         ["(2)", "Subject to regulation 11A, any one or more of such plans may be submitted for approval separately."],
         ["(3)", "Without prejudice to regulation 30(3), the submission of further particulars or other plans consequent upon the refusal of the Building Authority to give his approval under section 16(1)(i) or (2)(f) of the Ordinance shall be deemed to be a fresh application for approval of the plans so refused."]
       ],
-      principle: "實際起大廈點解成日「打樁圖先交、地庫 ELS 跟住交、上蓋結構圖過半年先交」？就係靠第 29(2) 條容許分階段入圖批核（唯獨半山第 1 號地區要跟第 11A 條地基連平整圖一齊交）。\n至於第 (3) 款亦好實際：如果批圖因為缺料被 BD 按 BO §16(1)(i) 拒批，你補料再交嗰日就係「新申請」，重新按第 30(3) 條計 30 日或者 60 日審批時限，唔會繼續扣舊申請剩低嘅日數。",
+      principle: "實際起大廈點解成日「打樁圖先交、地庫 ELS 跟住交、上蓋結構圖過半年先交」？就係靠第 29(2) 條容許分階段入圖批核（唯獨半山第 1 號地區要跟第 11A 條地基連平整圖一齊交）。\n至於第 (3) 款亦好實際：如果入則因為缺料被 BD 按 BO §16(1)(i) 拒批，你補料再交嗰日就係「新申請」，重新按第 30(3) 條計 30 日或者 60 日審批時限，唔會繼續扣舊申請剩低嘅日數。",
       forms: [["BA5", "申請批准建築工程或街道工程圖則", "works"]],
       boRefs: ["§14", "§15", "§16"]
     },
@@ -1269,15 +1272,15 @@
       },
       entries: [
         ["(1)", "屋宇署正式批准交嚟嘅圖則，必須做齊下面兩件事先算數："],
-        ["(1)(a)", "向申請人送達書面批准通知；同埋"],
-        ["(1)(b)", "喺圖則上面蓋印、簽名同寫上日期（但**結構計算書同岩土計算書除外**，計算書本身唔會蓋批准印）。"],
+        ["(1)(a)", "第一，要向申請人送達書面批准通知。"],
+        ["(1)(b)", "第二，要喺圖則上面蓋印、簽名同寫上日期，但結構計算書同岩土計算書除外（計算書本身唔會蓋批准印）。"],
         ["(1A)", "已經按第 (1)(b) 段蓋印簽妥批准嘅圖則，要退回或者提供畀有關嘅 AP、RSE 或 RGE。"],
         ["(2)", "只要申請人要求，建築事務監督可以只針對交上嚟嘅其中一份或者幾份圖則分開批出。"],
-        ["(3)", "按 BO §15，如果屋宇署過咗限期都無發書面信拒批，法律就當批圖申請已經通過。唔同情況嘅限期如下："],
-        ["(3)(a)", "**第一次交去批**嘅圖則：由交圖嗰日起計 **60 日**；"],
-        ["(3)(b)", "以前交過、今次改到極大範圍以致建築事務監督認為屬於**重大修訂（Major Revision）**而再交嘅圖則：由最後交圖嗰日起計 **60 日**；"],
-        ["(3)(c)", "其他情況再交嘅圖則（即係一般執漏重交 Resubmission 或輕微修改）：由最後交圖嗰日起計 **30 日**。"],
-        ["(4)", "如果建築事務監督認為再交嘅圖則構成重大修訂，必須喺最後交圖嗰日起計**唔遲過 30 日內**，書面通知獲委任嘅 AP、RSE 或 RGE（如果 30 日內無出聲話係 Major Revision，就即刻當一般重交跟 30 日批圖限期計，唔可以過期先補話係 60 日！）。"]
+        ["(3)", "按 BO §15，如果屋宇署過咗限期都無發書面信拒批，法律就當批圖申請已經通過，唔同情況嘅限期如下："],
+        ["(3)(a)", "**第一次交去批**嘅圖則，審批期限係由交圖嗰日起計 **60 日**。"],
+        ["(3)(b)", "以前交過、今次改到極大範圍以致建築事務監督認為屬於**重大修訂（Major Revision）**而再交嘅圖則，審批期限係由最後交圖嗰日起計 **60 日**。"],
+        ["(3)(c)", "其他情況再交嘅圖則，即係一般執漏重交（Resubmission）或者輕微修改，審批期限係由最後交圖嗰日起計 **30 日**。"],
+        ["(4)", "如果建築事務監督認為再交嘅圖則構成重大修訂，必須喺最後交圖嗰日起計**唔遲過 30 日內**，書面通知獲委任嘅 AP、RSE 或 RGE。如果 30 日內無出聲話係 Major Revision，就即刻當一般重交跟 30 日限期計，唔可以過期先補話係 60 日。"]
       ],
       english: [
         ["(1)", "The approval by the Building Authority of a plan submitted to the Building Authority is to be signified by—"],
@@ -1294,8 +1297,8 @@
       principle: "做 BD SE 每日都要盯緊嘅「審圖法定死線（Statutory Clock）」就喺第 30(3)–(4) 條！記住三個實務關鍵：\n① **點解 BD 唔會喺計數簿蓋批准印？** 第 (1)(b) 款括號寫明「結構計算書同岩土計算書除外」。屋宇署只會喺繪圖圖則（Plans）上面蓋批准印同簽名；計數紙錯漏責任永遠跟返簽名交圖嘅 RSE／RGE。\n② **60 日 vs 30 日紅線**：新圖 60 日；一般重交（Resubmission）只有 **30 日**！就算份重交圖真係改到面目全非屬於 Major Revision（原本有 60 日審批期兼要收 Major Revision 費），Case Officer 都必須喺收圖起計 **30 日內**發信通知 AP／RSE／RGE，過咗第 30 日先諗起就太遲，會觸發 BO §15 視為批准！\n③ 至於點判斷算唔算 Major Revision，通常要睇結構系統、主樑柱布局、荷載路徑或者地盤用途／面積係咪有大幅度改動（詳見 PNAP ADM-19 及 ADM-14）。",
       clausePrinciples: {
         "(1)": "只寄一封話「OK」嘅電郵唔算完成第 (1) 款；一定要同時發書面批准通知，同埋喺批出嘅圖則上蓋印、簽名同寫上日期（電子呈交 ESH 下就以系統電子蓋印簽署文本提供返畀專業人士）。",
-        "(3)": "呢個 60／60／30 日只係屋宇署「審批圖則」嘅期限（交 BA5）；批完圖之後再交 BA8 申請開工同意，限期另計第 32(3) 條嘅 28 日！",
-        "(4)": "為咗防止部門第 58 日先突然同申請人講「其實你份圖算 Major Revision 所以唔計 30 日」，第 (4) 款強制要求 BD 必須喺 30 日內通知（呢點亦連住第 42 條第 7A 項收取 Major Revision 批圖費）。"
+        "(3)": "呢個 60／60／30 日只係屋宇署經 Form BA5 審核圖則嘅期限；批完圖之後再交 Form BA8 申請開工同意，限期另計第 32(3) 條嘅 28 日！",
+        "(4)": "為咗防止部門第 58 日先突然同申請人講「其實你份圖算 Major Revision 所以唔計 30 日」，第 (4) 款強制要求 BD 必須喺 30 日內通知（呢點亦連住第 42 條第 7A 項收取 Major Revision 費用）。"
       },
       boRefs: ["§14", "§15", "§16"],
       quiz: [
@@ -1311,14 +1314,14 @@
         "(2)": "申請拆樓開工一定要附埋機械操作員資歷"
       },
       entries: [
-        ["(1)", "除咗第 (2) 款對拆樓嘅額外規定之外，圖則獲批之後想申請建築事務監督同意開工，要用指明表格交申請（一般用 Form BA8；如果符合特定條件想批圖同開工同意一齊申請，可以用 Form BA8A）。"],
+        ["(1)", "除咗第 (2) 款對拆樓嘅額外規定之外，圖則獲批之後想申請建築事務監督同意開工，要用 Form BA8 呢份指明表格交申請；如果符合特定條件想將申請批准同開工同意一齊搞，可以用 Form BA8A。"],
         ["(2)", "申請同意展開任何**拆卸工程**嗰陣，一定要交齊將會喺地盤操作動力機械裝置或裝備（例如吊上樓面拆樓嘅挖泥機、破碎機）嘅操作員個人詳情、資格同經驗。"]
       ],
       english: [
         ["(1)", "Subject to paragraph (2), any application for the consent of the Building Authority for the commencement of any building works or street works shown on any approved plans shall be made in the specified form."],
         ["(2)", "The application for the consent of the Building Authority for the commencement of any demolition works must be accompanied by the personal particulars, qualifications and experience of the operators of any powered mechanical plant or equipment proposed to be used in the demolition works."]
       ],
-      principle: "攞開工同意（Consent）一定要以「已經有批准圖則」做基礎（除咗符合 PNAP APP-97 / ADM-23 指定簡單項目用 BA8A 同步批圖同批同意）。\n拆舊樓特別容易發生重型機器操作失誤壓穿樓板或者撞冧隔離牆嘅意外（見第 8(4)(d) 條機械運作安全報告），所以第 31(2) 條強制規定交 BA8 攞拆樓開工紙嗰陣就要交齊機械操作員資格同經驗（日後中途換人一樣要按第 22(7) 條 7 日內報 BD）。",
+      principle: "攞開工同意（Consent）一定要以「已經有批准圖則」做基礎，除咗符合 PNAP APP-97 / ADM-23 指定簡單項目可用 Form BA8A 同步審批。\n拆舊樓特別容易發生重型機器操作失誤壓穿樓板或者撞冧隔離牆嘅意外（見第 8(4)(d) 條機械運作安全報告），所以第 31(2) 條強制規定交 BA8 攞拆樓開工紙嗰陣就要交齊機械操作員資格同經驗（日後中途換人一樣要按第 22(7) 條 7 日內報 BD）。",
       forms: [
         ["BA8", "申請同意展開經批准圖則嘅建築工程或街道工程", "works"],
         ["BA8A", "符合條件時同時申請批准圖則及展開建築工程同意", "works"]
@@ -1337,18 +1340,18 @@
       },
       entries: [
         ["(1)", "建築事務監督同意展開建築工程或者街道工程，必須向申請人送達書面通知先算數。"],
-        ["(2)", "就算全幢樓嘅圖則都批晒，建築事務監督亦可以只批準當中**某一部分工程**開工（即係分期／分階段開工同意，例如先批試樁、再批地庫、最後批上蓋）。"],
-        ["(3)", "按 BO §15，過咗限期未發書面拒絕就當作已批開工同意嘅期限，係 **28 日**（但要同時受 BO §14A 監工計劃書規定同 §16(3) 前置條件限制）。"]
+        ["(2)", "就算全幢樓嘅圖則都批晒，建築事務監督亦可以只批准當中**某一部分工程**開工，即係分階段開工同意（例如先批試樁、再批地庫、最後批上蓋）。"],
+        ["(3)", "按 BO §15，過咗限期未發書面拒絕就當作已批開工同意嘅期限係 **28 日**，但呢條同時受 BO §14A 監工計劃書規定同 §16(3) 前置條件限制。"]
       ],
       english: [
         ["(1)", "The consent of the Building Authority to the commencement of any building works or street works shall be signified by notice in writing served on the person applying therefor."],
         ["(2)", "The Building Authority may give his consent to the commencement of any part of any building works the plans of which have been approved."],
         ["(3)", "The period referred to in section 15 of the Ordinance in connexion with consent being deemed to have been given shall be 28 days."]
       ],
-      principle: "第 32 條要記清一個數字同兩個經典陷阱：\n• **數字**：批圖係 60 日（新／大改）或 30 日（重交），但**批開工同意一律係 28 日**！\n• **陷阱 1（BO §14A 監工計劃書紅線）**：如果呢單工程法例要你交監工計劃書（Supervision Plan）而你申請開工同意嗰陣仲未交妥，BO §14A(1) 明文阻止「視為同意」生效——就算屋宇署 28 日無覆，你都**唔可以**當作獲批開工！\n• **陷阱 2（分階段同意範圍）**：第 (2) 款准 BD 分截批開工同意。攞到「第一階段打樁開工同意」唔代表可以順手開挖地庫或者起上蓋；未攞到涵蓋嗰一截嘅同意就搶閘動工，一樣可觸犯 BO §40(1AA)！",
+      principle: "第 32 條要記清一個數字同兩個經典陷阱：\n• **數字**：申請審批新圖或大改係 60 日、一般重交係 30 日，但**審核開工同意一律係 28 日**！\n• **陷阱 1（BO §14A 監工計劃書紅線）**：如果呢單工程法例要交監工計劃書而申請人交 BA8 嗰陣仲未交妥，BO §14A(1) 明文阻止「視為同意」生效——就算屋宇署 28 日無覆，都**唔可以**當作獲批開工！\n• **陷阱 2（分階段同意範圍）**：第 (2) 款准 BD 分截批開工同意。攞到「第一階段打樁開工同意」唔代表可以順手開挖地庫或者起上蓋；未攞到涵蓋嗰一截嘅同意就搶閘動工，一樣可觸犯 BO §40(1AA)！",
       clausePrinciples: {
-        "(2)": "大型地盤好少一張 BA8 批晒全盤開工，通常因為地基未完、ELS 監測基準未定好或者地契條件未清，所以會用第 (2) 款分階段批出同意，控制高風險工序順序進行。",
-        "(3)": "呢個 28 日同時要過齊 BO §14A（交齊監工計劃書）同 §16(3)（批圖無過兩年、交妥規定文件同費用、履行晒開工前條件）；任何一項未過，BD 都有權拒批。"
+        "(2)": "大型地盤好少一張 Form BA8 批晒全盤開工，通常因為地基未完、ELS 監測基準未定好或者地契條件未清，所以會用第 (2) 款分階段批出同意，控制高風險工序順序進行。",
+        "(3)": "呢個 28 日同時要過齊 BO §14A（交齊監工計劃書）同 §16(3)（已批圖則無過兩年、交妥規定文件同費用、履行晒開工前條件）；任何一項未過，BD 都有權拒批。"
       },
       forms: [["BA8 / BA8A", "申請開工同意（28 日法定處理期限）", "works"]],
       boRefs: ["§14", "§14A", "§15", "§16", "§17"]
@@ -1373,10 +1376,10 @@
         "(3)": "批咗之後會蓋印加落原有同意書清單"
       },
       entries: [
-        ["(1)", "如果一單工程已經攞咗開工同意，施工中途想改設計或者加建部分，就要書面向建築事務監督申請，並附上下面兩樣：\n(a) 畫清楚改動或加建內容嘅新圖則；同埋\n(b) 原本按第 32(1) 條發畀你嗰份開工同意通知書。"],
+        ["(1)", "如果一單工程已經攞咗開工同意，施工中途想改設計或者加建部分，就要書面向建築事務監督申請，並附上兩樣文件：第一，畫清楚改動或加建內容嘅新圖則；第二，原本按第 32(1) 條發畀你嗰份開工同意通知書。"],
         ["(1A)", "建築事務監督可以就呢個申請收取訂明費用（見第 42 條第 7 及 7A 項）。"],
         ["(2)", "呢類申請適用 BO 第 15 條，如果屋宇署無書面拒絕，**28 日內**就會視為同時批出修改圖則同同意展開修改部分。"],
-        ["(3)", "建築事務監督批准改圖並同意開工嗰陣，會做兩步：\n(a) 按第 30 條喺新改動圖則上面蓋印、簽名同寫日期；同埋\n(b) 將新改動圖則加埋落原本張開工同意通知書嘅圖則清單入面。"]
+        ["(3)", "建築事務監督批准改圖並同意開工嗰陣，會分兩步辦理：首先按第 30 條喺新改動圖則上面蓋印、簽名同寫日期，然後再將新改動圖則加埋落原本張開工同意通知書嘅圖則清單入面。"]
       ],
       english: [
         ["(1)", "Where it is desired to alter or add to any building works or street works for the commencement of which consent has been given, application shall be made in writing to the Building Authority and shall be accompanied by— (a) plans showing the alterations or additions; and (b) the notice of consent given under regulation 32(1) in respect of such building works or street works."],
@@ -1384,7 +1387,7 @@
         ["(2)", "The provisions of section 15 of the Ordinance shall apply to such an application, and the period within which consent is to be deemed to have been given shall be 28 days."],
         ["(3)", "Where the Building Authority approves plans submitted under this regulation and gives his consent to the commencement of the building works or street works shown thereon, he shall signify his approval and consent— (a) on the plans submitted in the manner prescribed by regulation 30; and (b) by adding such plans to the list of plans in the notice of consent."]
       ],
-      principle: "地盤邊起邊改設計係常事（例如改地庫牆厚、調一調主力樑位置），呢條就係處理「已攞開工同意工程嘅設計修訂（Amendments）」嘅正式途徑（日常喺 BA5/BA8A 申請修訂）。\n點解第 (2) 款行 **28 日**唔係 60 日？因為當局將「批改動圖」同「將新圖加落原有開工同意書」兩步合一，快批快上馬（第 (3)(b) 段）。當然，如果改動範圍大到構成「重大修訂（Major Revision）」，一樣要跟第 30 同第 42 條核對時限同收費。",
+      principle: "地盤邊起邊改設計係常事（例如改地庫牆厚、調一調主力樑位置），呢條就係處理已批開工工程設計修訂嘅正式途徑，日常會用 Form BA5 或 BA8A 提交申請。\n點解第 (2) 款行 **28 日**唔係 60 日？因為當局將「批改動圖」同「將新圖加落原有開工同意書」兩步合一，快批快上馬。當然，如果改動範圍大到構成「重大修訂（Major Revision）」，一樣要跟第 30 同第 42 條核對時限同收費。",
       forms: [["BA5 / BA8A", "申請修改已獲同意展開嘅工程圖則，並納入原有開工同意清單", "works"]],
       boRefs: ["§14", "§15"]
     },
@@ -1394,7 +1397,7 @@
       enTitle: "Consent to the resumption of suspended work",
       headings: "停工滿 3 個月恢復同意時，喺原同意書上面批註",
       entries: [
-        ["(1)", "如果攞咗開工同意後 3 個月都無開工，或者開咗工但停頓咗 3 個月，原本個同意按 BO 第 20 條會自動失效。當建築事務監督之後批准續期恢復（Form BA9），就會喺原本張開工同意通知書上面加寫續期批註。"]
+        ["(1)", "如果攞咗開工同意後 3 個月都無開工，或者開咗工但停頓咗 3 個月，原本個同意按 BO 第 20 條會自動失效。當建築事務監督之後按 Form BA9 批准續期恢復，就會喺原本張開工同意通知書上面加寫續期批註。"]
       ],
       english: [
         ["(1)", "Where under the provisions of section 20 of the Ordinance the Building Authority renews his consent for the commencement of any building works or street works he shall endorse a note of such renewal on the notice of consent relating to the building works or street works."]
@@ -1409,12 +1412,12 @@
       enTitle: "Duties imposed by this Part not to prejudice any other duties imposed by Ordinance or other regulations",
       headings: "Part 5 監工職責係額外加上去，唔會減輕原有法定義務",
       entries: [
-        ["(1)", "第 5 部（第 36 至 41 條）寫明嘅地盤監工同交圖職責，係額外加上去嘅，唔會取代或者減輕 AP、RSE、RGE、RGBC、RSC 或 RMWC 喺《建築物條例》同其他規例下面嘅原有責任（例如 BO §4(3)、§9(5)–(6) 同 Cap. 123C 拆樓規定）。"]
+        ["(1)", "第 5 部（第 36 至 41 條）寫明嘅地盤監工同交圖職責係額外加上去嘅，唔會取代或者減輕 AP、RSE、RGE 同 RGBC、RSC、RMWC 喺 BO §4(3)、§9(5)–(6) 同 Cap. 123C 拆樓規定等《建築物條例》同其他規例下面嘅原有責任。"]
       ],
       english: [
         ["(1)", "The duties imposed, by the regulations in this Part, upon an authorized person, registered structural engineer, registered geotechnical engineer, registered general building contractor, registered specialist contractor or registered minor works contractor appointed in respect of building works or street works shall be without prejudice to any duties imposed upon such authorized person, registered structural engineer, registered geotechnical engineer, registered general building contractor, registered specialist contractor or registered minor works contractor by any other provision of the Ordinance or regulations made thereunder."]
       ],
-      principle: "做齊 Part 5（例如派齊 TCP 駐場、保存監工紀錄 12 個月）唔等於甩晒身！如果地盤發現原本獲批圖則原來有錯，照起會違例（BO §4(3)(b) 強制專業人士要即刻通報 BD），或者做拆樓要跟足 Cap. 123C 防護要求，呢啲主條例同其他規例嘅責任全部一齊生效，唔會互相抵銷。",
+      principle: "做齊 Part 5（例如派齊 TCP 駐場、保存監工紀錄 12 個月）唔等於甩晒身！如果地盤發現原本已經批准嘅圖則有錯，照起會違例，專業人士依然要按 BO §4(3)(b) 即刻通報 BD；做拆樓亦要繼續跟足 Cap. 123C 防護要求。主條例同其他規例嘅責任係全部一齊生效，唔會互相抵銷。",
       boRefs: ["§4", "§9"]
     },
     r36: {
@@ -1426,14 +1429,14 @@
         "(2)": "就算結構／岩土圖由 RSE／RGE 畫，AP 都要確保交到承建商手"
       },
       entries: [
-        ["(1)", "獲委任嘅 AP 必須交一套以下文件畀受聘施工嘅註冊承建商（RGBC、RSC 或 RMWC）：\n(a) 每一份由屋宇署按第 30 條蓋印、簽名同寫上日期嘅**正式已批准圖則**副本；同埋\n(b) 單工程任何**監工計劃書**（Supervision Plan）副本。"],
+        ["(1)", "獲委任嘅 AP 必須將兩樣文件交一套畀負責施工嘅 RGBC、RSC 或 RMWC 承建商：第一，每一份由屋宇署按第 30 條蓋印、簽名同寫上日期嘅**正式已批准圖則**副本；第二，如單工程備有監工計劃書，亦要交妥監工計劃書副本。"],
         ["(2)", "如果結構詳圖或岩土詳圖係由 RSE 或 RGE 製備並獲批，統籌人 AP 一樣有法定責任**確保**呢啲已批准圖則副本交到承建商手上。"]
       ],
       english: [
         ["(1)", "The authorized person appointed in respect of any building works or street works shall supply to the RGBC, RSC and RMWC appointed in respect thereof a copy, stamped, signed and dated, in accordance with regulation 30, by the Building Authority, of every plan approved by the Building Authority and a copy of any supervision plan in respect of the building works or street works."],
         ["(2)", "Where the structural details or geotechnical details have been prepared by an RSE or an RGE and approved by the Building Authority it shall be the responsibility of the authorized person to ensure that the RGBC, RSC and RMWC are supplied with a copy thereof."]
       ],
-      principle: "點解地盤成日講「唔可以用未蓋印嘅 For Construction 草圖當批准圖開工」？\n第 36 條規定 AP 一定要畀「BD 按第 30 條正式蓋印簽妥日期」嘅圖則連監工計劃書畀承建商，承建商先可以跟第 40 條長擺喺地盤照圖開工！\n留意第 (2) 款係面試小細節：就算打樁圖同結構圖係 RSE 畫、ELS 圖係 RGE 畫，統籌者 AP 喺法律上一樣有責確保承建商真係收到晒呢批已批圖則，唔可以話「結構圖唔關我事」。",
+      principle: "點解地盤成日講「唔可以用未蓋印嘅 For Construction 草圖當批准圖開工」？\n第 36 條規定 AP 一定要畀「BD 按第 30 條正式蓋印簽妥日期」嘅圖則連監工計劃書畀承建商，承建商先可以跟第 40 條長擺喺地盤照圖開工！\n留意第 (2) 款係面試小細節：就算打樁圖同結構圖係 RSE 畫、ELS 圖係 RGE 畫，統籌者 AP 喺法律上一樣有責確保承建商真係收到晒呢批已批准圖則，唔可以話「結構圖唔關我事」。",
       boRefs: ["§4", "§39A"]
     },
     r37: {
@@ -1447,8 +1450,8 @@
         "(4)": "屋宇署有權拒絕或者踢走唔合格嘅 TCP"
       },
       entries: [
-        ["(1)", "獲委任嘅 AP 要作出所需嘅**定期監督（Periodical Supervision）**同實地檢查，確保整體建築或街道工程**大體上符合（in general accordance with）**《建築物條例》、規例、已批准圖則、監工計劃書（如需要），同埋屋宇署發出嘅任何命令或批文條件。"],
-        ["(2)", "獲委任嘅 RSE 或 RGE 要作出所需嘅定期監督同檢查，確保結構工程或者岩土工程**大體上符合**條例、規例、已批准圖則、監工計劃書，以及屋宇署嘅命令或條件。"],
+        ["(1)", "獲委任嘅 AP 要作出所需嘅**定期監督（Periodical Supervision）**同實地檢查，確保整體建築或街道工程**大體上符合（in general accordance with）**《建築物條例》、規例、已批准圖則、屋宇署發出嘅任何命令或批文條件，以及如項目需要備有嘅監工計劃書。"],
+        ["(2)", "獲委任嘅 RSE 或 RGE 要作出所需嘅定期監督同檢查，確保結構工程或者岩土工程**大體上符合**條例、規例、已批准圖則、屋宇署嘅命令或條件，以及如項目需要備有嘅監工計劃書。"],
         ["(3)", "如果工程規定要備有監工計劃書，AP、RSE 同 RGE 要各自喺每個地盤委任足夠數量嘅**適任技術人員（TCP）**，跟足計劃書要求落場監督。"],
         ["(4)", "如果建築事務監督唔信納獲委任 TCP 嘅資歷或者經驗足以勝任工作，有權**拒絕或者撤銷**呢項 TCP 委任。"]
       ],
@@ -1458,11 +1461,11 @@
         ["(3)", "Where a supervision plan is required, the AP, the RSE and the RGE are each required to appoint such number of technically competent persons as appropriate to give such supervision as may be required under the supervision plan on each site where the building works or street works are being carried out."],
         ["(4)", "The Building Authority has the power to reject or revoke the appointment of any person as a technically competent person appointed under paragraph (3) if he is not satisfied that the person has the qualifications or experience required to carry out his duties."]
       ],
-      principle: "BD SE 面試最經典必考對比題：AP／RSE／RGE（第 37 條）同註冊承建商（第 41 條）監工責任有咩唔同？\n① **監督密度**：專業團隊做 **定期監督（Periodical Supervision）**；承建商做 **持續監督（Continuous Supervision）**。\n② **合規字眼**：第 37 條寫 **in general accordance with（大體上符合）**；第 41 條寫 **in accordance with（嚴格按照）**！因為 AP／RSE／RGE 唔可能自己 24 小時企喺地盤望住每個工人紮每條鐵，佢哋係靠委任自己條線嘅 TCP（T3／T4／T5）巡查，加埋自己喺關鍵工序（Hold Points，例如驗鋼筋、打樁終止標準、預應力張拉、ELS 拆撐）親臨視察把關。\n③ **BD 踢人權（第 (4) 款）**：如果巡地盤發現個 TCP 係「掛名」或者經驗唔夠，BD 可以即場撤銷佢嘅 TCP 委任，從而觸發第 22(5) 條停咗嗰截工程！",
+      principle: "BD SE 面試最經典必考對比題：第 37 條（AP／RSE／RGE）同第 41 條（承建商）嘅法定監工責任有咩唔同？\n① **監督密度**：專業團隊做 **定期監督（Periodical Supervision）**；承建商做 **持續監督（Continuous Supervision）**。\n② **合規字眼**：第 37 條寫 **in general accordance with（大體上符合）**；第 41 條寫 **in accordance with（嚴格按照）**！因為 AP／RSE／RGE 唔可能自己 24 小時企喺地盤望住每個工人紮每條鐵，佢哋係靠委任自己條線嘅 TCP（T3／T4／T5）巡查，加埋自己喺關鍵工序（Hold Points，例如驗鋼筋、打樁終止標準、預應力張拉、ELS 拆撐）親臨視察把關。\n③ **BD 踢人權（第 (4) 款）**：如果巡地盤發現個 TCP 係「掛名」或者經驗唔夠，BD 可以即場撤銷佢嘅 TCP 委任，從而觸發第 22(5) 條停咗嗰截工程！",
       clausePrinciples: {
         "(1)": "AP 負責宏觀協調同建築／走火／排水／無障礙等整體合規，亦要跟足監工計劃書同批圖附帶條件去監督。",
-        "(2)": "RSE 同 RGE 專門對結構同岩土工程作定期監督——注意面試答法：「定期監督」唔等於唔落場，重要結構關鍵位同地盤異常必須親自去睇，並監督自己委任嘅 T4/T5 TCP。",
-        "(3)": "《監工計劃書技術備忘錄》及《地盤監督作業守則》會按工程類別同風險（Site/Building Works Complexity），定明 AP/RSE/RGE 嗰邊要派幾多個邊幾級（T1–T5）TCP 駐場或定期巡視。"
+        "(2)": "RSE 同 RGE 專門對結構同岩土工程作定期監督——注意面試答法：「定期監督」唔等於唔落場，重要結構關鍵位同地盤異常必須親自去睇，並監督自己委任嘅 T4／T5 TCP。",
+        "(3)": "《監工計劃書技術備忘錄》及《地盤監督作業守則》會按工程類別同風險（Site / Building Works Complexity），定明 AP／RSE／RGE 嗰邊要派幾多個邊幾級（T1–T5）TCP 駐場或定期巡視。"
       },
       forms: [["SP / Form A / B / C", "監工計劃書下 TCP 委任、特定工序檢查紀錄同不合格矯正報告", "works"]],
       boRefs: ["§4", "§14A", "§39A"],
@@ -1476,12 +1479,12 @@
       enTitle: "Duty of authorized person or registered structural engineer to submit to Building Authority notice under regulation 24",
       headings: "AP 收到卸任承建商 BA11 後，7 日內要轉交 BD",
       entries: [
-        ["(1)", "工程嘅認可人士（AP）收到卸任承建商按第 24 條交嚟嘅 Form BA11 之後，一定要喺 **7 日內**將份 BA11 轉交建築事務監督。\n（小附註：條文英文標題沿用以前寫法提「AP or RSE」，現行正文指明由 AP 負責轉交。）"]
+        ["(1)", "工程嘅認可人士（AP）收到卸任承建商按第 24 條交嚟嘅 Form BA11 之後，一定要喺 **7 日內**將份 BA11 轉交建築事務監督。\n留意條文英文標題沿用以前寫法提「AP or RSE」，但現行正文已經指明係由 AP 負責轉交。"]
       ],
       english: [
         ["(1)", "The authorized person appointed in respect of any building works or street works shall submit to the Building Authority, within 7 days of his receipt thereof, any notice to the Building Authority delivered to him under regulation 24."]
       ],
-      principle: "呢條正正接住第 24 條形成兩棒「7 日＋7 日」交接：\n• 承建商卸任起 **7 日內**交 BA11 畀 AP（Reg. 24）；\n• AP 收到 BA11 起 **7 日內**轉交 BD（Reg. 38）。\n咁設計可以防止承建商偷偷離場或者 AP 收埋張表拖延，亦令 BD 第一時間知道地盤已經觸發第 22(2) 條停工。",
+      principle: "呢條正正接住第 24 條形成兩棒「7 日＋7 日」交接：\n• 承建商卸任起 **7 日內**交 Form BA11 畀 AP（Reg. 24）；\n• AP 收到 BA11 起 **7 日內**轉交 BD（Reg. 38）。\n咁設計可以防止承建商偷偷離場或者 AP 收埋張表拖延，亦令 BD 第一時間知道地盤已經觸發第 22(2) 條停工。",
       forms: [["BA11", "AP 收到卸任承建商嘅 BA11 後 7 日內轉交屋宇署", "works"]],
       boRefs: ["§4", "§9"]
     },
@@ -1496,7 +1499,7 @@
       english: [
         ["(1)", "Where, on the completion of any building works or street works, more than one inspection thereof is, in the opinion of the Building Authority, necessary by reason of any contravention of the provisions of the Ordinance or regulations or by any incorrect information, the authorized person, registered structural engineer or registered geotechnical engineer appointed in respect thereof may be required to pay the prescribed fee in respect of every such additional inspection."]
       ],
-      principle: "屋宇署人員嚟做完工／入伙檢查（OP Inspection）嗰陣，如果現場同已批圖則唔對辦（例如未裝好欄杆、走火門闊度唔夠、或者交上嚟嘅完工報告資料錯晒）要部門改期再嚟「翻睇」，唔係免費無限次重約——BD 有權用第 39 條配第 42 條第 8 項向專業人士逐次收 **$2,420**！",
+      principle: "屋宇署人員嚟做完工／入伙檢查（OP Inspection）嗰陣，如果現場同已批准圖則唔對辦（例如未裝好欄杆、走火門闊度唔夠、或者交上嚟嘅完工報告資料錯晒）要部門改期再嚟「翻睇」，唔係免費無限次重約——BD 有權用第 39 條配第 42 條第 8 項向專業人士逐次收 **$2,420**！",
       boRefs: ["§21"]
     },
     r40: {
@@ -1505,7 +1508,7 @@
       enTitle: "Duty of registered contractor to keep approved plans and supervision plans on site",
       headings: "地盤一定要長期擺晒全套已批圖則同監工計劃書畀 BD 查",
       entries: [
-        ["(1)", "獲委任嘅註冊承建商（RGBC、RSC 同 RMWC），一定要喺工程**地盤入面備存** AP、RSE 或 RGE 按第 36 條交畀佢嘅所有已批准圖則同監工計劃書，而且只要建築事務監督要求睇，就要即場攞出嚟畀監督查閱。"]
+        ["(1)", "獲委任嘅 RGBC、RSC 同 RMWC 承建商，一定要喺工程**地盤入面長期備存** AP、RSE 或 RGE 按第 36 條交畀佢嘅所有已批准圖則同監工計劃書，而且只要建築事務監督要求睇，就要即場攞出嚟畀監督查閱。"]
       ],
       english: [
         ["(1)", "The RGBC, RSC and RMWC appointed in respect of building works shall keep on the site of the building works or street works, and shall produce to the Building Authority at such times as he requires, all plans and supervision plans of the building works or street works supplied to him, in accordance with the provisions of regulation 36, by the AP, RSE or RGE appointed in respect thereof."]
@@ -1526,7 +1529,7 @@
         "(6)": "交最後完工證後仲要保留紀錄最少 12 個月"
       },
       entries: [
-        ["(1)", "獲委任嘅註冊承建商（RGBC、RSC 同 RMWC）喺成個施工期間，必須給予**持續監督（Continuous Supervision）**，確保工程係**嚴格按照（in accordance with）**《建築物條例》、規例、已批准圖則、監督發出嘅命令或條件，同埋監工計劃書（如需要）進行。"],
+        ["(1)", "獲委任嘅 RGBC、RSC 同 RMWC 承建商喺成個施工期間，必須給予**持續監督（Continuous Supervision）**，確保工程係**嚴格按照（in accordance with）**《建築物條例》、規例、已批准圖則、監督發出嘅命令或條件，以及如項目需要備有嘅監工計劃書進行。"],
         ["(2)", "如果工程規定要備有監工計劃書，按 BO §9 或 §9AA 獲委任嘅註冊承建商，要喺每個地盤委任適當數量嘅適任技術人員（TCP），負責計劃書要求承建商嗰邊做嘅監督工作。"],
         ["(3)", "如果建築事務監督唔信納承建商委任嘅 TCP 資歷或經驗足夠，有權拒絕或者撤銷嗰項委任。"],
         ["(4)", "註冊承建商必須好好備存關乎地盤工程監督活動同資料嘅紀錄（即係日常監工日誌、檢查表、不合格報告等）。"],
@@ -1541,7 +1544,7 @@
         ["(5)", "The Building Authority may inspect the records and information required to be kept under paragraph (4) at any reasonable time."],
         ["(6)", "A RGBC, RSC and RMWC are required to retain the records and information required to be kept under paragraph (4) for at least 12 months after the submission of the certificate on completion of the final stage of the building works or street works of the site."]
       ],
-      principle: "第 41 條係承建商駐場監督嘅「天條」：\n① **點樣先算持續監督？** 承建商係真正落手落腳施工嗰位，法例要求佢全天候睇實工人、物料、臨時撐架同工序，通常透過獲授權簽署人（AS）同 T1–T5 級 TCP（例如管工、安全及質量工程師）駐場做到，確保「嚴格按照（in accordance with）」批圖施工——同第 37 條專業人士「大體上符合」明顯唔同。\n② **紀錄唔可以交完 BA13／BA14 就即刻碎紙！** 第 (6) 款強制承建商由交「最後階段完工證明」起計，將全部地盤監工紀錄保留最少 **12 個月**，方便大廈入伙頭一年萬一發現漏水、沉降或者結構問題時，屋宇署隨時可以翻查施工現場係咪真係有簽檢驗紀錄，唔可以「事後補簽」。",
+      principle: "第 41 條係承建商駐場監督嘅「天條」：\n① **點樣先算持續監督？** 承建商係真正落手落腳施工嗰位，法例要求佢全天候睇實工人、物料、臨時撐架同工序，通常透過獲授權簽署人（AS）同 T1–T5 級 TCP（例如管工、安全及質量工程師）駐場做到，確保「嚴格按照（in accordance with）」已批准圖則施工——同第 37 條專業人士「大體上符合」明顯唔同。\n② **紀錄唔可以交完 BA13／BA14 就即刻碎紙！** 第 (6) 款強制承建商由交「最後階段完工證明」起計，將全部地盤監工紀錄保留最少 **12 個月**，方便大廈入伙頭一年萬一發現漏水、沉降或者結構問題時，屋宇署隨時可以翻查施工現場係咪真係有簽檢驗紀錄，唔可以「事後補簽」。",
       clausePrinciples: {
         "(1)": "留意字眼無咗「general」：承建商直接受僱施工，責任比專業人士更嚴，不能用「抽樣睇過大概似」做藉口。",
         "(4)": "單有地盤「人喺度」但無紀錄，BD 查場一樣過唔到第 (4) 同 (5) 款——地盤管理誌同檢查表（例如 Form A / B / C）係證明有做持續監督嘅法定證據。",
@@ -1557,18 +1560,18 @@
       headings: {
         "第 1 項": "AP／RSE／RGE 入冊、續期同復名費",
         "第 1A 項": "註冊檢驗人員（RI）入冊、續期同復名費",
-        "第 2 及 4A 項": "註冊承建商（RGBC／RSC）註冊、續期、復名同加代表費",
-        "第 7 及 7A 項": "批圖收費（新樓按面積；無樓面／A&A 按 A1 圖計；重交免費）",
+        "第 2 及 4A 項": "註冊承建商註冊、續期、復名同加代表費",
+        "第 7 及 7A 項": "審批圖則收費（新樓按面積；無樓面／A&A 按 A1 圖計；重交免費）",
         "第 8 及 9 項": "額外完工檢查（$2,420）同排水測試（$925）",
         "第 10 至 12 項": "查閱樓宇紀錄同攞副本／核證副本收費"
       },
       entries: [
-        ["第 1 項", "AP、RSE、RGE 專業名冊收費：\n• 申請列入每份名單或名冊：**$6,200**；\n• 獲批後正式入冊：**$485**；\n• 申請續留名冊（5 年）：**$1,350**；\n• 除名後申請復名：**$210**。"],
-        ["第 1A 項", "註冊檢驗人員（RI）名冊收費：\n• 免委員會推薦途徑（BO §3(7AA)）申請費：**$990**；\n• 一般經面試申請費：**$4,400**；\n• 獲批入冊（5 年）：**$1,580**；\n• 申請續留（5 年）：**$1,240**；\n• 申請復名（5 年）：**$1,550**。"],
-        ["第 2 及 4A 項", "註冊承建商（RGBC／RSC）名冊收費：\n• 申請註冊基本費：**$7,030**（包個人或者首位獲授權代表；每加多一名代表另加 **$5,800**）；\n• 入冊（3 年）：**$1,460**；續期（3 年）：**$2,460**；\n• 除名後復名：**$1,220 ＋ $1,460**；\n• 註冊期間申請批准新增或者更換代為行事人士（TD／AS）：每名 **$6,100**。"],
-        ["第 7 及 7A 項", "審批圖則收費（Reg. 6(2), 29, 33）：\n• **第 7 項（一般重交或修訂圖則）**：**免費**；\n• **第 7A(a) 項（新建築物新圖或者重大修訂 Major Revision）**：\n  – 新工業樓（≤ 20,000 m²）：每 100 m² **$2,740**（最低 **$10,400**）；超過 20,000 m²：每 100 m² **$2,200**（最低 **$547,100**）；\n  – 唔計總樓面面積嘅構築物（例如變電站、貯油裝置、油站、碼頭）：每張 **841 mm × 594 mm（A1）**或不足一張 **$14,200**；\n  – 新非工業樓（≤ 10,000 m²）：每 100 m² **$4,340**（最低 **$10,350**）；超過 10,000 m²：每 100 m² **$3,480**（最低 **$434,400**）；\n• **第 7A(b) 項（唔產生新建築物嘅 A&A 新圖或重大修訂）**：每張 **841 mm × 594 mm** 或不足一張 **$14,200**。"],
-        ["第 8 及 9 項", "額外巡查同測試收費：\n• 第 8 項（第 39 條額外完工檢查）：每次 **$2,420**（由 AP／RSE／RGE 繳付）；\n• 第 9 項（Cap. 123I 第 73(5) 條排水額外測試）：**$925**（由 RGBC／RSC 繳付）。"],
-        ["第 10 至 12 項", "查閱同複印樓宇檔案紀錄（BO §36G）：\n• 第 12 項（現場查閱同一檔案編號紀錄）：紙本 **$80**、微縮菲林 **$58**、電子紀錄 **$36**；\n• 第 11 項（普通副本）：視乎紙本／菲林／電子同之前有冇查閱過，收 **$1.4–$38**（文件）或 **$24–$135**（圖則）；\n• 第 10 項（經核證真確副本 Certified Copy）：文件收 **$8.0–$45**；圖則收 **$42–$155**。"]
+        ["第 1 項", "AP、RSE 同 RGE 專業名冊收費如下：申請列入每份名單或名冊收 **$6,200**，獲批後正式入冊收 **$485**，每 5 年申請續留名冊收 **$1,350**，除名後申請恢復登記收 **$210**。"],
+        ["第 1A 項", "註冊檢驗人員（RI）名冊收費如下：經 BO §3(7AA) 免推薦途徑申請收 **$990**，一般經面試申請收 **$4,400**。獲批入冊 5 年收 **$1,580**，續留 5 年收 **$1,240**，而申請復名 5 年則收 **$1,550**。"],
+        ["第 2 及 4A 項", "RGBC 同 RSC 承建商名冊收費如下：首次申請註冊基本費為 **$7,030**（包個人申請人或首位獲授權代表；每加多一名代表另加 **$5,800**），入冊 3 年收 **$1,460**，每 3 年續期收 **$2,460**，除名後復名收 **$1,220 加 $1,460**。\n另外，註冊期間如果想申請批准新增或更換 TD／AS，每名代表收 **$6,100**。"],
+        ["第 7 及 7A 項", "按第 6(2)、29 同 33 條審批圖則嘅收費分兩級。屬第 7 項嘅一般重交或者修訂圖則，收費為**免費**。\n屬第 7A(a) 項嘅新建樓宇新圖或重大修訂按樓面面積分級計價：新工業樓 20,000 m² 或以下每 100 m² 收 **$2,740**（最低 **$10,400**），超過 20,000 m² 每 100 m² 收 **$2,200**（最低 **$547,100**）；新非工業樓 10,000 m² 或以下每 100 m² 收 **$4,340**（最低 **$10,350**），超過 10,000 m² 每 100 m² 收 **$3,480**（最低 **$434,400**）；至於變電站、貯油裝置、油站或碼頭等唔計總樓面面積嘅構築物，就按每張 **841 mm × 594 mm**（不足一張亦作一張計）收 **$14,200**。\n屬第 7A(b) 項、唔會產生新建築物嘅 A&A 新圖或重大修訂，同樣按每張 **841 mm × 594 mm** 或不足一張收 **$14,200**。"],
+        ["第 8 及 9 項", "額外巡查同測試收費包括兩項：按第 39 條進行嘅額外完工檢查每次收 **$2,420**（由 AP、RSE 或 RGE 繳付），而按 Cap. 123I 第 73(5) 條進行嘅排水額外測試每次收 **$925**（由 RGBC 或 RSC 繳付）。"],
+        ["第 10 至 12 項", "按 BO §36G 查閱同複印樓宇檔案紀錄收費如下：第 12 項現場查閱同一檔案編號紀錄，紙本收 **$80**、微縮菲林收 **$58**、電子紀錄收 **$36**。\n第 11 項索取普通副本，視乎格式同之前有冇查閱過，文件收 **$1.4 至 $38**、圖則收 **$24 至 $135**；第 10 項索取經核證真確副本，文件收 **$8.0 至 $45**、圖則收 **$42 至 $155**。"]
       ],
       english: [
         ["第 1 項", "AP / RSE / RGE fees: application $6,200 per list/register; inclusion $485; 5-year retention $1,350; restoration $210."],
@@ -1578,7 +1581,7 @@
         ["第 8 及 9 項", "Item 8 (Reg. 39 additional inspection): $2,420. Item 9 (Cap. 123I reg. 73(5) further drainage test): $925."],
         ["第 10 至 12 項", "BO s.36G building record inspection ($80 paper / $58 microfilm / $36 electronic), copies ($1.4–$38 docs / $24–$135 plans) and certified copies ($8.0–$45 docs / $42–$155 plans)."]
       ],
-      principle: "做 SE 唔使死記全部碎銀碼，但一定要識背後三個設計邏輯：\n① **5 年 vs 3 年續牌周期**：專業人士（AP／RSE／RGE／RI）係 **5 年一續**；承建商（RGBC／RSC）風險高啲、人員變動多，係 **3 年一續**。\n② **點解 A&A 同特別構築物要逐張 A1 圖（841 mm × 594 mm）計 $14,200？** 因為改裝商場一幅牆或者起一個無 GFA 嘅變電站／大招牌架，根本無「樓面面積」可以計價，所以畫幾多張 A1 圖紙直接決定審圖費（仲令唔少顧問學識精簡排圖、唔好分太碎交圖）。\n③ **一般重交唔收錢，大改先再收費**：第 7 項定咗一般修正重交免費，但一旦踩入第 30(4) 條「Major Revision」，就會按第 7A 項重新收過整筆圖則費。",
+      principle: "做 SE 唔使死記全部碎銀碼，但一定要識背後三個設計邏輯：\n① **5 年 vs 3 年續牌周期**：專業人士（AP／RSE／RGE／RI）係 **5 年一續**；承建商（RGBC／RSC）風險高啲、人員變動多，係 **3 年一續**。\n② **點解 A&A 同特別構築物要逐張 A1 圖（841 mm × 594 mm）計 $14,200？** 因為改裝商場一幅牆或者起一個無總樓面面積嘅變電站／大型招牌（Signboard）結構架，根本無 GFA 可以計價，所以畫幾多張 A1 圖紙直接決定審圖費（仲令唔少顧問學識精簡排圖、唔好分太碎交圖）。\n③ **一般重交唔收錢，大改先再收費**：第 7 項定咗一般修正重交免費，但一旦踩入第 30(4) 條「Major Revision」，就會按第 7A 項重新收過整筆圖則費。",
       clausePrinciples: {
         "第 7 及 7A 項": "留意第 7A 項入面「新工業樓」同「新非工業樓」分界：非工業樓（住宅、寫字樓、商場）收費明顯貴過工業樓（例如 $4,340 vs $2,740），而且各有最低消費額；至於無樓面面積計算嘅設施或者一般 A&A 就統一每張 A1（不足一張亦當一張計）收 $14,200。"
       },
@@ -1589,9 +1592,9 @@
       title: "已廢除（表格）",
       enTitle: "(Repealed L.N. 347 of 1993)",
       headings: "已由 1993 年第 347 號法律公告廢除",
-      entries: [["(1)", "原文註明第 43 條（連同以前嘅表格附表）已經喺 1993 年廢除。由嗰時開始，所有 BA 法定表格改由建築事務監督按 BO 第 22(4) 條喺憲報同屋宇署網頁指明，唔再寫死喺規例入面。"]],
+      entries: [["(1)", "原文註明第 43 條同以前嘅表格附表已經喺 1993 年廢除。由嗰時開始，所有 BA 法定表格改由建築事務監督按 BO 第 22(4) 條喺憲報同屋宇署網頁指明，唔再寫死喺規例入面。"]],
       english: [["(1)", "(Repealed L.N. 347 of 1993)"]],
-      principle: "好多同事揭勻整部 Cap. 123A 都搵唔到「Form BA5、BA10、BA14」呢啲編號，就係因為 1993 年廢除咗第 43 條同附表，改由屋宇署署長按 **BO §22(4)** 靈活更新表格格式同電子呈交（ESH）版本，唔使改一欄表格都交去立法會修例。",
+      principle: "好多同事揭勻整部 Cap. 123A 都搵唔到「Form BA5、BA10、BA14」呢啲編號，就係因為 1993 年廢除咗第 43 條同附表，改由屋宇署署長按 **BO §22(4)** 靈活更新表格格式同電子呈交系統（ESH）版本，唔使改一欄表格都交去立法會修例。",
       boRefs: ["§22"]
     },
     r44: {
@@ -1600,12 +1603,12 @@
       enTitle: "Duty of authorized person, registered structural engineer or registered geotechnical engineer who has prepared plans to supply to Building Authority such information as he may require",
       headings: "畫圖嘅 AP／RSE／RGE 要按要求補交資料",
       entries: [
-        ["(1)", "交咗建築或者街道工程圖則上去批之後，負責畫圖嘅 AP、RSE 或者 RGE 必須應建築事務監督要求，提供監督就嗰批圖則或者圖上工程想知嘅資料。"]
+        ["(1)", "交咗建築或者街道工程圖則上去審批之後，負責畫圖嘅 AP、RSE 或者 RGE 必須應建築事務監督要求，提供監督就嗰套圖則或者圖上工程所需嘅資料。"]
       ],
       english: [
         ["(1)", "Every authorized person, registered structural engineer or registered geotechnical engineer who has prepared any plans which have been submitted to the Building Authority for his approval shall supply to the Building Authority such information as he may require with regard to such plans or to the building works or street works shown thereon."]
       ],
-      principle: "BD 審圖工程師平時發 Query Letter（審圖查詢信）叫顧問解釋荷載傳遞路徑、結構假設或者施工順序，法理基礎就係呢條再加 BO §16(1)(i)。如果專業人士唔配合提供所需資料，BD 就可以依法拒批圖則。",
+      principle: "BD 審圖工程師平時發 Query Letter（審圖查詢信）叫顧問解釋荷載傳遞路徑、結構假設或者施工順序，法理基礎就係呢條再加 BO §16(1)(i)。如果專業人士唔配合提供所需資料，BD 就可以依法拒絕批准圖則。",
       boRefs: ["§16"]
     },
     r45: {
@@ -1614,12 +1617,12 @@
       enTitle: "Duty of authorized person, registered structural engineer, registered geotechnical engineer, registered inspector, registered contractor, etc. to notify Building Authority of change of business address",
       headings: "轉咗寫字樓地址，14 日內要報 BD（用 BA24 等）",
       entries: [
-        ["(1)", "所有註冊名冊入面嘅 AP、RSE、RGE、RI、RGBC、RSC 同 RMWC，只要自己營業地址有改動，就一定要喺改地址後 **14 日內**用指明表格通知建築事務監督（專業人士用 **Form BA24**；承建商交各自名冊更新表）。"]
+        ["(1)", "所有註冊名冊入面嘅 AP、RSE、RGE、RI、RGBC、RSC 同 RMWC，只要自己營業地址有改動，就一定要喺改地址後 **14 日內**用指明表格通知建築事務監督；專業人士用 **Form BA24**，承建商就交各自名冊嘅更新表格。"]
       ],
       english: [
         ["(1)", "Every authorized person, registered structural engineer, registered geotechnical engineer, registered inspector, registered general building contractor, registered specialist contractor and registered minor works contractor shall notify the Building Authority in the specified form of any change in the address at which he carries on business, within 14 days thereof."]
       ],
-      principle: "點解改個辦公室地址都要立法限 14 日報備？\n因為 BO §35(1)(b) 規定，屋宇署將掛號信寄去名冊登記嘅「最後為人所知嘅營業地址」就當作已經正式送達法定命令、停工令或者紀律研訊通知！保持地址最新，先唔會走漏重要法律文件而無辜錯失回應期。",
+      principle: "點解改個辦公室地址都要立法限 14 日報備？\n因為 BO §35(1)(b) 規定，屋宇署將掛號信寄去名冊登記嘅「最後為人所知嘅營業地址」，就當作已經正式送達法定命令、停工令或者紀律研訊通知！保持地址最新，先唔會走漏重要法律文件而無辜錯失回應期。",
       forms: [["BA24", "AP／RSE／RGE／RI 更改營業地址或聯絡資料通知書（14 日內）", "professionals"]],
       boRefs: ["§3", "§8A", "§35"]
     },
@@ -1629,7 +1632,7 @@
       enTitle: "Power of Building Authority to require new plans in certain cases",
       headings: "改動過太多次之後，BD 可要求交全套竣工新圖（Record Plans）",
       entries: [
-        ["(1)", "如果一幢建築物原本設計喺施工期間改過好多次，而且啲改動都反映喺分開交上嚟批嘅修訂圖則上面，建築事務監督有權要求交一套完整嘅新圖則，清楚顯示幢樓**最終實際建成嘅狀況**（實務即按 PNAP APP-13 交 Record Plans）。"]
+        ["(1)", "如果一幢建築物原本設計喺施工期間改過好多次，而且啲改動都反映喺分開交上嚟批嘅修訂圖則上面，建築事務監督有權要求交一套完整嘅新圖則，清楚顯示幢樓**最終實際建成嘅狀況**；實務上即係按 PNAP APP-13 提交竣工紀錄圖則。"]
       ],
       english: [
         ["(1)", "Where several alterations have been made to the original design of a building and such alterations have been shown on amended plans submitted to the Building Authority for his approval, the Building Authority may require new plans to be delivered to him showing the building as it has been completed."]
@@ -1643,12 +1646,12 @@
       enTitle: "Notice under section 25 of Ordinance to be accompanied by plan",
       headings: "交 BA15 通知重大更改用途，要夾埋 1:500 區劃圖",
       entries: [
-        ["(1)", "按 BO 第 25 條發出重大更改樓宇用途通知（Form BA15）嗰陣，一定要夾附一份區劃圖（Block Plan，按第 13(3) 條比例最少要 1:500），清楚顯示幢樓嘅尺寸同位置、所在地段編號，以及佢同鄰近建築物之間嘅關係。"]
+        ["(1)", "按 BO 第 25 條發出重大更改樓宇用途通知（Form BA15）嗰陣，一定要夾附一份按第 13(3) 條畫成比例最少 1:500 嘅區劃圖（Block Plan），清楚顯示幢樓嘅尺寸同位置、所在地段編號，以及佢同鄰近建築物之間嘅關係。"]
       ],
       english: [
         ["(1)", "Every notice under section 25 of the Ordinance shall be accompanied by a block plan showing the size and position of the building, the number of the lot on which it is erected and its relationship to adjoining buildings."]
       ],
-      principle: "樓宇用途有重大改變（例如寫字樓轉做學校、酒樓或安老院），要按 BO §25 提早 1 個月交 BA15。第 47 條規定唔可以只交一張表格，要交埋區劃圖標明地段同鄰樓位置，等 BD 可以即刻配對返舊檔案、核對樓面荷載、消防安全同逃生通道夠唔夠應付新用途。",
+      principle: "當樓宇用途有重大改變，例如寫字樓轉做學校、酒樓或安老院，業主要按 BO §25 提早 1 個月交 BA15。第 47 條規定唔可以只交一張表格，仲要夾埋區劃圖標明地段同鄰樓位置，等 BD 可以即刻配對返舊檔案，核對樓面荷載、消防安全同逃生通道夠唔夠應付新用途。",
       forms: [["BA15", "打算重大改變樓宇用途前 1 個月通知（須附 1:500 區劃圖）", "works"]],
       boRefs: ["§25"]
     },
@@ -1658,16 +1661,16 @@
       enTitle: "Regulations do not apply to minor works commenced under simplified requirements",
       headings: "Cap. 123A 同 Cap. 123N 小型工程規例嘅分界線",
       entries: [
-        ["(1)", "如果一項小型工程係根據 BO §14AA 嘅簡化規定展開嘅，成套 Cap. 123A（《建築物（管理）規例》）都**唔適用**（全部改歸 Cap. 123N 規管）。"]
+        ["(1)", "如果一項小型工程係根據 BO §14AA 嘅簡化規定展開嘅，成套第 123A 章《建築物（管理）規例》都**唔適用**，全部改歸第 123N 章規管。"]
       ],
       english: [
         ["(1)", "These regulations do not apply in respect of minor works commenced under the simplified requirements."]
       ],
-      principle: "第 48 條就係分隔一般工程同小型工程制度嘅「雙軌轉轍器」：\n• **行一般程序（BO §14(1)）**：全程跟 **Cap. 123A**（交 BA4、BA5、BA6、BA8、BA10、BA12–14，並受第 37 同 41 條監督及 12 個月紀錄規定管束）。\n• **行簡化規定小型工程（BO §14AA）**：第 48 條即時將成套 Cap. 123A 剔除，改為全套跟 **Cap. 123N**《建築物（小型工程）規例》（交 MW01–MW05 同跟 Cap. 123N 監工規矩）。\n⚠️ 記住：如果一項小型工程業主自己揀行 BO §14(1) 正式入圖申請批圖，而唔行簡化規定，咁第 48 條就唔適用，依然要跟返 Cap. 123A 交 BA5/8/10/14！",
+      principle: "第 48 條就係分隔一般工程同小型工程制度嘅「雙軌轉轍器」：\n• **行一般程序（BO §14(1) 路線）**：全程跟 **Cap. 123A**，按規定交 BA4、BA5、BA6、BA8、BA10 同 BA12–14，並受第 37 同 41 條監督及 12 個月紀錄規定管束。\n• **行簡化規定小型工程（BO §14AA 路線）**：第 48 條即時將成套 Cap. 123A 剔除，改為全套跟 **Cap. 123N**《建築物（小型工程）規例》，按工程級別交 MW01–MW05 同跟 Cap. 123N 監工規矩。\n⚠️ 記住：如果業主自己揀行 BO §14(1) 正式入圖申請批准一項小型工程，而唔行簡化規定，咁第 48 條就唔適用，依然要跟返 Cap. 123A 交 BA5、BA8、BA10 同 BA14！",
       boRefs: ["§2", "§14", "§14AA"],
       otherRegRefs: ["cap123n"],
       quiz: [
-        ["業主請訂明註冊承建商按 BO §14AA 簡化規定喺外牆裝一個第 II 級簷篷。應唔應該按 Cap. 123A 交 BA10 同 BA14？", "唔適用；Cap. 123A 第 48 條踢走按簡化規定做嘅小型工程，改按 Cap. 123N 交 MW03 同 MW04", "要交齊 BA10、BA14 同 MW03、MW04 兩套表", "免交 BA5，但完工仍然要按 Cap. 123A 第 25 條交 BA14", "第 48 條明文規定本規例唔適用於按簡化規定展開嘅小型工程，全套程序改由 Cap. 123N 處理。", "(1)"]
+        ["業主請訂明註冊承建商按 BO §14AA 簡化規定喺外牆裝一個第 II 級簷篷。應唔應該按 Cap. 123A 交 BA10 同 BA14？", "唔適用；Cap. 123A 第 48 條訂明規例唔適用於按簡化規定做嘅小型工程，成套改按 Cap. 123N 交 MW03 同 MW04", "要交齊 BA10、BA14 同 MW03、MW04 兩套表", "免交 BA5，但完工仍然要按 Cap. 123A 第 25 條交 BA14", "第 48 條明文規定本規例唔適用於按簡化規定展開嘅小型工程，全套程序改由 Cap. 123N 處理。", "(1)"]
       ]
     },
     Schedule: {
@@ -1675,7 +1678,7 @@
       title: "附表（已廢除）",
       enTitle: "Schedule (Repealed L.N. 347 of 1993)",
       headings: "舊有訂明表格附表已經廢除",
-      entries: [["(1)", "原文註明原本列載表格樣本嘅附表已經喺 1993 年廢除，改由建築事務監督按 BO 第 22(4) 條指明各款表格（見第 43 條說明）。"]],
+      entries: [["(1)", "原文註明原本列載表格樣本嘅附表已經喺 1993 年廢除，改由建築事務監督按 BO 第 22(4) 條指明各款表格，詳細安排同第 43 條一樣。"]],
       english: [["(1)", "(Repealed L.N. 347 of 1993)"]],
       principle: "1993 年之後唔再喺法例附表寫死表格格式，改由屋宇署署長按 BO §22(4) 發布更新，令屋宇署可以配合 ESH 電子呈交系統靈活調整表格。",
       boRefs: ["§22"]
@@ -1774,7 +1777,7 @@
           summary: "BA5 申請、視為批核時限、施工改圖同復工批註",
           groups: [["Approval & Consent Procedure", [
             ["123A:r29", "用 BA5 申請批圖、分階段交圖，同埋欠資料被拒後補交當作新申請。"],
-            ["123A:r30", "通知＋蓋印簽名日期算批圖（計算書唔蓋印）；視為批准 60 日（首次／大改）或 30 日（重交）。"],
+            ["123A:r30", "通知加蓋印簽名日期先算正式批准（計算書唔蓋印）；視為批准期為 60 日（首次或大改）或 30 日（重交）。"],
             ["123A:r31", "用 BA8／8A 申請開工同意；拆樓要交齊機械操作員詳情。"],
             ["123A:r32", "書面及分階段同意開工；視為同意期限 28 日（受 BO §14A 限制）。"],
             ["123A:r32A", "已廢除。"],
@@ -1788,11 +1791,11 @@
           summary: "Part 5 全 7 條地盤日常責任",
           groups: [["Duties on Site", [
             ["123A:r35", "本部監工責任係額外要求，唔影響條例同其他規例原有義務。"],
-            ["123A:r36", "AP 要將蓋印已批圖（包埋 RSE／RGE 圖）同 SP 交畀承建商。"],
+            ["123A:r36", "AP 要將蓋印已批圖則（包埋 RSE／RGE 圖則）同監工計劃書交畀承建商。"],
             ["123A:r37", "AP／RSE／RGE 做定期監督確保「大體上符合」，並按 SP 委任 TCP。"],
             ["123A:r38", "AP 收到卸任承建商份 BA11 後 7 日內轉交屋宇署。"],
             ["123A:r39", "因為違例或者錯資料要 BD 翻場檢查，可向專業人士收 $2,420。"],
-            ["123A:r40", "承建商要喺地盤長期擺齊已批圖同監工計劃書畀 BD 查。"],
+            ["123A:r40", "承建商要喺地盤長期擺齊已批圖則同監工計劃書畀 BD 查。"],
             ["123A:r41", "承建商要做持續監督確保「嚴格按照」，委 TCP 同留紀錄最少 12 個月。"]
           ]]],
           ref: "admin"
@@ -1811,10 +1814,10 @@
           summary: "補料、改地址、竣工圖、改用途附圖同 Cap. 123N 分界",
           groups: [["Miscellaneous & Schedule", [
             ["123A:r44", "畫圖嘅 AP／RSE／RGE 要應屋宇署要求補交圖則或者工程資料。"],
-            ["123A:r45", "更改營業地址 14 日內要交指明表格（如 BA24）通知屋宇署。"],
-            ["123A:r46", "工程改動多次之後，監督可以要求交一套反映完工狀況嘅新圖則。"],
+            ["123A:r45", "更改營業地址後 14 日內要交 BA24 等指明表格通知屋宇署。"],
+            ["123A:r46", "工程改動多次之後，監督可以要求提交一套反映實際完工狀況嘅新圖則。"],
             ["123A:r47", "按 BO §25 交 BA15 改用途通知，一定要夾附最少 1:500 區劃圖。"],
-            ["123A:r48", "按 BO §14AA 簡化規定展開嘅小型工程唔適用 Cap. 123A（轉去 Cap. 123N）。"],
+            ["123A:r48", "按 BO §14AA 簡化規定展開嘅小型工程唔適用 Cap. 123A，改由 Cap. 123N 規管。"],
             ["123A:Schedule", "已廢除（1993 年廢除舊表格附表）。"]
           ]]],
           ref: "admin"
@@ -1835,7 +1838,7 @@
           {
             label: "正常施工",
             steps: [
-              { label: "AP 將蓋印已批圖同監工計劃書交畀 RC（Reg. 36）", path: "", section: "123A:r36" },
+              { label: "AP 將蓋印已批圖則同監工計劃書交畀 RC（Reg. 36）", path: "", section: "123A:r36" },
               { label: "AP/RSE/RGE 定期監督（Reg. 37）＋ RC 地盤擺圖持續監督（Reg. 40–41）", path: "", section: "123A:r41" }
             ]
           },
@@ -1885,13 +1888,13 @@
       [
         "入冊同操守", "Part 2｜專業人士同承建商點考牌？點解唔可以暗中接工程？",
         "Cap. 123A 第 3、4 同 4A 條係 BO 第 3 同 8B 條嘅落地規則：考 AP、RSE 或 RGE，除咗要有相應香港註冊資格（建築師／土木或結構工程師／測量師），仲要喺交表前 3 年內有一段「連續 1 年」香港實務經驗（第 3(6) 條），交 BA1 連同證明去見委員會面試。\n承建商（RGBC／RSC）註冊按第 4A 條一樣要交公司、董事同獲授權代表（TD／AS）資料去見委員會面試。",
-        "面試常問「AP 或 RSE 可唔可以自己做埋承建商或者賣建材？」根據第 5 條，如果無先用書面將實情話畀業主知，AP／RSE／RGE 一律唔可以兼任承建商、做建材買賣或者向承建商／供應商收好處。\n第 5A 條對 RI 一樣有呢層書面披露規矩；不過 BO 第 30D(7) 條對強制驗樓仲更狠——直接絕對禁止監修嘅 RI 兼任同一幢樓嘅訂明修葺承建商，披露咗都唔得。",
+        "面試常問「AP 或 RSE 可唔可以自己做埋承建商或者賣建材？」根據第 5 條，如果無先用書面將實情話畀業主知，AP／RSE／RGE 一律唔可以兼任承建商、做建材買賣或者向承建商／供應商收好處。\n第 5A 條對 RI 一樣有呢層書面披露規矩；不過 BO 第 30D(7) 條對強制驗樓仲更嚴格——直接禁止監督修葺嘅 RI 兼任同一幢樓嘅訂明修葺承建商，就算書面披露咗都唔得。",
         "例子：一位 Civil RPE（土木界別）想考 RSE，第 3(4)(a) 條係准佢申請嘅，但佢一定要準備好足夠結構工程實務經驗去說服結構工程師註冊事務委員會。至於本身已經係 AP 或 RSE 嘅人想轉考 RI，只要交表前 7 年內有份參與過香港樓宇修葺保養項目，按第 3(4E) 同 (8) 條就可以免面試推薦直接入冊。",
         ["admin", "bo", "professionals"]
       ],
       [
         "訂明圖則", "Part 3｜入則究竟要交幾多種圖？比例同著色有咩要求？",
-        "第 8 條（建築同拆樓）同第 9 條（街道）就係屋宇署嘅交圖 Checklist：包齊樓面圖、立面圖、剖面圖、地盤平整圖（要跟 Cap. 123Q §21 同交齊假定出錯應變方案）、ELS 圖（要跟 Cap. 123Q §14 同交監測／應變方案）、基礎圖（第 2／4 區要齊 A–E 岩土報告）、排水圖、區劃圖、圖解表、結構詳圖連一套計算書，同埋拆樓各階段撐架圖＋4 份穩定性報告。",
+        "第 8 條（建築同拆樓）同第 9 條（街道）就係屋宇署嘅交圖清單，包括樓面圖、立面圖、剖面圖、區劃圖、圖解表同排水圖，仲有配齊計算書嘅結構詳圖。至於地盤平整圖要跟 Cap. 123Q §21 連同假定失效應變方案一齊交，ELS 圖要跟 Cap. 123Q §14 附監測同應變方案，第 2 或第 4 號區基礎圖要齊備 A 至 E 項岩土報告，而拆樓圖就一定要附上各階段撐架圖同 4 份穩定性報告。",
         "第 13 條規定最低比例：建築平面同剖面最少要 1:100（非常龐大項目 BD 先可能收 1:200）；區劃圖最少 1:500；街道圖就分別要求 1:2500（位置）、1:200（平面／橫截面）同 1:50（標準道路截面）。\n第 14 條仲規定唔准用舊式藍圖、紙本要夠耐用，而且一定要有一份「著色圖」分清邊啲係原有、邊啲係拆改或者新建；喺半山第 1 號地區，第 11A 條強制基礎圖一定要同地盤平整圖打包一齊交。",
         "例子：審一份舊唐樓拆樓圖則嗰陣，唔係望兩眼平面圖就批得，要跟第 8(3)–(4) 條逐樣對：有冇畫拆樓次序同重型機器點擺？有冇每層臨時撐柱圖？有冇圍板斜柵保護行人？最關鍵係有冇計算書證明架挖泥機上到天台唔會壓冧塊舊樓板，同埋拆完唔會拉冧隔離幢樓？",
         ["admin", "newWorks", "practice"]
@@ -1905,29 +1908,29 @@
       ],
       [
         "入則批圖", "Reg. 18–18A, 29–30｜BA5、BA6 同 60／30 日批圖時鐘點計？",
-        "交圖申請批核要按第 29 條交 Form BA5（入面已經包埋第 18A 條畫圖合規證明）。如果做緊嘅係現有樓宇修葺或者 A&A，第 18 條要求交圖嗰陣要**同時**交埋 BA6 穩定性證明書——只要原樓係要 RSE 起嘅，BA6 一定要 RSE 簽名再加 AP 副署。\n審圖期間 BD 可以按第 10 同 44 條發 Query 叫交放大詳圖或補料，亦可以按第 15 條拒收同一單位由兩班唔同 AP 各自交嘅圖。",
-        "按第 30 條配 BO §15，屋宇署過期無書面拒批就視為批准：\n• 第一次入則：**60 日**；\n• 重交但改動極大構成 Major Revision（重大修訂）：**60 日**——但 BD Case Officer 必須喺收圖起 **30 日內**發信通知 AP／RSE／RGE 話佢算重大修訂（同時按第 42 條第 7A 項收費）；\n• 其他一般執漏重交（Resubmission）：**30 日**（免費）。\n仲要記住第 30(1)(b) 條：BD 只會喺繪圖圖則上面蓋批准印，永遠唔會喺計算書上面蓋印！",
+        "交圖申請批核要按第 29 條交 Form BA5（入面已經包埋第 18A 條畫圖合規證明）。如果做緊嘅係現有樓宇修葺或者 A&A，第 18 條要求交圖嗰陣要**同時**交埋 BA6 穩定性證明書——只要原樓本身係須要委任 RSE 興建嘅樓宇，BA6 就一定要由 RSE 簽名，再加 AP 副署。\n審圖期間 BD 可以按第 10 同 44 條發 Query 叫交放大詳圖或補料，亦可以按第 15 條拒收同一單位由兩班唔同 AP 各自交嘅圖。",
+        "按第 30 條配 BO §15，屋宇署過期無書面拒批就視為批准：\n• 第一次入則：**60 日**；\n• 重交但改動極大構成 Major Revision（重大修訂）：**60 日**——但 BD Case Officer 必須喺收圖起 **30 日內**發信通知 AP／RSE／RGE 話佢算重大修訂（同時按第 42 條第 7A 項收費）；\n• 其他一般修改重交（Resubmission）：**30 日**（免費）。\n仲要記住第 30(1)(b) 條：BD 只會喺繪圖圖則上面蓋批准印，永遠唔會喺計算書上面蓋印！",
         "例子：顧問之前交嘅圖被按 BO §16(1)(i) 欠資料拒批，今次按第 29(3) 條重新交（即係當新申請），仲改埋整座大廈核心筒位置同加多兩層。BD 工程師必須喺收圖後 30 日內出信通知佢係 Major Revision，先可以行 60 日審批期同收 Major Revision 費用；過咗第 30 日無通知就即刻跌落 30 日視為批准限期！",
         ["admin", "newWorks", "practice"]
       ],
       [
         "開工同監工", "Reg. 20, 31–34, 36–41｜攞到 BA8 之後點解唔可以即刻開機？",
-        "批完圖後，要先用第 31 條交 BA8（或同批同意 BA8A）申請開工同意（拆樓要附機械操作員資料），第 32 條給 BD **28 日**審批（但按 BO §14A，法例要交監工計劃書而未交妥時，就算過 28 日都唔會當作同意開工）。\n就算攞到 BA8 開工紙，正式動工前**最少 7 日**，第 20 條仲要 AP 交 BA10（報承建商、開工日同承建商守法承諾書），以及專業團隊同承建商各自交齊 TCP 資料。",
-        "開工後 Part 5 分清兩條監工鏈：\n• AP 按第 36 條要交齊蓋印已批圖同監工計劃書畀承建商；\n• AP／RSE／RGE 按第 37 條做「定期監督（Periodical Supervision）」，確保工程「大體上符合」規定；\n• 承建商按第 40 條要喺地盤長擺已批圖同 SP，並按第 41 條做「持續監督（Continuous Supervision）」確保嚴格「按照」批圖施工，而且交最後階段完工證後要留紀錄**最少 12 個月**！",
-        "例子：開工後想改地下室牆厚，要按第 33 條交改圖連原開工同意書（28 日批核並加落原同意清單）；如果攞咗 BA8 之後停工滿 3 個月，同意按 BO §20 自動失效，復工前要交 BA9 等 BD 按第 34 條喺原紙批註；遇到山泥傾瀉緊急搶修，受聘者就要喺 48 小時內交 BA7 確認接手（第 28 條）。",
+        "批完圖後，要先用第 31 條交 BA8（或同批同意 BA8A）申請開工同意（拆樓要附機械操作員資料），第 32 條畀 BD **28 日**審批（但按 BO §14A，法例要交監工計劃書而未交妥時，就算過 28 日都唔會當作同意開工）。\n就算攞到 BA8 開工紙，正式動工前**最少 7 日**，第 20 條仲要 AP 交 BA10（報承建商、開工日同承建商守法承諾書），以及專業團隊同承建商各自交齊 TCP 資料。",
+        "開工後 Part 5 分清兩條監工鏈：\n• AP 按第 36 條要交齊蓋印已批圖則同監工計劃書畀承建商；\n• AP／RSE／RGE 按第 37 條做「定期監督（Periodical Supervision）」，確保工程「大體上符合」規定；\n• 承建商按第 40 條要喺地盤長擺已批圖則同監工計劃書，並按第 41 條做「持續監督（Continuous Supervision）」確保嚴格「按照」已批圖則、批文條件同監工計劃書施工，而且交最後階段完工證明書後要留紀錄**最少 12 個月**！",
+        "例子：開工後想改地下室牆厚，要按第 33 條交改圖連原開工同意書（28 日批核並加落原同意清單）；如果攞咗 BA8 之後停工滿 3 個月，同意按 BO §20 自動失效，復工前要交 BA9 等 BD 按第 34 條喺原同意書批註；遇到山泥傾瀉緊急搶修，受聘者就要喺 48 小時內交 BA7 確認接手（第 28 條）。",
         ["admin", "newWorks", "supervision"]
       ],
       [
         "離任同換人", "Reg. 19, 22, 23, 24, 38｜邊個唔做要停工？BA4、BA11、BA21 點交？",
         "人員離任同接替環環相扣：\n• 遞咗圖未批前離任：畫圖 AP／RSE／RGE 7 日內書面報 BD（第 19 條）；\n• 正式委任或辭任：業主交 BA4 連接受確認，離任專業人士 7 日內書面報 BD（第 23 條）；\n• 病假或離港短期暫代：原任人士提名後 7 日內交 BA21 連暫代確認（第 23(2) 條）；\n• 承建商離場：7 日內交 BA11 畀 AP 核證已做部分（第 24 條），AP 收到後 7 日內轉交 BD（第 38 條）。",
-        "最緊要記熟第 22(2)、(5)、(6) 條嘅**自動停工規矩**：施工期間一旦有人離任，無須等 BD 出停工令都要即停：\n• AP 唔做 → **全部工程**停；\n• RSE 唔做 → **任何結構工程**停；\n• RGE 唔做 → **任何岩土工程**停；\n• 承建商唔做 → 佢負責嗰批工程停；\n• TCP 唔做 → 由嗰位 TCP 睇住嗰截工程停，\n直到請返新人並喺 7 日內通知 BD（BA4／BA10／新 TCP 資料）先准復工。",
+        "最緊要記熟第 22(2)、(5)、(6) 條嘅**自動停工規矩**：施工期間一旦有人離任，無須等 BD 出停工令都要即停：\n• AP 唔做 → **全部工程**停；\n• RSE 唔做 → **任何結構工程**停；\n• RGE 唔做 → **任何岩土工程**停；\n• 承建商唔做 → 佢負責嗰批工程停；\n• TCP 唔做 → 由嗰位 TCP 負責睇實嗰部分工程停，\n直到請返新人並喺 7 日內通知 BD（BA4／BA10／新 TCP 資料）先准復工。",
         "例子：新樓地盤做緊地庫 ELS（RGE 監督）、主樓結構（RSE 監督）同室內批盪砌磚。如果 RSE 突然辭任，RSE 7 日內要報 BD，地盤必須**即刻停止所有結構工程**（紮鐵、落石屎、燒鋼結構全部要停），直到業主請到新 RSE 交新 BA4 報 BD 先可以再開返結構工程。",
         ["admin", "newWorks"]
       ],
       [
         "完工同雜項", "Reg. 25–26, 39, 45–48｜BA12/13/14/14A/15/24 點樣收尾？",
         "工程做完要跟實條時間鏈交完工證：\n• 承建商（RC）完工後 **7 日內**交證明書畀 AP／RSE／RGE（第 25(1) / 26(1) 條）；\n• 無另交 RSE／RGE 嘅工程：AP 完工後 **14 日內**交上 BD（BA13/12/14）；\n• 涉 RSE 或 RGE 嘅工程：RSE／RGE 收到表後 **7 日內**核證結構／岩土安全交 AP，AP 收到後 **7 日內**交上 BD（第 25(3) 條）；\n• 拆卸工程：AP／RSE／RGE 完工後 **14 日內**交 BA14A／14B（第 25(4) 條）；\n• 新樓交 BA13 仲要夾埋水務監督 10 日內出嘅第 25A 條永久供水證明書。",
-        "收尾常見規則：\n• 完工檢驗因為違例或者錯資料要 BD 翻場檢查，按第 39 條每次可向專業人士收 **$2,420**；\n• 改動多次圖則之後，BD 可按第 46 條要求交全套竣工新圖（Record Plans）；\n• 重大改用途交 BA15 要按第 47 條附 ≥1:500 區劃圖；改營業地址要 14 日內交 BA24 等（第 45 條）；\n• 按 BO §14AA 簡化規定做嘅小型工程，按第 48 條全部唔適用 Cap. 123A！",
+        "收尾常見規則：\n• 完工檢驗因為違例或者錯資料要 BD 翻場檢查，按第 39 條每次可向專業人士收 **$2,420**；\n• 改動多次圖則之後，BD 可按第 46 條要求交全套竣工新圖（Record Plans）；\n• 重大改用途交 BA15 要按第 47 條附 ≥1:500 區劃圖；改營業地址要 14 日內交 BA24 等（第 45 條）；\n• 按 BO §14AA 簡化規定做嘅小型工程，按第 48 條全部唔受 Cap. 123A 規管！",
         "例子：A&A 工程做完，RC 交咗 BA14 畀 RSE，RSE 第 5 日簽妥安全證明交畀 AP，AP 喺收到後第 7 日內送去 BD。BD 派員巡查發現走火門淨闊唔夠要改過再複檢，除咗要求執妥先認收，仲可以按第 39 條向 AP 收 $2,420 額外檢查費。",
         ["admin", "op", "nbwForms"]
       ]
@@ -1981,7 +1984,7 @@
         ["開工同意同地盤監工", "BO §14(1)(b)、§14A、§15、§39A", "第 20(2)–(3) 條（TCP）、第 31–33 條（BA8/8A 28 日）、第 36–41 條（定期 vs 持續監督、留紀錄 12 個月）。"],
         ["停工復工同緊急工程", "BO §19（緊急工程）、BO §20（停工 3 個月）", "第 28 條（48 小時交 BA7 確認接手）、第 34 條（BA9 恢復同意批註）。"],
         ["完工、供水同入伙", "BO §21（OP／TOP、14／60 日、供水同表現檢討）", "第 25 條（7/7/14 日完工鏈同拆樓 BA14A）、第 25A 條（供水證 10 日）、第 26 條（街道 BA14）、第 39 條（$2,420 巡查費）、第 46 條（竣工新圖）。"],
-        ["改用途同小型工程分界", "BO §14AA（小型工程）、BO §25（改用途）", "第 47 條（BA15 附 1:500 區劃圖）、第 48 條（Cap. 123A 唔適用簡化小型工程 → 歸 Cap. 123N）。"]
+        ["改用途同小型工程分界", "BO §14AA（小型工程）、BO §25（改用途）", "第 47 條（BA15 附 1:500 區劃圖）、第 48 條（Cap. 123A 唔適用於簡化小型工程，改歸 Cap. 123N）。"]
       ],
       note: "上面所有 BO 條號同 Cap. 123A 規例都可以喺上面目錄或者各個小節直接撳開彈窗對照睇。",
       ref: "admin"
@@ -1991,10 +1994,10 @@
     extras: [
       ["點解成日將「BA5、BA6、BA8、BA10、BA14」串埋一齊講？各自對應邊條？", "按次序順住記就唔會亂：① 先用 BA4（Reg. 23／BO §4）通知委任 AP／RSE／RGE；② 用 BA5（Reg. 18A & 29／BO §14(1)(a)）入圖申請批圖，如果係 A&A 就同場交埋 BA6（Reg. 18）證明結構受得住改動；③ 用 BA8（Reg. 31–32／BO §14(1)(b)）申請開工同意；④ 開工最少 7 日前交 BA10（Reg. 20(1)／BO §9）報承建商同交承諾書；⑤ 做完交 BA13/12/14/14A（Reg. 25–26／BO §21）。"],
       ["AP 可唔可以自己簽晒成間細屋嘅結構同地基圖則（唔請 RSE）？", "要過晒 Cap. 123A 第 12(4) 條全部五個條件先得：高 ≤10 米、構件跨度 ≤6 米、只用木／磚石／鋼／素或鋼筋混凝土、擴展基腳承壓 ≤300 kPa 且深 ≤2 米、無改動原本由 RSE 設計嘅結構構件。但記住就算結構過晒呢五關，只要工程有做地盤平整斜坡或者 ELS 開挖，第 12(5) 條係完全無豁免嘅，一樣要另請 RGE 簽署。"],
-      ["AP／RSE／RGE 嘅「定期監督」同承建商嘅「持續監督」喺法例點分？", "寫法同責任差好遠：第 37 條要求 AP／RSE／RGE 做定期監督（Periodical Supervision），確保工程「大體上符合（in general accordance with）」條例同已批圖；第 41 條要求承建商做持續監督（Continuous Supervision，駐場睇實），確保工程嚴格「按照（in accordance with）」批圖、批文條件同監工計劃書做，而且交完最後完工證後仲要保留監工紀錄最少 12 個月。"],
-      ["攞咗 BA5 批圖同 BA8 開工紙之後，過幾個月先交 BA10 開工得唔得？會唔會過期？", "批圖同開工同意唔係聽朝即刻過期，因為開工前最少 7 日先交 BA10（Reg. 20(1)）確定承建商同實際動工日。但一定要小心 BO §20：由發出 BA8 開工同意書嗰日起計，如果滿 3 個月都無正式動工，個開工同意就自動失效，到時就要交 BA9 按第 34 條申請恢復同意先開得工。"],
-      ["地盤做緊樓宇工程期間，RSE 或者承建商突然辭職唔做，現場要點做？", "按 Cap. 123A 第 22(2) 條，唔使等屋宇署出停工令，法律自動即刻要停有關工程（RSE 唔做停結構、RGE 唔做停岩土、AP 唔做停全部、RC 唔做停佢負責嗰批工程；TCP 唔做按第 (5)/(6) 款停佢睇嗰截）。卸任 RC 7 日內交 BA11 畀 AP 核證做到嗰步（Reg. 24），AP 7 日內轉交 BD（Reg. 38）；業主請到新人並 7 日內用 BA4／BA10 通知 BD（Reg. 22(1)）先准復工。"],
-      ["做小型工程使唔使跟 Cap. 123A 交 BA10 同留監工紀錄 12 個月？", "要睇揀咗邊條法定路線：如果按 BO §14AA 簡化規定開展（交 MW01–MW05），Cap. 123A 第 48 條已經講明成套規例唔適用，改為跟 Cap. 123N《建築物（小型工程）規例》（例如第 I 級小型工程要跟 Cap. 123N 交監工計劃書，但唔係交 BA10／BA14）；但如果業主本身揀行 BO §14(1) 正式入則批圖，就依然歸 Cap. 123A 管。"]
+      ["AP／RSE／RGE 嘅「定期監督」同承建商嘅「持續監督」喺法例點分？", "寫法同責任差好遠：第 37 條要求 AP／RSE／RGE 做定期監督（Periodical Supervision），確保工程「大體上符合（in general accordance with）」條例同已批圖則；第 41 條要求承建商做持續監督（Continuous Supervision，駐場睇實），確保工程嚴格「按照（in accordance with）」已批圖則、批文條件同監工計劃書施工，而且交完最後完工證後仲要保留監工紀錄最少 12 個月。"],
+      ["攞咗 BA5 批圖同 BA8 開工紙之後，過幾個月先交 BA10 開工得唔得？會唔會過期？", "批圖同開工同意書批出之後唔會第二日即刻過期，因為開工前最少 7 日先交 BA10（Reg. 20(1)）確定承建商同實際動工日。但一定要小心 BO §20：由發出 BA8 開工同意書嗰日起計，如果滿 3 個月都無正式動工，個開工同意就自動失效，到時就要交 BA9 按第 34 條申請恢復同意先開得工。"],
+      ["地盤做緊樓宇工程期間，RSE 或者承建商突然辭職唔做，現場要點做？", "按 Cap. 123A 第 22(2) 條，唔使等屋宇署出停工令，法律自動即刻要停有關工程（RSE 唔做停結構、RGE 唔做停岩土、AP 唔做停全部、RC 唔做停佢負責嗰批工程；TCP 唔做按第 (5)/(6) 款停佢負責監工嗰部分）。卸任 RC 7 日內交 BA11 畀 AP 核證已經完成嗰部分（Reg. 24），AP 7 日內轉交 BD（Reg. 38）；業主請到新人並 7 日內用 BA4／BA10 通知 BD（Reg. 22(1)）先准復工。"],
+      ["做小型工程使唔使跟 Cap. 123A 交 BA10 同留監工紀錄 12 個月？", "要睇揀咗邊條法定路線：如果按 BO §14AA 簡化規定開展（交 MW01–MW05），Cap. 123A 第 48 條已經講明成套規例唔適用於呢類工程，改為跟 Cap. 123N《建築物（小型工程）規例》（例如第 I 級小型工程要跟 Cap. 123N 交監工計劃書，但唔係交 BA10／BA14）；但如果業主本身揀行 BO §14(1) 正式入則批圖，就依然歸 Cap. 123A 管。"]
     ],
 
     cases: [
@@ -2020,7 +2023,7 @@
         ],
         1,
         "按 Cap. 123A 第 22(2) 條，註冊承建商一旦唔能夠或者唔肯繼續做，佢受委任負責嘅建築工程必須即刻停止（呢個係法定自動停工，唔使等 BD 按 BO §23 出停工令）。卸任承建商要喺 7 日內按第 24 條向 AP 交 Form BA11 通報離任兼核證已經做妥部分合例；AP 要喺收到後 7 日內按第 38 條轉交 BD。業主請到新承建商後，要按第 22(1) 同 20(1) 條 7 日內通知 BD 並交齊 BA10 同新承建商 TCP 資料先可以復工（若停工滿 3 個月另須按 BO §20／第 34 條交 BA9）。",
-        "原本間承建商唔做嗰一刻，地盤一定要即刻停工，唔可以隨便搵其他人接手照起住先。舊承建商要喺 7 日內交 BA11 證明自己做到嗰一步都合資格合安全，由認可人士轉交屋宇署；等業主請到新承建商並交齊 BA10 同通知屋宇署之後先准復工。"
+        "原本間承建商唔做嗰一刻，地盤一定要即刻停工，唔可以隨便搵其他人接手照起住先。舊承建商要喺 7 日內交 BA11 證明自己已經做妥嗰部分符合條例同安全要求，由認可人士轉交屋宇署；等業主請到新承建商並交齊 BA10 同通知屋宇署之後先准復工。"
       ],
       [
         "案例 3｜交咗 BA8 申請開工同意但漏交監工計劃書，過咗 28 日可唔可以當批咗開工？",
@@ -2031,7 +2034,7 @@
           "只要地盤有管工睇住，就唔使交 BA10 或者 SP"
         ],
         1,
-        "講法錯誤。雖然 Cap. 123A 第 32(3) 條配合 BO §15 定咗 28 日視為同意開工期限，但《建築物條例》第 14A(1) 條設有明文紅線：如果項目規定要交監工計劃書但仲未交妥，就絕對唔可以當作已經獲監督同意開工。再加上就算攞到開工同意，開工前最少 7 日仍要跟第 20(1)–(3) 條交妥 Form BA10 同兩邊 TCP 資料。未獲有效同意搶閘開工，可觸犯 BO §40(1AA)（最高罰款 $400,000、監禁 2 年及每日 $20,000）兼收 BO §23 停工令。",
+        "講法錯誤。雖然 Cap. 123A 第 32(3) 條配合 BO §15 定咗 28 日視為同意嘅開工申請期限，但《建築物條例》第 14A(1) 條設有明文紅線：如果項目規定要交監工計劃書但仲未交妥，就絕對唔可以當作已經獲監督同意開工。再加上就算攞到開工同意，開工前最少 7 日仍要跟第 20(1)–(3) 條交妥 Form BA10 同兩邊 TCP 資料。未獲有效同意搶閘開工，可觸犯 BO §40(1AA)（最高罰款 $400,000、監禁 2 年及每日 $20,000）兼收 BO §23 停工令。",
         "雖然法例有「28 日無覆就當批」嘅規定，但條例寫明如果呢單工程要交監工計劃書（確保有合資格人員駐場睇實安全）而你未交齊，就唔會自動當批咗開工；再加上開工最少 7 日前要交 BA10 報邊間承建商開工，所以第 29 日直接開機係違例開工。"
       ],
       [

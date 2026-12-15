@@ -276,7 +276,7 @@ const boGlossary = [
   ["Bulk Excavation", "大型挖掘工程", "Cap. 123A 第 2(1) 條界定嘅專用詞彙：幾乎所有挖泥工程都計，但專為土地勘測（GI）、公用設施坑道、排水渠、污水渠、樁柱或者沉箱而挖嘅坑就唔計。呢個定義直接影響地盤平整同開挖支撐（ELS）審批要求。", "123A:r2(1)"],
   ["Excavation and Lateral Support", "挖掘與側向承托", "深層開挖用到嘅臨時擋土同支撐系統（簡稱 ELS，例如板樁、排樁、連續牆加撐柱／地錨同降水設計）。Cap. 123A 第 8(1)(bc) 條規定交 ELS 圖則嗰陣，要附上證明符合 Cap. 123Q 第 14 條嘅岩土穩定分析、假定出錯應變方案、監測同移動評估（見 PNAP APP-57），並一律要由 RGE 簽名（第 12(5) 條）。", "123A:r8(1)(bc)", ["ELS", "挖掘及側向承托"], ["屋宇署：PNAP APP-57（ELS 圖則）", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP057.pdf"]],
   ["Deemed Approval", "視為批准圖則", "根據 BO 第 15 條同 Cap. 123A 第 30(3) 條：如果屋宇署過咗訂明審圖限期（首次交圖或第 30(4) 條 Major Revision 係 60 日；一般重交係 30 日）都無發書面拒批兼寫明理由，法律就當批圖申請已經通過（但「視為批准」唔會令原本違例嘅部分變成合法）。", "123A:r30(3)", ["視為批圖"]],
-  ["Deemed Consent", "視為開工同意", "根據 BO 第 15 條同 Cap. 123A 第 32(3)／33(2) 條：屋宇署收到 BA8／BA8A（或者第 33 條施工改圖申請）起計 28 日內無發書面拒批，一般當作已批開工同意。不過記住 BO 第 14A(1) 條條紅線：只要項目要交監工計劃書而未交妥，就永遠唔會觸發「視為同意開工」。", "123A:r32(3)", ["視為同意開工"]],
+  ["Deemed Consent", "視為開工同意", "根據 BO 第 15 條同 Cap. 123A 第 32(3)／33(2) 條：屋宇署收到 BA8／BA8A（或者第 33 條施工改圖申請）起計 28 日內無發書面拒批，一般當作已批開工同意。不過記住 BO 第 14A(1) 條紅線：只要項目要交監工計劃書而未交妥，就永遠唔會觸發「視為同意開工」。", "123A:r32(3)", ["視為同意開工"]],
   ["General Building Plans", "一般建築圖則", "業界同屋宇署簡稱 GBP，指根據 Cap. 123A 第 8(1)(a)、(b)、(h) 條交去屋宇署批嘅核心建築平面、立面、剖面，同埋計上蓋面積／地積比率／樓高嘅圖解表（配合 Form BA5 交，由 AP 簽名）。", "123A:r8(1)(a)", ["GBP", "總建築圖則"]],
   ["Spread Footing", "擴展基腳", "將柱或者牆身荷載透過較寬底板直接散落淺層泥石面嘅獨立或條狀淺層地基（有別於打樁、沉箱或者深層地下室）。喺 Cap. 123A 第 12(4)(d) 條簡易結構五個條件入面，只有用擴展基腳、地面承壓 ≤ 300 kPa、基腳底深過現有地面 ≤ 2 米（兼且過晒其餘四關），AP 先可以免請 RSE 自簽結構圖。", "123A:r12(4)(d)", ["擴展式基腳", "獨立基腳"]],
   ["Hard Copy Form", "印本形式", "Cap. 123A 第 2(1) 條喺 2021 年配合電子呈交（ESH）加入嘅定義：指紙張文件，或者唔使靠電子器材都直接睇得到嘅形式；對應第 11 條交紙本圖則要一式兩份，同埋電子呈交後 BD 必要時叫補交紙本嘅規定。", "123A:r2(1)"],
@@ -298,7 +298,7 @@ const glossaryAliasPattern = (english, paired) => [...glossaryAliases]
   .filter(([alias, entry]) => /^[a-z]/i.test(alias) === english && (!glossaryPairedOnly.has(entry[0]) || paired))
   .map(([alias]) => alias)
   .sort((a, b) => b.length - a.length)
-  .map(escapeGlossaryPattern)
+  .map(alias => alias === "批圖" ? "批圖(?!則)" : escapeGlossaryPattern(alias))
   .join("|");
 const glossaryBilingualSuffix = String.raw`\s*[（(](?:[^()（）\n]{0,36}[\p{Script=Han}][^()（）\n]{0,36}|[A-Z]{2,6})[）)]`;
 const glossaryTermPattern = String.raw`\b(?:${glossaryAliasPattern(true, true)})(?![a-z0-9])${glossaryBilingualSuffix}|\b(?:${glossaryAliasPattern(true, false)})(?![a-z0-9])|(?:${glossaryAliasPattern(false, false)})(?!》)`;
