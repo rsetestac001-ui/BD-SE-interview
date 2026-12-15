@@ -1810,7 +1810,16 @@ const provisionKeyPhrase = new RegExp([
   String.raw`根據第47條發出的上訴通知|行政長官要委任以下人士|一名主席及最少2名成員組成|過半數成員的意見作裁定|主席可投決定票|就訟費作出其認為適合的命令|可追討訟費|出席並作出申述|由大律師或律師代表|進入並檢查|特權及豁免權|主席可就個別聆訊決定|開始實施\*嘅日期|將佢列入名冊|申請仍未處理完|仍繼續實施|根據經宣誓而作的證供|編號(?:GCB1|GS-SP/714-1)圖則|屬訂明類型的招牌`,
 ].join("|"), "gu");
 
-function renderProvisionSegment(value, clause, path, highlightKeyPhrases, contextReg, seenTerms) {
+function isInsideParens(prefix) {
+  let depth = 0;
+  for (const ch of prefix) {
+    if (ch === "（" || ch === "(") depth++;
+    else if ((ch === "）" || ch === ")") && depth > 0) depth--;
+  }
+  return depth > 0;
+}
+
+function renderProvisionSegment(value, clause, path, highlightKeyPhrases, contextReg, seenTerms, trailing = "", leading = "") {
   const tokens = [...value.matchAll(provisionEmphasis)];
   let tokenIndex = 0;
   let offset = 0;
@@ -1832,7 +1841,9 @@ function renderProvisionSegment(value, clause, path, highlightKeyPhrases, contex
         else if (g.local) html += renderLocalReference(match[0], clause, path);
         else html += renderInlineReference(match[0], clause, path, qualifier.kind, qualifier.regCode);
       } else if (g.term) {
-        html += renderGlossaryButton(match[0], seenTerms, value.slice(match.index + match[0].length));
+        const preceding = leading + value.slice(0, match.index);
+        const following = value.slice(match.index + match[0].length) + trailing;
+        html += renderGlossaryButton(match[0], seenTerms, following, isInsideParens(preceding));
       } else if (isKeyPhrase) {
         html += escapeText(match[0]);
       } else {
@@ -1873,34 +1884,71 @@ function renderProvisionText(text, clause, path, highlightKeyPhrases = false) {
   let boldMatch;
   while ((boldMatch = boldPattern.exec(value)) !== null) {
     if (boldMatch.index > lastIndex) {
-      out += renderProvisionSegment(value.slice(lastIndex, boldMatch.index), clause, path, highlightKeyPhrases, contextReg, seenTerms);
+      out += renderProvisionSegment(
+        value.slice(lastIndex, boldMatch.index),
+        clause,
+        path,
+        highlightKeyPhrases,
+        contextReg,
+        seenTerms,
+        value.slice(boldMatch.index).replace(/\*\*/g, ""),
+        value.slice(0, lastIndex).replace(/\*\*/g, "")
+      );
     }
-    out += `<strong>${renderProvisionSegment(boldMatch[1], clause, path, highlightKeyPhrases, contextReg, seenTerms)}</strong>`;
+    out += `<strong>${renderProvisionSegment(
+      boldMatch[1],
+      clause,
+      path,
+      highlightKeyPhrases,
+      contextReg,
+      seenTerms,
+      value.slice(boldPattern.lastIndex).replace(/\*\*/g, ""),
+      value.slice(0, boldMatch.index).replace(/\*\*/g, "")
+    )}</strong>`;
     lastIndex = boldPattern.lastIndex;
   }
   if (lastIndex < value.length) {
-    out += renderProvisionSegment(value.slice(lastIndex), clause, path, highlightKeyPhrases, contextReg, seenTerms);
+    out += renderProvisionSegment(
+      value.slice(lastIndex),
+      clause,
+      path,
+      highlightKeyPhrases,
+      contextReg,
+      seenTerms,
+      "",
+      value.slice(0, lastIndex).replace(/\*\*/g, "")
+    );
   }
   return out;
 }
 
-function glossaryDisplayLabel(label, entry, seenTerms, following) {
+function glossaryDisplayLabel(label, entry, seenTerms, following, inParens = false) {
   const [english] = entry;
   const seen = seenTerms.has(entry);
-  seenTerms.add(entry);
-  if (seen || /^[a-z]/i.test(label)) return label;
+  if (seen || /^[a-z]/i.test(label)) {
+    seenTerms.add(entry);
+    return label;
+  }
 
   // Keep bilingual copy that already spells the term out in either order.
-  const parenthesis = following.match(/^\s*[（(]([^()（）\n]*)[）)]/u);
-  const suppliedEnglish = parenthesis?.[1].split(/[，,、]/u)[0].trim();
-  if (suppliedEnglish && /^[a-z]/i.test(suppliedEnglish) && glossaryEntry(suppliedEnglish) === entry) return label;
+  const parenthesis = following.match(/^\s*[（(]\s*([A-Za-z][A-Za-z0-9\s\-/&']*?)(?=\s*(?:[）)，,、；;（(]|$))/u);
+  const suppliedEnglish = parenthesis?.[1]?.trim();
+  if (suppliedEnglish && glossaryEntry(suppliedEnglish) === entry) {
+    seenTerms.add(entry);
+    return label;
+  }
+
+  // Avoid injecting nested or back-to-back parentheses; leave un-seen so a later standalone mention still gets glossed.
+  if (inParens || /^\s*[（(]/u.test(following)) return label;
+
+  seenTerms.add(entry);
   return `${label}（${english}）`;
 }
 
-function renderGlossaryButton(label, seenTerms = new Set(), following = "") {
+function renderGlossaryButton(label, seenTerms = new Set(), following = "", inParens = false) {
   const entry = glossaryEntry(label);
   if (!entry) return escapeText(label);
-  const display = glossaryDisplayLabel(label, entry, seenTerms, following);
+  const display = glossaryDisplayLabel(label, entry, seenTerms, following, inParens);
   return `<button type="button" class="provision-mark provision-mark--term glossary-term" data-bo-term="${escapeText(entry[0])}" aria-haspopup="dialog">${escapeText(display)}</button>`;
 }
 
@@ -1911,7 +1959,7 @@ function glossaryLabels(text) {
   const seenTerms = new Set();
   return text.replace(glossaryTextPattern, (label, offset) => {
     const entry = glossaryEntry(label);
-    return entry ? glossaryDisplayLabel(label, entry, seenTerms, text.slice(offset + label.length)) : label;
+    return entry ? glossaryDisplayLabel(label, entry, seenTerms, text.slice(offset + label.length), isInsideParens(text.slice(0, offset))) : label;
   });
 }
 
@@ -2371,7 +2419,7 @@ function renderProvisionTree(entries, headings, section) {
     }
     const isSubsection = depth === 0 && /^\(\d/.test(item.number);
     const label = isSubsection ? `第 ${item.number} 款` : section === "Schedule 7" ? item.number.replace(/^舊例第/, "第") : item.number;
-    const heading = depth === 0 && typeof headings === "object" ? headings?.[item.number.replace(" 至 ", "-")] : "";
+    const heading = depth === 0 && headings && typeof headings === "object" ? headings[item.number.replace(" 至 ", "-")] : "";
     const path = parentPath + item.number;
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
     const caption = `<div class="provision-caption">${number}${isSubsection ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
