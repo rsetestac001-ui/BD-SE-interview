@@ -1395,7 +1395,7 @@ function openProvisionFlow(keys, parent, trigger, clause) {
     if (!node) return;
     const path = node.dataset.provisionFlowPath;
     const targetClause = node.dataset.provisionFlowSection || clause;
-    if (Object.hasOwn(boComparisonFlows, clause)) {
+    if (parseRegClause(targetClause) || Object.hasOwn(boComparisonFlows, clause)) {
       openLinkedProvision(targetClause + path, chart, node);
       return;
     }
@@ -1547,7 +1547,7 @@ function renderRegulationProvisionIndex(regMod) {
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group).push(`<li><button type="button" class="source-chip" data-bo-provision="${escapeText(clause)}" aria-haspopup="dialog"><strong>${escapeText(boText(clause))}</strong> ${escapeText(provision.title)}</button></li>`);
   }
-  return `<details class="bo-provision-index"><summary>逐款查閱全部條文（共 ${Object.keys(regMod.provisions).length} 條及附表）</summary>
+  return `<details class="bo-provision-index"><summary>逐款查閱全部條文（${regMod.id==="cap123a" ? "48 條生效、7 條已廢除，另附已廢除附表" : "連附表"}）</summary>
     ${Array.from(groups, ([group, buttons]) => {
       const row = regMod.framework.rows.find(([name]) => name.split("（")[0] === group);
       const label = row ? row[0] : group;
