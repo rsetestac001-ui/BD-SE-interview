@@ -1646,7 +1646,7 @@ const shortRegCite = String.raw`(?<![A-Za-z])Reg\.?\s*(?<shortRegSec>${regSectio
 const explicitBoSymbol = String.raw`(?:BO\s*)?§\s*(?<boSec>${provisionSectionList})`;
 
 const provisionEmphasis = new RegExp([
-  String.raw`(?<elsNote>APP-(?:57|141)\b)`,
+  String.raw`(?<elsNote>APP-(?:57|61|141)\b)`,
   String.raw`(?<waterLaw>Cap\. 102 第 2 條)`,
   String.raw`(?<regCite>${explicitRegPrefix}${explicitRegSuffix}|${shortRegCite})`,
   String.raw`(?<boSymbol>${explicitBoSymbol})`,
@@ -1906,8 +1906,8 @@ function renderProvisionSegment(value, clause, path, highlightKeyPhrases, contex
       html += escapeText(value.slice(offset, match.index));
       const g = match.groups;
       if (g.elsNote) {
-        const code = g.elsNote === "APP-57" ? "057" : "141";
-        html += `<a class="reference-cross" href="https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP${code}.pdf#page=${code==="057"?1:11}" target="_blank" rel="noopener noreferrer">${g.elsNote} ↗</a>`;
+        const code = g.elsNote.slice(4).padStart(3,"0");
+        html += `<a class="reference-cross" href="https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP${code}.pdf#page=1" target="_blank" rel="noopener noreferrer">${g.elsNote} ↗</a>`;
       } else if (g.waterLaw) {
         html += renderReferenceButton("law:102:2",match[0],clause,path);
       } else if (g.regCite) {
