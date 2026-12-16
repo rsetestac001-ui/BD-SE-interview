@@ -185,7 +185,7 @@
 
     "reg123a-reg12-signing-matrix": [{
       caption: "Reg. 12 簽圖權責矩陣｜AP vs RSE vs RGE（加 Reg. 12(4) 簡易結構 5 大門檻）",
-      ariaLabel: "Cap. 123A 第 12 條簽圖權責分三欄：AP 簽一般建築圖則，同埋符合 Reg. 12(4) 全部五個條件嘅簡易結構圖同計算；RSE 簽一般地基圖、結構詳圖同結構計算書（Reg. 8(1)(d)、8(1)(i) 同 9(f)），簽名就等於承擔全部責任；RGE 簽全部岩土圖則、評估、地基報告同土地勘測報告（Reg. 8(1)(b)(iv)、(ba)、(bb)、(bc)、(d)、(l)、(3) 同 (4)(c)），而且完全無簡易豁免。",
+      ariaLabel: "Cap. 123A 第 12 條簽圖權責分三欄：AP 簽一般建築圖則，同埋符合 Reg. 12(4) 全部五個條件嘅簡易結構圖同計算；RSE 簽一般地基圖、結構詳圖同結構計算書（Reg. 8(1)(d)、8(1)(i) 同 9(f)），簽名就等於承擔全部責任；RGE 簽指定岩土文件。以地庫為例，RSE 簽 ELS 圖則，RGE 簽岩土報告。",
       viewBox: "0 0 720 470",
       svg: `
         <rect width="720" height="470" rx="16" fill="#f4f6f9"/>
@@ -221,12 +221,12 @@
           <rect x="498" y="92" width="194" height="28" rx="6" fill="#9c620a"/>
           <text x="595" y="111" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">RGE（註冊岩土工程師）</text>
           <text x="498" y="140" fill="#5c3804" font-size="12.5" font-weight="700">Reg. 12(5) 指定要由 RGE 簽：</text>
-          <text x="498" y="161" fill="#5c3804" font-size="12" font-weight="700">• Reg. 8(1)(b)(iv) 井深度同構造</text>
+          <text x="498" y="161" fill="#5c3804" font-size="12" font-weight="700">• 水井相關岩土文件</text>
           <text x="498" y="179" fill="#5c3804" font-size="12" font-weight="700">• Reg. 8(1)(ba) 岩土評估</text>
-          <text x="498" y="197" fill="#5c3804" font-size="12" font-weight="700">• Reg. 8(1)(bb)/(bc) 地盤平整及 ELS</text>
-          <text x="498" y="215" fill="#5c3804" font-size="12" font-weight="700">• Reg. 8(1)(d)/(l) 第2/4區及 GI 報告</text>
+          <text x="498" y="197" fill="#5c3804" font-size="12" font-weight="700">• 地盤平整及 ELS 嘅岩土報告</text>
+          <text x="498" y="215" fill="#5c3804" font-size="12" font-weight="700">• 地基岩土文件、SI 及 GI 報告</text>
           <text x="498" y="233" fill="#5c3804" font-size="12" font-weight="700">• Reg. 8(3),(4)(c) 拆樓岩土穩定報告</text>
-          <text x="498" y="257" fill="#9c2b24" font-size="12" font-weight="800">※ Reg. 12(5) 完全無簡易豁免！</text>
+          <text x="498" y="257" fill="#9c2b24" font-size="12" font-weight="800">ELS 圖則由 RSE 簽</text>
 
           <!-- Bottom box: 5 gates of Reg 12(4) -->
           <rect x="16" y="290" width="688" height="164" rx="12" fill="#ffffff" stroke="#2c7358" stroke-width="2"/>
@@ -610,7 +610,8 @@
       entries: [
         ["(1)", "按《建築物條例》同規例，做建築工程申請批准嗰陣，要交齊以下幾類訂明圖則（Prescribed Plans）："],
         ["(1)(a)", "申請人要交每層樓面同天台嘅平面圖則，畫清楚尺寸、牆身厚度、窗戶、便溺污水同廢水設備、水缸位置，同埋每個部分打算做咩用途。"],
-        ["(1)(b)", "申請人要交全部外牆方向嘅立面圖，標明鄰接街道水平基準、地盤高度同街道闊度；如果地盤有水井，亦要喺第 (iv) 項下標明水井深度同構造方法。"],
+        ["(1)(b)", "申請人要交全部外牆方向嘅立面圖，標明鄰接街道水平基準、地盤高度同街道闊度。"],
+        ["(1)(b)(iv)", "如果地盤有水井，要喺圖上標明井深同水井嘅構造。"],
         ["(1)(ba)", "如果建築事務監督認為有需要並提出要求，就要補交一份岩土評估報告。"],
         ["(1)(bb)", "如果工程涉及地盤平整，就要交地盤平整工程圖則，畫清楚斜坡同地面排水、現況測量同地盤等高線、地下公用設施、暴雨安全措施、岩土設計假定附表同施工次序；喺附表 5 第 1 號地區亦要標明大型挖掘包絡面。\n遞交呢份圖則時，仲要夾齊 A 至 E 五份支持報告（包括萬一設計假定出錯時點變通工程嚟繼續符合 Cap. 123Q 第 21 條斜坡穩定標準嘅應變大綱），以及編好頁碼同總目錄嘅岩土計算書。"],
         ["(1)(bc)", "如果建築事務監督要求提交深層開挖設計（配 PNAP APP-57），就要交挖掘與側向承托（ELS）圖則，標明開挖、側向承托、灌漿同降水做法、鄰近樓宇地基同含水喉管嘅確實位置尺寸、岩土設計假定附表、地下施工次序同監測詳情。\n遞交 ELS 圖則時，同樣要夾齊 A 至 E 五份報告同假定出錯應變大綱，證明符合 Cap. 123Q 第 14 條要求，連同編好頁碼目錄嘅支撐結構同地下水影響計算書。"],
@@ -643,7 +644,8 @@
       english: [
         ["(1)", "The plans set out hereunder are prescribed, for the purposes of the Ordinance and regulations, in respect of building works—"],
         ["(1)(a)", "plans of every floor and of the roof showing the dimensions and thickness of walls, windows, soil fitments, waste fitments, water storage tanks and the intended use of every part of the building;"],
-        ["(1)(b)", "elevations of all sides, datum levels of adjoining streets and site levels, street widths, and (iv) the depth and construction of any well;"],
+        ["(1)(b)", "elevations of all sides, datum levels of adjoining streets and site levels, street widths, and"],
+        ["(1)(b)(iv)", "the depth and construction of any well;"],
         ["(1)(ba)", "where required by the Building Authority, a geotechnical assessment;"],
         ["(1)(bb)", "a site formation plan showing slope and surface drainage, survey contours, underground utilities, storm precautions, a schedule of geotechnical design assumptions, construction sequence, bulk excavation envelope in Scheduled Area No. 1, accompanied by (A)-(E) reports including an outline of variations if a geotechnical design assumption proves erroneous to maintain compliance with section 21 of Cap. 123Q, and paginated geotechnical calculations;"],
         ["(1)(bc)", "if so required by the Building Authority, an excavation and lateral support plan showing excavation, lateral support, grouting, dewatering, adjacent foundations and water-bearing services, schedule of geotechnical design assumptions, underground sequence, instrumentation & monitoring details, accompanied by (A)-(E) reports and outline of variations proving compliance with section 14 of Cap. 123Q, together with structural support and groundwater effect calculations;"],
@@ -789,7 +791,7 @@
         "(2)": "地基、結構詳圖同計算書由 RSE 簽名承責",
         "(3)": "符合簡易結構條件可改由 AP 簽名",
         "(4)": "豁免請 RSE 嘅「五關全中」條件",
-        "(5)": "所有岩土圖則、評估同報告一律要 RGE 簽名"
+        "(5)": "同一份入則申請，邊啲文件要 RGE 簽？"
       },
       entries: [
         ["(1)", "除咗第 (2) 同 (5) 款講明歸結構或岩土工程師簽嘅文件之外，交上屋宇署審批嘅所有圖則、詳圖同計算書，都要由認可人士（AP）製備同簽名。一簽名，法律就當佢**承擔晒嗰份圖則或計算書嘅全部責任**。"],
@@ -800,8 +802,8 @@
         ["(4)(b)", "第二，入面任何結構構件嘅跨度唔超過 **6 米**。"],
         ["(4)(c)", "第三，所有結構構件只可以用木材、磚石、鋼材、素混凝土，或者鋼筋混凝土建造，唔包括預應力混凝土或結構玻璃。"],
         ["(4)(d)", "第四，地基一定要係**擴展基腳**，地面承載壓力唔超過 **300 kPa**，而且基腳底唔可以深過現有地面以下 **2 米**。"],
-        ["(4)(e)", "第五，工程完全無對任何現有由 RSE 設計嘅結構構件做結構改動。"],
-        ["(5)", "所有根據第 8 條提交嘅岩土圖則同報告——包括第 8(1)(b)(iv) 項水井深度同構造、(ba) 岩土評估、(bb) 地盤平整、(bc) ELS 開挖支撐、(d) 基礎同岩土文件、(l) 附表地區 GI 圖，以及第 8(3) 同 (4)(c) 款拆樓岩土穩定性報告——**一律要由註冊岩土工程師（RGE）製備同簽名**，簽名即承擔全部責任，而且**完全冇簡易結構豁免**。"]
+        ["(4)(e)", "如果現有嘅樑、柱等構件由 RSE 設計，今次工程就唔可以改動佢哋嘅結構。例如要切走原有樑嘅一部分，就唔符合呢項條件。"],
+        ["(5)", "**註冊岩土工程師（RGE）要製備同簽署指定岩土文件，並對文件負全責。**\n**例如開挖地庫**，RSE 簽開挖及側向承托（ELS）圖則，RGE 簽配套嘅岩土報告。\n**包邊啲文件？** 岩土圖則、評估、詳圖、計算書同報告，亦包括地盤勘測（SI）同土地勘測（GI）報告。\n**按工程查適用條文**\n水井深度同構造　第 8(1)(b)(iv) 條\n屋宇署要求嘅岩土評估　第 8(1)(ba) 條\n地盤平整　第 8(1)(bb) 條\n開挖及側向承托　第 8(1)(bc) 條\n地基勘測同岩土文件　第 8(1)(d) 條\n附表所列地區嘅 GI 圖　第 8(1)(l) 條\n拆卸工程圖則嘅岩土部分　第 8(3) 條\n拆卸對周邊穩定性嘅影響　第 8(4)(c) 條\n**細屋又點？** 即使符合第 12(4) 條，AP 按第 12(3) 條可以簽指定地基圖同結構文件，仍然唔可以單憑 AP 身份代簽上述岩土文件。"]
       ],
       english: [
         ["(1)", "Subject to paragraphs (2) and (5), all plans, structural details and calculations submitted to the Building Authority for approval shall be prepared and signed by an authorized person, and his signature shall be deemed to be his assumption of all responsibility in respect of the plans, structural details or calculations, as the case may be."],
@@ -815,18 +817,18 @@
         ["(4)(e)", "there is no structural alteration to any existing structural elements designed by a registered structural engineer."],
         ["(5)", "All geotechnical plans, geotechnical assessment, geotechnical details and calculations, geotechnical reports, site investigation reports or ground investigation reports required under or pursuant to regulation 8(1)(b)(iv), (ba), (bb), (bc), (d) and (l), (3) and (4)(c) shall be prepared and signed by a registered geotechnical engineer, and his signature shall be deemed to be his assumption of all responsibility in respect of them."]
       ],
-      principle: "第 12 條係 BD 結構工程師面試第一必背條文！重點記三個：\n① **「簽名＝法律上食晒全部責任」**：就算張圖係公司初級工程師或者畫圖員畫、計算書係同事跑電腦出，只要 AP／RSE／RGE 簽咗個名，日後出事法律就追究簽名嗰位個人責任。\n② **第 (4) 款五道門檻要全中先免到 RSE**：例如舊商廈天台加個 3 米高、4 米跨度嘅鋼水箱架，雖然矮過 10 米、短過 6 米又用鋼做，但佢唔係第 (4)(d) 段要求、直接落喺泥地嘅擴展基腳，仲搭落現有由 RSE 設計嘅大廈主結構樑柱（踩中第 (4)(e) 段限制），所以 AP 絕對唔可以自簽，必須委任 RSE 簽圖同簽 BA6！\n③ **岩土（第 (5) 款）無免死金牌**：就算一間兩層高細屋，如果涉及按第 8(1)(bb) 條削斜坡或者按第 8(1)(bc) 條做開挖支撐 ELS，依然一定要另請 RGE 簽名，AP 同 RSE 都唔可以代簽。",
+      principle: "先睇手上係邊份文件。一般建築圖由 AP 簽，地基圖同結構計算書通常由 RSE 簽，指定岩土文件由 RGE 簽。每人對自己簽嘅文件負全責。\n例如做地庫，RSE 簽 ELS 圖則同支撐結構計算書，RGE 簽岩土報告同相關岩土文件。\n第 12(3) 條只容許 AP 喺符合第 12(4) 條全部條件時簽指定地基圖同結構文件。第 12(5) 條嘅要求仍然適用。",
       clausePrinciples: {
         "(1)": "確立 AP 係整體圖則（例如 GBP、排水圖、非結構建築詳圖）嘅簽署同總負責人，亦呼應 BO 第 4(1)(a) 條統籌工程嘅定位。",
         "(2)": "把基礎同結構設計從 AP 抽起交由專業註冊結構工程師（RSE）簽名承責；記住第 9(f) 條嘅街道結構圖都要跟呢款由 RSE 簽。",
         "(4)": "五個條件係「AND（全中）」關係：高度 ≤ 10m、跨度 ≤ 6m、五類指定傳統物料（不包預應力、結構玻璃或 FRP）、承壓 ≤ 300 kPa 且深 ≤ 2m 嘅淺層擴展基腳、無改動 RSE 原設計構件。破任何一關就要委任 RSE。",
-        "(5)": "2004 年引入 RGE 制度時寫入第 (5) 款，將斜坡、ELS、第 2／4 區地基報告、GI 同拆樓岩土報告全部鎖死由 RGE 簽名，防止結構工程師或建築師越界處理高風險泥土問題。"
+        "(5)": "**點解同一個地庫要分開簽？**\n挖泥同抽地下水，可能令附近地面沉降。RGE 要喺岩土報告交代土質、地下水同預計地面變化。\n鋼支撐頂唔頂得住泥壓？RSE 要按岩土資料設計支撐，簽 ELS 圖則同支撐結構計算書。\n第 8(1)(bc) 條講要交咩。第 12(5) 條講邊個要對當中嘅岩土文件負責。實務分工見屋宇署 PNAP APP-141 附錄 B 嘅 ELS 一欄。"
       },
       forms: [["BA5", "連同各專業人士簽名嘅圖則及製備圖則合規證明一齊遞交", "works"]],
       boRefs: ["§4", "§14", "§16"],
       quiz: [
         ["某商廈業主想喺天台原有鋼筋混凝土主力樑上加一個高 3 米、跨度 4 米嘅鋼結構水箱架。AP 可唔可以引用 Cap. 123A 第 12(3)–(4) 條自己簽結構圖而唔請 RSE？", "唔可以；加荷同搭接落現有由 RSE 設計嘅構件（兼非擴展基腳）唔過第 12(4)(d)–(e) 關，一定要請 RSE 簽結構圖同 BA6", "可以，因為高唔過 10 米、跨度唔過 6 米又用鋼材就自動豁免", "只要業主出信同意就可以由 AP 自簽", "第 12(4)(a)–(e) 條必須五項全中先免 RSE。原有商廈主結構由 RSE 設計，搭落去就觸動第 (4)(e) 段，必須委任 RSE 簽名負責（亦見第 18(2) 條）。", "(3)-(4)"],
-        ["根據 Cap. 123A 第 12(5) 條，深層開挖 ELS 圖則同土地勘測（GI）報告要由邊位專業人士簽名承擔全部責任？", "註冊岩土工程師（RGE）", "註冊結構工程師（RSE）可以單獨全權代簽", "認可人士（AP）用簡易結構豁免代簽", "第 12(5) 條規定所有落入第 8(1)(b)(iv)、(ba)、(bb)、(bc)、(d)、(l)、(3) 及 (4)(c) 條嘅岩土圖則同報告一定要由 RGE 製備同簽名，而且冇簡易豁免。", "(5)"]
+        ["地庫工程要交 ELS 圖則同岩土報告。按屋宇署 APP-141 附錄 B，邊個簽邊份？", "RSE 簽 ELS 圖則，RGE 簽岩土報告", "兩份都由 RGE 簽", "兩份都由 RSE 簽", "支撐結構由 RSE 設計。RGE 負責岩土報告同相關岩土文件。即使一齊交，簽署責任仍然分開。", "(5)"]
       ]
     },
     r13: {
@@ -1747,7 +1749,7 @@
               ["123A:r10", "監督有權要求額外補交放大詳圖、供水資料同特別物料規格。"],
               ["123A:r11", "交紙本要一式兩份；就算用 ESH 電子交，監督必要時都可以追交紙本。"],
               ["123A:r11A", "半山區（附表第 1 號地區）交基礎圖則一定要連埋地盤平整圖一齊交。"],
-              ["123A:r12", "簽圖分工：AP 一般圖／RSE 結構圖／RGE 岩土圖（無豁免），加簡易結構五個條件。"],
+              ["123A:r12", "簽圖分工：AP 一般圖／RSE 結構圖／RGE 指定岩土文件，加簡易結構五個條件。"],
               ["123A:r13", "最低圖則比例：建築圖 1:100（特大 1:200）、街道圖 1:2500/1:200/1:500/1:50、區劃圖 1:500。"],
               ["123A:r14", "圖則要畫清楚、禁鐵氰藍圖，仲要有最少一份上顏色分清現有同新做工程。"],
               ["123A:r15", "同一個處所唔可以由兩個或以上專業人士各自交圖，監督有權拒收。"],
@@ -1829,7 +1831,7 @@
     // Interactive Flowchart using boWorkflows DSL
     workflow: [
       { label: "業主委任專業團隊（BO §4／Reg. 23｜交 BA4）", path: "", section: "123A:r23", note: "業主出委任通知 ＋ AP／RSE／RGE 簽名確認接受" },
-      { label: "畫齊訂明圖則同分好簽圖權責（Reg. 8–15）", path: "", section: "123A:r12", note: "對清楚 Reg. 12(4) 五關睇免唔免到 RSE；岩土一律要 RGE 簽" },
+      { label: "畫齊訂明圖則同分好簽圖權責（Reg. 8–15）", path: "", section: "123A:r12", note: "對清楚 Reg. 12(4) 五關睇免唔免到 RSE；指定岩土文件由 RGE 簽" },
       { label: "入則批圖（BA5＋A&A 加 BA6｜Reg. 18, 18A, 29, 30）", path: "", section: "123A:r30", note: "首次／大改 60 日；一般重交 30 日（BO §15）" },
       { label: "攞開工同意（BA8/8A）＋開工 ≥7 日前交 BA10（Reg. 20, 31–32）", path: "", section: "123A:r20", note: "28 日同意時限（未交妥 BO §14A 監工計劃書就唔當批）" },
       {
@@ -1901,7 +1903,7 @@
       ],
       [
         "簽圖分工", "Reg. 12｜邊個簽邊份圖？邊五關過唔到就一定要請 RSE？",
-        "第 12(1) 條講明一般圖則由 AP 畫同簽名，一簽就等於承擔晒全部設計責任；第 12(2) 條規定基礎圖（Reg. 8(1)(d)）、結構詳圖及計算書（Reg. 8(1)(i)）同街道結構圖（Reg. 9(f)）要交由 RSE 簽名承責；第 12(5) 條更將所有岩土圖則、地盤平整、ELS、第 2/4 區地基報告、GI 同拆樓岩土報告全部鎖死由 RGE 簽名，完全無豁免。",
+        "一般圖則由 AP 簽。地基圖同結構計算書通常由 RSE 簽。第 12(5) 條指定嘅岩土文件由 RGE 簽。例如開挖地庫，RSE 簽 ELS 圖則，RGE 簽岩土報告。",
         "只有符合晒第 12(4) 條全部五個條件，AP 先可以免請 RSE 自己簽結構同地基圖：\n① 高度 ≤ 10 米；② 結構構件跨度 ≤ 6 米；③ 只用木、磚石、鋼、素混凝土或鋼筋混凝土（唔包預應力／結構玻璃）；④ 地基係擴展基腳，承載壓力 ≤ 300 kPa 且深 ≤ 2 米；⑤ 完全無改動任何現有由 RSE 設計嘅結構構件。\n記住係「五關全中」，破一關就要另請 RSE！",
         "例子：業主想喺現有商場平台起一間 4 米高、5 米跨度嘅鋼結構保安室，點解 AP 唔可以自簽？因為個保安室起喺現有由 RSE 設計嘅石屎平台上面，一嚟唔係直接坐落泥地嘅擴展基腳（過唔到 (4)(d)），二嚟會加荷載落原本 RSE 設計嘅平台樑板（踩正 (4)(e)）！所以點都要請 RSE 簽圖同簽 BA6。",
         ["admin", "newWorks"]
