@@ -2471,13 +2471,19 @@ function openProvisionPrinciple(trigger, parent) {
   const paragraph = value => `<p>${renderProvisionText(value, section, note.scope)}</p>`;
   const fromDiagram = Boolean(trigger.closest(".principle-diagrams"));
   const diagrams = !inactive ? getProvisionDiagramHtml(section, path) : "";
+  // A diagram marker on its own line places the figure beside the related explanation.
+  const detailHtml = details.map(value => {
+    const diagramId = meta.isReg && /^\[\[diagram:([a-z0-9-]+)\]\]$/.exec(value)?.[1];
+    if (diagramId) return inactive ? "" : renderRegFigures([diagramId]);
+    return paragraph(value);
+  }).join("");
   const comboJump = !inactive && getProvisionCombos(section, path).length
     ? `<button type="button" class="combo-jump-button" data-combo-section="${escapeText(section)}" data-combo-path="${escapeText(path)}">⇄ 睇呢條嘅「組合拳」對照</button>` : "";
   const clauseJump = fromDiagram && path && !inactive
     ? `<button type="button" class="source-chip" data-reference-clause="${escapeText(section + path)}" data-reference-source-section="${escapeText(section)}" data-reference-source-path="${escapeText(path)}">睇 ${escapeText(provisionLabel)} 條文</button>` : "";
   const actionsRow = clauseJump || comboJump
     ? `<div class="combo-actions">${clauseJump}${comboJump}</div>` : "";
-  const body = `<div class="reference-item provision-principle">${scope}${lead ? paragraph(lead) : ""}${meta.isReg ? details.map(paragraph).join("") : ""}${diagrams}${comparisonParagraph}${meta.isReg ? "" : details.map(paragraph).join("")}${inactive ? "" : renderSubmissionForms(section, path)}${actionsRow}
+  const body = `<div class="reference-item provision-principle">${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${detailHtml}${inactive ? "" : renderSubmissionForms(section, path)}${actionsRow}
     <a href="${escapeText(source)}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
   </div>`;
   const origin = parent?.captureOrigin(trigger, false);
