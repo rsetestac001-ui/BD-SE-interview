@@ -2,7 +2,9 @@
 const boFormSources = {
   works: "https://www.bd.gov.hk/en/resources/forms/form_nbw.html",
   professionals: "https://www.bd.gov.hk/en/resources/forms/form_regp.html",
-  contractors: "https://www.bd.gov.hk/en/resources/registration-guides/index_RGBS_RSC.html",
+  contractors: "https://www.bd.gov.hk/en/resources/forms/form_regc.html",
+  mwContractorsCo: "https://www.bd.gov.hk/en/resources/forms/form_regmwcc.html",
+  mwContractorsInd: "https://www.bd.gov.hk/en/resources/forms/form_regmwci.html",
   minor: "https://www.bd.gov.hk/en/resources/forms/form_mw.html",
   buildings: "https://www.bd.gov.hk/en/resources/forms/form_mbis.html",
   windows: "https://www.bd.gov.hk/en/resources/forms/form_mwis.html",

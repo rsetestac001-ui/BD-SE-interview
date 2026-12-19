@@ -1220,33 +1220,62 @@ function parseClauseTarget(reference) {
 }
 
 // References outside the modules already available in the reader.
+const externalLawTitles = {
+  "102": "《水務設施條例》",
+  "121": "《建築物條例（新界適用）條例》",
+  "553": "《電子交易條例》"
+};
 const relatedRules = {
-  "123A:42表1A(a)(i)": "收費表第 1A(a)(i) 項係 BO 第 3(7AA) 條指明人士申請 RI 嘅費用。本版收 $990，其他申請人按下一項計。",
-  "102:2": "辨認水務監督同水務設施。新樓永久接駁公共供水時，留意邊個有權發出證明。",
-  "123Q:14": "核對強度同正常使用。地庫支撐要承受荷載，亦要控制變形，避免影響鄰樓。岩土假定有變，就要重新檢視設計。",
-  "123Q:21": "平整工程施工期間同完工後，工程同其餘地盤都要安全，亦要保障周邊樓宇、街道、土地同設施。例如削坡時要考慮臨時排水。",
+  "123A:42表1A(a)(i)": "收費表第 1A(a)(i) 項係 BO §3(7AA) 指明人士（AP 或 RSE）申請 RI 嘅費用。本版收 $990，其他申請人按下一項（$4,400）計。",
+  "102:2": "辨認水務監督（Water Authority）同水務設施（Waterworks）。新樓永久接駁公共供水時，由水務監督喺收到書面申請後 10 日內發出供水證明書（見 第 25A 條）。",
+  "121:": "《建築物條例（新界適用）條例》規管新界豁免管制屋宇（村屋等）豁免證明書（C of E），免受 BO §4、§9、§14、§21、§30 等部分條文及相關規例規限；須先取得有效豁免證明書，並非自行判定免入則。",
+  "121:6(a)": "新界豁免管制建築工程如已獲發建築工程豁免證明書，地政專員可按本條考慮簽發地盤平整工程豁免證明書；須同時符合 APP-56 第 3 段全部 4 項現況準則及第 4 段新造限制（地段 ≤15°、外擴 10m 整體 <15°、外擴 10m 內無 >30° 或 >1.5m 斜坡、地段內及外擴 10m 內無 >1.5m 擋土／護土牆；新造牆＋坡合計 ≤1.5m、高闊比 ≤2、磚石／混凝土）。所有擋土牆均不屬建築工程豁免範圍，而歸類為地盤平整工程。",
+  "553:": "《電子交易條例》（ETO）賦予符合法定規格嘅電子紀錄及數碼簽署與紙本及手寫簽署同等法律效力。屋宇署嘅 ESH、e-Counter、EFSS 及 RMWMS 均受本條例支持（見 ADM-17）。",
+  "553:5": "凡法例規定資料須以書面提供，如該電子紀錄可於日後查閱及使用，即可符合該書面規定。",
+  "553:5A": "凡附表 3 指明嘅法例條文（包括透過 2021 年修訂規例第三階段（L.N. 33 of 2024，2024 年 6 月 30 日全面生效）納入嘅 Cap. 123A 第 6(1) 條），皆可用電子紀錄向建築事務監督送達文件，毋須局限於親身或郵遞。",
+  "553:6": "凡法例規定須有簽署，採用獲郵政署長或數字政策專員認可核證機關發出嘅有效個人數碼證書或「智方便（iAM Smart）」數碼簽署，即屬符合法定簽署要求。",
+  "553:19(2)": "授權政府指定接收電子紀錄嘅資訊系統。屋宇署指定系統包括 ESH（電子呈交系統，24 小時運作）、e-Counter（≤25 MB）、EFSS（≤25 MB）及 RMWMS（2026 年 5 月 29 日啟用，≤25 MB）。",
+  "553:附表3": "列出獲准採用第 5A 條電子送達安排嘅法定條文清單；2022–2024 年分三階段納入 BO 及 Cap. 123A 第 6(1) 條等規定（見 ADM-17）。",
+  "123C:": "《建築物（拆卸工程）規例》規管拆卸工程嘅圍板保護、臨時支撐、交通及機械操作員要求，與 第 8(3) 條、第 22(7) 條（7 日報換機手）、第 25(4) 條（14 日拆樓完工證 BA14A／BA14B）及 第 31(2) 條（BA8 附機手資料）緊密配合。",
+  "123C:8": "規定拆卸工程須委任並向屋宇署通報合資格嘅適任技術人員（TCP）親自監督（表格 BA20：《建築物（拆卸工程）規例》第 8 條；《拆卸工程適任技術人員》通知書）；注意操作動力機械設備的操作員資歷則屬 BA8 開工同意附件（Cap. 123A 第 31(2) 條，更換須 7 日內按第 22(7) 條通報），唔好將 BA20 與機手混淆。",
+  "123F:51": "規管臨時建築物許可證（Form BA17），須由 AP 提交圖則及取得屋宇署許可後豎設，施工後須按期清拆。",
+  "123F:53": "規管承建商工棚許可證（Form BA18），工棚不得違法坐落於未獲准許嘅圍板／有蓋行人道頂部（另見 APP-23 第 19(c) 段）。",
+  "123F:64": "規管建築地盤圍板、有蓋行人道及龍門架許可證（Form BA19）；APP-23（2025 年 4 月修訂）第 19(h) 段規定如涉附近斜坡／擋土牆，RGE 須就附錄 E 自我核證及附錄 G 續期核證負責。",
+  "123F:72": "核對無障礙通道同設施要求。入則時要畫出實際安排，例如輪椅由入口到升降機嘅路線。",
+  "123I:": "《建築物（衞生設備標準、水管裝置、排水工程及廁所）規例》規管衞生設備數目、實用樓面面積計法、永久供水接駁及地下排水測試等要求。",
   "123I:3": "核對實用樓面面積（usable floor area）。例如樓梯同公共通道有扣除規定，唔可以直接用總樓面面積代入衞生設備計算。",
-  "123I:10A": "核對供水是否永久接駁、水量是否足夠，同埋水源有冇獲准。AP 報完工要按水源揀相應證明。",
-  "123I:10A(3)(b)": "想用地盤內嘅井水，要先取得 BA 書面批准。完工時 AP 要交代永久接駁同水井供水情況。",
-  "123I:10A(3)(c)": "公共供水同地盤內井水都唔切實可行時，要由 BA 准許或指示其他水源。例如業主唔可以自行換個水源就報完工。",
+  "123I:10A": "核對供水是否永久接駁、水量是否足夠，同埋水源有冇獲准。AP 報完工要按水源揀相應證明（見 第 25A 條）。",
+  "123I:10A(3)(b)": "想用地盤內嘅井水，要先取得 BA 書面批准。完工時 AP 要交代永久接駁（第 25A(1)(b)(i)/(2)(b)(i) 條）同水井供水足夠適宜證明書（Cap. 123I 第 10A(7) 條）。",
+  "123I:10A(3)(c)": "公共供水同地盤內井水都唔切實可行時，要由 BA 准許或指示其他水源，並由 AP 於完工時證明已作永久接駁。",
   "123I:10A(7)": "核對井水是否足夠同合適，並按規定時段確認。單憑有條喉接駁咗，未能證明水井夠水用。",
-  "123I:73(5)": "按命令整改排水工程後，再檢查同測試嘅訂明費用由獲委任嘅一般建築或專門承建商支付。",
-  "123F:72": "核對無障礙通道同設施要求。入則時要畫出實際安排，例如輪椅由入口到升降機嘅路線。"
+  "123I:73(5)": "按命令整改排水工程後，再檢查同測試嘅訂明費用（Cap. 123A 第 42 條第 9 項：$925）由獲委任嘅一般建築或專門承建商支付。",
+  "123N:": "《建築物（小型工程）規例》規管小型工程監管制度（MWCS）第 I、II、III 級工程之簡化規定、PRC 註冊及 MW01–MW33 表格；僅按簡化規定進行時，第 48 條方豁除 Cap. 123A 適用。涉及岩土設計、評估或報告之第 I 級小型工程仍須按 BO §4A 委任 RGE。",
+  "123N:27": "規定在強制驗樓（MBIS）下涉及第 I 級小型工程訂明修葺時，RI 可擔當 AP 之職能提交相關文件（但若工程超出小型工程／豁免而行 BO §14(1) 正式入則，仍須另委 AP 提交 BA5）。",
+  "123N:30": "規定第 I 級小型工程開工通知（MW01）須由獲委任訂明建築專業人士（及/或 RMWC）按規定提早最少 7 日呈交。",
+  "123P:": "《建築物（檢驗及修葺）規例》規管強制驗樓（MBIS）與強制驗窗（MWIS）之檢驗報告（MBI3/3a、MBI4/5；WI1–WI3）及 RI／QP 獨立性規定；留意 BO §30D(7) 嚴格禁止監修訂明修葺嘅 RI 同時出任承建商（不可用書面披露代替）。",
+  "123Q:": "《建築物（建造）規例》（2021 年 2 月 1 日取代舊 Cap. 123B）以效能為本規定結構設計、建造荷載、地盤平整、開挖與地基技術標準，具體認可準則載於 APP-53（2024 年 4 月修訂）。",
+  "123Q:14": "核對強度、穩定性及正常使用極限狀態。地庫及 ELS 支撐須承受土水及附加荷載，並控制地面沉降及側向變形，避免影響鄰近樓宇、斜坡或公共水管；當岩土假設與現場不符時，須即時檢視及修訂設計。",
+  "123Q:21": "地盤平整工程於施工期間及完工後，工程及餘下地盤均須保持安全，並確保周邊樓宇、結構、街道、土地及公用設施免受損害，包括妥善設置臨時及永久排水以防水壓累積或沖刷。",
+  "123Q:25": "附表所列第 1 號地區（半山區）大量挖掘限制（Bulk Excavation Limit, BEL）：開挖深度及範圍不得超越獲建築事務監督同意嘅 BEL 規定（GEO 一般 10 個工作天給臨時意見，BD 於 1 個月內書面定案），並須於 第 8(1)(bb)(vii) 條地盤平整圖標明，配合 APP-30 同 第 11A 條審核。"
 };
 function openRelatedRule(reference, parent) {
-  const [, cap, number] = reference.split(":");
+  const [, cap, number = ""] = reference.split(":");
   const meta = getRegMeta("cap" + cap.toLowerCase());
-  const law = meta?.zhTitle ?? "《水務設施條例》";
-  const title = "Cap. " + cap + (number ? " 第 " + number + " 條" : "");
-  const message = relatedRules[cap+":"+number] ??
+  const law = meta?.zhTitle ?? externalLawTitles[cap] ?? ("香港法例第 " + cap + " 章");
+  const title = !number ? ("Cap. " + cap)
+    : number.startsWith("附表") ? ("Cap. " + cap + " " + number)
+    : ("Cap. " + cap + " 第 " + number + " 條");
+  const fallbackSummary = meta?.summary ? `${meta.summary}（${meta.category}）` : (meta?.category ?? law);
+  const message = relatedRules[cap + ":" + number] ??
     (cap === "123F" && ["19","20","21"].includes(number)
       ? "按地盤類別同建築物用途，對照規劃規例嘅樓高、上蓋面積、地積比同布局要求。入則圖要有尺寸同計算，方便核對。"
       : cap === "123F" && ["25","27","28"].includes(number)
         ? "呢組條文用嚟核對空地要求。圖則要標明邊部分係用嚟符合要求嘅空地，並附尺寸同計算。"
-        : meta?.category ?? law);
-  const url = "https://www.elegislation.gov.hk/hk/cap"+cap+(number ? "!zh-Hant-HK#s"+number.split(/[表(]/)[0] : "");
-  return openReferenceWindow("law:"+reference, (win, anchor) => win.showFrameworkDialog(title,
-    '<section class="reference-item"><p class="provision-heading">'+escapeText(law)+'</p><p class="detail-label">引用原因（摘要）</p><p>'+renderProvisionText(message,"123A:r42","")+'</p><a target="_blank" rel="noopener noreferrer" href="'+escapeText(url)+'">開啟香港電子法例 ↗</a></section>', null, anchor), parent);
+        : fallbackSummary);
+  const secAnchor = number.startsWith("附表") ? "" : number.split(/[表(]/)[0];
+  const url = "https://www.elegislation.gov.hk/hk/cap" + cap + (secAnchor ? "!zh-Hant-HK#s" + secAnchor : "");
+  return openReferenceWindow("law:" + reference, (win, anchor) => win.showFrameworkDialog(title,
+    '<section class="reference-item"><p class="provision-heading">' + escapeText(law) + '</p><p class="detail-label">引用原因（摘要）</p><p>' + renderProvisionText(message, "123A:r12", "") + '</p><a target="_blank" rel="noopener noreferrer" href="' + escapeText(url) + '">開啟香港電子法例 ↗</a></section>', null, anchor), parent);
 }
 
 // Preserve statutory wording. Expand omitted parent numbers only in the button target.
@@ -1643,11 +1672,11 @@ const provisionSectionEntry = new RegExp(String.raw`(?<number>${provisionSection
 const explicitRegPrefix = String.raw`(?:Cap\.?\s*123(?<capLetter>[ACFGHIJKLMNOPQ])(?![–-]\s*(?:Cap\.?\s*)?123)(?:\s*(?:《建築物[（(][^》)\n]+[）)]規例?》|[（(]《建築物[（(][^》)\n]+[）)]規例?》[）)]))?|第\s*123(?<zhCapLetter>[ACFGHIJKLMNOPQ])\s*章(?:\s*《建築物[（(][^》)\n]+[）)]規例?》)?|《建築物[（(](?<zhRegName>[^》)\n]+)[）)]規例?》(?:\s*[（(]第\s*123(?<postCapLetter>[ACFGHIJKLMNOPQ])\s*章[）)])?)`;
 const explicitRegSuffix = String.raw`(?:\s*(?:第\s*(?<regZhSec>${regSectionList})\s*條|§\s*(?<regSymSec>${regSectionList})|Reg\.?\s*(?<regEnSec>${regSectionList})|附表\s*(?<regSched>\d+)))?`;
 const shortRegCite = String.raw`(?<![A-Za-z])Reg\.?\s*(?<shortRegSec>${regSectionList})`;
-const explicitBoSymbol = String.raw`(?:BO\s*)?§\s*(?<boSec>${provisionSectionList})`;
+const explicitBoSymbol = String.raw`(?:BO\s*(?:§|s\.)|§)\s*(?<boSec>${provisionSectionList})`;
 
 const provisionEmphasis = new RegExp([
-  String.raw`(?<elsNote>APP-(?:57|61|141)\b)`,
-  String.raw`(?<waterLaw>Cap\. 102 第 2 條)`,
+  String.raw`(?<pnapRef>\b(?<pnapType>APP|ADM|ADV)-(?<pnapNum>\d+)\b)`,
+  String.raw`(?<extLaw>\bCap\.\s*(?<extCap>102|121|553)(?:\s*(?:第\s*(?<extSecZh>[\dA-Za-z]+(?:\([\dA-Za-z]+\))*)\s*條|s\.\s*(?<extSecEn>[\dA-Za-z]+(?:\([\dA-Za-z]+\))*)|(?<extSch>附表\s*\d+)))?)`,
   String.raw`(?<regCite>${explicitRegPrefix}${explicitRegSuffix}|${shortRegCite})`,
   String.raw`(?<boSymbol>${explicitBoSymbol})`,
   String.raw`(?<reference>第\s*${regSectionList}\s*條|附表\s*\d+)`,
@@ -1697,15 +1726,44 @@ function renderRegPageButton(regId, label) {
 }
 
 function classifySectionQualifier(prefix, contextReg) {
+  if (contextReg) {
+    if (/(?:TM-SP(?:\s*\d{4})?|技術備忘錄|守則|作業備考|PNAP(?:\s+[A-Z]+-\d+)?|APP-\d+|ADM-\d+|附錄\s*[A-Z]|表格)\s*(?:（[^）]{1,30}）\s*)?(?:的|嘅)?\s*$/.test(prefix)) {
+      return { kind: "none" };
+    }
+    const immediate = prefix.match(/(?:《([^》]+)》|(?:\bBO\b|本條例|呢條例|本例)|(?:第\s*(\d+[A-Z]*)\s*章)|(?:本規例|呢規例|該規例)|(?:上述|該|有關)條例)\s*(?:（[^）]{1,30}）\s*)?(?:的|嘅|下|下嘅)?\s*$/);
+    if (!immediate) {
+      return { kind: "reg", regCode: contextReg.regCode, regId: contextReg.regId };
+    }
+    const token = immediate[0];
+    if (/(?:本規例|呢規例|該規例)/.test(token)) {
+      return { kind: "reg", regCode: contextReg.regCode, regId: contextReg.regId };
+    }
+    if (/(?:上述|該|有關)條例/.test(token)) return { kind: "none" };
+    if (/^(?:BO\b|本條例|呢條例|本例)/.test(token)) return { kind: "bo" };
+    if (immediate[2]) {
+      const cap = immediate[2].toUpperCase();
+      if (cap === "123") return /附屬法例|規例/.test(token) ? { kind: "none" } : { kind: "bo" };
+      if (/^123[ACFGHIJKLMNOPQ]$/.test(cap)) return { kind: "reg", regCode: cap, regId: "cap" + cap.toLowerCase() };
+      return { kind: "none" };
+    }
+    if (immediate[1]) {
+      if (immediate[1] === "建築物條例") return { kind: "bo" };
+      const inner = immediate[1].match(/^建築物[（(]([^）)]+)[）)]規例?$/)?.[1];
+      const code = inner && resolveRegCodeFromName(inner);
+      if (code) return { kind: "reg", regCode: code, regId: "cap" + code.toLowerCase() };
+      return { kind: "none" };
+    }
+    return { kind: "none" };
+  }
   const scope = prefix.split(/[。；！？\n]/).at(-1);
   const qualifiers = [...scope.matchAll(/《([^》]+)》|(?:第\s*(\d+[A-Z]*)\s*章)|本條例|呢條例|本例|本規例|呢規例|該規例|(?:上述|該|有關)條例|\bBO\b/g)];
   const last = qualifiers.at(-1);
   const previous = qualifiers.at(-2);
   if (!last) {
-    return contextReg ? { kind: "reg", regCode: contextReg.regCode, regId: contextReg.regId } : { kind: "bo" };
+    return { kind: "bo" };
   }
   if (/^(?:本規例|呢規例|該規例)$/.test(last[0])) {
-    return contextReg ? { kind: "reg", regCode: contextReg.regCode, regId: contextReg.regId } : { kind: "reg", regCode: "123A", regId: "cap123a" };
+    return { kind: "reg", regCode: "123A", regId: "cap123a" };
   }
   if (/^(?:上述|該|有關)條例$/.test(last[0])) return { kind: "none" };
   if (last[0] === "BO" || /^(?:本條例|呢條例|本例)$/.test(last[0])) return { kind: "bo" };
@@ -1798,7 +1856,7 @@ function renderInlineReference(label, section, path, targetKind = "bo", targetRe
     if (!label.startsWith("第")) return renderRegPageButton("cap" + targetRegCode.toLowerCase(), label);
     return renderRegSectionList(targetRegCode, label, section, path);
   }
-  if (!label.startsWith("第") && !label.includes("§")) {
+  if (!label.startsWith("第") && !label.includes("§") && !/\bs\./i.test(label)) {
     const reference = "Schedule " + label.replace(/[^0-9]/g, "");
     return Object.hasOwn(boPlainProvisions, reference)
       ? renderReferenceButton(reference, label, section, path)
@@ -1905,11 +1963,13 @@ function renderProvisionSegment(value, clause, path, highlightKeyPhrases, contex
       const match = tokens[tokenIndex++];
       html += escapeText(value.slice(offset, match.index));
       const g = match.groups;
-      if (g.elsNote) {
-        const code = g.elsNote.slice(4).padStart(3,"0");
-        html += `<a class="reference-cross" href="https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP${code}.pdf#page=1" target="_blank" rel="noopener noreferrer">${g.elsNote} ↗</a>`;
-      } else if (g.waterLaw) {
-        html += renderReferenceButton("law:102:2",match[0],clause,path);
+      if (g.pnapRef) {
+        const prefix = g.pnapType.toUpperCase();
+        const padded = g.pnapNum.padStart(3, "0");
+        html += `<a class="reference-cross" href="https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/${prefix}/${prefix}${padded}.pdf#page=1" target="_blank" rel="noopener noreferrer">${escapeText(g.pnapRef)} ↗</a>`;
+      } else if (g.extLaw) {
+        const extNum = (g.extSecZh || g.extSecEn || (g.extSch ? g.extSch.replace(/\s+/g, "") : "")).replace(/\s+/g, "");
+        html += renderReferenceButton("law:" + g.extCap + ":" + extNum, match[0], clause, path);
       } else if (g.regCite) {
         html += renderRegCitation(match, clause, path, contextReg);
       } else if (g.boSymbol) {
@@ -2428,14 +2488,33 @@ function renderRegFigures(ids) {
     (tag,caption,note,attrs,label)=>{
       if (caption || note) {
         const el=caption ? "figcaption" : "p";
-        return "<"+el+">"+renderProvisionText(caption||note,"123A:r1","")+"</"+el+">";
+        const rawText = (caption || note)
+          .replace(/&amp;/g, "&")
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">")
+          .replace(/&quot;/g, "\"")
+          .replace(/&#39;/g, "'");
+        return "<"+el+">"+renderProvisionText(rawText,"123A:r1","")+"</"+el+">";
       }
-      const linked=label.replace(/(?:Reg\.\s*|第\s*|§)\d+[A-Z]*(?:\([\dA-Za-z]+\))*(?:\s*(?:至|,|、|–|-)\s*(?:\d+[A-Z]*(?:\([\dA-Za-z]+\))*|\([\dA-Za-z]+\)))*\s*條?/g, ref=>{
-        if(ref.startsWith("第")&&!ref.includes("條")) return ref;
-        const buttons=ref.startsWith("§") ? renderInlineReference(ref,"123A:r1","") : renderRegSectionList("123A",ref,"123A:r1","");
-        return buttons.replace(/<button [^>]*data-reference-clause="([^"]+)"[^>]*>(.*?)<\/button>/g,
-          '<tspan role="button" tabindex="0" style="cursor:pointer;text-decoration:underline" data-reference-clause="$1">$2</tspan>');
-      });
+      const linked = label.replace(
+        /(?:\bCap\.\s*(?:102|121|553|123[CFGHIJKLMNOPQ])(?:\s+(?:第\s*[\dA-Za-z]+(?:\([\dA-Za-z]+\))*\s*條|s\.\s*[\dA-Za-z]+(?:\([\dA-Za-z]+\))*|附表\s*\d+))?|(?:BO\s*)?§\d+[A-Z]*(?:\([\dA-Za-z]+\))*(?:\s*(?:至|,|、|–|-)\s*(?:\d+[A-Z]*(?:\([\dA-Za-z]+\))*|\([\dA-Za-z]+\)))*|(?:Reg\.\s*|第\s*)\d+[A-Z]*(?:\([\dA-Za-z]+\))*(?:\s*(?:至|,|、|–|-)\s*(?:\d+[A-Z]*(?:\([\dA-Za-z]+\))*|\([\dA-Za-z]+\)))*\s*條?)/g,
+        ref => {
+          if (/^第/.test(ref) && !ref.includes("條")) return ref;
+          if (/^Cap\./i.test(ref)) {
+            const m = ref.match(/Cap\.\s*(102|121|553|123[CFGHIJKLMNOPQ])(?:\s+(?:第\s*([\dA-Za-z]+(?:\([\dA-Za-z]+\))*)\s*條|s\.\s*([\dA-Za-z]+(?:\([\dA-Za-z]+\))*)|(附表\s*\d+)))?/i);
+            if (!m) return ref;
+            const num = (m[2] || m[3] || (m[4] ? m[4].replace(/\s+/g, "") : "")).replace(/\s+/g, "");
+            const target = "law:" + m[1].toUpperCase() + ":" + num;
+            return `<tspan role="button" tabindex="0" style="cursor:pointer;text-decoration:underline" data-reference-clause="${escapeText(target)}">${ref}</tspan>`;
+          }
+          const isBo = /^(?:BO\s*)?§/.test(ref);
+          const cleanRef = isBo ? ref.replace(/^BO\s*/, "") : ref;
+          const buttons = isBo ? renderInlineReference(cleanRef, "123A:r1", "") : renderRegSectionList("123A", cleanRef, "123A:r1", "");
+          const lead = isBo && ref.startsWith("BO") ? ref.slice(0, ref.indexOf("§")) : "";
+          return lead + buttons.replace(/<button [^>]*data-reference-clause="([^"]+)"[^>]*>(.*?)<\/button>/g,
+            '<tspan role="button" tabindex="0" style="cursor:pointer;text-decoration:underline" data-reference-clause="$1">$2</tspan>');
+        }
+      );
       return "<text "+attrs+">"+linked+"</text>";
     });
 }

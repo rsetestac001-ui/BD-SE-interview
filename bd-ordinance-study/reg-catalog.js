@@ -26,14 +26,27 @@ const subsidiaryRegulations = [
       "Part 5–7：AP/RSE/RGE 定期監督、承建商持續監督同留紀錄 12 個月、收費表同小型工程分界（Reg. 35–48）"
     ],
     keyForms: [
-      ["BA1 / BA1A / BA1B / BA24", "專業人士入冊、續期、復名同 14 日內報改地址", "professionals"],
-      ["BA4 / BA21", "委任 AP／RSE／RGE，同埋病假／離港提名暫代", "works"],
-      ["BA5 / BA6 / BA8 / BA8A / BA9", "批圖＋合規證明、A&A 穩定性證明、開工同意同復工申請", "works"],
-      ["BA10 / BA11 / BA7", "開工前 ≥7 日承建商承諾、卸任核證同緊急工程 48 小時接手核證", "works"],
-      ["BA12 / BA13 / BA14 / BA14A–C", "TOP、OP、非新樓／街道同拆樓完工證明鏈", "works"],
-      ["BA15 / SP / SPA / Form A–C", "改用途附 1:500 區劃圖同監工計劃書 TCP 申報", "works"]
+      ["BA1 / BA1A / BA1B", "專業人士（AP／RSE／RGE／RI）入冊、5 年續期及 2 年內復名", "professionals"],
+      ["BA2 / BA2A–C / BA27 / BA24", "承建商（RGBC／RSC）註冊、紙本報刪代表 BA27，及全部專業人士／承建商 14 日改地址 BA24", "contractors"],
+      ["BA4 / BA21", "委任 AP／RSE／RGE，同埋病假／離港 7 日內提名暫代", "works"],
+      ["BA5 / BA6 / BA8 / BA8A / BA9", "批圖＋合規證明、A&A 穩定性證明、開工同意（BA8A 限建築）同停工復工", "works"],
+      ["BA10 / BA11 / BA7", "開工前承建商承諾（ESH 可依 ADM-17 縮至 1 日）、卸任核證及緊急 48 小時接手", "works"],
+      ["BA12 / BA13 / BA14 / BA14A–C", "TOP、OP、非新樓（街道僅限 BA14）同拆樓完工證明鏈", "works"],
+      ["BA15 / SP / SPA / BA20 / Form A–C", "改用途附 1:500 區劃圖及監工計劃書 TCP 申報", "works"]
     ],
-    relatedPnap: ["PNAP APP-7（註冊）", "PNAP APP-13（完工及 OP）", "PNAP APP-57（ELS 圖則）", "PNAP APP-60（指明表格）", "PNAP APP-97（開工同意）", "PNAP APP-141（AP/RSE/RGE 分工）"]
+    relatedPnap: [
+      "PNAP APP-7（註冊）",
+      "PNAP APP-13（完工及 OP）",
+      "PNAP APP-18（地基及樁基）",
+      "PNAP APP-25（岩土評估）",
+      "PNAP APP-56（RGE 範圍）",
+      "PNAP APP-57（ELS 圖則）",
+      "PNAP APP-60（指明表格）",
+      "PNAP APP-97（開工同意）",
+      "PNAP APP-141（AP/RSE/RGE 分工）",
+      "PNAP ADM-17（電子呈交）",
+      "PNAP ADM-19（精簡批圖）"
+    ]
   },
   {
     id: "cap123c",
