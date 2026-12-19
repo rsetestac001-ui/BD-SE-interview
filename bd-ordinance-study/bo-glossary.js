@@ -1,7 +1,14 @@
 // Each entry gives the English term, Chinese term, plain-language explanation,
 // and where applicable the BO reference and other spellings used in the study text.
 const boGlossary = [
-  ["Performance Review", "表現檢討", "由認可人士（AP）提交嘅工程報告。報告要用施工檢查同監測紀錄，交代兩樣嘢：工程有冇充分檢查同監測，同埋原先嘅岩土設計假設仲成唔成立。\n例如做深挖工程時，將實際見到嘅土層、地下水位同量到嘅地面移動，對返原先設計。發現差異，就交代點處理、點解原設計仍然適用，或者設計同圖則已點樣改。\n建築事務監督可以喺批圖或同意開工時要求交呢份報告。有呢個要求而報告交代不足，監督可以按第 21(6)(f) 條拒發 OP 或 TOP。", "§2(1)", ["工程表現檢討", "表現檢討報告"], ["屋宇署 APP-115 第 2 段", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP115.pdf"]],
+  ["Performance Review", "表現檢討", [
+    "一份用嚟核對「原先岩土設計假設仲成唔成立」嘅總結報告，並證明工程施工期間做足檢查同監測。",
+    "通常由 RGE 簽署岩土部分，再由 AP 統籌交畀建築事務監督（BA）。喺 APP-141 附錄 B 入面，主要跟三類工程：地盤平整（Task 4）、附表 5 第 1、2、4 號區嘅地基（Task 5A），同埋第 1 區地下水排水（Task 7A）。",
+    "去到邊個階段？可以分兩部分睇：",
+    "1. 施工期核對（地盤平整／ELS／地基期間）：將實際挖開見到嘅土層、入岩深度、地下水位同地面移動紀錄，對返原本設計。有偏差就要改設計、改圖再批。",
+    "2. 完工後表現監測（可以跟到上蓋完工、申請 OP／TOP 前）：唔係叫你喺上蓋階段重新挖地驗泥，亦唔係叫 RGE 去覆核上蓋樑柱結構。重點係睇地下工程做完、甚至棟樓起起下加咗荷載之後，斜坡移動、地下水位同抗浮排水有冇跟住變差（見 APP-115 第 3 段：例如斜坡有持續移動紀錄、密集樁基／連續牆截水引致築壩效應、永久地下排水防地庫上浮、擋土牆高過 15m，或者未試過嘅新技術）。",
+    "幾時要交？按 APP-115 第 2 段，只要批圖或開工同意附加咗呢個條件，必須喺申請 OP 或 TOP 之前交到 BA 滿意。否則 BA 可以按第 21(6)(f) 條拒發 OP 或 TOP。"
+  ].join("\n"), "§2(1)", ["工程表現檢討", "表現檢討報告"], ["屋宇署 APP-115（表現檢討）", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP115.pdf"]],
   ["Geotechnical Design Assumptions", "岩土設計假設", "設計時用嚟計斜坡、擋土牆、地基等工程嘅假設。例如泥土有幾強、地下水位有幾高。施工時可以用現場見到嘅情況同監測數據，核對原先假設仲啱唔啱。", "§2(1)", ["岩土設計假定"]],
   ["Design Assumption", "設計假定", "工程設計計算或交畀建築事務監督嘅文件所採用嘅假設。例如計地基時用嘅泥土承載力。可以係文件明寫，亦可以係計算背後用到。", "§2(1)", ["設計假設"]],
   ["Buildings Ordinance", "建築物條例", "香港法例第 123 章（Cap. 123），即「主體條例（Ordinance）」。要經立法會「三讀」制定／修訂，負責訂明大框架（建築及街道工程監管、註冊制度、樓宇安全責任、刑事罪行及上訴）。至於第 123A–123Q 章係按第 38 條訂立嘅附屬規例（Regulations），專責寫技術標準同程序細節。", "§1", ["BO", "《建築物條例》"]],
