@@ -3312,7 +3312,7 @@
           "Without prejudice to regulation 30(3), the submission of further particulars or other plans consequent upon the refusal of the Building Authority to give his approval under section 16(1)(i) or (2)(f) of the Ordinance shall be deemed to be a fresh application in respect of the plans which the Building Authority had refused to approve."
         ]
       ],
-      "principle": "批圖申請同開工申請分開處理。\n**例子**　工程分階段設計，可以先交地基圖，但要先查第 11A 條有冇要求同期交平整圖。",
+      "principle": "批圖申請同開工申請分開處理。\n**例子**　工程分階段設計，除咗第 11A 條（第 1 號半山區須連平整圖同交）外，可以先交地基圖；但 GBP 布局永遠優先，詳見第 (2) 款背後原理。",
       "forms": [
         [
           "BA5",
@@ -3326,7 +3326,7 @@
         "§16"
       ],
       "clausePrinciples": {
-        "(2)": "設計進度可以唔同。\n**例子**　上蓋設計未完成，地基圖可以先申請審批，但要核對地區限制。",
+        "(2)": "設計進度可以唔同——除咗 **第 11A 條**（附表 5 第 1 號區／半山區，地基圖必須連埋平整圖一齊交）外，**就算 GBP 未入或未批，法例上都准先獨立交地基圖**（亦可配合 **APP-18** Stage 1 兩階段地基圖搶時間）。\n• **實務紅線（ADM-19 第 2–3 段）**：① **GBP 係所有圖則嘅總基準**，建築布局以最新已批 GBP 為準；② **批咗地基圖 ≠ 批咗建築布局**（唔會視為默認批核上蓋布局）；③ **申請 OP／TOP 前全部圖則必須對得埋**——如果日後 GBP 改咗柱位、核筒位或荷載，就要改地基圖再批。\n**例子**　上蓋設計未完成，非第 1 號區盤可以先交地基圖搶時間，但要承擔日後 GBP 改布局而須改地基圖再批嘅風險。",
         "(3)": "重新申請同首次呈交係兩個判斷。\n**例子**　拒批後補交資料，唔可以一律當首次交圖計 60 日。",
         "(1)": "申請表同支持資料一齊審。\n**例子**　交 BA5 申請結構圖批准，仲要交相關計算。",
         "(1A)": "收費要對照適用項目。\n**例子**　新樓交圖要查用途同總樓面面積。"
