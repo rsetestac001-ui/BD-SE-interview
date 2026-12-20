@@ -3,6 +3,7 @@
   const key = number => `123P:r${number}`;
   const schedule = number => `123P:Schedule${number}`;
   const provisions = {};
+  const englishEntries = typeof reg123pEnglish === "undefined" ? {} : reg123pEnglish;
   const regulation = "regulation";
   const mbis = "mbisForms";
   const mwis = "mwisForms";
@@ -444,6 +445,12 @@
       ]),
       ref: regulation
     }];
+  }
+
+  for (const [provisionKey, provision] of Object.entries(provisions)) {
+    const [title, rows] = englishEntries[provisionKey] ?? [];
+    provision.enTitle = title;
+    provision.english = rows;
   }
 
   regModules[id] = {
