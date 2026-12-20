@@ -36,12 +36,12 @@ function getActiveCourse() {
 }
 
 function parseRegClause(key) {
-  const m = String(key ?? "").match(/^(123[ACFGHIJKLMNOPQ]):(?:r(\d+[A-Z]*)|Schedule)((?:\([\dA-Za-z]+\))*|[–-].*)?$/i);
+  const m = String(key ?? "").match(/^(123[ACFGHIJKLMNOPQ]):(?:r(\d+[A-Z]*)|Schedule(\d*))((?:\([\dA-Za-z]+\))*|[–-].*)?$/i);
   if (!m) return null;
   const regCode = m[1].toUpperCase();
   const regId = "cap" + regCode.toLowerCase();
-  const regKey = m[2] ? "r" + m[2].replace(/[a-z]+/g, c => c.toUpperCase()) : "Schedule";
-  return { regCode, regId, regKey, root: `${regCode}:${regKey}`, suffix: m[3] ?? "" };
+  const regKey = m[2] ? "r" + m[2].replace(/[a-z]+/g, c => c.toUpperCase()) : `Schedule${m[3]}`;
+  return { regCode, regId, regKey, root: `${regCode}:${regKey}`, suffix: m[4] ?? "" };
 }
 
 function getRegEntry(clause) {
@@ -115,7 +115,7 @@ function getProvisionMeta(clause) {
     otherRegRefs: entry.otherRegRefs ?? [],
     versionLabel: meta?.version ?? "",
     sourceRef,
-    sourceUrl: meta?.hkelUrl ?? references.admin[2],
+    sourceUrl: entry.sourceUrl ?? meta?.hkelUrl ?? references.admin[2],
     sourceLinkText: `睇 ${meta?.cap ?? "官方"} 官方原文 ↗`
   };
 }
@@ -155,7 +155,7 @@ function boText(value) {
   value = plainStudyText(String(value))
     .replace(/\b123([ACFGHIJKLMNOPQ]):r(\d+[A-Za-z]*)((?:\([\dA-Za-z]+\))*)(?:[–-](\([\dA-Za-z]+\)))?/g,
       (_, letter, num, path = "", end = "") => `Cap. 123${letter} 第 ${num}${path}${end ? ` 至 ${end}` : ""} 條`)
-    .replace(/\b123([ACFGHIJKLMNOPQ]):Schedule\b/g, "Cap. 123$1 附表");
+    .replace(/\b123([ACFGHIJKLMNOPQ]):Schedule(\d*)\b/g, (_, letter, number) => `Cap. 123${letter} 附表${number ? " " + number : ""}`);
   if (current !== "bo" && current !== "favorites") return value;
   return value
     .replace(/\bPart\s+(\d+[A-Z]*)\b/g, "第 $1 部")
@@ -558,7 +558,7 @@ function renderRegulationsHub() {
   return `${renderRegSwitcher("regs")}${hubHero}
     <div class="metrics">
       <div class="metric"><strong>14 條現行規例</strong><span>Cap. 123A 至 Cap. 123Q（經 BO 第 38 條授權訂立）</span></div>
-      <div class="metric"><strong>${readyCount} 條已深度完成</strong><span>Cap. 123A 全 48 條＋附表＋BA1–24＋4 圖解現已上線</span></div>
+      <div class="metric"><strong>${readyCount} 條已深度完成</strong><span>${escapeText(regs.filter(r => r.status === "ready").map(r => r.cap).join("、"))} 可逐條研習</span></div>
       <div class="metric"><strong>雙向條文互連</strong><span>BO 主條例與各規例之間可直接點擊彈窗互查</span></div>
     </div>
     ${featuredCard}${categorySections}${repealedSection}
@@ -605,11 +605,11 @@ function renderRegulationCourse(regMeta, mod) {
     <div class="metrics">${mod.metrics.map(([metric, label]) => `<div class="metric"><strong>${escapeText(boText(metric))}</strong><span>${escapeText(boText(label))}</span></div>`).join("")}</div>
     ${boBanner}
     ${mod.workflow ? `<section class="course-workflow" aria-label="${escapeText(regMeta.cap)} 運作流程圖">
-      ${heading(`${regMeta.cap} 全週期運作流程圖`, "由業主委任到完工保檔，撳任何一格即開條文與時限")}
-      <div class="bo-flow-board">${renderWorkflow(mod.workflow, "123A:r12")}</div>
+      ${heading(mod.workflowTitle ?? `${regMeta.cap} 全週期運作流程圖`)}
+      <div class="bo-flow-board">${renderWorkflow(mod.workflow, mod.workflow[0].section)}</div>
     </section>` : ""}
     <section aria-label="逐步溫習">
-      ${heading("由開牌到收尾逐步溫習", "撳每一步，睇白話重點、背後原理同地盤例子")}
+      ${heading(mod.stepsTitle ?? "由開牌到收尾逐步溫習", "撳每一步，睇白話重點、背後原理同例子")}
       <div class="flow" role="tablist" aria-label="流程步驟" style="--steps:${mod.steps.length}">
         ${mod.steps.map(([label], i) =>
           `<button class="step" id="step-${i}" type="button" role="tab" aria-selected="${i === selectedStep}" aria-controls="step-detail" tabindex="${i === selectedStep ? 0 : -1}" data-step="${i}"><span class="step-index">${String(i + 1).padStart(2, "0")}</span>${escapeText(label)}</button>`
@@ -701,6 +701,7 @@ function renderCourse(course) {
     ${current === "bo" ? renderBoRegsBanner() : ""}
     ${course.framework ? renderBoFlowchart() : `<section class="course-workflow" aria-label="驗樓或驗窗流程圖">
       ${heading(current === "mbis" ? "強制驗樓流程圖" : "強制驗窗流程圖")}
+      <div class="source-row"><a class="source-chip" href="#cap123p">Cap. 123P 逐條研習 →</a></div>
       <div class="bo-flow-board">${renderWorkflow(boWorkflows[inspectionClause], inspectionClause)}</div>
     </section>`}
     <section aria-label="逐步溫習">
@@ -1246,6 +1247,8 @@ function parseClauseTarget(reference) {
 
 // References outside the modules already available in the reader.
 const relatedRules = {
+  "502:": "查商業處所消防改善工程所依據嘅條例。按呢個條例完成嘅改善工程標準，可以係驗樓評估適用嘅其中一套標準。",
+  "572:": "查樓宇消防改善工程所依據嘅條例。已完成嘅改善工程標準可用於評估該項工程。",
   "102:2": "辨認水務監督同水務設施。新樓永久接駁公共供水時，留意邊個有權發出證明。",
   "123Q:14": "核對強度同正常使用。地庫支撐要承受荷載，亦要控制變形，避免影響鄰樓。岩土假定有變，就要重新檢視設計。",
   "123Q:21": "平整工程施工期間同完工後，工程同其餘地盤都要安全，亦要保障周邊樓宇、街道、土地同設施。例如削坡時要考慮臨時排水。",
@@ -1260,7 +1263,12 @@ const relatedRules = {
 function openRelatedRule(reference, parent) {
   const [, cap, number] = reference.split(":");
   const meta = getRegMeta("cap" + cap.toLowerCase());
-  const law = meta?.zhTitle ?? "《水務設施條例》";
+  const relatedLawTitles = {
+    "102": "《水務設施條例》",
+    "502": "《消防安全（商業處所）條例》",
+    "572": "《消防安全（建築物）條例》"
+  };
+  const law = meta?.zhTitle ?? relatedLawTitles[cap] ?? `Cap. ${cap}`;
   const title = "Cap. " + cap + (number ? " 第 " + number + " 條" : "");
   const message = relatedRules[cap+":"+number] ??
     (cap === "123F" && ["19","20","21"].includes(number)
@@ -1392,7 +1400,7 @@ function openProvisionFlow(keys, parent, trigger, clause) {
     const reg = parseRegClause(clause);
     const title = comparison ? comparison.title :
       `${boText(clause)}｜${boWorkflows[clause] ? "條文流程圖" : reg ? "規例與流程索引" : "條文索引"}`;
-    chart.showFrameworkDialog(title, renderProvisionFlow(clause, options), reg ? "admin" : "bo", parent);
+    chart.showFrameworkDialog(title, renderProvisionFlow(clause, options), getProvisionMeta(clause)?.sourceRef ?? "bo", parent);
     chart.setOrigin(origin);
     chart.focus();
   };
@@ -1567,14 +1575,15 @@ function renderRegulationProvisionIndex(regMod) {
   const groups = new Map();
   for (const [key, provision] of Object.entries(regMod.provisions)) {
     const clause = `${regMod.id.slice(3).toUpperCase()}:${key}`;
-    const group = provision.part === "Schedule" ? "Part 7" : `Part ${provision.part}`;
+    const group = provision.part === "Schedule" ? "7" : provision.part;
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group).push(`<li><button type="button" class="source-chip" data-bo-provision="${escapeText(clause)}" aria-haspopup="dialog"><strong>${escapeText(boText(clause))}</strong> ${escapeText(provision.title)}</button></li>`);
   }
   return `<details class="bo-provision-index"><summary>逐款查閱全部條文（${regMod.id==="cap123a" ? "48 條生效、7 條已廢除，另附已廢除附表" : "連附表"}）</summary>
     ${Array.from(groups, ([group, buttons]) => {
-      const row = regMod.framework.rows.find(([name]) => name.split("（")[0] === group);
-      const label = row ? row[0] : group;
+      const groupLabels = group === "Schedules" ? ["附表"] : [`Part ${group}`, `第 ${group} 部`];
+      const row = regMod.framework.rows.find(([name]) => groupLabels.includes(name.split("（")[0]));
+      const label = row?.[0] ?? groupLabels[0];
       return `<details><summary>${escapeText(boText(label))}</summary><ul>${buttons.join("")}</ul></details>`;
     }).join("")}</details>`;
 }
@@ -1672,6 +1681,7 @@ const explicitBoSymbol = String.raw`(?:BO\s*)?§\s*(?<boSec>${provisionSectionLi
 const provisionEmphasis = new RegExp([
   String.raw`(?<elsNote>APP-(?:7|55|57|60|61|141)\b)`,
   String.raw`(?<waterLaw>Cap\. 102 第 2 條)`,
+  String.raw`(?<fireLaw>Cap\.\s*(?:502|572)\b)`,
   String.raw`(?<regCite>${explicitRegPrefix}${explicitRegSuffix}|${shortRegCite})`,
   String.raw`(?<boSymbol>${explicitBoSymbol})`,
   String.raw`(?<reference>第\s*${regSectionList}\s*條|附表\s*\d+)`,
@@ -1803,6 +1813,10 @@ function renderRegCitation(match, section, path, contextReg) {
   if (!code) return escapeText(match[0]);
   const regId = "cap" + code.toLowerCase();
   const secStr = g.regZhSec ?? g.regSymSec ?? g.regEnSec;
+  if (g.regSched) {
+    const target = `${code}:Schedule${g.regSched}`;
+    if (hasProvision(target)) return renderReferenceButton(target, match[0], section, path);
+  }
   if (!secStr) return contextReg?.regCode === "123A" && code !== "123A"
     ? renderReferenceButton("law:"+code+":",match[0],section,path) : renderRegPageButton(regId, match[0]);
   const mod = getRegModule(regId);
@@ -1819,7 +1833,12 @@ function renderRegCitation(match, section, path, contextReg) {
 
 function renderInlineReference(label, section, path, targetKind = "bo", targetRegCode = null) {
   if (targetKind === "reg" && targetRegCode) {
-    if (!label.startsWith("第")) return renderRegPageButton("cap" + targetRegCode.toLowerCase(), label);
+    if (label.startsWith("附表")) {
+      const target = `${targetRegCode}:Schedule${label.replace(/[^0-9]/g, "")}`;
+      return hasProvision(target)
+        ? renderReferenceButton(target, label, section, path)
+        : renderRegPageButton("cap" + targetRegCode.toLowerCase(), label);
+    }
     return renderRegSectionList(targetRegCode, label, section, path);
   }
   if (!label.startsWith("第") && !label.includes("§")) {
@@ -1934,6 +1953,8 @@ function renderProvisionSegment(value, clause, path, highlightKeyPhrases, contex
         html += `<a class="reference-cross" href="https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP${code}.pdf#page=1" target="_blank" rel="noopener noreferrer">${g.elsNote} ↗</a>`;
       } else if (g.waterLaw) {
         html += renderReferenceButton("law:102:2",match[0],clause,path);
+      } else if (g.fireLaw) {
+        html += renderReferenceButton(`law:${match[0].slice(-3)}:`, match[0], clause, path);
       } else if (g.regCite) {
         html += renderRegCitation(match, clause, path, contextReg);
       } else if (g.boSymbol) {
@@ -2099,8 +2120,8 @@ function isProvisionInactive(section, path = "") {
     return /^(?:已廢除|因時效已過而略去)/.test(meta.title) ||
       meta.rawEntries.some(([label, text]) => splitProvisionPath(label).join("") === path && text === "原文註明呢個編號已廢除或略去。");
   }
-  return /(?:^|[（(])已廢除(?:$|[）)])/.test(meta.title) &&
-    meta.rawEntries.every(([, text]) => /已廢除/.test(text));
+  return /(?:^|[（(])(?:已廢除|已失時效而略去)(?:$|[）)])/.test(meta.title) &&
+    meta.rawEntries.every(([, text]) => /已廢除|已失時效而略去/.test(text));
 }
 
 function getProvisionCombos(section, path = "") {
@@ -2414,7 +2435,7 @@ function openProvisionEnglish(trigger, parent) {
 function describePrincipleTarget(section, path) {
   const parsedReg = parseRegClause(section);
   const article = parsedReg
-    ? `Cap. ${parsedReg.regCode} ${parsedReg.regKey === "Schedule" ? "附表" : `第 ${parsedReg.regKey.slice(1)} 條`}`
+    ? boText(parsedReg.root)
     : section.replace(/^§(.+)$/, "第 $1 條").replace(/^Schedule (\d+)$/, "附表 $1");
   return [article, section === "Schedule 7" ? path.replace(/^舊例第/, "第") : path].filter(Boolean).join(" ");
 }
@@ -2541,6 +2562,7 @@ function renderSubmissionForms(section, path = "") {
 }
 
 function renderProvisionTree(entries, headings, section) {
+  const isReg = Boolean(parseRegClause(section));
   const root = { items: [], children: new Map() };
   for (const { label, title, text } of entries) {
     const path = splitProvisionPath(label);
@@ -2564,11 +2586,11 @@ function renderProvisionTree(entries, headings, section) {
       return `<li class="provision-copy">${item.description ? `<strong>${renderProvisionText(item.description, section, parentPath)}</strong>` : ""}${paragraphs.map(paragraph => `<p>${renderProvisionText(paragraph, section, parentPath, true)}</p>`).join("")}</li>`;
     }
     const isSubsection = depth === 0 && /^\(\d/.test(item.number);
-    const label = section.startsWith("123A:") && item.number==="正文" ? "重點" : isSubsection ? `第 ${item.number} 款` : section === "Schedule 7" ? item.number.replace(/^舊例第/, "第") : item.number;
+    const label = isReg && item.number === "正文" ? "重點" : isSubsection ? `第 ${item.number} 款` : section === "Schedule 7" ? item.number.replace(/^舊例第/, "第") : item.number;
     const heading = depth === 0 && headings && typeof headings === "object" ? headings[item.number.replace(" 至 ", "-")] : "";
     const path = parentPath + item.number;
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
-    const caption = `<div class="provision-caption">${number}${isSubsection || section.startsWith("123A:") ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
+    const caption = `<div class="provision-caption">${number}${isSubsection || isReg ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
     const forms = renderSubmissionForms(section, path);
     const body = `<ol role="list">${renderItems(item.items, depth + 1, path)}</ol>`;
     return `<li class="provision-branch" data-provision-path="${escapeText(path)}">${caption}${heading ? renderProvisionHeading(heading, section, path) : ""}${section === "123A:r42" ? body + forms : forms + body}</li>`;
@@ -2669,7 +2691,7 @@ function expandClause(clause, open = false) {
   const range = selected.match(/^\((\d+)\)[–-]\((\d+)\)$/);
   const prefixes = range
     ? Array.from({ length: Number(range[2]) - Number(range[1]) + 1 }, (_, i) => `(${Number(range[1]) + i})`)
-    : selected.split("、").map(value => value.replace(/^§\d+[A-Z]*|^123[A-Q]:(?:r\d+[A-Z]*|Schedule)/i, ""));
+    : selected.split("、").map(value => value.replace(/^§\d+[A-Z]*|^123[A-Q]:(?:r\d+[A-Z]*|Schedule\d*)/i, ""));
   const include = label => !selected || prefixes.some(prefix => label.startsWith(prefix));
   const headings = meta.headings;
   const details = meta.isReg

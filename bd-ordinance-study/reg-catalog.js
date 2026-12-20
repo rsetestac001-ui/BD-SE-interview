@@ -320,22 +320,22 @@ const subsidiaryRegulations = [
     zhTitle: "《建築物（檢驗及修葺）規例》",
     enTitle: "Building (Inspection and Repair) Regulation",
     category: "驗樓、小型工程與上訴",
-    status: "planned",
+    status: "ready",
     priority: "MBIS/MWIS 核心",
     version: "2022-03-31",
     localPdf: "docs/regulations/Cap-123P.pdf",
     hkelUrl: "https://www.elegislation.gov.hk/hk/cap123P",
-    summary: "強制驗樓（MBIS）同強制驗窗（MWIS）嘅核心執行規例：詳細列明訂明檢驗五大範圍、詳細調查（Detailed Investigation）、RI 監督修葺與完工報告、以及公司 QP 須由獲授權簽署人（AS）作「訂明代表」親自驗窗（Reg. 10）。",
-    whySE: "本站已有完整 MBIS/MWIS 專頁；Cap. 123P 專頁將把 BO §30A–§30F 同本規例逐條對齊，特別係第 10 條公司 QP 訂明代表（AS）規則同第 11–18 條檢驗／修葺標準。",
+    summary: "按 5 部及兩個附表逐條睇驗樓同驗窗範圍、詳細調查、監修責任、換人停工，同驗完／修完之後交咩表。",
+    whySE: "驗樓同驗窗分開睇。最常混淆係邊位要親自驗、何時可開始詳細調查，以及 7 日／14 日由幾時開始計。",
     boLinks: ["§2", "§30A", "§30B", "§30C", "§30D", "§30E", "§30F", "§38"],
     keyTopics: [
-      "MBIS 訂明檢驗五大範疇（外牆、結構、消防安全、排水及指定 4 區 UBW 通報）",
-      "RI 親自檢驗規定、詳細調查觸發門檻、檢驗報告（MBI3/3a）及完工報告（MBI4/PNBI 8）",
+      "Cap. 123P 第 4 條同兩個附表：公用部分、外牆、伸出物、招牌、窗戶各自檢驗範圍",
+      "詳細調查、RI 監修同暫代，以及 MBI3／MBI3a、MBI4 同 MBI5",
       "MWIS 訂明檢驗窗戶組件標準（窗框、窗扇、窗鉸、鉚釘、螺絲、玻璃）",
       "Reg. 10：公司 QP 之「訂明代表」即其註冊獲授權簽署人（AS），必須本人親自驗窗"
     ],
     keyForms: [
-      ["MBI1–MBI5", "強制驗樓委任、暫代、檢驗證明（須修／毋須）、完工報告及換人通知", "buildings"],
+      ["MBI1–MBI5", "強制驗樓委任、暫代、檢驗證明、完工證明及分開兩位 RI 時嘅業務關係證明", "buildings"],
       ["WI1 / WI2 / WI3", "強制驗窗委任及完工證明書（單一 QP 或分開兩位 QP）", "windows"]
     ],
     relatedPnap: ["CoP for MBIS and MWIS 2012 (2023 Edition)", "PNBI 1–10", "本站 #mbis / #mwis 專頁"]
@@ -499,15 +499,18 @@ const boToRegLinks = {
     ["123A:r26", "Cap. 123A 第 26 條（街道完工交 BA14）"]
   ],
   "§29A": [["cap123f", "Cap. 123F《建築物（規劃）規例》（EVA 規定 Reg. 41D）"]],
-  "§30B": [["cap123p", "Cap. 123P《建築物（檢驗及修葺）規例》（MBIS 檢驗與修葺）"]],
-  "§30C": [["cap123p", "Cap. 123P《建築物（檢驗及修葺）規例》（MWIS 驗窗規定）"]],
+  "§30B": [["123P:r4", "Cap. 123P 第 4 條（檢驗範圍）"], ["123P:r9", "Cap. 123P 第 9 條（伸出物）"], ["cap123p", "Cap. 123P 逐條研習"]],
+  "§30C": [["123P:r14", "Cap. 123P 第 14 條（WI1／WI2／WI3）"], ["cap123p", "Cap. 123P 逐條研習"]],
   "§30D": [
-    ["cap123p", "Cap. 123P《建築物（檢驗及修葺）規例》（RI 檢驗職責）"],
+    ["123P:r12", "Cap. 123P 第 12 條（驗樓後交件）"],
+    ["123P:r13", "Cap. 123P 第 13 條（修樓後交件）"],
+    ["cap123p", "Cap. 123P 逐條研習"],
     ["123A:r3", "Cap. 123A 第 3(4B)–(4E),(8)–(10) 條（RI 入冊資格）"],
     ["123A:r5A", "Cap. 123A 第 5A 條（RI 賣建材／收佣要先書面話畀客知）"],
     ["123A:r45", "Cap. 123A 第 45 條（RI 改地址 14 日內交 BA24）"]
   ],
-  "§30E": [["cap123p", "Cap. 123P《建築物（檢驗及修葺）規例》（Reg. 10 公司 QP 訂明代表＝AS）"]],
+  "§30E": [["123P:r10", "Cap. 123P 第 10 條（公司 QP 嘅訂明代表）"], ["123P:r14", "Cap. 123P 第 14 條（驗窗同修窗交件）"]],
+  "§30F": [["123P:r32", "Cap. 123P 第 32 條（承建商地盤備存文件）"]],
   "§31": [
     ["123A:r8", "Cap. 123A 第 8(1)(j) 條（伸出街道構築物圖則）"],
     ["cap123f", "Cap. 123F《建築物（規劃）規例》（Part II 街道伸出物規定）"]
