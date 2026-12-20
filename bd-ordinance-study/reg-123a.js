@@ -3855,7 +3855,7 @@
           "The authorized person appointed in respect of any building works or street works shall submit to the Building Authority, within 7 days of his receipt thereof, any notice to the Building Authority delivered to him under regulation 24."
         ]
       ],
-      "principle": "第 24 條管承建商交俾 AP，呢條管 AP 轉交 BA。\n**例子**　承建商 1 號離任，AP 5 號先收到，AP 嘅 7 日由 5 號收件嗰次計。",
+      "principle": "兩棒接力（**7 日＋7 日**）：\n• **第 24 條（第一棒）**：卸任承建商要喺**離任後 7 日內**將 BA11 交俾 AP。\n• **第 38 條（第二棒）**：AP 收到後要喺**收件起 7 日內**轉交 BA。\n**例子**　承建商 1 號離任（最遲 8 號交俾 AP）；若 AP 5 號收到，AP 嘅 7 日由 5 號收件嗰日計（最遲 12 號交 BA）。",
       "forms": [
         [
           "BA11",
@@ -3868,7 +3868,7 @@
         "§9"
       ],
       "clausePrinciples": {
-        "正文": "第 24 條管承建商交俾 AP，呢條管 AP 轉交 BA。\n**例子**　承建商 1 號離任，AP 5 號先收到，AP 嘅 7 日由 5 號收件嗰次計。"
+        "正文": "兩棒接力（**7 日＋7 日**）：\n• **第 24 條（第一棒）**：卸任承建商要喺**離任後 7 日內**將 BA11 交俾 AP。\n• **第 38 條（第二棒）**：AP 收到後要喺**收件起 7 日內**轉交 BA。\n**例子**　承建商 1 號離任（最遲 8 號交俾 AP）；若 AP 5 號收到，AP 嘅 7 日由 5 號收件嗰日計（最遲 12 號交 BA）。"
       }
     },
     r39: {
