@@ -2394,25 +2394,34 @@ function openProvisionEnglish(trigger, parent) {
   const meta = getProvisionMeta(section);
   if (!meta) return;
   const [enTitle = "", rows = []] = meta.english ?? [];
-  const fullText = section.startsWith("123A:") && path &&
-    !path.startsWith("(") && !rows.some(([label]) => label === path);
-  const matched = fullText ? rows : rows.filter(([label]) => englishRowMatchesPath(label, path));
-  const provisionLabel = describePrincipleTarget(section, path);
   const parsedReg = parseRegClause(section);
+  const isInspectionReg = parsedReg?.regCode === "123P";
+  const targetPath = isInspectionReg && path === "正文" ? "" : path;
+  const fullText = parsedReg?.regCode === "123A" && targetPath &&
+    !targetPath.startsWith("(") && !rows.some(([label]) => label === targetPath);
+  const matched = fullText ? rows : rows.filter(([label]) => englishRowMatchesPath(label, targetPath));
+  const provisionLabel = describePrincipleTarget(section, path);
   const enSectionTitle = parsedReg
-    ? (parsedReg.regKey === "Schedule" ? `${meta.meta?.cap ?? "Cap. 123A"} Schedule` : `${meta.meta?.cap ?? "Cap. 123A"} Regulation ${parsedReg.regKey.slice(1)}`)
+    ? `Cap. ${parsedReg.regCode} ${parsedReg.regKey.startsWith("Schedule")
+      ? parsedReg.regKey.replace(/Schedule(\d+)$/, "Schedule $1")
+      : `${isInspectionReg ? "Section" : "Regulation"} ${parsedReg.regKey.slice(1)}`}`
     : section.replace(/^§(.+)$/, "Section $1");
   const enSource = parsedReg ? meta.sourceUrl : `${references.bo[2]}!en?xpid=${encodeURIComponent(meta.anchor)}`;
   const versionText = parsedReg
     ? `${meta.meta?.cap ?? "Cap. 123A"} (${meta.versionLabel || "Consolidated"})`
     : `Cap. 123 (Version ${boEnglishVersion})`;
   const headingLine = enTitle ? `${enSectionTitle} — ${enTitle}` : enSectionTitle;
-  const leadIns = section.startsWith("123A:") && path.startsWith("(")
-    ? rows.filter(([p]) => p !== path && path.startsWith(p)).map(([p,t]) =>
-        `<p class="principle-context">${escapeText(p)} ${renderAdminEnglish(t,section,p)}</p>`).join("") : "";
+  const includeLeadIns = isInspectionReg ? Boolean(targetPath) : parsedReg?.regCode === "123A" && targetPath.startsWith("(");
+  const leadIns = includeLeadIns
+    ? rows.filter(([label]) => label !== targetPath && targetPath.startsWith(label)).map(([label, text]) => {
+        const marker = splitProvisionPath(label).map(formatEnglishMarker).join("");
+        const wording = isInspectionReg ? escapeText(text) : renderAdminEnglish(text, section, label);
+        return `<p class="principle-context" lang="en">${escapeText(marker)}${marker ? " " : ""}${wording}</p>`;
+      }).join("")
+    : "";
   const content = matched.length
-    ? leadIns + renderEnglishTree(matched, fullText ? "" : path, section)
-    : '<p class="principle-context" lang="en">English statutory text is unavailable for this item. Please open the official HKeL page below.</p>';
+    ? leadIns + renderEnglishTree(matched, fullText ? "" : targetPath, section)
+    : '<p class="principle-context">可以用下面條連結查閱官方英文原文。</p>';
   const body = `<div class="reference-item provision-english">
     <p class="english-meta" lang="en"><strong>${escapeText(headingLine)}</strong> · ${escapeText(versionText)}</p>
     ${fullText ? '<p class="detail-label">以下係全條英文，方便核對定義同上文。</p>' : ""}
