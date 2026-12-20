@@ -598,6 +598,59 @@ button.flow-decision:focus-visible { outline: 3px solid #215795; outline-offset:
   overflow-wrap: anywhere;
 }
 .provision-principle .principle-context { color: var(--muted); font-size: .85rem; }
+.principle-schedule-card {
+  margin: 12px 0;
+  border: 1px solid #d5e2db;
+  border-radius: 10px;
+  background: #f8fbf9;
+  overflow: hidden;
+}
+.principle-schedule-title {
+  margin: 0;
+  padding: 8px 12px;
+  background: #e9f2ed;
+  border-left: 4px solid #1e5a42;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #173328;
+}
+.principle-schedule-body { padding: 2px 12px 4px; }
+.principle-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.principle-item {
+  padding: 8px 0;
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+}
+.principle-item + .principle-item {
+  border-top: 1px solid #e3ece7;
+}
+.principle-item > strong:first-child {
+  display: inline-block;
+  margin-right: 4px;
+  color: #173328;
+}
+.principle-subitems {
+  list-style: none;
+  margin: 6px 0 2px 10px;
+  padding: 2px 0 2px 11px;
+  border-left: 2px solid #b3ccc0;
+}
+.principle-subitem {
+  padding: 3px 0;
+  font-size: .94em;
+  line-height: 1.52;
+  color: #2f433b;
+  overflow-wrap: anywhere;
+}
+.principle-subitem > strong:first-child {
+  color: #1e5a42;
+  margin-right: 3px;
+}
 .provision-english .english-meta, .provision-news .news-meta {
   margin: 0 0 10px;
   color: var(--muted);

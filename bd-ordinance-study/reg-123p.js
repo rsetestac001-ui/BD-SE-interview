@@ -73,15 +73,18 @@
     ].join("\n"),
     "(1)(a)": [
       "公用部分要查附表 1 同附表 2 所有適用項目嘅構件連飾面。公用窗按第 4(1)(e) 條處理。",
-      "**附表 1｜公用部分（外牆除外）**",
-      ...commonPartsInspectionItems.map(([item, description]) => `**${item}**　${description}`),
-      "**附表 2｜外牆**",
-      ...externalWallInspectionItems.map(([item, description]) => `**${item}**　${description}`)
+      "### 附表 1｜公用部分（外牆除外）",
+      ...commonPartsInspectionItems.map(([item, description]) => {
+        const sub = /^第\s*\d+\s*項\(([a-z]+)\)$/.exec(item);
+        return sub ? `  - **(${sub[1]})**　${description}` : `- **${item}**　${description}`;
+      }),
+      "### 附表 2｜外牆",
+      ...externalWallInspectionItems.map(([item, description]) => `- **${item}**　${description}`)
     ].join("\n"),
     "(1)(b)": [
       "外牆要查附表 2 所有適用項目嘅構件連飾面。外牆上嘅窗戶按第 4(1)(e) 條處理。",
-      "**附表 2｜外牆**",
-      ...externalWallInspectionItems.map(([item, description]) => `**${item}**　${description}`)
+      "### 附表 2｜外牆",
+      ...externalWallInspectionItems.map(([item, description]) => `- **${item}**　${description}`)
     ].join("\n"),
     "(1)(c)": [
       "驗第 9 條訂明嘅伸出物，要睇件嘢本身同佢上面嘅飾面。",
