@@ -2528,12 +2528,65 @@ function openProvisionPrinciple(trigger, parent) {
   const paragraph = value => `<p>${renderProvisionText(value, section, note.scope)}</p>`;
   const fromDiagram = Boolean(trigger.closest(".principle-diagrams"));
   const diagrams = !inactive ? getProvisionDiagramHtml(section, path) : "";
-  // A diagram marker on its own line places the figure beside the related explanation.
-  const detailHtml = details.map(value => {
-    const diagramId = meta.isReg && /^\[\[diagram:([a-z0-9-]+)\]\]$/.exec(value)?.[1];
-    if (diagramId) return inactive ? "" : renderRegFigures([diagramId]);
-    return paragraph(value);
-  }).join("");
+  // Render structured group cards (### ), main items (- ), and indented sub-items (  - ) when present.
+  const renderDetailBlocks = lines => {
+    const out = [];
+    let inCard = false;
+    let inList = false;
+    let inSubList = false;
+    let openLi = false;
+    const closeSubList = () => {
+      if (inSubList) { out.push("</ul>"); inSubList = false; }
+    };
+    const closeLi = () => {
+      closeSubList();
+      if (openLi) { out.push("</li>"); openLi = false; }
+    };
+    const closeList = () => {
+      closeLi();
+      if (inList) { out.push("</ul>"); inList = false; }
+    };
+    const closeCard = () => {
+      closeList();
+      if (inCard) { out.push("</div></section>"); inCard = false; }
+    };
+    for (const raw of lines) {
+      const diagramId = meta.isReg && /^\[\[diagram:([a-z0-9-]+)\]\]$/.exec(raw)?.[1];
+      if (diagramId) {
+        closeCard();
+        if (!inactive) out.push(renderRegFigures([diagramId]));
+        continue;
+      }
+      if (raw.startsWith("### ")) {
+        closeCard();
+        const heading = raw.slice(4).trim();
+        out.push(`<section class="principle-schedule-card"><h4 class="principle-schedule-title">${renderProvisionText(heading, section, note.scope)}</h4><div class="principle-schedule-body">`);
+        inCard = true;
+        continue;
+      }
+      const subMatch = /^  +-\s+(.+)$/.exec(raw);
+      if (subMatch) {
+        if (!inList) { out.push('<ul class="principle-items">'); inList = true; }
+        if (!openLi) { out.push('<li class="principle-item">'); openLi = true; }
+        if (!inSubList) { out.push('<ul class="principle-subitems">'); inSubList = true; }
+        out.push(`<li class="principle-subitem">${renderProvisionText(subMatch[1], section, note.scope)}</li>`);
+        continue;
+      }
+      const itemMatch = /^-\s+(.+)$/.exec(raw);
+      if (itemMatch) {
+        closeLi();
+        if (!inList) { out.push('<ul class="principle-items">'); inList = true; }
+        out.push(`<li class="principle-item">${renderProvisionText(itemMatch[1], section, note.scope)}`);
+        openLi = true;
+        continue;
+      }
+      closeList();
+      out.push(paragraph(raw));
+    }
+    closeCard();
+    return out.join("");
+  };
+  const detailHtml = renderDetailBlocks(details);
   const comboJump = !inactive && getProvisionCombos(section, path).length
     ? `<button type="button" class="combo-jump-button" data-combo-section="${escapeText(section)}" data-combo-path="${escapeText(path)}">⇄ 睇呢條嘅「組合拳」對照</button>` : "";
   const clauseJump = fromDiagram && path && !inactive
