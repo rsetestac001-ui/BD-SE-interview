@@ -4006,33 +4006,84 @@
     },
     r42: {
       "part": "6",
-      "title": "邊個畀錢？收幾多？",
+      "title": "收費表（邊個畀、點計）",
       "enTitle": "Fees",
-      "headings": {},
+      "headings": {
+        "第 1 項": "AP／RSE／RGE 名冊",
+        "第 1A 項": "RI（註冊檢驗人員）名冊",
+        "第 2 項": "一般建築承建商（RGBC）",
+        "第 3 至 4 項": "已廢除",
+        "第 4A 項": "專門承建商（RSC）",
+        "第 5 項": "已廢除",
+        "第 6 項": "已廢除",
+        "第 7 項": "重交圖則（Resubmission）免費",
+        "第 7A 項": "新圖或重大修訂（Major revision）",
+        "第 8 項": "完工後額外檢查",
+        "第 9 項": "排水工程整改後重驗",
+        "第 10 項": "申請核證副本（Certified copy）",
+        "第 11 項": "申請普通副本（Non-certified copy）",
+        "第 12 項": "查閱樓宇紀錄（Inspection）"
+      },
       "entries": [
         [
-          "專業人士",
-          "第 1 項涵蓋 AP、RSE、RGE。申請 $6,200，成功入冊另付 $485，保留 5 年 $1,350，重新列入申請 $210。"
+          "",
+          "第 42 條訂明下表各項法定費用。每項先睇做緊咩、邊個畀，再睇係按申請、按分冊、按面積，定按文件或圖則計。"
         ],
         [
-          "檢驗人員",
-          "第 1A 項即係**申請註冊做 RI（註冊檢驗人員）**（用 BA1）：一般申請 $4,400（須經 IRC 委員會面試／推薦）；**BO §3(7AA)** 指定人士 $990（即已有指定經驗嘅 AP／RSE，免經 IRC 推薦直接入冊）。成功入冊 5 年 $1,580，續期 $1,240，重新列入 $1,550。"
+          "第 1 項",
+          "**(a)(i) 申請入冊**　申請人交 BA1，每個申請加入嘅名冊或分表收 $6,200。\n**(a)(ii) 成功入冊**　成功申請人每個名冊或分表另付 $485 入冊費。\n**(b) 保留名冊登記 5 年**　已註冊人士到期前交 BA1A，每個名冊或分表 $1,350。\n**(c) 重新列入名冊**　除名後，申請人交 BA1B，每個名冊或分表嘅申請費 $210。"
         ],
         [
-          "承建商",
-          "第 2、4A 項分一般同專門承建商。申請基本費 $7,030，合夥或公司每名額外代表加 $5,800。專門承建商按分冊計。其他費用睇完整表。"
+          "第 1A 項",
+          "**(a)(i) AP／RSE 指定途徑**　申請人交 BA1。符合 BO §3(7AA) 指定經驗，可免經檢驗人員註冊事務委員會（IRC）推薦，申請費 $990。\n**(a)(ii) 其他申請**　申請人交 BA1，申請費 $4,400。\n**(a)(iii) 成功入冊**　成功申請人另付 $1,580，登記 5 年。\n**(b) 保留名冊登記**　RI 到期前交 BA1A，保留 5 年收 $1,240。\n**(c) 重新列入名冊**　除名後，申請人交 BA1B，重新列入 5 年收 $1,550。"
         ],
         [
-          "交圖",
-          "第 7 項指定重交免費。第 7A 項新圖或重大修訂要按用途、樓面面積或圖紙大小計。先核對第 6(2) 條、第 29 條同第 33 條。"
+          "第 2 項",
+          "**(a)(i) 申請註冊**　個人、合夥或公司交 BA2。基本費 $7,030，已包括個人申請人或合夥／公司嘅首名代表。\n**(a)(ii) 額外代表**　合夥或公司喺同一份申請每多一名代表，加 $5,800。\n**(b) 成功入冊**　成功申請人畀 $1,460，註冊 3 年。\n**(c) 續期**　承建商到期前交 BA2A，續 3 年收 $2,460。\n**(d) 重新列入名冊**　除名後交 BA2B，復名費 $1,220，再加 3 年註冊費 $1,460。\n**(e) 有效註冊期內換人或加人**　合夥或公司交 BA2C 申請批准，每名新委任代表收 $6,100。"
         ],
         [
-          "額外檢查",
-          "第 8 項按第 39 條向 AP、RSE 或 RGE 收 $2,420。第 9 項按 Cap. 123I 第 73(5) 條向註冊一般建築或專門承建商收 $925。"
+          "第 3 至 4 項",
+          "原文第 3 至 4 項已廢除。"
         ],
         [
-          "查閱及副本",
-          "第 10 至 12 項分核證副本、普通副本同查閱。按 BO §36G 處理，金額視乎文件種類、格式同有冇先查閱。"
+          "第 4A 項",
+          "**(a)(i) 申請註冊**　個人、合夥或公司交 BA2。每個申請嘅專門工程分冊基本費 $7,030，已包括個人申請人或合夥／公司嘅首名代表。\n**(a)(ii) 額外代表**　合夥或公司喺同一份申請每多一名代表，每個分冊加 $5,800。\n**(b) 成功入冊**　成功申請人每個分冊畀 $1,460，註冊 3 年。\n**(c) 續期**　承建商到期前交 BA2A，每個分冊續 3 年收 $2,460。\n**(d) 重新列入名冊**　除名後交 BA2B，每個分冊復名費 $1,220，再加 3 年註冊費 $1,460。\n**(e) 有效註冊期內換人或加人**　合夥或公司交 BA2C 申請批准，每名新委任代表收 $6,100。"
+        ],
+        [
+          "第 5 項",
+          "原文第 5 項已廢除。"
+        ],
+        [
+          "第 6 項",
+          "原文第 6 項已廢除。"
+        ],
+        [
+          "第 7 項",
+          "**(i)** 按第 6(2) 條再交建築工程圖，或者再交已批准圖則嘅修訂圖。\n**(ii)** 按第 29 條或第 33 條提交已批准建築工程圖則嘅修訂圖。修訂屬重大修訂（Major revision）就按第 7A 項計。"
+        ],
+        [
+          "第 7A 項",
+          "申請人按第 29 條或第 33 條交新圖或重大修訂時，按以下類別畀費用。首次申請批圖或交重大修訂用 BA5，由 AP 用 BD 24 計費，連圖則一齊交。\n**(a) 新樓**\n**(i) 新工業樓，GFA（總樓面面積）不多於 20,000 m²**　每 100 m² 或不足 100 m² 收 $2,740，最低 $10,400。\n**(ii) 新工業樓，GFA 超過 20,000 m²**　每 100 m² 或不足 100 m² 收 $2,200，最低 $547,100。\n**(iii) 冇須計入 GFA 嘅新樓或構築物**　例如變電站或油站，每張圖按 A1（841 × 594 mm）為單位計，每個單位或不足一個收 $14,200。\n**(iv)** 已廢除。\n**(v) 新非工業樓，GFA 不多於 10,000 m²**　每 100 m² 或不足 100 m² 收 $4,340，最低 $10,350。\n**(vi) 新非工業樓，GFA 超過 10,000 m²**　每 100 m² 或不足 100 m² 收 $3,480，最低 $434,400。\n呢度嘅工業樓包括工廠、工場同貨倉。\n**(b) 改動及加建（A&A）或其他唔會建成新樓嘅工程**　每張圖按 A1 為單位計，每個單位或不足一個收 $14,200。"
+        ],
+        [
+          "第 8 項",
+          "第 39 條所講嘅完工後額外檢查，係因違規或資料有誤而需要再檢查。建築事務監督（BA）可向相關 AP、RSE 或 RGE 收 $2,420。"
+        ],
+        [
+          "第 9 項",
+          "BA 發出排水整改命令後，每次按 Cap. 123I 第 73(5) 條收費嘅再檢查同測試，由負責該排水工程嘅註冊一般建築承建商或註冊專門承建商畀 $925。"
+        ],
+        [
+          "第 10 項",
+          "按 BO §36G(2) 申請核證副本、印本或摘錄，由申請人畀錢。每行前面係直接索取嘅價錢，後面係按 BO §36G(3) 查閱同一份文件或紀錄後、緊接索取嘅價錢。\n**(a) 文件（例如入伙紙）**　(i) 紙本 $45／$8.50　(ii) 微縮膠卷 $45／$8.50　(iii) 電子 $45／$8。\n**(b) 圖則**　(i) 紙本 $155／$58　(ii) 微縮膠卷 $125／$52　(iii) 電子 $93／$42。"
+        ],
+        [
+          "第 11 項",
+          "按 BO §36G(1) 申請普通副本、印本或摘錄，由申請人畀錢。每行前面係直接索取嘅價錢，後面係按 BO §36G(3) 查閱同一份文件或紀錄後、緊接索取嘅價錢。\n**(a) 文件（例如入伙紙）**　(i) 紙本 $38／$1.60　(ii) 微縮膠卷 $38／$1.60　(iii) 電子 $38／$1.40。\n**(b) 圖則**　(i) 紙本 $135／$40　(ii) 微縮膠卷 $110／$34　(iii) 電子 $74／$24。"
+        ],
+        [
+          "第 12 項",
+          "按 BO §36G(3) 查閱同一檔案入面一份或多份指明文件或指明文件紀錄，由申請人畀查閱費。\n**(a)** (i) 紙本 $80　(ii) 原以微縮膠卷保存 $58　(iii) 原以電子格式保存 $36。\n有相同檔案編號嘅檔案，計呢項費用時當同一個檔案。"
         ]
       ],
       "english": [
@@ -4045,395 +4096,400 @@
           "Table of Fees"
         ],
         [
-          "",
-          "By whom payable  ·  Amount"
+          "第 1 項",
+          "(a)  ·  (i)  ·  For each application for inclusion of name in each list of the authorized persons’ register or in the structural engineers’ register or geotechnical engineers’ register.  ·  Person applying for inclusion in register.  ·  $6,200"
         ],
         [
-          "",
-          "1.  ·  (a)  ·  (i)  ·  For each application for inclusion of name in each list of the authorized persons’ register or in the structural engineers’ register or geotechnical engineers’ register.  ·  Person applying for inclusion in register.  ·  $6,200"
-        ],
-        [
-          "",
+          "第 1 項",
           "(ii)  ·  For each inclusion of name in each list of the authorized persons’ register or in the structural engineers’ register or geotechnical engineers’ register.  ·  Successful applicant seeking inclusion in register.  ·  $485"
         ],
         [
-          "",
+          "第 1 項",
           "(b)  ·  For each application for retention of name in each list of the authorized persons’ register or in the structural engineers’ register or geotechnical engineers’ register.  ·  Authorized person or registered structural engineer or registered geotechnical engineer seeking retention in register.  ·  $1,350 for retention for a period of 5 years."
         ],
         [
-          "",
+          "第 1 項",
           "(c)  ·  For each application for restoration of name in each list of the authorized persons’ register or in the structural engineers’ register or geotechnical engineers’ register.  ·  Person seeking restoration to register.  ·  $210"
         ],
         [
-          "",
-          ""
+          "第 1A 項",
+          "(a)  ·  (i)  ·  For each application for inclusion of name in each list of the inspectors’ register by a person referred to in section 3(7AA).  ·  Person applying for inclusion in register.  ·  $990"
         ],
         [
-          "",
-          ""
-        ],
-        [
-          "",
-          "1A.  ·  (a)  ·  (i)  ·  For each application for inclusion of name in each list of the inspectors’ register by a person referred to in section 3(7AA).  ·  Person applying for inclusion in register.  ·  $990"
-        ],
-        [
-          "",
+          "第 1A 項",
           "(ii)  ·  For each application for inclusion of name in each list of the inspectors’ register other than that referred to in subparagraph (i).  ·  Person applying for inclusion in register.  ·  $4,400"
         ],
         [
-          "",
+          "第 1A 項",
           "(iii)  ·  For each inclusion of name in each list of the inspectors’ register.  ·  Successful applicant seeking inclusion in register.  ·  $1,580 for inclusion for a period of 5 years."
         ],
         [
-          "",
+          "第 1A 項",
           "(b)  ·  For each application for retention of name in each list of the inspectors’ register.  ·  Registered inspector seeking retention in register.  ·  $1,240 for retention for a period of 5 years."
         ],
         [
-          "",
+          "第 1A 項",
           "(c)  ·  For each application for restoration of name in each list of the inspectors’ register.  ·  Person seeking restoration to register.  ·  $1,550 for restoration for a period of 5 years."
         ],
         [
-          "",
-          ""
+          "第 2 項",
+          "(a)  ·  For application for registration as a general building contractor—  ·  Person seeking registration."
         ],
         [
-          "",
-          ""
-        ],
-        [
-          "",
-          "2.  ·  (a)  ·  For application for registration as a general building contractor—  ·  Person seeking registration."
-        ],
-        [
-          "",
+          "第 2 項",
           "(i)  ·  a basic fee shall be payable, covering the applicant as an individual or, where the applicant is a partnership or a corporation, the first person appointed by the applicant to act for it;  ·  $7,030"
         ],
         [
-          "",
+          "第 2 項",
           "(ii)  ·  in addition to the basic fee, where the applicant is a partnership or a corporation, for each additional person appointed in the application to act for it.  ·  $5,800"
         ],
         [
-          "",
+          "第 2 項",
           "(b)  ·  For entry of name in the register of general building contractors.  ·  Person seeking entry in the register.  ·  $1,460 for registration for a period of 3 years."
         ],
         [
-          "",
+          "第 2 項",
           "(c)  ·  For renewal of registration in the register of general building contractors.  ·  Person seeking renewal.  ·  $2,460 for renewal of registration for a period of 3 years."
         ],
         [
-          "",
+          "第 2 項",
           "(d)  ·  For application for restoration of name to the register from which the name of the general building contractor has been removed.  ·  Person seeking restoration to the register.  ·  $1,220 for restoration and $1,460 for registration for a period of 3 years."
         ],
         [
-          "",
+          "第 2 項",
           "(e)  ·  If at any time prior to the expiry of its registration (including a registration that has been renewed or restored), a registered general building contractor which is a partnership or a corporation makes any appointment of a person to act for it, regardless of whether such appointment results in the replacement of, or is in addition to, persons already appointed, then for an application for the approval of each person so appointed.  ·  Registered general building contractor.  ·  $6,100"
         ],
         [
-          "",
-          ""
+          "第 3 至 4 項",
+          "(Repealed)"
         ],
         [
-          "",
-          ""
+          "第 4A 項",
+          "(a)  ·  For application for registration as a specialist contractor, for each sub-register in the register of specialist contractors specified in the application—  ·  Person seeking registration."
         ],
         [
-          "",
-          "3-4."
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          "4A.  ·  (a)  ·  For application for registration as a specialist contractor, for each sub-register in the register of specialist contractors specified in the application—  ·  Person seeking registration."
-        ],
-        [
-          "",
+          "第 4A 項",
           "(i)  ·  a basic fee shall be payable, covering the applicant as an individual or, where the applicant is a partnership or a corporation, the first person appointed by the applicant to act for it;  ·  $7,030"
         ],
         [
-          "",
+          "第 4A 項",
           "(ii)  ·  in addition to the basic fee, where the applicant is a partnership or a corporation, for each additional person appointed in the application to act for it.  ·  $5,800"
         ],
         [
-          "",
+          "第 4A 項",
           "(b)  ·  For entry of name in each sub-register in the register of specialist contractors specified in the application.  ·  Person seeking entry in the sub-register.  ·  $1,460 for registration for a period of 3 years."
         ],
         [
-          "",
+          "第 4A 項",
           "(c)  ·  For renewal of registration in each sub-register in the register of specialist contractors.  ·  Person seeking renewal.  ·  $2,460 for renewal of registration for a period of 3 years."
         ],
         [
-          "",
+          "第 4A 項",
           "(d)  ·  For application for restoration of name to each sub-register in the register of specialist contractors from which the name of the specialist contractor has been removed.  ·  Person seeking restoration to the sub-register.  ·  $1,220 for restoration and $1,460 for registration for a period of 3 years."
         ],
         [
-          "",
+          "第 4A 項",
           "(e)  ·  If at any time prior to the expiry of its registration (including a registration that has been renewed or restored), a registered specialist contractor which is a partnership or a corporation makes any appointment of a person to act for it, regardless of whether such appointment results in the replacement of, or is in addition to, persons already appointed, then for an application for the approval of each person so appointed.  ·  Registered specialist contractor.  ·  $6,100"
         ],
         [
-          "",
-          ""
+          "第 5 項",
+          "(Repealed)"
         ],
         [
-          "",
-          ""
+          "第 6 項",
+          "(Repealed)"
         ],
         [
-          "",
-          "5."
+          "第 7 項",
+          "For the purposes of regulations 6(2), 29 and 33—"
         ],
         [
-          "",
-          ""
-        ],
-        [
-          "",
-          "6."
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          "7.  ·  For the purposes of regulations 6(2), 29 and 33—"
-        ],
-        [
-          "",
+          "第 7 項",
           "for any resubmission  ·  —  ·  Free"
         ],
         [
-          "",
+          "第 7 項",
           "For the purposes of this item, a resubmission means—"
         ],
         [
-          "",
+          "第 7 項",
           "(i)  ·  a further submission of a plan of building works or an amendment plan of an approved plan under regulation 6(2); or"
         ],
         [
-          "",
+          "第 7 項",
           "(ii)  ·  a submission of an amendment plan of an approved plan of building works under regulation 29 or 33."
         ],
         [
-          "",
-          ""
+          "第 7A 項",
+          "For the purposes of regulations 29 and 33—"
         ],
         [
-          "",
-          ""
-        ],
-        [
-          "",
-          "7A.  ·  For the purposes of regulations 29 and 33—"
-        ],
-        [
-          "",
+          "第 7A 項",
           "(a)  ·  for a new plan or a major revision of such plan of building works in respect of—"
         ],
         [
-          "",
+          "第 7A 項",
           "(i)  ·  a proposed new industrial building of a gross floor area of 20 000 square metres or less  ·  Applicant  ·  $2,740 for every 100 square metres or part thereof, subject to a minimum charge of $10,400"
         ],
         [
-          "",
+          "第 7A 項",
           "(ii)  ·  a proposed new industrial building of a gross floor area of more than 20 000 square metres  ·  Applicant  ·  $2,200 for every 100 square metres or part thereof, subject to a minimum charge of $547,100"
         ],
         [
-          "",
+          "第 7A 項",
           "(iii)  ·  a proposed new building for which there is no accountable gross floor area, such as a transformer station, an oil storage installation, a petrol filling station, a jetty or similar structure  ·  Applicant  ·  $14,200 for each size of 841 mm by 594 mm or part thereof of the plan"
         ],
         [
-          "",
-          "(iv)"
+          "第 7A 項",
+          "(iv) (Repealed)"
         ],
         [
-          "",
+          "第 7A 項",
           "(v)  ·  a proposed new non-industrial building of a gross floor area of 10 000 square metres or less  ·  Applicant  ·  $4,340 for every 100 square metres or part thereof, subject to a minimum charge of $10,350"
         ],
         [
-          "",
+          "第 7A 項",
           "(vi)  ·  a proposed new non-industrial building of a gross floor area of more than 10 000 square metres  ·  Applicant  ·  $3,480 for every 100 square metres or part thereof, subject to a minimum charge of $434,400"
         ],
         [
-          "",
+          "第 7A 項",
           "For the purposes of this paragraph, industrial building (工業建築物) includes a factory, a workshop and a godown."
         ],
         [
-          "",
+          "第 7A 項",
           "(b)  ·  for a new plan or a major revision of such plan of alteration and addition works or other building works not resulting in a new building.  ·  Applicant  ·  $14,200 for each size of 841 mm by 594 mm or part thereof of the plan"
         ],
         [
-          "",
-          ""
+          "第 8 項",
+          "For the purposes of regulation 39.  ·  Authorized person or registered structural engineer or registered geotechnical engineer.  ·  $2,420"
         ],
         [
-          "",
-          "8.  ·  For the purposes of regulation 39.  ·  Authorized person or registered structural engineer or registered geotechnical engineer.  ·  $2,420"
+          "第 9 項",
+          "For the purposes of regulation 73(5) of the Building (Standards of Sanitary Fitments, Plumbing, Drainage Works and Latrines) Regulations (Cap. 123 sub. leg. I).  ·  Registered general building contractor or registered specialist contractor.  ·  $925"
         ],
         [
-          "",
-          ""
+          "第 10 項",
+          "(a)  ·  For issue under section 36G(2) of the Ordinance of a certified copy, print or extract of or from a document made, issued or given under or for the purposes of the Ordinance or the Buildings Ordinance 1935 (18 of 1935), or a certified copy, print or extract of or from a specified document record that is made from the document, that is in—"
         ],
         [
-          "",
-          ""
-        ],
-        [
-          "",
-          "9.  ·  For the purposes of regulation 73(5) of the Building (Standards of Sanitary Fitments, Plumbing, Drainage Works and Latrines) Regulations (Cap. 123 sub. leg. I).  ·  Registered general building contractor or registered specialist contractor.  ·  $925"
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          "By whom payable  ·  Amount"
-        ],
-        [
-          "",
-          "10.  ·  (a)  ·  For issue under section 36G(2) of the Ordinance of a certified copy, print or extract of or from a document made, issued or given under or for the purposes of the Ordinance or the Buildings Ordinance 1935 (18 of 1935), or a certified copy, print or extract of or from a specified document record that is made from the document, that is in—"
-        ],
-        [
-          "",
+          "第 10 項",
           "(i)  ·  paper form  ·  Applicant  ·  $45  ·  }  ·  for applicants who have not inspected the document or record pursuant to section 36G(3) of the Ordinance immediately before the issue  ·  $8.5  ·  }  ·  for applicants who have inspected the document or record pursuant to section 36G(3) of the Ordinance immediately before the issue"
         ],
         [
-          "",
+          "第 10 項",
           "(ii)  ·  microfilm form  ·  Applicant  ·  $45  ·  $8.5"
         ],
         [
-          "",
+          "第 10 項",
           "(iii)  ·  electronic form  ·  Applicant  ·  $45  ·  $8.0"
         ],
         [
-          "",
+          "第 10 項",
           "(b)  ·  For issue under section 36G(2) of the Ordinance of a certified copy, print or extract of or from a plan submitted to or approved by the Building Authority under or for the purposes of the Ordinance or the Buildings Ordinance 1935 (18 of 1935), or a certified copy, print or extract of or from a specified document record that is made from the plan, that is in—"
         ],
         [
-          "",
+          "第 10 項",
           "(i)  ·  paper form  ·  Applicant  ·  $155  ·  }  ·  for applicants who have not inspected the plan or record pursuant to section 36G(3) of the Ordinance immediately before the issue  ·  $58  ·  }  ·  for applicants who have inspected the plan or record pursuant to section 36G(3) of the Ordinance immediately before the issue"
         ],
         [
-          "",
+          "第 10 項",
           "(ii)  ·  microfilm form  ·  Applicant  ·  $125  ·  $52"
         ],
         [
-          "",
+          "第 10 項",
           "(iii)  ·  electronic form  ·  Applicant  ·  $93  ·  $42"
         ],
         [
-          "",
-          ""
+          "第 11 項",
+          "(a)  ·  For issue under section 36G(1) of the Ordinance of a copy, a print or an extract of or from a document made, issued or given under or for the purposes of the Ordinance or the Buildings Ordinance 1935 (18 of 1935), or a copy, a print or an extract of or from a specified document record that is made from the document, that is in—"
         ],
         [
-          "",
-          ""
-        ],
-        [
-          "",
-          "11.  ·  (a)  ·  For issue under section 36G(1) of the Ordinance of a copy, a print or an extract of or from a document made, issued or given under or for the purposes of the Ordinance or the Buildings Ordinance 1935 (18 of 1935), or a copy, a print or an extract of or from a specified document record that is made from the document, that is in—"
-        ],
-        [
-          "",
+          "第 11 項",
           "(i)  ·  paper form  ·  Applicant  ·  $38  ·  }  ·  for applicants who have not inspected the document or record pursuant to section 36G(3) of the Ordinance immediately before the issue  ·  $1.6  ·  }  ·  for applicants who have inspected the document or record pursuant to section 36G(3) of the Ordinance immediately before the issue"
         ],
         [
-          "",
+          "第 11 項",
           "(ii)  ·  microfilm form  ·  Applicant  ·  $38  ·  $1.6"
         ],
         [
-          "",
+          "第 11 項",
           "(iii)  ·  electronic form  ·  Applicant  ·  $38  ·  $1.4"
         ],
         [
-          "",
+          "第 11 項",
           "(b)  ·  For issue under section 36G(1) of the Ordinance of a copy, a print or an extract of or from a plan submitted to or approved by the Building Authority under or for the purposes of the Ordinance or the Buildings Ordinance 1935 (18 of 1935), or a copy, a print or an extract of or from a specified document record that is made from the plan, that is in—"
         ],
         [
-          "",
+          "第 11 項",
           "(i)  ·  paper form  ·  Applicant  ·  $135  ·  }  ·  for applicants who have not inspected the plan or record pursuant to section 36G(3) of the Ordinance immediately before the issue  ·  $40  ·  }  ·  for applicants who have inspected the plan or record pursuant to section 36G(3) of the Ordinance immediately before the issue"
         ],
         [
-          "",
+          "第 11 項",
           "(ii)  ·  microfilm form  ·  Applicant  ·  $110  ·  $34"
         ],
         [
-          "",
+          "第 11 項",
           "(iii)  ·  electronic form  ·  Applicant  ·  $74  ·  $24"
         ],
         [
-          "",
-          ""
+          "第 12 項",
+          "(a)  ·  For inspection under section 36G(3) of the Ordinance of a specified document or a specified document record, that is in—"
         ],
         [
-          "",
-          ""
-        ],
-        [
-          "",
-          "12.  ·  (a)  ·  For inspection under section 36G(3) of the Ordinance of a specified document or a specified document record, that is in—"
-        ],
-        [
-          "",
+          "第 12 項",
           "(i)  ·  paper form  ·  Applicant  ·  $80 for one or more specified documents or specified document records kept in the same file in paper form"
         ],
         [
-          "",
+          "第 12 項",
           "(ii)  ·  microfilm form  ·  Applicant  ·  $58 for one or more specified documents or specified document records originally kept in the same file in paper form"
         ],
         [
-          "",
+          "第 12 項",
           "(iii)  ·  electronic form  ·  Applicant  ·  $36 for one or more specified documents or specified document records originally kept in the same file in paper form"
         ],
         [
-          "",
+          "第 12 項",
           "For the purposes of this item, 2 or more files are regarded as the same file if they bear the same file reference number."
-        ],
-        [
-          "",
-          ""
         ]
       ],
-      "principle": "先對服務種類，再查付款人、計費單位同最低收費。按英文原文可以睇全份收費表。\n**例子**　申請 RSE 同成功入冊分開收費。按本版收費，兩項合計 $6,685。實際付款請核對現行收費。",
+      "principle": "第 42 條開首先訂明收費表有法定效力。查費用時，要跟相應項目睇付款人、收費條件、計費單位同最低收費。",
       "clausePrinciples": {
-        "交圖": "要分清一般重交同重大修訂。\n**例子**　新非工業樓 100 平方米，計出金額低過最低收費，就按本版最低 $10,350 計。",
-        "專業人士": "先對服務種類，再查付款人、計費單位同最低收費。按英文原文可以睇全份收費表。\n**例子**　申請 RSE 同成功入冊分開收費。按本版收費，兩項合計 $6,685。實際付款請核對現行收費。",
-        "檢驗人員": "收費表第 1A 項係**註冊成為 RI（註冊檢驗人員）**嘅申請同續期費（Form BA1／BA1A／BA1B，PNAP APP-7）。點解申請費差咁遠？\n• **$990（BO §3(7AA) 免面試途徑）**：本身已經係 **AP 或 RSE**，而且申請前 **7 年內**喺香港有建築物修葺／保養項目經驗（APP-7 第 4(b) 段），可以**免經 IRC（檢驗人員註冊事務委員會）推薦同面試**直接申請入冊，行政審批簡單好多。\n• **$4,400（一般申請）**：其他合資格專業人士（如 RA、指定界別 RPE、RPS），要經過 **IRC 委員會審核同專業面試**。\n**例子**　一般 RI 申請成功，按本版兩項（$4,400＋$1,580）共 $5,980；AP／RSE 經 §3(7AA) 申請成功則為 $990＋$1,580＝$2,570。",
-        "承建商": "公司代表人數影響金額。\n**例子**　公司有兩位代表，基本費加一位額外代表，申請費共 $12,830。",
-        "額外檢查": "付款人跟檢查類別。\n**例子**　排水工程按命令整改後重測，查第 9 項，唔好套用完工額外巡查嗰項。",
-        "查閱及副本": "查閱同索取副本分開計。\n**例子**　查閱之後想要核證圖則，要另查第 10 項相應格式。"
+        "第 1 項": "申請 fee、入冊 fee 同保留 fee 係三筆。\n**例子**　首次成功註冊 RSE，交 BA1 時畀 $6,200。屋宇署收費表列明，成功後入冊 $485 同首 5 年保留費 $1,350 一齊收，共 $1,835。兩個階段合共 $8,035。",
+        "第 1A 項": "兩個申請價錢對應兩條入冊途徑。APP-7 第 4(b) 段講，AP／RSE 要喺申請前 7 年內有指定嘅香港樓宇修葺及保養項目經驗。\n**例子**　符合 BO §3(7AA) 嘅 AP 先畀 $990，成功再畀 $1,580，合共 $2,570。其他申請成功嘅兩項費用共 $5,980。",
+        "第 2 項": "要數公司喺首次申請派幾多人代表佢。\n**例子**　BA2 同時列兩名代表，申請費係 $7,030 + $5,800 = $12,830，成功入冊再付 $1,460。日後註冊仍然有效，先至換人或加人，就按第 2(e) 項每位計 $6,100。",
+        "第 4A 項": "先數申請幾多個專門工程分冊。\n**例子**　同一間公司用同一名代表，申請地基同拆卸兩個分冊，基本申請費係 2 × $7,030 = $14,060。兩個分冊都批，入冊費再按兩冊計。",
+        "第 7 項": "\n**例子**　AP 跟拒批信改正原方案，再按第 6(2) 條重交。符合第 7 項嘅定義，就免費。如果改到要重新全面審查，例如加多一層地庫，就按 PNAP APP-55 判斷係咪屬第 7A 項嘅重大修訂。",
+        "第 7A 項": "\n**例子**　新非工業樓 GFA 250 m² 屬第 7A(a)(v) 項，當 3 個 100 m² 單位計，3 × $4,340 = $13,020，已高過最低 $10,350。冇須計入 GFA 嘅新樓，或者 A&A，就按圖紙計。例子　A&A 交三張 A3 圖，每張都按一個 A1 單位收 $14,200，三張共 $42,600。付款程序見 PNAP APP-55。",
+        "第 8 項": "\n**例子**　完工證明入面嘅資料有誤，令 BA 要額外巡查，BA 可按第 39 條向相關專業人士收費。",
+        "第 9 項": "\n**例子**　排水管試漏唔合格，BA 書面要求整改。BA 按規例再檢查同試漏，負責嘅註冊承建商每次畀 $925。",
+        "第 10 項": "\n**例子**　直接向 BD 索取核證電子圖則係 $93。先付查閱費睇咗同一張圖，再緊接索取，核證電子副本係 $42。查閱費另見第 12 項。",
+        "第 11 項": "\n**例子**　直接索取普通電子圖則係 $74。先查閱同一張圖再緊接索取，普通電子副本係 $24，另計查閱費。",
+        "第 12 項": "\n**例子**　查閱同一個電子檔案內兩張圖，呢項查閱費仍係 $36。之後要攞副本，再睇第 10 項或第 11 項。"
+      },
+      "forms": {
+        "第 1 項": [
+          [
+            "BA1",
+            "申請入冊時交。",
+            "professionals"
+          ],
+          [
+            "BA1A",
+            "喺註冊到期前 4 個月至 28 日之間申請續留。",
+            "professionals"
+          ],
+          [
+            "BA1B",
+            "因註冊期滿被除名後，由到期日起計 2 年內申請重新列入。",
+            "professionals"
+          ]
+        ],
+        "第 1A 項": [
+          [
+            "BA1",
+            "申請入冊時交。",
+            "professionals"
+          ],
+          [
+            "BA1A",
+            "喺註冊到期前 4 個月至 28 日之間申請續留。",
+            "professionals"
+          ],
+          [
+            "BA1B",
+            "因註冊期滿被除名後，由到期日起計 2 年內申請重新列入。",
+            "professionals"
+          ]
+        ],
+        "第 2 項": [
+          [
+            "BA2",
+            "申請註冊時交。",
+            "contractors"
+          ],
+          [
+            "BA2A",
+            "喺註冊到期前 4 個月至 28 日之間申請續期。",
+            "contractors"
+          ],
+          [
+            "BA2B",
+            "因註冊期滿被除名後，由到期日起計 2 年內申請重新列入。",
+            "contractors"
+          ],
+          [
+            "BA2C",
+            "註冊仍有效時，由合夥或公司申請批准新委任代表。",
+            "contractors"
+          ]
+        ],
+        "第 4A 項": [
+          [
+            "BA2",
+            "申請註冊時交。",
+            "contractors"
+          ],
+          [
+            "BA2A",
+            "喺註冊到期前 4 個月至 28 日之間申請續期。",
+            "contractors"
+          ],
+          [
+            "BA2B",
+            "因註冊期滿被除名後，由到期日起計 2 年內申請重新列入。",
+            "contractors"
+          ],
+          [
+            "BA2C",
+            "註冊仍有效時，由合夥或公司申請批准新委任代表。",
+            "contractors"
+          ]
+        ],
+        "第 7A 項": [
+          [
+            "BA5",
+            "交新圖或重大修訂申請批圖時，由負責嘅 AP／RSE／RGE 按圖則類別提交。",
+            "works"
+          ],
+          [
+            "BD 24",
+            "由 AP 填寫批圖費計算表，隨首次交圖或重大修訂提交。見 PNAP APP-55 附錄 A。",
+            "https://www.bd.gov.hk/en/resources/forms/form_pnap.html"
+          ]
+        ]
       },
       "boRefs": [
         "§3",
         "§8B",
         "§8C",
         "§8D",
-        "§29",
-        "§33",
         "§36G"
       ]
     },
     r43: {
       "part": "6",
-      "title": "已廢除（表格）",
+      "title": "舊表格條文已廢除",
       "enTitle": "(Repealed L.N. 347 of 1993)",
-      "headings": "已由 1993 年第 347 號法律公告廢除",
       "entries": [
         [
-          "(1)",
-          "原文註明第 43 條同以前嘅表格附表已經喺 1993 年廢除。由嗰時開始，所有 BA 法定表格改由建築事務監督按 BO 第 22(4) 條喺憲報同屋宇署網頁指明，唔再寫死喺規例入面。"
+          "",
+          "第 43 條同舊表格附表已由 1993 年第 347 號法律公告廢除。現行指明表格由建築事務監督按 BO §22(4) 指明。"
         ]
       ],
       "english": [
         [
-          "(1)",
+          "",
           "(Repealed L.N. 347 of 1993)"
         ]
       ],
-      "principle": "好多同事揭勻整部 Cap. 123A 都搵唔到「Form BA5、BA10、BA14」呢啲編號，就係因為 1993 年廢除咗第 43 條同附表，改由屋宇署署長按 **BO §22(4)** 靈活更新表格格式同電子呈交系統（ESH）版本，唔使改一欄表格都交去立法會修例。",
+      "principle": "規例指明幾時要交表。實際要用邊份表，由建築事務監督按 BO §22(4) 指明。屋宇署喺 PNAP APP-60 附錄 A 列出指明表格。\n**例子**　申請批圖時，負責交圖嘅 AP／RSE／RGE 按第 29 條用 BA5，表格由屋宇署提供。",
+      "forms": [
+        [
+          "BA5",
+          "開屋宇署新建工程及改動加建工程指明表格頁。",
+          "works"
+        ]
+      ],
       "boRefs": [
         "§22"
       ]
@@ -4734,12 +4790,12 @@
           ]]],
           ref: "admin"
         }],
-        ["Part 6（收費同表格演變）", "列明專業人士（5 年）、承建商（3 年）、按面積或 A1 圖計批圖費，同查樓宇檔案紀錄收費。", ["123A:r42"], {
-          title: "Part 6｜收費表同指明表格",
-          summary: "第 42 條收費明細同第 43 條廢除說明",
-          groups: [["Fees & Forms", [
-            ["123A:r42", "邊個畀錢？收幾多？"],
-            ["123A:r43", "已廢除（1993 年起改由屋宇署署長按 BO §22(4) 指明表格）。"]
+        ["Part 6（收費及表格）", "第 42 條按原文項號解釋每項收費。第 43 條記錄舊表格條文已廢除。", ["123A:r42", "123A:r43"], {
+          title: "Part 6｜收費及表格",
+          summary: "第 42 條收費表 · 第 43 條已廢除",
+          groups: [["收費及表格", [
+            ["123A:r42", "逐項睇邊個畀、畀幾多、點計。"],
+            ["123A:r43", "睇舊表格條文廢除後，現行表格由邊個指明。"]
           ]]],
           ref: "admin"
         }],
