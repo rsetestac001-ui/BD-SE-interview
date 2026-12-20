@@ -8,6 +8,14 @@ let referenceWindowLayer = 20;
 let current = "bo";
 let selectedStep = 0;
 const favoritesStorageKey = "bd-ordinance-study:favorites:v1";
+const oldFeeFavoritePaths = {
+  專業人士: "第 1 項",
+  檢驗人員: "第 1A 項",
+  承建商: "第 2 項",
+  交圖: "第 7 項",
+  額外檢查: "第 8 項",
+  查閱及副本: "第 10 項"
+};
 let favorites = readFavorites();
 let favoritesStorageError = false;
 
@@ -160,10 +168,23 @@ function boText(value) {
 function readFavorites() {
   try {
     const entries = JSON.parse(localStorage.getItem(favoritesStorageKey) ?? "[]");
-    return new Map(entries.filter(([key, entry]) => entry &&
+    const valid = entries.filter(([key, entry]) => entry &&
       hasProvision(entry.section) &&
       typeof entry.path === "string" && key === entry.section + entry.path &&
-      typeof entry.saved === "boolean" && typeof entry.note === "string"));
+      typeof entry.saved === "boolean" && typeof entry.note === "string");
+    const restored = new Map(valid);
+    for (const [key, entry] of valid) {
+      const path = entry.section === "123A:r42" && Object.hasOwn(oldFeeFavoritePaths, entry.path)
+        ? oldFeeFavoritePaths[entry.path]
+        : entry.section === "123A:r43" && entry.path === "(1)" ? "" : entry.path;
+      if (path === entry.path) continue;
+      const newKey = entry.section + path;
+      const previous = restored.get(newKey);
+      const note = [...new Set([entry.note, previous?.note].filter(Boolean))].join("\n\n");
+      restored.set(newKey, { ...entry, path, saved: entry.saved || Boolean(previous?.saved), note });
+      restored.delete(key);
+    }
+    return restored;
   } catch {
     return new Map();
   }
@@ -179,6 +200,7 @@ function persistFavorites() {
 }
 
 function favoriteLabel(section, path) {
+  if (section === "123A:r42") return describePrincipleTarget(section, path);
   return boText(section + path.replace(" 至 ", "–"));
 }
 
@@ -1204,12 +1226,15 @@ function openProvision(clause, parent, subsection = "", fromReference = false) {
   const key = linked ? `linked:${parent.dialog.id}:${clause}${subsection}` : clause + subsection;
   return openReferenceWindow(key, (window, anchor) => {
     const subsectionHeading = subsection && meta.headings?.[subsection];
-    const heading = [clause + subsection, subsectionHeading ? glossaryLabels(subsectionHeading) : meta.title].join("｜");
+    const pinpoint = clause === "123A:r42" ? describePrincipleTarget(clause, subsection) : clause + subsection;
+    const heading = [pinpoint, subsectionHeading ? glossaryLabels(subsectionHeading) : meta.title].join("｜");
     window.showFrameworkDialog(heading, `${meta.englishCode ? `<p class="bo-provision-source">${escapeText(meta.englishCode)}</p>` : ""}${expandClause(clause, true)}`, meta.sourceRef, anchor);
   }, parent);
 }
 
 function parseClauseTarget(reference) {
+  const feeItem = reference.match(/^(123A:r42)(第 \d+[A-Z]?(?: 至 \d+)? 項)$/);
+  if (feeItem) return { root: feeItem[1], suffix: feeItem[2] };
   const reg = parseRegClause(reference);
   if (reg) return { root: reg.root, suffix: reg.suffix };
   const bo = reference.match(/^§[0-9]+[A-Z]*|^Schedule [0-9]+/);
@@ -1221,7 +1246,6 @@ function parseClauseTarget(reference) {
 
 // References outside the modules already available in the reader.
 const relatedRules = {
-  "123A:42表1A(a)(i)": "收費表第 1A(a)(i) 項係 BO 第 3(7AA) 條指明人士申請 RI 嘅費用。本版收 $990，其他申請人按下一項計。",
   "102:2": "辨認水務監督同水務設施。新樓永久接駁公共供水時，留意邊個有權發出證明。",
   "123Q:14": "核對強度同正常使用。地庫支撐要承受荷載，亦要控制變形，避免影響鄰樓。岩土假定有變，就要重新檢視設計。",
   "123Q:21": "平整工程施工期間同完工後，工程同其餘地盤都要安全，亦要保障周邊樓宇、街道、土地同設施。例如削坡時要考慮臨時排水。",
@@ -1260,8 +1284,8 @@ function renderAdminEnglish(text, section, path) {
     const context=text.slice(m.index+all.length);
     const external=/of the Waterworks/i.test(context.slice(0,30)) ? "102"
       : /^ of the Building \(/i.test(context) ? context.match(/sub\. leg\. ([A-Z])/)?.[1] : null;
-    if (section==="123A:r42" && local && list==="(i)") {
-      html+=escapeText(text.slice(pos,m.index))+renderReferenceButton("law:123A:42表1A(a)(i)",all,section,path);
+    if (section === "123A:r42" && path === "第 1A 項" && local && list === "(i)") {
+      html += escapeText(text.slice(pos, m.index)) + renderReferenceButton(section + path, all, section, "");
       pos=m.index+all.length;
       continue;
     }
@@ -1594,7 +1618,7 @@ function renderProvisionFlow(clause, options) {
       ).join("")}</div>`).join("")}
     </div>
   </section>`).join("");
-  const regWorkflowBlock = parsedReg && meta?.mod?.workflow
+  const regWorkflowBlock = parsedReg && meta?.mod?.workflow && !(parsedReg.regId === "cap123a" && meta.part === "6")
     ? `<details class="workflow-reference" open><summary>${escapeText(meta.meta?.cap ?? "Cap. 123A")} 整體工程流程圖（撳任何步驟睇相關條文）</summary>${renderWorkflow(meta.mod.workflow, clause)}</details>`
     : "";
   const comboDiagrams = isComparison && typeof boComboCatalog !== "undefined" && boComboCatalog[clause]?.diagramKeys?.length
@@ -1646,7 +1670,7 @@ const shortRegCite = String.raw`(?<![A-Za-z])Reg\.?\s*(?<shortRegSec>${regSectio
 const explicitBoSymbol = String.raw`(?:BO\s*)?§\s*(?<boSec>${provisionSectionList})`;
 
 const provisionEmphasis = new RegExp([
-  String.raw`(?<elsNote>APP-(?:57|61|141)\b)`,
+  String.raw`(?<elsNote>APP-(?:7|55|57|60|61|141)\b)`,
   String.raw`(?<waterLaw>Cap\. 102 第 2 條)`,
   String.raw`(?<regCite>${explicitRegPrefix}${explicitRegSuffix}|${shortRegCite})`,
   String.raw`(?<boSymbol>${explicitBoSymbol})`,
@@ -2290,6 +2314,8 @@ function splitProvisionPath(label) {
 }
 
 function formatEnglishMarker(part) {
+  const feeItem = part.match(/^第 (\d+[A-Z]?(?: 至 \d+)?) 項$/);
+  if (feeItem) return `Item ${feeItem[1].replace(" 至 ", "–")}`;
   const oldSec = part.match(/^舊例第\s*(\d+[A-Za-z]*)\s*條$/);
   if (oldSec) return `Section ${oldSec[1]}`;
   const col = part.match(/^表\s*([AB])\s*欄第\s*(\d+[A-Za-z]*)\s*項$/);
@@ -2347,7 +2373,8 @@ function openProvisionEnglish(trigger, parent) {
   const meta = getProvisionMeta(section);
   if (!meta) return;
   const [enTitle = "", rows = []] = meta.english ?? [];
-  const fullText = section.startsWith("123A:") && path && !path.startsWith("(");
+  const fullText = section.startsWith("123A:") && path &&
+    !path.startsWith("(") && !rows.some(([label]) => label === path);
   const matched = fullText ? rows : rows.filter(([label]) => englishRowMatchesPath(label, path));
   const provisionLabel = describePrincipleTarget(section, path);
   const parsedReg = parseRegClause(section);
@@ -2359,7 +2386,7 @@ function openProvisionEnglish(trigger, parent) {
     ? `${meta.meta?.cap ?? "Cap. 123A"} (${meta.versionLabel || "Consolidated"})`
     : `Cap. 123 (Version ${boEnglishVersion})`;
   const headingLine = enTitle ? `${enSectionTitle} — ${enTitle}` : enSectionTitle;
-  const leadIns = section.startsWith("123A:") && !fullText && path
+  const leadIns = section.startsWith("123A:") && path.startsWith("(")
     ? rows.filter(([p]) => p !== path && path.startsWith(p)).map(([p,t]) =>
         `<p class="principle-context">${escapeText(p)} ${renderAdminEnglish(t,section,p)}</p>`).join("") : "";
   const content = matched.length
@@ -2501,12 +2528,14 @@ function openProvisionPrinciple(trigger, parent) {
 
 function renderSubmissionForms(section, path = "") {
   const meta = getProvisionMeta(section);
+  const regForms = meta?.submissionForms;
   const forms = meta?.isReg
-    ? (!path ? meta.submissionForms : null)
+    ? (Array.isArray(regForms) ? (!path ? regForms : null) : regForms?.[path])
     : boSubmissionForms[section]?.[path];
   if (!forms?.length) return "";
   return `<ul class="submission-forms" aria-label="要交嘅表格">${forms.map(([code, purpose, source]) => {
-    const href = boFormSources[source] ?? references[source]?.[2] ?? references.nbwForms[2];
+    const href = boFormSources[source] ?? references[source]?.[2] ??
+      (source?.startsWith("https://www.bd.gov.hk/") ? source : references.nbwForms[2]);
     return `<li><a href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">${escapeText(code)} ↗</a> ${meta?.isReg ? renderProvisionText(purpose,section,path) : escapeText(purpose)}</li>`;
   }).join("")}</ul>`;
 }
@@ -2540,7 +2569,9 @@ function renderProvisionTree(entries, headings, section) {
     const path = parentPath + item.number;
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
     const caption = `<div class="provision-caption">${number}${isSubsection || section.startsWith("123A:") ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
-    return `<li class="provision-branch" data-provision-path="${escapeText(path)}">${caption}${heading ? renderProvisionHeading(heading, section, path) : ""}${renderSubmissionForms(section, path)}<ol role="list">${renderItems(item.items, depth + 1, path)}</ol></li>`;
+    const forms = renderSubmissionForms(section, path);
+    const body = `<ol role="list">${renderItems(item.items, depth + 1, path)}</ol>`;
+    return `<li class="provision-branch" data-provision-path="${escapeText(path)}">${caption}${heading ? renderProvisionHeading(heading, section, path) : ""}${section === "123A:r42" ? body + forms : forms + body}</li>`;
   }).join("");
   const introduction = typeof headings === "string"
     ? `<li class="provision-caption">${renderProvisionHeading(headings, section)}${renderFavoriteButton(section)}</li>` : "";
@@ -2661,10 +2692,11 @@ function expandClause(clause, open = false) {
       <p class="bo-provision-source">${mode}${versionBadge} · <a href="${escapeText(meta.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeText(meta.sourceLinkText)}</a></p>
       ${renderPrincipleButton(root)}${renderComboButton(root)}${renderEnglishButton(root)}${renderNewsButton(root)}
     </div>
-    ${crossLinksHtml}
+    ${root === "123A:r42" || root === "123A:r43" ? "" : crossLinksHtml}
     <ul class="provision-legend" aria-label="重點標記"><li class="provision-mark--key">條文重點</li><li class="provision-mark--rule">要求／例外</li><li class="provision-mark--time">時間／限期</li><li class="provision-mark--term">撳專有名詞睇解釋</li></ul>
     ${clause === "§39C" ? renderValidationComparison() : ""}
-    ${selected ? "" : renderSubmissionForms(root)}${renderProvisionTree(details, headings, root)}</details>`;
+    ${selected ? "" : renderSubmissionForms(root)}${renderProvisionTree(details, headings, root)}
+    ${root === "123A:r42" || root === "123A:r43" ? crossLinksHtml : ""}</details>`;
 }
 
 function renderFlowClauses(clauses) {
