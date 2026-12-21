@@ -109,6 +109,7 @@ function getProvisionMeta(clause) {
     clausePrinciples: entry.clausePrinciples ?? {},
     ruleComparisons: entry.ruleComparisons ?? [],
     submissionForms: entry.forms,
+    showFormsFirst: entry.showFormsFirst,
     quiz: entry.quiz ?? [],
     workflow: null,
     boRefs: entry.boRefs ?? [],
@@ -2593,7 +2594,8 @@ function openProvisionPrinciple(trigger, parent) {
     ? `<button type="button" class="source-chip" data-reference-clause="${escapeText(section + path)}" data-reference-source-section="${escapeText(section)}" data-reference-source-path="${escapeText(path)}">睇 ${escapeText(provisionLabel)} 條文</button>` : "";
   const actionsRow = clauseJump || comboJump
     ? `<div class="combo-actions">${clauseJump}${comboJump}</div>` : "";
-  const body = `<div class="reference-item provision-principle">${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${detailHtml}${inactive ? "" : renderSubmissionForms(section, path)}${actionsRow}
+  const forms = inactive ? "" : renderSubmissionForms(section, path, meta.showFormsFirst);
+  const body = `<div class="reference-item provision-principle">${meta.showFormsFirst ? forms : ""}${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${detailHtml}${meta.showFormsFirst ? "" : forms}${actionsRow}
     <a href="${escapeText(source)}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
   </div>`;
   const origin = parent?.captureOrigin(trigger, false);
@@ -2609,18 +2611,30 @@ function openProvisionPrinciple(trigger, parent) {
   }, parent);
 }
 
-function renderSubmissionForms(section, path = "") {
+function renderSubmissionForms(section, path = "", asSummary = false) {
   const meta = getProvisionMeta(section);
   const regForms = meta?.submissionForms;
+  let formPath = path;
+  if (asSummary) {
+    // A numbered child can use its parent filing rule, but never the section-wide list.
+    while (formPath && !regForms?.[formPath]) {
+      const parent = formPath.replace(/\([^()]+\)$/, "");
+      if (!parent || parent === formPath) return "";
+      formPath = parent;
+    }
+  }
   const forms = meta?.isReg
-    ? (Array.isArray(regForms) ? (!path ? regForms : null) : regForms?.[path])
+    ? (Array.isArray(regForms) ? (!formPath ? regForms : null) : regForms?.[formPath])
     : boSubmissionForms[section]?.[path];
   if (!forms?.length) return "";
-  return `<ul class="submission-forms" aria-label="要交嘅表格">${forms.map(([code, purpose, source]) => {
+  const list = `<ul class="submission-forms" aria-label="要交嘅表格">${forms.map(([code, purpose, source]) => {
     const href = boFormSources[source] ?? references[source]?.[2] ??
       (source?.startsWith("https://www.bd.gov.hk/") ? source : references.nbwForms[2]);
     return `<li><a href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">${escapeText(code)} ↗</a> ${meta?.isReg ? renderProvisionText(purpose,section,path) : escapeText(purpose)}</li>`;
   }).join("")}</ul>`;
+  return asSummary
+    ? `<section class="principle-submissions" aria-label="向建築事務監督交表"><h4>交畀建築事務監督（BA）</h4>${list}</section>`
+    : list;
 }
 
 function renderProvisionTree(entries, headings, section) {

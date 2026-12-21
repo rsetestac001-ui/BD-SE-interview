@@ -181,6 +181,11 @@
     ["WI1／WI2／WI3 委任部分", "同一 QP 用 WI1。分開兩位時，驗窗 QP 用 WI2，監修 QP 用 WI3。各自獲委任後 7 日內交委任通知。", mwis]
   ], quiz: [["委任通知嘅 7 日由幾時計？","由 RI 或 QP 獲委任當日之後計","由驗樓／驗窗完成後計","由修葺完工後計","第 11(1) 條嘅起點係獲委任日期。","(1)"]] });
 
+  const buildingInspectionWithRepair = ["MBI3", "須訂明修葺。**驗樓 RI** 喺訂明檢驗完成後 **7 日內** 交，附檢驗報告。", mbis];
+  const buildingInspectionWithoutRepair = ["MBI3a", "毋須訂明修葺。**驗樓 RI** 喺訂明檢驗完成後 **7 日內** 交，附檢驗報告。", mbis];
+  const buildingInspectionForms = [buildingInspectionWithRepair, buildingInspectionWithoutRepair];
+  const separateBuildingRepair = ["MBI5", "須訂明修葺兼另委 RI 監修。**原驗樓 RI** 喺訂明修葺完成後 **14 日內** 交。", mbis];
+
   section(12, "3", "驗樓後 7 日交 MBI3 定 MBI3a？", [
     ["(1)", "呢條講驗樓文件。驗窗文件睇第 14 條。"],
     ["(2)", "負責驗樓嘅 RI，驗完後 7 日內交以下兩份文件畀 BA。"],
@@ -200,12 +205,12 @@
     ["(3)(a)", "第一個條件係建築物須做訂明修葺。"],
     ["(3)(b)", "第二個條件係另委任一位 RI 監修。MBI5 核證驗樓 RI 並非修葺承建商嘅合夥人、董事或 AS。"]
   ], "驗樓證明交代驗到咩同要唔要修。另有人監修時，原驗樓 RI 仲要就最後實際施工嗰間承建商作聲明。", "RI 甲驗樓後建議修葺，RI 乙負責監工。甲要先交 MBI3 同檢驗報告，修葺完工後再交 MBI5。",
-  { boRefs: ["§30B", "§30D"], forms: {
-    "": [["MBI3／MBI3a", "驗樓 RI 驗完後 7 日內連檢驗報告交畀 BA。", mbis], ["MBI5", "要修而且由另一位 RI 監修時，原驗樓 RI 於修葺完工後 14 日內交。", mbis]],
-    "(2)": [["MBI3／MBI3a", "驗樓 RI 驗完後 7 日內連檢驗報告交畀 BA。", mbis]],
-    "(2)(b)(ii)(A)": [["MBI3a", "毋須訂明修葺，由驗樓 RI 驗完後 7 日內連報告交。", mbis]],
-    "(2)(b)(ii)(B)": [["MBI3", "需要訂明修葺，由驗樓 RI 驗完後 7 日內連報告交。", mbis]],
-    "(3)": [["MBI5", "有兩位 RI 分工時，由原驗樓 RI 喺修葺完工後 14 日內交。", mbis]]
+  { boRefs: ["§30B", "§30D"], showFormsFirst: true, forms: {
+    "": [...buildingInspectionForms, separateBuildingRepair],
+    "(2)": buildingInspectionForms,
+    "(2)(b)(ii)(A)": [buildingInspectionWithoutRepair],
+    "(2)(b)(ii)(B)": [buildingInspectionWithRepair],
+    "(3)": [separateBuildingRepair]
   }, clausePrinciples: {
     "(2)(a)(v)": "呢項係報告喺訂明檢驗期間發現、符合 BO §30D(5)(b) 嘅違例工程。\n**例子**　RI 驗公用部分期間見到毗鄰庭院有疑似僭建，核對符合主條例通報條件就要報。要主動驗邊度，另睇通知範圍同第 4 條。",
   }, quiz: [["驗樓完成，需要訂明修葺，驗樓 RI 交甚麼？","7 日內交 MBI3 同檢驗報告","14 日內交 MBI4","等埋施工完先交 MBI3a","第 12(2) 條按驗樓完成日期計。","(2)"]] });
@@ -223,8 +228,14 @@
     ["(2)(b)(iv)", "完工報告按條例編製。"],
     ["(2)(c)", "監修 RI 亦要核證自己並非修葺承建商嘅合夥人、董事或 AS。"]
   ], "完工證明要對得到原先同修訂後嘅方案，亦要有資料畀 BA 核對工程真係做妥。", "打鑿後發現修補範圍要擴大。RI 先按第 22 條交修訂方案，完工報告再講清楚最後實際修咗邊度。",
-  { boRefs: ["§30D", "§30F"], forms: [["MBI4＋完工報告", "監修 RI 喺修葺完工後 14 日內交。完工報告按 PNBI 8 整理。", mbis]],
+  { boRefs: ["§30D", "§30F"], showFormsFirst: true, forms: [["MBI4", "**監修 RI** 喺訂明修葺完成後 **14 日內** 交，附完工報告。完工報告按 PNBI 8 整理。", mbis]],
     quiz: [["交 MBI4 嘅 14 日由幾時起計？","訂明修葺完工後","提交 MBI3 後","委任承建商後","第 13(2) 條由修葺完成起計。","(2)"]] });
+
+  const windowInspectionOnly = ["WI1", "毋須訂明修葺。**驗窗 QP** 喺訂明檢驗完成後 **14 日內** 交核證部分。", mwis];
+  const combinedWindowInspectionAndRepair = ["WI1", "須訂明修葺。**驗窗兼監修嘅 QP** 喺訂明修葺完成後 **14 日內** 交核證部分。", mwis];
+  const separateWindowInspection = ["WI2", "由兩位 QP 分別驗窗同監修時，**驗窗 QP** 喺訂明檢驗完成後 **7 日內** 交核證部分，附檢驗報告。", mwis];
+  const separateWindowRepair = ["WI3", "由兩位 QP 分別驗窗同監修時，**監修 QP** 喺訂明修葺完成後 **14 日內** 交核證部分。", mwis];
+  const separateWindowForms = [separateWindowInspection, separateWindowRepair];
 
   section(14, "3", "WI1、WI2、WI3 點揀先啱？", [
     ["(1)", "窗驗完毋須修葺，驗窗 QP 喺檢驗完成後 14 日內交 WI1 證明。"],
@@ -249,13 +260,13 @@
     ["(5)(b)", "證明按第 14(4)(a)(iii) 條原方案或者第 23(2) 條修訂方案施工。"],
     ["(5)(c)", "證明窗完工後安全。"]
   ], "先問要唔要修。要修再問驗同監修係咪同一 QP，先決定由幾時起計同交幾張表。", "QP 甲驗完話要換窗鉸，業主另外請乙監修。甲驗完後 7 日內交 WI2 同報告，乙修完後 14 日內交 WI3。",
-  { boRefs: ["§30C", "§30E"], forms: {
-    "": [["WI1", "毋須修：驗窗 QP 驗完後 14 日內交。同一 QP 驗同監修：修完後 14 日內交。", mwis],
-      ["WI2／WI3", "分開兩位 QP：驗完 7 日內交 WI2 同報告，修完 14 日內交 WI3。", mwis]],
-    "(1)": [["WI1", "毋須修葺，由驗窗 QP 喺驗完後 14 日內交。", mwis]],
-    "(2)": [["WI1", "同一 QP 驗窗兼監修，由 QP 喺訂明修葺完工後 14 日內交。", mwis]],
-    "(4)": [["WI2＋檢驗報告", "由驗窗 QP 驗完後 7 日內交。", mwis]],
-    "(5)": [["WI3", "由監修 QP 修好後 14 日內交。", mwis]]
+  { boRefs: ["§30C", "§30E"], showFormsFirst: true, forms: {
+    "": [windowInspectionOnly, combinedWindowInspectionAndRepair, ...separateWindowForms],
+    "(1)": [windowInspectionOnly],
+    "(2)": [combinedWindowInspectionAndRepair],
+    "(3)": separateWindowForms,
+    "(4)": [separateWindowInspection],
+    "(5)": [separateWindowRepair]
   }, clausePrinciples: {
     "(1)": "毋須修唔等於唔使交表。\n**例子**　窗鉸、鎖掣同固定件都安全，QP 仍要喺驗完後 14 日內交 WI1。",
     "(2)": "同一 QP 做晒，完工證明同時包驗窗結果同修葺成果。\n**例子**　同一 QP 驗窗後監督換鉸，完工後用一張 WI1 交兩部分核證。",
