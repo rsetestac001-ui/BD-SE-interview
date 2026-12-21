@@ -604,7 +604,8 @@ button.flow-decision:focus-visible { outline: 3px solid #215795; outline-offset:
   border-top: 1px solid #d5e2db;
   padding-top: .35em;
 }
-.principle-schedule-card {
+.principle-schedule-card,
+.principle-cop-details {
   margin: 12px 0;
   border: 1px solid #d5e2db;
   border-radius: 10px;
@@ -622,6 +623,12 @@ button.flow-decision:focus-visible { outline: 3px solid #215795; outline-offset:
   color: #173328;
 }
 .principle-schedule-body { padding: 2px 12px 4px; }
+.principle-cop > h4 { margin-bottom: 0; }
+.principle-cop-details > summary { cursor: pointer; }
+.principle-cop-details .principle-schedule-body > a {
+  display: inline-block;
+  margin-block: 6px;
+}
 .principle-items {
   list-style: none;
   margin: 0;
