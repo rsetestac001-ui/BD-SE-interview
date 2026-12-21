@@ -2695,13 +2695,13 @@ const boDiagramCatalog = {
         <rect x="12" y="420" width="416" height="86" rx="7" fill="#f1eafa" stroke="#6b4b8f" stroke-width="1.5"/>
         <g font-family="sans-serif">
           <text x="22" y="438" fill="#4a247a" font-size="10.8" font-weight="700">③ 主線結案｜全部訂明修葺完工後 14 日內</text>
-          <text x="22" y="456" fill="#173328" font-size="10.5">• 監修 RI 交 MBI4＋完工報告（PNBI 8：免重複交已批圖則，但</text>
-          <text x="22" y="473" fill="#173328" font-size="10.5">  須列齊 MW 編號、BA 檔號/BA14 認收日、豁免項目及劃界圖）</text>
+          <text x="22" y="456" fill="#173328" font-size="10.5">• 監修 RI 交 MBI4＋完工報告（守則 7.3.4：已交圖相可引檔案），</text>
+          <text x="22" y="473" fill="#173328" font-size="10.5">  PNBI 8 樣本列 MW 編號、BA 檔號／認收日、豁免項目及劃界圖</text>
           <text x="22" y="491" fill="#4a247a" font-size="10.5" font-weight="700">• 若驗樓 RI ≠ 監修 RI：原驗樓 RI 於完工 14 日內另交 MBI5</text>
         </g>
 
         <rect x="12" y="514" width="416" height="24" rx="6" fill="#344c5e"/>
-        <text x="220" y="530" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">先交完 BA14 / MW02-05，再交 MBI4 銷案（唔交 MBI4 未算遵從）</text>`,
+        <text x="220" y="530" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700">BA／MW 表各按適用限期，MBI4 由訂明修葺完成日起計</text>`,
       note: "詳見屋宇署 <a href=\"https://www.bd.gov.hk/en/safety-inspection/mbis/registered-inspectors-and-registered-contractors/index_mbis_rirc_scope_repair.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBIS 修葺範圍與標準 ↗</a>、<a href=\"https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnbi/PNBI008.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">PNBI 8（完工報告）↗</a>、表格 <a href=\"https://www.bd.gov.hk/tc/resources/forms/form_mbis.html\" target=\"_blank\" rel=\"noopener noreferrer\">MBI1–MBI5 ↗</a>、<a href=\"https://www.bd.gov.hk/en/resources/forms/form_nbw.html\" target=\"_blank\" rel=\"noopener noreferrer\">BA4–BA14 ↗</a> 及 <a href=\"https://www.bd.gov.hk/tc/resources/forms/form_mw.html\" target=\"_blank\" rel=\"noopener noreferrer\">MW01–MW05 ↗</a>。"
     }
   ],
