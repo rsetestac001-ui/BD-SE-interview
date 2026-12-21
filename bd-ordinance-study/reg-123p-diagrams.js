@@ -1,96 +1,473 @@
 (() => {
   const ink = "#14352b";
+  const muted = "#3c544b";
   const connector = "#526d64";
 
   function arrow(path, x, y) {
-    return `<path d="${path}" fill="none" stroke="${connector}" stroke-width="2"/>
+    return `<path d="${path}" fill="none" stroke="${connector}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M${x - 4} ${y - 6}h8l-4 6Z" fill="${connector}"/>`;
   }
 
-  function label(x, y, text, size = 16, weight = 700) {
-    return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}">${escapeDiagramText(text)}</text>`;
+  function arrowRight(x1, y, x2) {
+    return `<path d="M${x1} ${y}H${x2 - 6}" fill="none" stroke="${connector}" stroke-width="2" stroke-linecap="round"/>
+      <path d="M${x2 - 6} ${y - 4}v8l6-4Z" fill="${connector}"/>`;
   }
 
-  function event(x, y, width, text) {
-    return `<rect x="${x}" y="${y}" width="${width}" height="43" rx="9" fill="#e2efe7" stroke="#9bbdae"/>
-      ${label(x + width / 2, y + 28, text, 18)}`;
+  function label(x, y, text, size = 14, weight = 700, fill = ink, anchor = "middle") {
+    return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${escapeDiagramText(text)}</text>`;
+  }
+
+  function card(x, y, w, h, fill, stroke, radius = 9, dashed = false) {
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="1.4"${dashed ? ' stroke-dasharray="5 4"' : ""}/>`;
+  }
+
+  function event(x, y, width, text, fill = "#e2efe7", stroke = "#9bbdae") {
+    return `${card(x, y, width, 42, fill, stroke)}
+      ${label(x + width / 2, y + 27, text, 16.5)}`;
   }
 
   function decision(y, question) {
-    return `<path d="M180 ${y}l120 37-120 37L60 ${y + 37}Z" fill="#fff3d9" stroke="#b58b43" stroke-width="1.4"/>
-      ${label(180, y + 43, question, 17)}`;
+    return `<path d="M180 ${y}l122 36-122 36L58 ${y + 36}Z" fill="#fff3d9" stroke="#c39234" stroke-width="1.4"/>
+      ${label(180, y + 41.5, question, 15.5, 700, "#5c3b07")}`;
   }
 
   function filing(x, y, form, lines, optional = false) {
     const width = 162;
-    const border = optional ? ' stroke-dasharray="5 4"' : "";
-    return `<rect x="${x}" y="${y}" width="${width}" height="${42 + lines.length * 22}" rx="9"
-      fill="${optional ? "#f9f6ff" : "#fff"}" stroke="${optional ? "#927ab0" : "#9db9b0"}" stroke-width="1.4"${border}/>
-      ${label(x + width / 2, y + 27, form, 19, 800)}
-      ${lines.map((text, i) => label(x + width / 2, y + 51 + i * 22, text, 15, i === 1 ? 750 : 500)).join("")}`;
+    return `${card(x, y, width, 40 + lines.length * 21, optional ? "#f8f4ff" : "#ffffff", optional ? "#8f74b2" : "#9db9b0", 9, optional)}
+      ${label(x + width / 2, y + 26, form, 17.5, 800, optional ? "#4f3474" : ink)}
+      ${lines.map((text, i) => label(x + width / 2, y + 49 + i * 21, text, 13.5, i === 1 ? 750 : 500, i === 1 ? "#8b2f24" : muted)).join("")}`;
   }
 
   function graphic(height, body) {
     return `<rect width="360" height="${height}" rx="13" fill="#f2f7f4"/>
       <g font-family="'Noto Sans HK','Noto Sans CJK HK','PingFang HK','Microsoft JhengHei',sans-serif"
-        text-anchor="middle" fill="${ink}">${body}</g>`;
+        fill="${ink}">${body}</g>`;
   }
 
+  function pill(x, y, w, h, text, fill, textColor) {
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${fill}"/>
+      ${label(x + w / 2, y + h / 2 + 4.5, text, 11.5, 800, textColor)}`;
+  }
+
+  // Existing filing flowcharts (Reg. 12–13 & Reg. 14)
   const building = "reg123p-building-filing";
-  const window = "reg123p-window-filing";
+  const windowDiag = "reg123p-window-filing";
   boDiagramCatalog[building] = [{
     caption: "驗樓同修樓交表流程｜第 12–13 條",
     ariaLabel: "驗樓完成後 7 日內，驗樓 RI 交檢驗報告，毋須訂明修葺用 MBI3a，須修葺用 MBI3。訂明修葺完成後 14 日內，由監修 RI 交 MBI4 同完工報告。如果另委一位 RI 監修，原驗樓 RI 同期限內另交 MBI5。",
-    viewBox: "0 0 360 540",
-    svg: graphic(540, `
-      ${event(79, 12, 202, "訂明驗樓完成")}
-      ${arrow("M180 55V70", 180, 76)}
-      ${decision(76, "要做訂明修葺？")}
-      ${arrow("M91 123v35m0 19v7", 91, 190)}
-      ${arrow("M269 123v35m0 19v7", 269, 190)}
-      ${label(91, 174, "毋須修葺")}
-      ${label(269, 174, "須修葺")}
-      ${filing(10, 190, "MBI3a", ["驗樓 RI 交", "驗樓完成後 7 日內", "附檢驗報告"])}
-      ${filing(188, 190, "MBI3", ["驗樓 RI 交", "驗樓完成後 7 日內", "附檢驗報告"])}
-      ${arrow("M269 298v12H180v7", 180, 323)}
-      ${event(79, 323, 202, "訂明修葺完成")}
-      ${arrow("M180 366v12H91v5m0 20v7", 91, 416)}
-      ${arrow("M180 378h89v5m0 20v7", 269, 416)}
-      ${label(91, 399, "完成修葺須交", 15)}
-      ${label(269, 399, "另委 RI 監修先加交", 15)}
-      ${filing(10, 416, "MBI4", ["監修 RI 交", "修葺完成後 14 日內", "附完工報告"])}
-      ${filing(188, 416, "MBI5", ["原驗樓 RI 交", "修葺完成後 14 日內", "無業務關係證明"], true)}
+    viewBox: "0 0 360 532",
+    svg: graphic(532, `
+      ${event(76, 12, 208, "訂明驗樓完成")}
+      ${arrow("M180 54V74", 180, 74)}
+      ${decision(74, "要做訂明修葺？")}
+      ${arrow("M91 120v64", 91, 184)}
+      ${arrow("M269 120v64", 269, 184)}
+      ${pill(49, 152, 84, 21, "毋須修葺", "#d8efe1", "#184f36")}
+      ${pill(227, 152, 84, 21, "須修葺", "#ffe8e2", "#8b2f24")}
+      ${filing(10, 184, "MBI3a", ["驗樓 RI 交", "驗樓完成後 7 日內", "附檢驗報告"])}
+      ${filing(188, 184, "MBI3", ["驗樓 RI 交", "驗樓完成後 7 日內", "附檢驗報告"])}
+      ${arrow("M269 287v14H180v15", 180, 316)}
+      ${event(76, 316, 208, "訂明修葺完成")}
+      ${arrow("M180 358v16H91v35", 91, 409)}
+      ${arrow("M180 374h89v35", 269, 409)}
+      ${pill(40, 381, 102, 20, "完成修葺須交", "#d8efe1", "#184f36")}
+      ${pill(206, 381, 126, 20, "另委 RI 監修先加交", "#eee5ff", "#4f3474")}
+      ${filing(10, 409, "MBI4", ["監修 RI 交", "修葺完成後 14 日內", "附完工報告"])}
+      ${filing(188, 409, "MBI5", ["原驗樓 RI 交", "修葺完成後 14 日內", "無業務關係證明"], true)}
     `)
   }];
 
-  boDiagramCatalog[window] = [{
+  boDiagramCatalog[windowDiag] = [{
     caption: "驗窗同修窗交表流程｜第 14 條",
     ariaLabel: "毋須訂明修葺，驗窗 QP 喺驗窗完成後 14 日內交 WI1 核證。須修葺而由同一位 QP 驗窗兼監修，就喺修葺完成後 14 日內交 WI1 核證。兩位 QP 分工時，驗窗 QP 喺驗窗完成後 7 日內交 WI2 核證同檢驗報告，監修 QP 喺修葺完成後 14 日內交 WI3 核證。",
-    viewBox: "0 0 360 664",
-    svg: graphic(664, `
-      ${event(79, 12, 202, "訂明驗窗完成")}
-      ${arrow("M180 55V70", 180, 76)}
-      ${decision(76, "要做訂明修葺？")}
-      ${arrow("M91 123v35m0 19v7", 91, 190)}
-      ${arrow("M269 123v35m0 19v108H180v10", 180, 301)}
-      ${label(91, 174, "毋須修葺")}
-      ${label(269, 174, "須修葺")}
-      ${filing(10, 190, "WI1 核證", ["驗窗 QP 交", "驗窗完成後 14 日內"])}
-      ${decision(301, "同一位 QP 兼監修？")}
-      ${arrow("M91 348v31m0 19v7", 91, 411)}
-      ${arrow("M269 348v31m0 19v7", 269, 411)}
-      ${label(91, 394, "同一位 QP")}
-      ${label(269, 394, "兩位 QP 分工")}
-      ${filing(10, 411, "WI1 核證", ["驗窗兼監修嘅 QP 交", "修葺完成後 14 日內"])}
-      ${filing(188, 411, "WI2 核證", ["驗窗 QP 交", "驗窗完成後 7 日內", "附檢驗報告"])}
-      ${arrow("M269 519v37", 269, 562)}
-      ${filing(188, 562, "WI3 核證", ["監修 QP 交", "修葺完成後 14 日內"])}
+    viewBox: "0 0 360 650",
+    svg: graphic(650, `
+      ${event(76, 12, 208, "訂明驗窗完成")}
+      ${arrow("M180 54V74", 180, 74)}
+      ${decision(74, "要做訂明修葺？")}
+      ${arrow("M91 120v64", 91, 184)}
+      ${arrow("M269 120v161H180v15", 180, 296)}
+      ${pill(49, 152, 84, 21, "毋須修葺", "#d8efe1", "#184f36")}
+      ${pill(227, 152, 84, 21, "須修葺", "#ffe8e2", "#8b2f24")}
+      ${filing(10, 184, "WI1 核證", ["驗窗 QP 交", "驗窗完成後 14 日內"])}
+      ${decision(296, "同一位 QP 兼監修？")}
+      ${arrow("M91 342v62", 91, 404)}
+      ${arrow("M269 342v62", 269, 404)}
+      ${pill(44, 374, 94, 21, "同一位 QP", "#d8efe1", "#184f36")}
+      ${pill(214, 374, 110, 21, "兩位 QP 分工", "#e3f0fb", "#18466e")}
+      ${filing(10, 404, "WI1 核證", ["驗窗兼監修 QP 交", "修葺完成後 14 日內"])}
+      ${filing(188, 404, "WI2 核證", ["驗窗 QP 交", "驗窗完成後 7 日內", "附檢驗報告"])}
+      ${arrow("M269 507v42", 269, 549)}
+      ${filing(188, 549, "WI3 核證", ["監修 QP 交", "修葺完成後 14 日內"])}
+    `)
+  }];
+
+  // SVG 1: Reg. 4 + Schedule 1/2 Building Zone Map
+  const scopeMap = "reg123p-scope-map";
+  boDiagramCatalog[scopeMap] = [{
+    caption: "一棟樓點分？第 4 條＋附表 1／2 分區圖",
+    ariaLabel: "建築物剖面圖分出四組範圍：公用內部空間屬附表 1，外牆及附屬構件屬附表 2；無論公用窗抑或外牆窗，一律剔出附表 1 及附表 2，改按第 4(1)(e) 條獨立處理。另第 4(1)(c) 條管訂明伸出物、第 4(1)(d) 條管招牌、第 4(4) 條管飾面。",
+    viewBox: "0 0 360 356",
+    svg: graphic(356, `
+      ${label(180, 26, "邊啲位跟邊份表？睇顏色即分清", 15, 800, ink)}
+      <!-- Building roof & outer wall -->
+      ${card(18, 44, 214, 186, "#e6f2ea", "#2c6b4f", 8)}
+      <rect x="208" y="44" width="24" height="186" rx="4" fill="#cfe6fb" stroke="#2c6699" stroke-width="1.4"/>
+      <rect x="18" y="44" width="190" height="24" rx="6" fill="#d3eadc" stroke="#2c6b4f" stroke-width="1.2"/>
+      ${label(113, 61, "附表 1｜公用部分（外牆除外）", 12, 800, "#144731")}
+      ${label(30, 88, "● 結構：轉移／懸臂／樁帽", 11.5, 600, "#1b4332", "start")}
+      ${label(30, 108, "● 消防：逃生／救援／耐火", 11.5, 600, "#1b4332", "start")}
+      ${label(30, 128, "● 共用排水喉＋固定件", 11.5, 600, "#1b4332", "start")}
+      ${label(30, 148, "● 閘／圍牆／欄障／護牆", 11.5, 600, "#1b4332", "start")}
+      ${label(30, 166, "　欄杆／公用天窗", 11.5, 600, "#1b4332", "start")}
+      <!-- Common window pulled out -->
+      <rect x="128" y="181" width="48" height="34" rx="4" fill="#fff2cc" stroke="#c39234" stroke-width="1.6"/>
+      <line x1="152" y1="181" x2="152" y2="215" stroke="#c39234" stroke-width="1.2"/>
+      ${label(152, 202, "公用窗", 10.5, 800, "#704900")}
+      <!-- External wall window pulled out -->
+      <rect x="202" y="114" width="36" height="46" rx="4" fill="#fff2cc" stroke="#c39234" stroke-width="1.6"/>
+      <line x1="220" y1="114" x2="220" y2="160" stroke="#c39234" stroke-width="1.2"/>
+      ${label(220, 141, "外窗", 10.5, 800, "#704900")}
+      <!-- External wall label box -->
+      ${card(244, 44, 102, 76, "#e6f2fc", "#2c6699", 8)}
+      ${label(295, 62, "附表 2｜外牆", 11.5, 800, "#16446b")}
+      ${label(295, 79, "結構・非結構", 10.5, 600, "#1e4b73")}
+      ${label(295, 94, "幕牆・附屬物", 10.5, 600, "#1e4b73")}
+      ${label(295, 109, "百葉・格柵・欄", 10.5, 600, "#1e4b73")}
+      <!-- Window rule callout -->
+      ${card(244, 130, 102, 100, "#fff5db", "#c39234", 8)}
+      ${label(295, 149, "第 4(1)(e) 條", 11.5, 800, "#6d4800")}
+      ${label(295, 166, "公用窗＋外牆窗", 10.5, 700, "#6d4800")}
+      ${label(295, 182, "一律剔出附表", 10.5, 700, "#8b2f24")}
+      ${label(295, 198, "獨立按窗戶驗", 10.5, 700, "#6d4800")}
+      ${label(295, 215, "（框・扇・鉸・固）", 9.8, 500, "#6d4800")}
+      <path d="M238 140h6M176 198h68" fill="none" stroke="#c39234" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <!-- Bottom 3 separate categories -->
+      ${card(18, 244, 104, 62, "#f3eeff", "#7b5fa3", 8)}
+      ${label(70, 263, "第 4(1)(c) 條", 11.5, 800, "#4b3270")}
+      ${label(70, 281, "訂明伸出物", 11, 700, "#4b3270")}
+      ${label(70, 297, "詳見第 9 條", 10, 500, "#5e4a7d")}
+      ${card(128, 244, 104, 62, "#ffece8", "#c25b46", 8)}
+      ${label(180, 263, "第 4(1)(d) 條", 11.5, 800, "#7c2d1f")}
+      ${label(180, 281, "樓宇招牌", 11, 700, "#7c2d1f")}
+      ${label(180, 297, "面・固定件・支架", 10, 500, "#8c4437")}
+      ${card(238, 244, 108, 62, "#e8f3f1", "#3a7d72", 8)}
+      ${label(292, 263, "第 4(4) 條", 11.5, 800, "#1d4f47")}
+      ${label(292, 281, "飾面 Finish", 11, 700, "#1d4f47")}
+      ${label(292, 297, "磚・批盪・覆面・天花", 9.6, 500, "#2f5f57")}
+      <!-- Bottom takeaway -->
+      ${card(18, 316, 328, 28, "#173c2f", "#173c2f", 7)}
+      ${label(182, 334, "記法：附表 1／2 查齊構件＋飾面，但「窗」永遠另外計！", 11.3, 700, "#ffffff")}
+    `)
+  }];
+
+  // SVG 2: Reg. 9 Prescribed Projections + 3 Gates for Window Canopy
+  const projectionsMap = "reg123p-projections-map";
+  boDiagramCatalog[projectionsMap] = [{
+    caption: "第 9 條｜7 類訂明伸出物＋窗簷三關",
+    ariaLabel: "建築物外牆伸出 7 類訂明伸出物：(a) 露台、(b) 外廊、(c) 花盤架、(d) 晾衣架、(e) 窗戶簷篷、(f) 屋宇裝備支承構築物（排水除外）、(g) 相關喉管或風管。當中 (e) 窗戶簷篷必須同時符合三個條件：位於開口上方、不承受樓面荷載、靠懸臂或托架承托。",
+    viewBox: "0 0 360 360",
+    svg: graphic(360, `
+      ${label(180, 26, "BO §30B(5) 嘅 7 類訂明伸出物", 15, 800, ink)}
+      <!-- Building wall shaft on left -->
+      <rect x="20" y="42" width="46" height="196" rx="5" fill="#d3e3dc" stroke="#356854" stroke-width="1.5"/>
+      ${label(43, 144, "外牆", 13, 800, "#194333")}
+      <!-- 7 items sticking out -->
+      ${pill(74, 46, 268, 23, "(a) 露台 Balcony　·　(b) 外廊 Verandah", "#e4f2ea", "#174632")}
+      ${pill(74, 75, 268, 23, "(c) 花盤架 Planter box　·　(d) 晾衣架", "#e4f2ea", "#174632")}
+      ${pill(74, 104, 268, 25, "(e) 窗戶簷篷（須過下面 3 關 ★）", "#fff0c2", "#6e4600")}
+      ${pill(74, 136, 268, 25, "(f) 屋宇裝備支承架（如冷氣架，排水除外）", "#e4effc", "#17456d")}
+      ${pill(74, 168, 268, 23, "(g) 同 (f) 裝置相關嘅喉管或風管", "#e4effc", "#17456d")}
+      <!-- Small bracket ticks -->
+      <path d="M66 57h8M66 86h8M66 116h8M66 148h8M66 179h8" stroke="#356854" stroke-width="2"/>
+      ${card(74, 198, 268, 36, "#f7f3ff", "#8a6eb0", 7)}
+      ${label(208, 214, "註：外牆共用排水喉唔屬 (f)／(g)", 11, 700, "#4c3271")}
+      ${label(208, 228, "另睇附表 1 第 3 項（排水系統）", 10.5, 500, "#5c4580")}
+      <!-- 3-gate box for window canopy -->
+      ${card(18, 248, 324, 98, "#fff8e6", "#c39234", 10)}
+      ${label(180, 269, "第 9(2) 條｜窗戶簷篷要「同時」過 3 關", 13.5, 800, "#6a4300")}
+      ${card(28, 280, 96, 54, "#fff", "#d4ab5a", 7)}
+      ${label(76, 298, "① 位置", 11.5, 800, "#6a4300")}
+      ${label(76, 315, "喺開口（門窗）", 10, 600, "#4b3818")}
+      ${label(76, 328, "上方", 10, 600, "#4b3818")}
+      ${card(132, 280, 96, 54, "#fff", "#d4ab5a", 7)}
+      ${label(180, 298, "② 承重", 11.5, 800, "#6a4300")}
+      ${label(180, 315, "唔承受上面", 10, 600, "#8b2f24")}
+      ${label(180, 328, "樓面荷載", 10, 600, "#8b2f24")}
+      ${card(236, 280, 96, 54, "#fff", "#d4ab5a", 7)}
+      ${label(284, 298, "③ 承托", 11.5, 800, "#6a4300")}
+      ${label(284, 315, "靠懸臂 或", 10, 600, "#4b3818")}
+      ${label(284, 328, "托架承托", 10, 600, "#4b3818")}
+    `)
+  }];
+
+  // SVG 3: Reg. 5 & 8 Standards Selection + 2 Testing Purposes
+  const standardsScale = "reg123p-standards-scale";
+  boDiagramCatalog[standardsScale] = [{
+    caption: "第 5、8 條｜點揀安全標準？測試有咩用？",
+    ariaLabel: "評估安全或做訂明修葺同測試時，先由四類標準中搵出適用於受檢部位嗰幾套：(a) BA 批准建成圖則、(b) Cap. 123N 小型工程圖則、(c) Cap. 502 或 572 消防改善標準、(d) 建樓當時通行標準。多套適用時揀適用標準中最新嗰套。第 8(2) 條測試有兩種用途：核實檢驗發現，或證明樓宇本身／修葺後安全。",
+    viewBox: "0 0 360 326",
+    svg: graphic(326, `
+      ${label(180, 26, "第一步：搵出「同該部位有關」嘅適用標準", 14.2, 800, ink)}
+      ${card(16, 40, 160, 48, "#e6f2fc", "#356fa2", 8)}
+      ${label(96, 60, "(a) BA 批准建成圖", 12, 800, "#16446b")}
+      ${label(96, 77, "實際據以興建嘅標準", 10.5, 500, muted)}
+      ${card(184, 40, 160, 48, "#e6f2fc", "#356fa2", 8)}
+      ${label(264, 60, "(b) Cap. 123N 圖則", 12, 800, "#16446b")}
+      ${label(264, 77, "後加小型工程呈交圖", 10.5, 500, muted)}
+      ${card(16, 96, 160, 48, "#ffece8", "#c25b46", 8)}
+      ${label(96, 116, "(c) Cap. 502／572", 12, 800, "#7c2d1f")}
+      ${label(96, 133, "已完成嘅消防改善工程", 10.5, 500, muted)}
+      ${card(184, 96, 160, 48, "#e7f3ec", "#397a5e", 8)}
+      ${label(264, 116, "(d) 興建當時標準", 12, 800, "#184c35")}
+      ${label(264, 133, "起樓年代通行嘅設計標準", 10.5, 500, muted)}
+      ${arrow("M180 148v20", 180, 168)}
+      ${card(24, 168, 312, 42, "#fff3d6", "#c39234", 9)}
+      ${label(180, 186, "多套適用 → 只比較適用嗰幾套，揀「最新」", 12.6, 800, "#664100")}
+      ${label(180, 202, "（第 5(3) 條・第 8(4) 條｜唔係盲套今日全新樓標準）", 10.2, 600, "#785312")}
+      ${card(16, 226, 328, 86, "#ffffff", "#9bbdae", 10)}
+      ${label(180, 247, "第 8(2) 條｜訂明測試有 2 個法定用途", 13, 800, ink)}
+      ${card(28, 258, 146, 44, "#eef5ff", "#5c88b8", 7)}
+      ${label(101, 277, "(a) 核實檢驗發現", 11.5, 800, "#19436b")}
+      ${label(101, 293, "證實懷疑欠妥真唔真", 10, 500, muted)}
+      ${card(186, 258, 146, 44, "#e6f4ec", "#46896b", 7)}
+      ${label(259, 277, "(b) 證明安全", 11.5, 800, "#164933")}
+      ${label(259, 293, "本身安全 或 修好後安全", 10, 500, muted)}
+    `)
+  }];
+
+  // SVG 4: Reg. 15–21 Detailed Investigation Decision Tree
+  const diDecision = "reg123p-di-decision";
+  boDiagramCatalog[diDecision] = [{
+    caption: "詳細調查（DI）決策樹｜第 15–21 條（只限驗樓）",
+    ariaLabel: "詳細調查只適用於驗樓，唔適用於驗窗。遇嚴重欠妥或查唔到範圍成因時，驗樓 RI 向 BA 交書面通知及建議。BA 收齊後 28 日內決定：認可就跟住做；逾期未覆唔當認可、唔做得；明確拒絕就要先告知委託人，由委託人知情決定繼續，先可以安排。",
+    viewBox: "0 0 360 402",
+    svg: graphic(402, `
+      ${pill(94, 10, 172, 22, "只適用 MBIS 驗樓（唔包驗窗）", "#e3eef8", "#18466e")}
+      ${event(28, 40, 304, "① 嚴重欠妥 或 查唔到範圍／成因", "#e2efe7", "#84b09b")}
+      ${label(180, 74, "第 17(a)／(b) 條", 10.5, 600, muted)}
+      ${arrow("M180 82v18", 180, 100)}
+      ${event(28, 100, 304, "② 交「書面通知＋詳細調查建議」", "#e6f2fc", "#4d82b5")}
+      ${label(180, 134, "第 18 條｜寫齊目的、方法、理據、相片圖則", 10.5, 600, muted)}
+      ${arrow("M180 142v18", 180, 160)}
+      ${card(56, 160, 248, 44, "#fff3d6", "#c39234", 9)}
+      ${label(180, 180, "③ BA 收齊兩份文件後 28 日內決定", 13.2, 800, "#664100")}
+      ${label(180, 196, "第 19 條｜拒絕時須寫理由", 10.5, 600, "#7c5514")}
+      <!-- 3 outcome arrows -->
+      ${arrow("M110 204v18H64v16", 64, 238)}
+      ${arrow("M180 204v34", 180, 238)}
+      ${arrow("M250 204v18h46v16", 296, 238)}
+      <!-- 3 outcomes -->
+      ${card(12, 238, 104, 104, "#e6f4ec", "#3c8564", 8)}
+      ${label(64, 258, "認可", 14, 800, "#154b34")}
+      ${label(64, 275, "（全部／部分）", 10, 600, "#154b34")}
+      ${label(64, 297, "按認可方案", 11, 700, ink)}
+      ${label(64, 313, "安排調查", 11, 700, ink)}
+      ${label(64, 331, "r20(1)(b)", 9.8, 600, muted)}
+
+      ${card(128, 238, 104, 104, "#ffebe6", "#c25b46", 8)}
+      ${label(180, 258, "未覆／逾期", 13, 800, "#8b2f24")}
+      ${label(180, 275, "過 28 日冇覆", 10, 600, "#8b2f24")}
+      ${label(180, 297, "唔當批咗！", 11.5, 800, "#8b2f24")}
+      ${label(180, 313, "唔可以開工", 11, 700, "#8b2f24")}
+      ${label(180, 331, "r20(1)(a)", 9.8, 600, muted)}
+
+      ${card(244, 238, 104, 104, "#fff5db", "#c39234", 8)}
+      ${label(296, 258, "明確拒絕", 13.2, 800, "#6a4300")}
+      ${label(296, 275, "r20(2) 例外", 10, 600, "#6a4300")}
+      ${label(296, 296, "① 告知委託人", 10.6, 700, ink)}
+      ${label(296, 312, "② 客決定繼續", 10.6, 700, ink)}
+      ${label(296, 329, "先可安排調查", 10.2, 600, muted)}
+
+      ${card(16, 356, 328, 34, "#f4efff", "#8d71b3", 7)}
+      ${label(180, 377, "第 21 條：RI 可請專門人員做測試，但須由 RI 監督", 11.5, 700, "#4b3270")}
+    `)
+  }];
+
+  // SVG 5: Reg. 22–23 Mid-work Repair Proposal Amendment Clock
+  const amendClock = "reg123p-amend-clock";
+  boDiagramCatalog[amendClock] = [{
+    caption: "施工途中改修葺方案｜第 22–23 條",
+    ariaLabel: "施工中途揭露新情況而要改原修葺方案時，必須在該情況揭露或發生後 7 日內向 BA 交修訂修葺建議，同日將副本交畀承建商同委託人，最後完工證明對返修訂版。",
+    viewBox: "0 0 360 278",
+    svg: graphic(278, `
+      ${card(20, 14, 320, 44, "#fff3d6", "#c39234", 9)}
+      ${label(180, 34, "① 施工中揭露／發生「新情況」", 14, 800, "#664100")}
+      ${label(180, 50, "（如開鑿後見到鏽蝕擴大，由揭露當日起計時！）", 10.5, 600, "#7c5514")}
+      ${arrow("M180 58v20", 180, 78)}
+      ${card(20, 78, 320, 54, "#ffebe6", "#c25b46", 9)}
+      ${label(180, 100, "② 7 日內交「修訂修葺建議」畀 BA", 14, 800, "#8b2f24")}
+      ${label(180, 118, "修樓：監修 RI（r22(2)）｜只監修窗嘅 QP（r23(2)）", 10.8, 600, "#6e2e26")}
+      ${arrow("M180 132v20", 180, 152)}
+      ${card(20, 152, 320, 48, "#e6f2fc", "#3c74a6", 9)}
+      ${label(180, 173, "③ 交 BA「同一日」派副本", 13.8, 800, "#16446b")}
+      ${label(180, 190, "派畀承建商 ＋ 委託修葺一方（r30(2)／r30(4)）", 10.8, 600, muted)}
+      ${arrow("M180 200v20", 180, 220)}
+      ${card(20, 220, 320, 44, "#e6f4ec", "#3c8564", 9)}
+      ${label(180, 240, "④ 完工核證對返「修訂後版本」", 13.8, 800, "#154b34")}
+      ${label(180, 256, "MBI4 完工報告記低全部改動｜WI3 核對修訂建議", 10.5, 600, muted)}
+    `)
+  }];
+
+  // SVG 6: Reg. 24–29 Representative vs Temporary Nomination vs Resignation
+  const rolesSwap = "reg123p-roles-swap";
+  boDiagramCatalog[rolesSwap] = [{
+    caption: "代表 vs 暫代 vs 離任｜第 24–29 條一眼分",
+    ariaLabel: "三種人員變動比較：第一種係現場監修代表（第 24–25 條），正式委任前至少 7 日通知 BA，RI 仍負全責；第二種係病假或離港暫代 RI（第 28 條），只適用監修 RI，提名後 7 日內交 MBI2；第三種係離任或停止行事（第 27、29 條），停止後 7 日內書面報 BA，冇暫代就須停工，直至委任新人並通知 BA 先可復工。",
+    viewBox: "0 0 360 336",
+    svg: graphic(336, `
+      ${card(16, 14, 328, 94, "#e6f2fc", "#3c74a6", 10)}
+      ${pill(28, 25, 118, 21, "① 現場監修代表", "#2f6b9e", "#ffffff")}
+      ${label(332, 39, "r24–25", 11, 700, "#1f5380", "end")}
+      ${label(28, 63, "● 幾時交：委任前至少 7 日通知（變動後 7 日報）", 11.2, 700, "#16446b", "start")}
+      ${label(28, 81, "● 邊個負責：原監修 RI 仍負全部監督責任", 11.2, 600, ink, "start")}
+      ${label(28, 98, "● 特別位：BA 可書面否決並定失效日期", 11.2, 600, muted, "start")}
+
+      ${card(16, 120, 328, 94, "#f4efff", "#8d71b3", 10)}
+      ${pill(28, 131, 132, 21, "② 病假／離港暫代", "#6d4e99", "#ffffff")}
+      ${label(332, 145, "r28", 11, 700, "#4b3270", "end")}
+      ${label(28, 169, "● 只限邊個：監修 RI（驗樓 RI／QP 唔用得！）", 11.2, 700, "#8b2f24", "start")}
+      ${label(28, 187, "● 幾時交：提名後 7 日內交 MBI2（雙方確認）", 11.2, 600, ink, "start")}
+      ${label(28, 204, "● 完咗點做：終止後 7 日內另行書面報 BA", 11.2, 600, muted, "start")}
+
+      ${card(16, 226, 328, 96, "#ffebe6", "#c25b46", 10)}
+      ${pill(28, 237, 132, 21, "③ 停止行事／離任", "#b5412b", "#ffffff")}
+      ${label(332, 251, "r27・r29", 11, 700, "#7c2d1f", "end")}
+      ${label(28, 275, "● 離任通知：原 RI／QP 停止後 7 日內書面報 BA", 11.2, 700, "#8b2f24", "start")}
+      ${label(28, 293, "● 停工條件：冇暫代就即刻停做訂明修葺", 11.2, 700, ink, "start")}
+      ${label(28, 310, "● 復工兩關：① 委任新人 ＋ ② 通知咗 BA", 11.2, 700, "#154b34", "start")}
+    `)
+  }];
+
+  // SVG 7: Reg. 30 Copy Distribution Arrow Map
+  const copyArrows = "reg123p-copy-arrows";
+  boDiagramCatalog[copyArrows] = [{
+    caption: "交完 BD，副本幾時派畀邊個？｜第 30 條",
+    ariaLabel: "驗樓 RI 驗完 7 日內派檢驗報告及 MBI3 或 MBI3a 副本予委託人；如有另一監修 RI，於交 BA 後 2 個月內或開工前（較早）派予該 RI。監修 RI 開工前派檢驗文件予承建商，修訂建議同日派承建商，完工文件及修訂建議同日派委託人。驗窗 QP 交 WI1 時同日派委託人；兩位 QP 時，驗窗 QP 交 BA 同日派委託人 WI2 及報告，於 1 個月內或開工前（較早）派另一監修 QP；監修 QP 開工前派報告予承建商（如非自兼），修訂同日派承建商，WI3 及修訂同日派委託人。",
+    viewBox: "0 0 360 398",
+    svg: graphic(398, `
+      <!-- MBIS block -->
+      ${card(14, 12, 332, 174, "#e7f3ec", "#3c8564", 10)}
+      ${pill(26, 22, 134, 21, "MBIS 驗樓／修樓", "#1f6145", "#ffffff")}
+      ${label(26, 62, "驗樓 RI → 委託人", 11.3, 800, ink, "start")}
+      ${arrowRight(142, 58, 168)}
+      ${label(172, 62, "驗完 7 日內（報告＋MBI3/3a）", 10.6, 700, "#8b2f24", "start")}
+
+      ${label(26, 92, "驗樓 RI → 監修 RI", 11.3, 800, ink, "start")}
+      ${arrowRight(142, 88, 168)}
+      ${label(172, 92, "交 BA 後 2 個月或開工前*", 10.6, 700, "#16446b", "start")}
+
+      ${label(26, 122, "監修 RI → 承建商", 11.3, 800, ink, "start")}
+      ${arrowRight(142, 118, 168)}
+      ${label(172, 122, "開工前（報告＋MBI3）", 10.6, 700, ink, "start")}
+      ${label(172, 137, "修訂建議：交 BA 同日", 10.2, 600, muted, "start")}
+
+      ${label(26, 166, "監修 RI → 委託人", 11.3, 800, ink, "start")}
+      ${arrowRight(142, 162, 168)}
+      ${label(172, 166, "完工文件＋修訂：交 BA 同日", 10.6, 700, "#154b34", "start")}
+
+      <!-- MWIS block -->
+      ${card(14, 198, 332, 162, "#e8f2fc", "#3c74a6", 10)}
+      ${pill(26, 208, 134, 21, "MWIS 驗窗／修窗", "#2f6b9e", "#ffffff")}
+      ${label(26, 248, "同一 QP → 委託人", 11.3, 800, ink, "start")}
+      ${arrowRight(142, 244, 168)}
+      ${label(172, 248, "WI1：交 BA 同日", 10.6, 700, "#154b34", "start")}
+
+      ${label(26, 276, "驗窗 QP → 委託人", 11.3, 800, ink, "start")}
+      ${arrowRight(142, 272, 168)}
+      ${label(172, 276, "WI2＋報告：交 BA 同日", 10.6, 700, "#154b34", "start")}
+
+      ${label(26, 304, "驗窗 QP → 監修 QP", 11.3, 800, ink, "start")}
+      ${arrowRight(142, 300, 168)}
+      ${label(172, 304, "交 BA 後 1 個月或開工前*", 10.6, 700, "#8b2f24", "start")}
+
+      ${label(26, 332, "監修 QP → 承建商", 11.3, 800, ink, "start")}
+      ${arrowRight(142, 328, 168)}
+      ${label(172, 332, "非自兼：開工前＋修訂同日", 10.5, 700, ink, "start")}
+      ${label(172, 347, "對委託人：WI3＋修訂同日", 10.2, 600, muted, "start")}
+
+      ${label(180, 381, "* 註：「較早為準」｜驗樓係 2 個月，驗窗係 1 個月！", 11.2, 800, "#6a4300")}
     `)
   }];
 
   Object.assign(regProvisionDiagramMap, {
-    "123P:r12": { "": [building], "(2)": [building], "(3)": [building] },
-    "123P:r13": { "": [building], "(2)": [building] },
-    "123P:r14": { "": [window], "(3)": [window] }
+    "123P:r4": {
+      "": [scopeMap], "(1)": [scopeMap], "(1)(a)": [scopeMap], "(1)(b)": [scopeMap],
+      "(1)(e)": [scopeMap], "(2)": [scopeMap], "(3)": [scopeMap], "(4)": [scopeMap]
+    },
+    "123P:Schedule1": {
+      "": [scopeMap], "第 1 項": [scopeMap], "第 2 項": [scopeMap],
+      "第 2 項(a)": [scopeMap], "第 2 項(b)": [scopeMap], "第 2 項(c)": [scopeMap],
+      "第 3 項": [scopeMap], "第 4 項": [scopeMap]
+    },
+    "123P:Schedule2": {
+      "": [scopeMap], "第 1 項": [scopeMap], "第 2 項": [scopeMap],
+      "第 3 項": [scopeMap], "第 4 項": [scopeMap]
+    },
+    "123P:r5": {
+      "": [standardsScale], "(1)": [standardsScale], "(1)(a)": [standardsScale],
+      "(1)(b)": [standardsScale], "(1)(c)": [standardsScale], "(2)": [standardsScale],
+      "(2)(a)": [standardsScale], "(2)(b)": [standardsScale], "(2)(c)": [standardsScale],
+      "(2)(d)": [standardsScale], "(3)": [standardsScale]
+    },
+    "123P:r6": { "": [standardsScale], "正文": [standardsScale] },
+    "123P:r7": { "": [standardsScale], "正文": [standardsScale] },
+    "123P:r8": {
+      "": [standardsScale], "(1)": [standardsScale], "(2)": [standardsScale],
+      "(2)(a)": [standardsScale], "(2)(b)": [standardsScale], "(3)": [standardsScale], "(4)": [standardsScale]
+    },
+    "123P:r9": {
+      "": [projectionsMap], "(1)": [projectionsMap], "(1)(a)": [projectionsMap],
+      "(1)(b)": [projectionsMap], "(1)(c)": [projectionsMap], "(1)(d)": [projectionsMap],
+      "(1)(e)": [projectionsMap], "(1)(f)": [projectionsMap], "(1)(g)": [projectionsMap],
+      "(2)": [projectionsMap], "(2)(a)": [projectionsMap], "(2)(b)": [projectionsMap], "(2)(c)": [projectionsMap]
+    },
+    "123P:r12": {
+      "": [building], "(2)": [building], "(2)(a)": [building], "(2)(a)(i)": [building],
+      "(2)(a)(ii)": [building], "(2)(a)(iii)": [building], "(2)(a)(iv)": [building],
+      "(2)(a)(v)": [building], "(2)(b)": [building], "(2)(b)(i)": [building],
+      "(2)(b)(ii)": [building], "(2)(b)(ii)(A)": [building], "(2)(b)(ii)(B)": [building],
+      "(2)(b)(iii)": [building], "(3)": [building], "(3)(a)": [building], "(3)(b)": [building]
+    },
+    "123P:r13": {
+      "": [building], "(2)": [building], "(2)(a)": [building], "(2)(a)(i)": [building],
+      "(2)(a)(ii)": [building], "(2)(b)": [building], "(2)(c)": [building]
+    },
+    "123P:r14": {
+      "": [windowDiag], "(1)": [windowDiag], "(2)": [windowDiag], "(3)": [windowDiag],
+      "(4)": [windowDiag], "(4)(a)": [windowDiag], "(4)(b)": [windowDiag], "(5)": [windowDiag]
+    },
+    "123P:r15": { "": [diDecision], "正文": [diDecision] },
+    "123P:r16": { "": [diDecision], "正文": [diDecision] },
+    "123P:r17": { "": [diDecision], "正文": [diDecision], "(a)": [diDecision], "(b)": [diDecision] },
+    "123P:r18": {
+      "": [diDecision], "(1)": [diDecision], "(1)(a)": [diDecision], "(1)(b)": [diDecision],
+      "(2)": [diDecision], "(2)(a)": [diDecision], "(2)(b)": [diDecision], "(2)(c)": [diDecision], "(2)(d)": [diDecision]
+    },
+    "123P:r19": { "": [diDecision], "(1)": [diDecision], "(2)": [diDecision] },
+    "123P:r20": {
+      "": [diDecision], "(1)": [diDecision], "(1)(a)": [diDecision], "(1)(b)": [diDecision],
+      "(2)": [diDecision], "(2)(a)": [diDecision], "(2)(b)": [diDecision]
+    },
+    "123P:r21": { "": [diDecision], "(1)": [diDecision], "(2)": [diDecision] },
+    "123P:r22": { "": [amendClock], "(1)": [amendClock], "(2)": [amendClock] },
+    "123P:r23": { "": [amendClock], "(1)": [amendClock], "(2)": [amendClock] },
+    "123P:r24": {
+      "": [rolesSwap], "(1)": [rolesSwap], "(2)": [rolesSwap], "(3)": [rolesSwap], "(4)": [rolesSwap], "(5)": [rolesSwap]
+    },
+    "123P:r25": { "": [rolesSwap], "(1)": [rolesSwap], "(2)": [rolesSwap], "(2)(a)": [rolesSwap], "(2)(b)": [rolesSwap], "(3)": [rolesSwap] },
+    "123P:r26": { "": [rolesSwap], "正文": [rolesSwap] },
+    "123P:r27": { "": [rolesSwap], "正文": [rolesSwap] },
+    "123P:r28": { "": [rolesSwap], "(1)": [rolesSwap], "(1)(a)": [rolesSwap], "(1)(b)": [rolesSwap], "(2)": [rolesSwap] },
+    "123P:r29": {
+      "": [rolesSwap], "(1)": [rolesSwap], "(1)(a)": [rolesSwap], "(1)(b)": [rolesSwap],
+      "(2)": [rolesSwap], "(2)(a)": [rolesSwap], "(2)(b)": [rolesSwap]
+    },
+    "123P:r30": {
+      "": [copyArrows], "(1)": [copyArrows], "(1)(a)": [copyArrows], "(1)(b)": [copyArrows],
+      "(2)": [copyArrows], "(2)(a)": [copyArrows], "(2)(a)(i)": [copyArrows], "(2)(a)(ii)": [copyArrows], "(2)(b)": [copyArrows],
+      "(3)": [copyArrows], "(3)(a)": [copyArrows], "(3)(b)": [copyArrows], "(3)(b)(i)": [copyArrows], "(3)(b)(ii)": [copyArrows],
+      "(4)": [copyArrows], "(4)(a)": [copyArrows], "(4)(a)(i)": [copyArrows], "(4)(a)(ii)": [copyArrows], "(4)(b)": [copyArrows], "(5)": [copyArrows]
+    }
   });
 })();
