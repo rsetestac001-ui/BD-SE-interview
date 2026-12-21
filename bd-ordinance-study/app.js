@@ -110,6 +110,7 @@ function getProvisionMeta(clause) {
     ruleComparisons: entry.ruleComparisons ?? [],
     submissionForms: entry.forms,
     showFormsFirst: entry.showFormsFirst,
+    principleSources: entry.principleSources,
     quiz: entry.quiz ?? [],
     workflow: null,
     boRefs: entry.boRefs ?? [],
@@ -2595,8 +2596,13 @@ function openProvisionPrinciple(trigger, parent) {
   const actionsRow = clauseJump || comboJump
     ? `<div class="combo-actions">${clauseJump}${comboJump}</div>` : "";
   const forms = inactive ? "" : renderSubmissionForms(section, path, meta.showFormsFirst);
+  const sources = inactive ? [] : meta.principleSources?.[path] ?? [];
+  const practiceSources = sources.length
+    ? `<ul class="submission-forms" aria-label="屋宇署作業守則及備考">${sources.map(([label, href]) =>
+      `<li><a href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a></li>`).join("")}</ul>`
+    : "";
   const body = `<div class="reference-item provision-principle">${meta.showFormsFirst ? forms : ""}${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${detailHtml}${meta.showFormsFirst ? "" : forms}${actionsRow}
-    <a href="${escapeText(source)}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
+    ${practiceSources}<a href="${escapeText(source)}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
   </div>`;
   const origin = parent?.captureOrigin(trigger, false);
   if (origin && !fromDiagram) origin.label = provisionLabel;
