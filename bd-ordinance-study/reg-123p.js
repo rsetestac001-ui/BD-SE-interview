@@ -5,7 +5,6 @@
   const provisions = {};
   const englishEntries = typeof reg123pEnglish === "undefined" ? {} : reg123pEnglish;
   const principlesByProvision = typeof reg123pClausePrinciples === "undefined" ? {} : reg123pClausePrinciples;
-  const structuralChecks = typeof reg123pStructuralChecks === "undefined" ? [] : reg123pStructuralChecks;
   const regulation = "regulation";
   const mbis = "mbisForms";
   const mwis = "mwisForms";
@@ -77,18 +76,6 @@
       "- **3.5 消防安全設施**。查逃生途徑、消防救援進出同耐火構造。",
       "- **3.6 排水系統**。查共用渠管、固定件、管槽及地上地下排水。",
       "- **3.7 辨認違例建築工程（UBW）**。按守則範圍主動查同記錄，通報要求見第 12(2)(a)(v) 條。"
-    ].join("\n"),
-    "(1)(a)": [
-      "公用部分要查附表 1 同附表 2 所有適用項目嘅構件連飾面。公用窗按第 4(1)(e) 條處理。",
-      "### 附表 1｜公用部分（外牆除外）",
-      ...commonPartsInspectionItems.map(([item, description]) => {
-        const sub = /^第\s*\d+\s*項\(([a-z]+)\)$/.exec(item);
-        return sub ? `  - **(${sub[1]})**　${description}` : `- **${item}**　${description}`;
-      }),
-      "### 附表 2｜外牆",
-      ...externalWallInspectionItems.map(([item, description]) => `- **${item}**　${description}`),
-      ...structuralChecks,
-      "消防、排水及固定裝置嘅現場檢查清單，撳附表 1 對應項目。其他外牆構件嘅檢查清單，撳附表 2 對應項目。"
     ].join("\n"),
     "(1)(b)": [
       "外牆要查附表 2 所有適用項目嘅構件連飾面。外牆上嘅窗戶按第 4(1)(e) 條處理。",

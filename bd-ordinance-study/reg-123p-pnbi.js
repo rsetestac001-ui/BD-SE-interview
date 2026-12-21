@@ -227,7 +227,6 @@ const reg123pPnbiPractice = (() => {
     r3: { "": ["1","1-I","10"], "正文": ["1","10"] },
     r4: {
       "": ["6",...allReports.slice(2),...windowInspection],
-      "(1)(a)": ["6","7-SC3","7-SC4","7-SC5","7-SC6"],
       "(1)(b)": ["6","7-SC2","7-SC7"],
       "(1)(c)": ["6","7-SC8","7-SC9","7-B"],
       "(1)(e)": windowInspection, "(2)": ["10-scope"], "(3)": ["10-scope"],
