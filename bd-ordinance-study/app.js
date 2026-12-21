@@ -2510,17 +2510,19 @@ function getProvisionDiagramHtml(section, path = "") {
   return typeof renderProvisionDiagrams === "function" ? renderProvisionDiagrams(section, path) : "";
 }
 
-function renderMbisPracticeChecklists(groups, section, path) {
+function renderPracticeChecklists(title, groups, section, path) {
   if (!groups.length) return "";
-  return `<section class="principle-cop" aria-label="MBIS 作業守則逐項清單">
-    <h4>MBIS 作業守則逐項清單</h4>
-    ${groups.map(({ title, items, href, page }) => `
+  return `<section class="principle-cop" aria-label="${escapeText(title)}">
+    <h4>${escapeText(title)}</h4>
+    ${groups.map(({ title, items, href, page, sourceLabel, links = [] }) => `
       <details class="principle-cop-details"${groups.length === 1 ? " open" : ""}>
         <summary class="principle-schedule-title">${escapeText(title)}</summary>
         <div class="principle-schedule-body">
           <ul class="principle-items">${items.map(item =>
             `<li class="principle-item">${renderProvisionText(item, section, path)}</li>`).join("")}</ul>
-          <a href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">屋宇署守則第 ${page} 頁 ↗</a>
+          <a href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">${escapeText(sourceLabel ?? `屋宇署守則第 ${page} 頁`)} ↗</a>
+          ${links.length ? `<div class="source-row">${links.map(([label, url]) =>
+            `<a class="source-chip" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`).join("")}</div>` : ""}
         </div>
       </details>`).join("")}
   </section>`;
@@ -2545,8 +2547,10 @@ function openProvisionPrinciple(trigger, parent) {
   const reg = parseRegClause(section);
   const mbisChecklists = !inactive && reg?.regId === "cap123p" && typeof reg123pMbisPractice === "function"
     ? reg123pMbisPractice(reg.regKey, path) : [];
+  const pnbiChecklists = !inactive && (!reg || reg.regId === "cap123p") && typeof reg123pPnbiPractice === "function"
+    ? reg123pPnbiPractice(reg?.regKey ?? section, path) : [];
   const [lead, ...details] = (explanation ?? "").split("\n").filter(line =>
-    line && (!mbisChecklists.length || !line.startsWith("**例子**")));
+    line && (!(mbisChecklists.length || pnbiChecklists.length) || !line.startsWith("**例子**")));
   const paragraph = value => `<p>${renderProvisionText(value, section, note.scope)}</p>`;
   const fromDiagram = Boolean(trigger.closest(".principle-diagrams"));
   const diagrams = !inactive ? getProvisionDiagramHtml(section, path) : "";
@@ -2621,7 +2625,7 @@ function openProvisionPrinciple(trigger, parent) {
     ? `<ul class="submission-forms" aria-label="屋宇署作業守則及備考">${sources.map(([label, href]) =>
       `<li><a href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a></li>`).join("")}</ul>`
     : "";
-  const body = `<div class="reference-item provision-principle">${meta.showFormsFirst ? forms : ""}${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${detailHtml}${renderMbisPracticeChecklists(mbisChecklists, section, path)}${meta.showFormsFirst ? "" : forms}${actionsRow}
+  const body = `<div class="reference-item provision-principle">${meta.showFormsFirst ? forms : ""}${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${detailHtml}${renderPracticeChecklists("PNBI 作業備考逐項清單", pnbiChecklists, section, path)}${renderPracticeChecklists("MBIS 作業守則逐項清單", mbisChecklists, section, path)}${meta.showFormsFirst ? "" : forms}${actionsRow}
     ${practiceSources}<a href="${escapeText(source)}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
   </div>`;
   const origin = parent?.captureOrigin(trigger, false);
