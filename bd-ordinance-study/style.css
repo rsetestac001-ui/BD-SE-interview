@@ -631,6 +631,39 @@ button.flow-decision:focus-visible { outline: 3px solid #215795; outline-offset:
   background: #fff9ec;
   color: #3f3112;
 }
+.principle-table-wrap {
+  margin: 10px 0;
+  overflow-x: auto;
+  border: 1px solid #d5e2db;
+  border-radius: 8px;
+  background: #fff;
+}
+.principle-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: .82rem;
+  line-height: 1.45;
+  color: #173328;
+}
+.principle-table th,
+.principle-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid #e2ebe6;
+  vertical-align: top;
+  text-align: left;
+}
+.principle-table thead th {
+  background: #e9f2ed;
+  color: #14352b;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.principle-table tbody tr:last-child td { border-bottom: 0; }
+.principle-table tbody tr:nth-child(even) td { background: #f9fcfa; }
+.principle-table td:first-child { width: 18%; white-space: nowrap; }
+.principle-table td:nth-child(2) { width: 18%; min-width: 112px; }
+.principle-table td:nth-child(4) { width: 22%; }
 .principle-schedule-collapsible > summary {
   cursor: pointer;
   list-style: none;

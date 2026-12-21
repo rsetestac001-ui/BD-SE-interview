@@ -2558,13 +2558,17 @@ function openProvisionPrinciple(trigger, parent) {
   };
   const fromDiagram = Boolean(trigger.closest(".principle-diagrams"));
   const diagrams = !inactive ? getProvisionDiagramHtml(section, path) : "";
-  // Render structured cards (### open, ###? collapsible), main items (- ), and sub-items (  - ).
+  // Render structured cards (### open, ###? collapsible), pipe tables, main items (- ), and sub-items (  - ).
   const renderDetailBlocks = lines => {
     const out = [];
     let cardTag = "";
     let inList = false;
     let inSubList = false;
     let openLi = false;
+    const renderCell = value => value.trim().split(/<br\s*\/?>/i).map(part => renderProvisionText(part.trim(), section, note.scope)).join("<br>");
+    const isTableLine = value => /^\s*\|.+\|\s*$/.test(value);
+    const isTableDivider = value => /^\s*\|[\s:-]+(\|[\s:-]+)*\|\s*$/.test(value);
+    const splitTableRow = value => value.trim().replace(/^\|/, "").replace(/\|$/, "").split("|");
     const closeSubList = () => {
       if (inSubList) { out.push("</ul>"); inSubList = false; }
     };
@@ -2580,7 +2584,21 @@ function openProvisionPrinciple(trigger, parent) {
       closeList();
       if (cardTag) { out.push(`</div></${cardTag}>`); cardTag = ""; }
     };
-    for (const raw of lines) {
+    for (let i = 0; i < lines.length; i += 1) {
+      const raw = lines[i];
+      if (isTableLine(raw) && i + 1 < lines.length && isTableDivider(lines[i + 1])) {
+        closeList();
+        const headers = splitTableRow(raw);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && isTableLine(lines[i])) {
+          rows.push(splitTableRow(lines[i]));
+          i += 1;
+        }
+        i -= 1;
+        out.push(`<div class="principle-table-wrap" tabindex="0" role="region" aria-label="第 4 條及附表對照表"><table class="principle-table"><thead><tr>${headers.map(h => `<th scope="col">${renderCell(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(cells => `<tr>${cells.map(cell => `<td>${renderCell(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+        continue;
+      }
       const diagramId = meta.isReg && /^\[\[diagram:([a-z0-9-]+)\]\]$/.exec(raw)?.[1];
       if (diagramId) {
         closeCard();
