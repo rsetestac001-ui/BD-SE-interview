@@ -102,14 +102,11 @@
     `)
   }];
 
-  // SVG 1: Reg. 4 + Schedule 1/2 Building Zone Map
+  // Regulation 4 overview and its common-parts view share the same schedule map.
   const scopeMap = "reg123p-scope-map";
-  boDiagramCatalog[scopeMap] = [{
-    caption: "一棟樓點分？第 4 條＋附表 1／2 分區圖",
-    ariaLabel: "建築物剖面圖分出四組範圍：公用內部空間（外牆除外）屬附表 1，對應卡片 ① 至 ④；外牆（公用同私家／非公用）一律屬附表 2，分列 1 外牆位置嘅結構（包括外柱、邊樑、結構牆同適用嘅轉移或懸臂構築物，卡片 ①）、2 非結構（鰭狀飾件、格柵、百葉等，卡片 ⑤）、3 幕牆（玻璃、密封膠、防火封堵，卡片 ⑤）、4 附屬物／固定裝置（冷氣架、花槽、晾衣架、欄杆等，卡片 ④）。當中附表 1 及附表 2 第 1 項只係法例總稱，實務按 MBIS 守則 3.4 展開成 13 類結構構件同 9 類欠妥。無論公用窗抑或公用／私家外牆窗，一律剔出附表 1 及附表 2，改按第 4(1)(e) 條獨立處理。伸出物同招牌可以裝喺受檢外牆，亦可按 BO §30B(5) 或 §30B(6) 另發通知。有伸出物通知，第 4(1)(c) 條驗伸出物連飾面。有招牌通知，第 4(1)(d) 條驗展示面、固定件及支承構築物。第 4(4) 條定義飾面，公用部分、外牆同訂明伸出物均可包括飾面。",
-    viewBox: "0 0 360 490",
-    svg: graphic(490, `
-      ${label(180, 24, "邊啲位跟邊份表？睇顏色即分清", 14.5, 800, ink)}
+  const commonScopeMap = "reg123p-common-scope-map";
+  const scopeMapAria = "建築物剖面圖分出四組範圍：公用內部空間（外牆除外）屬附表 1，對應卡片 ① 至 ④；外牆（公用同私家／非公用）一律屬附表 2，分列 1 外牆位置嘅結構（包括外柱、邊樑、結構牆同適用嘅轉移或懸臂構築物，卡片 ①）、2 非結構（鰭狀飾件、格柵、百葉等，卡片 ⑤）、3 幕牆（玻璃、密封膠、防火封堵，卡片 ⑤）、4 附屬物／固定裝置（冷氣架、花槽、晾衣架、欄杆等，卡片 ④）。當中附表 1 及附表 2 第 1 項只係法例總稱，實務按 MBIS 守則 3.4 展開成 13 類結構構件同 9 類欠妥。無論公用窗抑或公用／私家外牆窗，一律剔出附表 1 及附表 2，改按第 4(1)(e) 條獨立處理。";
+  const scopeMapBody = `
       <!-- Building interior (Schedule 1) & outer wall strip (Schedule 2) -->
       ${card(12, 38, 196, 213, "#e6f2ea", "#2c6b4f", 8)}
       <rect x="190" y="38" width="18" height="213" rx="4" fill="#cfe6fb" stroke="#2c6699" stroke-width="1.4"/>
@@ -163,6 +160,15 @@
       ${card(251, 289, 89, 36, "#ffebe6", "#c25b46", 6)}
       ${label(295.5, 304, "守則 3.4.2｜9 類", 8.9, 800, "#8b2f24")}
       ${label(295.5, 317, "搵咩欠妥(裂鏽剝)", 7.9, 500, "#7c2d1f")}
+    `;
+
+  boDiagramCatalog[scopeMap] = [{
+    caption: "一棟樓點分？第 4 條＋附表 1／2 分區圖",
+    ariaLabel: scopeMapAria + "伸出物同招牌可以裝喺受檢外牆，亦可按 BO §30B(5) 或 §30B(6) 另發通知。有伸出物通知，第 4(1)(c) 條驗伸出物連飾面。有招牌通知，第 4(1)(d) 條驗展示面、固定件及支承構築物。第 4(4) 條定義飾面，公用部分、外牆同訂明伸出物均可包括飾面。",
+    viewBox: "0 0 360 490",
+    svg: graphic(490, `
+      ${label(180, 24, "邊啲位跟邊份表？睇顏色即分清", 14.5, 800, ink)}
+      ${scopeMapBody}
       <!-- Object-specific checks can overlap with the wall's inspection scope -->
       ${label(180, 353, "同一幅外牆可以有伸出物同招牌", 12, 800, ink)}
       ${card(12, 365, 162, 60, "#f3eeff", "#7b5fa3", 8)}
@@ -177,6 +183,18 @@
       ${card(12, 435, 336, 43, "#e8f3f1", "#3a7d72", 8)}
       ${label(180, 452, "飾面跟構件一齊驗｜公用部分、外牆、訂明伸出物", 10.2, 800, "#1d4f47")}
       ${label(180, 468, "第 4(4) 條定義：鋪磚、批盪、覆面、假天花", 10.1, 500, "#2f5f57")}
+    `)
+  }];
+
+  boDiagramCatalog[commonScopeMap] = [{
+    caption: "第 4(1)(a) 條｜公用部分驗咩？",
+    ariaLabel: "公用部分用附表 1，受檢公用外牆用附表 2。受檢項目連飾面一齊驗。公用窗按第 4(1)(e) 條。附表 1 及 2 第 1 項按守則 3.4 核對適用結構。",
+    viewBox: "0 0 360 373",
+    svg: graphic(373, `
+      ${label(180, 24, "第 4(1)(a) 條｜公用部分驗咩？", 14.5, 800, ink)}
+      ${scopeMapBody}
+      ${card(12, 343, 336, 20, "#e8f3f1", "#3a7d72", 6)}
+      ${label(180, 357, "每個適用構件連飾面一齊驗（第 4(4) 條定義）", 10.5, 700, "#1d4f47")}
     `)
   }];
 
@@ -415,7 +433,7 @@
 
   Object.assign(regProvisionDiagramMap, {
     "123P:r4": {
-      "": [scopeMap], "(1)": [scopeMap], "(1)(a)": [scopeMap], "(1)(b)": [scopeMap],
+      "": [scopeMap], "(1)": [scopeMap], "(1)(a)": [commonScopeMap], "(1)(b)": [scopeMap],
       "(1)(e)": [scopeMap], "(2)": [scopeMap], "(3)": [scopeMap], "(4)": [scopeMap]
     },
     "123P:Schedule1": {
