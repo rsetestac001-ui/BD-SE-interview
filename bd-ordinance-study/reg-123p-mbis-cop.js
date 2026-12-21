@@ -501,7 +501,6 @@ const reg123pMbisPractice = (() => {
     r4: {
       "": ["3.1", ...external, ...structure, ...fire, ...drainage, ...ubw],
       "(1)": ["3.1", ...preInspection],
-      "(1)(a)": [...structure, "3.5.1", "3.6.1", "3.7.1"],
       "(1)(b)": external,
       "(1)(c)": ["3.3.2(H)", "3.4.2(B)"],
       "(1)(d)": ["3.3.2(H)", "3.3.2(J)"],
