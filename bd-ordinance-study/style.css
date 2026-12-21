@@ -598,6 +598,12 @@ button.flow-decision:focus-visible { outline: 3px solid #215795; outline-offset:
   overflow-wrap: anywhere;
 }
 .provision-principle .principle-context { color: var(--muted); font-size: .85rem; }
+.principle-submissions { margin-bottom: 1em; }
+.principle-submissions h4 { margin: 0; font-size: 1em; }
+.principle-submissions li + li {
+  border-top: 1px solid #d5e2db;
+  padding-top: .35em;
+}
 .principle-schedule-card {
   margin: 12px 0;
   border: 1px solid #d5e2db;
