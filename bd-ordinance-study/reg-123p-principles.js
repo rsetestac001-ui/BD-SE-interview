@@ -157,7 +157,7 @@ const reg123pClausePrinciples = {
     "(2)": "測試有兩種法定用途。可用第 8(2)(a) 條**核實檢驗發現**，亦可用第 8(2)(b) 條**證明本身安全或修後安全**。按第 6、7 條，符合範圍同標準嘅測試可以屬訂明修葺，即使冇做實體修理。",
     "(2)(a)": "呢款容許用合規測試核實訂明檢驗已記錄嘅發現。若結果確認部位有危險或可變得危險，仍須按 BO §30B(8) 處理到安全。",
     "(2)(b)": "呢款包括證明本身安全同修後安全。\n**例子**　換咗漏水駁口之後試水，驗證修葺成效（守則 5.6.5）。測試可屬訂明修葺，整項修葺完工就按第 13 條核證。",
-    "(3)": reg123pConcreteRepairPrinciple,
+    "(3)": reg123pConcreteRepairPrinciple + "\n[[diagram:reg123p-standards-scale]]",
     "(4)": reg123pConcreteRepairPrinciple + "\n**多過一套適用點揀？** 第 8(4) 條只比較第 5(2) 條適用於嗰個部位嘅標準，揀最新嗰套修葺同測試。\n[[diagram:reg123p-standards-scale]]",
   },
   r9: {
