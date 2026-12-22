@@ -116,10 +116,47 @@
     ["變形或移位"],
     ["與毗鄰樓宇", "異常分離"]
   ];
+  const finishChecks = [
+    ["外牆磚／批盪｜守則 3.3.2(B)", [
+      "磚或批盪鬆脫、缺失、裂縫、鼓起、彎曲",
+      "分離、離層（離殼）、埋入金屬件鏽蝕、剝落"
+    ]],
+    ["覆面板｜守則 3.3.2(C)", [
+      "板移位、裂開或鬆脫、接縫密封欠妥、鏽漬",
+      "錨栓或金屬架鏽蝕",
+      "外觀見明顯欠妥或鏽蝕跡象時須查錨栓及隱蔽金屬架"
+    ]],
+    ["公用走廊／大堂假天花｜守則 3.3.1(c)(i)", [
+      "實務睇面板有冇破損、下墜或鬆脫，並查固定狀況"
+    ]]
+  ];
+  const finishChecksAria = "飾面跟受檢構件一齊驗。" +
+    finishChecks.map(([heading, lines]) => heading + "。" + lines.join("，") + "。").join("");
+  const finishPanelHeight = 190;
+
+  function finishCheckPanel(y, commonOnly) {
+    let rowTop = y + 45;
+    return `
+      ${card(12, y, 336, finishPanelHeight, "#e8f3f1", "#3a7d72", 8)}
+      ${label(180, y + 18, "飾面｜要查咩欠妥？", 12.2, 800, "#1d4f47")}
+      ${label(180, y + 34, commonOnly ? "公用部分嘅適用構件連飾面一齊驗" :
+        "第 4(1)(a) 至 (c) 條｜按通知驗構件連飾面", 10.2, 700, "#1d4f47")}
+      ${finishChecks.map(([heading, lines]) => {
+        const top = rowTop;
+        rowTop += 18 + lines.length * 14;
+        return `<line x1="22" y1="${top - 3}" x2="338" y2="${top - 3}" stroke="#b4d3cb"/>
+          ${label(23, top + 9, heading, 10.8, 800, "#1d4f47", "start")}
+          ${lines.map((line, i) =>
+            label(23, top + 23 + i * 14, line, 10.8, 600, "#14352b", "start")).join("")}`;
+      }).join("")}
+    `;
+  }
+
   const scopeMapAria = "附表 1 列公用部分嘅適用項目，外牆用附表 2。附表 1 有構築物、消防安全設施、共用排水喉及固定附着物和裝置。守則 3.1.1 指明，驗公用部分亦查位於非公用部分嘅共用排水喉。附表 2 列外牆嘅構築物、非結構項目、幕牆、附屬物、建築伸出物及固定裝置，包括適用外牆招牌。附表 1 同 2 第 1 項按守則 3.4 查適用結構。九類欠妥為" +
     structuralDefects.map(lines => lines.join("")).join("、") +
     "。公用窗同外牆上嘅窗按第 4(1)(e) 條驗窗戶構件。";
   function scopeMapBody(commonOnly) {
+    const structuralHeight = commonOnly ? 155 : 171;
     return `
       <!-- Schedule 1 common parts and Schedule 2 external walls -->
       ${card(12, 38, 196, 213, "#e6f2ea", "#2c6b4f", 8)}
@@ -162,7 +199,7 @@
       ${label(283, 237, "窗框、窗扇、鉸、固定件", 8.7, 500, "#6d4800")}
       <path d="M214 192h4M156 225h62" fill="none" stroke="#c39234" stroke-width="1.6" stroke-dasharray="3 2"/>
       <!-- List each structural defect where the scope map names the structural checks. -->
-      ${card(12, 263, 336, commonOnly ? 155 : 171, "#fff8f5", "#b96050", 8)}
+      ${card(12, 263, 336, structuralHeight, "#fff8f5", "#b96050", 8)}
       ${label(180, 280, "結構構件｜要查邊 9 類欠妥？", 11.8, 800, "#842f24")}
       ${label(180, 296, "守則 3.4.1 認構件｜3.4.2(A) 按材質查欠妥", 10.3, 700, "#7c2d1f")}
       ${commonOnly ? "" : label(180, 311, "伸出物同招牌嘅結構構件亦跟呢個準則", 10.3, 700, "#7c2d1f")}
@@ -175,6 +212,7 @@
             y + (lines.length === 1 ? 19 : 13 + lineIndex * 12),
             line, 10.2, 700, "#622720", "start")).join("")}`;
       }).join("")}
+      ${finishCheckPanel(263 + structuralHeight + 12, commonOnly)}
     `;
   }
 
@@ -186,14 +224,15 @@
     ["(e) 窗戶", "BO §30C", ["窗戶嘅構件", "包括框、扇、鉸、固定件"]]
   ];
 
+  const overviewHeight = 840 + finishPanelHeight + 12;
   boDiagramCatalog[scopeMap] = [{
     caption: "第 4 條｜驗咩部件同點驗",
     ariaLabel: "第 4(1) 條按檢驗對象列出五項。" + inspectionRows.map(([object, notice, parts]) =>
       `${object}，${notice}，${parts.join("，")}。`).join("") +
-      "伸出物同招牌均按受檢部件判斷，凡屬守則 3.4 適用嘅結構構件，一樣按材質查九類欠妥中適用項目。屋宇署可就同一外牆嘅適用伸出物或招牌另發通知。" + scopeMapAria +
+      "伸出物同招牌均按受檢部件判斷，凡屬守則 3.4 適用嘅結構構件，一樣按材質查九類欠妥中適用項目。屋宇署可就同一外牆嘅適用伸出物或招牌另發通知。" + scopeMapAria + finishChecksAria +
       "第 9 條七類為露台、外廊、花盤架、晾衣架、符合條件嘅窗戶簷篷、屋宇裝備支承構築物（排水系統除外），以及相關喉管或風管。",
-    viewBox: "0 0 360 840",
-    svg: graphic(840, `
+    viewBox: `0 0 360 ${overviewHeight}`,
+    svg: graphic(overviewHeight, `
       ${label(180, 24, "第 4(1) 條｜按通知睇驗咩", 15, 800, ink)}
       ${card(12, 34, 336, 223, "#fffdfb", "#739187", 8)}
       <rect x="12" y="34" width="336" height="22" rx="6" fill="#dceee6"/>
@@ -212,6 +251,7 @@
       ${scopeMapBody(false)}
       </g>
 
+      <g transform="translate(0 ${finishPanelHeight + 12})">
       ${label(180, 690, "伸出物同招牌｜詳細檢查項目", 12.2, 800, ink)}
       ${label(180, 706, "守則 3.3.2(H)｜查失修、鏽蝕、固定件鬆脫或欠妥", 10.0, 700, muted)}
       ${card(12, 718, 162, 110, "#f3eeff", "#7b5fa3", 8)}
@@ -228,18 +268,18 @@
       ${label(267, 779, "支承構築物｜鏽蝕・變形", 9.4, 700, "#7c2d1f")}
       ${label(267, 794, "鋼支架查適用鏽蝕、變形及移位", 8.8, 700, "#7c2d1f")}
       ${label(267, 816, "適用嘅外牆招牌亦屬附表 2 第 4 項", 8.1, 700, "#7c2d1f")}
+      </g>
     `)
   }];
 
+  const commonScopeHeight = 442 + finishPanelHeight;
   boDiagramCatalog[commonScopeMap] = [{
     caption: "第 4(1)(a) 條｜公用部分驗咩？",
-    ariaLabel: "公用部分外牆以外嘅項目用附表 1，受檢公用外牆用附表 2。受檢項目連飾面一齊驗。公用窗按第 4(1)(e) 條。附表 1 及 2 第 1 項按守則 3.4 核對適用結構。九類欠妥為" + structuralDefects.map(lines => lines.join("")).join("、") + "。",
-    viewBox: "0 0 360 458",
-    svg: graphic(458, `
+    ariaLabel: "公用部分外牆以外嘅項目用附表 1，受檢公用外牆用附表 2。受檢項目連飾面一齊驗。公用窗按第 4(1)(e) 條。附表 1 及 2 第 1 項按守則 3.4 核對適用結構。九類欠妥為" + structuralDefects.map(lines => lines.join("")).join("、") + "。" + finishChecksAria,
+    viewBox: `0 0 360 ${commonScopeHeight}`,
+    svg: graphic(commonScopeHeight, `
       ${label(180, 24, "第 4(1)(a) 條｜公用部分驗咩？", 14.5, 800, ink)}
       ${scopeMapBody(true)}
-      ${card(12, 428, 336, 20, "#e8f3f1", "#3a7d72", 6)}
-      ${label(180, 442, "每個適用構件連飾面一齊驗", 10.5, 700, "#1d4f47")}
     `)
   }];
 
