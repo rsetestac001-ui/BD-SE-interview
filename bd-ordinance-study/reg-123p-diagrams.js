@@ -629,7 +629,7 @@
     },
     "123P:r15": { "": [diDecision], "正文": [diDecision] },
     "123P:r16": { "": [diDecision], "正文": [diDecision] },
-    "123P:r17": { "": [diDecision], "正文": [diDecision], "(a)": [diDecision], "(b)": [diDecision] },
+    "123P:r17": { "": [diDecision], "正文": [diDecision], "(b)": [diDecision] },
     "123P:r18": {
       "": [diDecision], "(1)": [diDecision], "(1)(a)": [diDecision], "(1)(b)": [diDecision],
       "(2)": [diDecision], "(2)(a)": [diDecision], "(2)(b)": [diDecision], "(2)(c)": [diDecision], "(2)(d)": [diDecision]
