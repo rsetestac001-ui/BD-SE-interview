@@ -233,7 +233,7 @@ function renderFavorites() {
       <button type="button" class="source-chip" data-favorite-open="${escapeText(key)}" aria-haspopup="dialog">睇返條文</button>
       <label class="favorite-note">備註<textarea rows="3" data-favorite-note="${escapeText(key)}" placeholder="例如：呢款同第 17 條點樣一齊睇？">
 ${escapeText(note)}</textarea></label>
-    </li>`).join("")}</ul>` : `<div class="favorite-entry"><p>暫時未有收藏。撳 BO 或附屬規例條文入面第 (1)、第 (2) 等款旁邊嘅愛心，就會喺呢度見到。</p><div class="source-row"><a href="#bo">去 BO 條文</a><a href="#cap123a">去 Cap. 123A 專頁</a></div></div>`}
+    </li>`).join("")}</ul>` : `<div class="favorite-entry"><p>暫時未有收藏。撳第 (1)、第 (2) 等款旁邊嘅愛心就可以收藏。Cap. 123P 冇編號款嘅條文，可喺「重點」旁邊收藏。</p><div class="source-row"><a href="#bo">去 BO 條文</a><a href="#cap123a">去 Cap. 123A 專頁</a></div></div>`}
   </section>`;
 }
 
@@ -2697,7 +2697,8 @@ function renderSubmissionForms(section, path = "", asSummary = false) {
 }
 
 function renderProvisionTree(entries, headings, section) {
-  const isReg = Boolean(parseRegClause(section));
+  const regulation = parseRegClause(section);
+  const isReg = Boolean(regulation);
   const root = { items: [], children: new Map() };
   for (const { label, title, text } of entries) {
     const path = splitProvisionPath(label);
@@ -2714,6 +2715,8 @@ function renderProvisionTree(entries, headings, section) {
     }
     node.items.push({ text, description });
   }
+  const favoriteMainText = regulation?.regId === "cap123p" && regulation.regKey.startsWith("r") &&
+    ![...root.children.keys()].some(number => /^\(\d/.test(number));
   const renderItems = (items, depth, parentPath = "") => items.map(item => {
     if (!item.items) {
       const paragraphs = item.text.split("\n").flatMap(paragraph =>
@@ -2725,7 +2728,7 @@ function renderProvisionTree(entries, headings, section) {
     const heading = depth === 0 && headings && typeof headings === "object" ? headings[item.number.replace(" 至 ", "-")] : "";
     const path = parentPath + item.number;
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
-    const caption = `<div class="provision-caption">${number}${isSubsection ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
+    const caption = `<div class="provision-caption">${number}${isSubsection || (favoriteMainText && path === "正文") ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
     const forms = renderSubmissionForms(section, path);
     const body = `<ol role="list">${renderItems(item.items, depth + 1, path)}</ol>`;
     return `<li class="provision-branch" data-provision-path="${escapeText(path)}">${caption}${heading ? renderProvisionHeading(heading, section, path) : ""}${section === "123A:r42" ? body + forms : forms + body}</li>`;
