@@ -233,7 +233,7 @@ function renderFavorites() {
       <button type="button" class="source-chip" data-favorite-open="${escapeText(key)}" aria-haspopup="dialog">睇返條文</button>
       <label class="favorite-note">備註<textarea rows="3" data-favorite-note="${escapeText(key)}" placeholder="例如：呢款同第 17 條點樣一齊睇？">
 ${escapeText(note)}</textarea></label>
-    </li>`).join("")}</ul>` : `<div class="favorite-entry"><p>暫時未有收藏。開任何 BO 或附屬規例條文，撳款項旁邊嘅愛心，就會喺呢度見到。</p><div class="source-row"><a href="#bo">去 BO 條文</a><a href="#cap123a">去 Cap. 123A 專頁</a></div></div>`}
+    </li>`).join("")}</ul>` : `<div class="favorite-entry"><p>暫時未有收藏。撳 BO 或附屬規例條文入面第 (1)、第 (2) 等款旁邊嘅愛心，就會喺呢度見到。</p><div class="source-row"><a href="#bo">去 BO 條文</a><a href="#cap123a">去 Cap. 123A 專頁</a></div></div>`}
   </section>`;
 }
 
@@ -2725,13 +2725,13 @@ function renderProvisionTree(entries, headings, section) {
     const heading = depth === 0 && headings && typeof headings === "object" ? headings[item.number.replace(" 至 ", "-")] : "";
     const path = parentPath + item.number;
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
-    const caption = `<div class="provision-caption">${number}${isSubsection || isReg ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
+    const caption = `<div class="provision-caption">${number}${isSubsection ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
     const forms = renderSubmissionForms(section, path);
     const body = `<ol role="list">${renderItems(item.items, depth + 1, path)}</ol>`;
     return `<li class="provision-branch" data-provision-path="${escapeText(path)}">${caption}${heading ? renderProvisionHeading(heading, section, path) : ""}${section === "123A:r42" ? body + forms : forms + body}</li>`;
   }).join("");
   const introduction = typeof headings === "string"
-    ? `<li class="provision-caption">${renderProvisionHeading(headings, section)}${renderFavoriteButton(section)}</li>` : "";
+    ? `<li class="provision-caption">${renderProvisionHeading(headings, section)}</li>` : "";
   return `<ol class="provision-tree" role="list">${introduction}${renderItems(root.items, 0)}</ol>`;
 }
 
