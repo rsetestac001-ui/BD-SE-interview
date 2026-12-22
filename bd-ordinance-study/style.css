@@ -640,7 +640,7 @@ button.flow-decision:focus-visible { outline: 3px solid #215795; outline-offset:
 }
 .principle-table {
   width: 100%;
-  min-width: 560px;
+  min-width: 640px;
   border-collapse: collapse;
   font-size: .82rem;
   line-height: 1.45;
@@ -661,8 +661,9 @@ button.flow-decision:focus-visible { outline: 3px solid #215795; outline-offset:
 }
 .principle-table tbody tr:last-child td { border-bottom: 0; }
 .principle-table tbody tr:nth-child(even) td { background: #f9fcfa; }
-.principle-table td:first-child { width: 18%; white-space: nowrap; }
-.principle-table td:nth-child(2) { width: 18%; min-width: 112px; }
+.principle-table td:first-child { width: 17%; white-space: nowrap; }
+.principle-table td:nth-child(2) { width: 22%; min-width: 140px; }
+.principle-table td:nth-child(3) { width: 39%; min-width: 240px; }
 .principle-table td:nth-child(4) { width: 22%; }
 .principle-schedule-collapsible > summary {
   cursor: pointer;
