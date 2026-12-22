@@ -561,7 +561,7 @@
     "123P:r7": { "": [standardsScale], "正文": [standardsScale] },
     "123P:r8": {
       "": [standardsScale], "(1)": [standardsScale], "(2)": [standardsScale],
-      "(2)(a)": [standardsScale], "(2)(b)": [standardsScale], "(3)": [standardsScale], "(4)": [standardsScale]
+      "(2)(a)": [standardsScale], "(2)(b)": [standardsScale], "(3)": [standardsScale]
     },
     "123P:r9": {
       "": [projectionsMap], "(1)": [projectionsMap], "(1)(a)": [projectionsMap],
