@@ -233,7 +233,7 @@ function renderFavorites() {
       <button type="button" class="source-chip" data-favorite-open="${escapeText(key)}" aria-haspopup="dialog">睇返條文</button>
       <label class="favorite-note">備註<textarea rows="3" data-favorite-note="${escapeText(key)}" placeholder="例如：呢款同第 17 條點樣一齊睇？">
 ${escapeText(note)}</textarea></label>
-    </li>`).join("")}</ul>` : `<div class="favorite-entry"><p>暫時未有收藏。撳第 (1)、第 (2) 等款旁邊嘅愛心就可以收藏。Cap. 123P 冇編號款嘅條文，可喺「重點」旁邊收藏。</p><div class="source-row"><a href="#bo">去 BO 條文</a><a href="#cap123a">去 Cap. 123A 專頁</a></div></div>`}
+    </li>`).join("")}</ul>` : `<div class="favorite-entry"><p>暫時未有收藏。撳第 (1)、第 (2) 等款旁邊嘅愛心就可以收藏。Cap. 123P 冇編號款嘅條文，可喺「重點」或摘要旁邊收藏。</p><div class="source-row"><a href="#bo">去 BO 條文</a><a href="#cap123a">去 Cap. 123A 專頁</a></div></div>`}
   </section>`;
 }
 
@@ -2734,7 +2734,7 @@ function renderProvisionTree(entries, headings, section) {
     return `<li class="provision-branch" data-provision-path="${escapeText(path)}">${caption}${heading ? renderProvisionHeading(heading, section, path) : ""}${section === "123A:r42" ? body + forms : forms + body}</li>`;
   }).join("");
   const introduction = typeof headings === "string"
-    ? `<li class="provision-caption">${renderProvisionHeading(headings, section)}</li>` : "";
+    ? `<li class="provision-caption">${renderProvisionHeading(headings, section)}${favoriteMainText && !root.children.has("正文") ? renderFavoriteButton(section) : ""}</li>` : "";
   return `<ol class="provision-tree" role="list">${introduction}${renderItems(root.items, 0)}</ol>`;
 }
 
