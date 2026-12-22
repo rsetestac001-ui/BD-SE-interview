@@ -362,6 +362,27 @@
     `)
   }];
 
+  const repairTestingGuide = "reg123p-repair-testing-guide";
+  boDiagramCatalog[repairTestingGuide] = [{
+    caption: "第 6 條｜同樣做測試，睇目的同程序",
+    ariaLabel: "訂明檢驗按第 3 至 5 條查有冇欠妥同評估安全。驗樓詳細調查見第 17 至 21 條。訂明修葺嘅測試須符合第 7、8 條，按適用標準核實檢驗發現，或證明本身安全或修後安全。原有部位證明安全可以毋須實體修理。確認有危險仍要處理到安全。",
+    viewBox: "0 0 360 250",
+    svg: graphic(250, `
+      ${label(180, 26, "同樣做測試，係驗樓定訂明修葺？", 14.5, 800, ink)}
+      ${card(12, 39, 336, 55, "#e6f2fc", "#356fa2", 8)}
+      ${label(24, 57, "訂明檢驗｜第 3 至 5 條", 12.4, 800, "#16446b", "start")}
+      ${label(24, 76, "查有冇欠妥，評估部位安全（詳細調查見第 17 條）", 10.8, 600, "#16446b", "start")}
+      ${card(12, 104, 336, 84, "#e6f4ec", "#46896b", 8)}
+      ${label(24, 122, "訂明修葺嘅測試｜第 6 至 8 條", 12.4, 800, "#164933", "start")}
+      ${label(24, 140, "第 8(2)(a) 核實檢驗發現", 11, 700, "#164933", "start")}
+      ${label(24, 157, "第 8(2)(b) 證明本身安全或修後安全", 11, 700, "#164933", "start")}
+      ${label(24, 175, "第 7 條管範圍，第 8 條管測試目的同標準", 10.8, 600, "#164933", "start")}
+      ${card(12, 198, 336, 40, "#fff3d6", "#c39234", 8)}
+      ${label(180, 214, "證明本身安全，可以毋須實體修理", 11.4, 800, "#664100")}
+      ${label(180, 230, "確認有危險，仍須處理到安全", 11.4, 800, "#664100")}
+    `)
+  }];
+
   // SVG 4: Reg. 15–21 Detailed Investigation Decision Tree
   const diDecision = "reg123p-di-decision";
   boDiagramCatalog[diDecision] = [{
@@ -536,7 +557,7 @@
       "(2)(a)": [standardsScale], "(2)(b)": [standardsScale], "(2)(c)": [standardsScale],
       "(2)(d)": [standardsScale], "(3)": [standardsScale]
     },
-    "123P:r6": { "": [standardsScale], "正文": [standardsScale] },
+    "123P:r6": { "": [repairTestingGuide], "正文": [repairTestingGuide] },
     "123P:r7": { "": [standardsScale], "正文": [standardsScale] },
     "123P:r8": {
       "": [standardsScale], "(1)": [standardsScale], "(2)": [standardsScale],
