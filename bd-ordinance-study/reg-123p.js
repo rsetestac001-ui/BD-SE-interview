@@ -364,15 +364,16 @@
   { boRefs: ["§30E"], forms: [["修訂修葺建議", "只負責監修嘅 QP 喺新情況揭露或發生後 7 日內交 BA。同日派副本，詳見第 30(4) 條。規例冇訂指明表格編號。", "code"]] });
 
   section(24, "4", "委任監修代表要交咩？使唔使用 MBI2？", [
-    ["(1)", "負責監修嘅 RI 可以委任代表代佢做監修工作。"],
+    ["(1)", "監修 RI 可以委任代表按監督建議落場查修葺工序、做紀錄同向 RI 匯報。修停車場主樑時，1 級代表可以查鋼筋除鏽。補砂漿前查鋼筋同石屎底材屬第 2 級監督，首次要 RI 親自查。"],
     ["(2)", "監修 RI 要喺正式委任代表前最少 7 日書面通知 BA。呢項通知無指明 MBI 表格。第 28(1) 條嘅 MBI2 係提名另一位 RI 暫代監修時用。"],
     ["(3)", "已作出嘅委任有變動，例如代表離任，RI 喺變動日期之後 7 日內書面通知 BA。委任新代表按第 24(2) 條辦。"],
     ["(4)", "委任通知要列出代表嘅個人資料、資格同經驗。"],
     ["(5)", "有代表幫手之後，原監修 RI 本人仍然對監督訂明修葺負責。"]
   ], "代表可以分擔監工工作。整單修葺嘅監督責任仍由受委任 RI 承擔。", "RI 想委任現場代表，下星期一開始做，就要喺委任前最少 7 日書面報 BA。RI 因病或離港要搵另一位 RI 暫代，睇第 28 條。",
   { boRefs: ["§30D"], forms: [["委任監修代表書面通知", "第 24(2) 條。監修 RI 喺委任前最少 7 日交 BA，列代表資料、資格同經驗。無指明 MBI 表格。第 28(1) 條嘅 MBI2 用於提名暫代 RI。", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISc.pdf#page=14"]],
-    principleSources: { "(2)": [["屋宇署《作業守則》第 2.1(j)、(m) 段", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISc.pdf#page=14"], ["屋宇署監督人員隊伍代表委任確認書（附件 A2）", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnbi/PNBI010.pdf#page=54"]] },
+    principleSources: { "(1)": [["屋宇署《作業守則》附錄六表 2｜RI 首次檢驗", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISc.pdf#page=91"], ["屋宇署《作業守則》附錄六表 3｜S1、S4、S6、S7", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISc.pdf#page=94"]], "(2)": [["屋宇署《作業守則》第 2.1(j)、(m) 段", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISc.pdf#page=14"], ["屋宇署監督人員隊伍代表委任確認書（附件 A2）", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/practice-notes-and-circular-letters/pnbi/PNBI010.pdf#page=54"]] },
     quiz: [
+      ["主樑補砂漿前要首次做 S6 檢查，邊個要親自睇？","監修 RI","1 級代表","承建商","S6 屬第 2 級監督，首次檢驗要由 RI 親自做。之後可由 2 級代表按監督建議跟進。","(1)"],
       ["可唔可以先委任監修代表，7 日內再補通知 BA？","唔可以，要最少提前 7 日書面通知","可以，事後 7 日內就得","可以，代表係公司職員就得","第 24(2) 條講事前通知。第 24(3) 條另講已作出嘅委任有變動。","(2)"],
       ["原監修 RI 繼續負責，只係委任代表幫手監工，要交 MBI2 嗎？","交第 24(2) 條書面通知","交第 28(1) 條 MBI2","口頭通知就得","第 24(2) 條係委任代表前最少 7 日書面通知。第 28(1) 條先係提名另一位 RI 暫代之後 7 日內交 MBI2。","(2)"]
     ] });
