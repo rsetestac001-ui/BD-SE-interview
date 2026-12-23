@@ -643,7 +643,7 @@
     "123P:r22": { "": [amendClock], "(1)": [amendClock], "(2)": [amendClock] },
     "123P:r23": { "": [amendClock], "(1)": [amendClock], "(2)": [amendClock] },
     "123P:r24": {
-      "": [rolesSwap], "(1)": [rolesSwap], "(2)": [rolesSwap], "(3)": [rolesSwap], "(4)": [rolesSwap], "(5)": [rolesSwap]
+      "": [rolesSwap], "(2)": [rolesSwap], "(3)": [rolesSwap], "(4)": [rolesSwap], "(5)": [rolesSwap]
     },
     "123P:r25": { "": [rolesSwap], "(1)": [rolesSwap], "(2)": [rolesSwap], "(2)(a)": [rolesSwap], "(2)(b)": [rolesSwap], "(3)": [rolesSwap] },
     "123P:r26": { "": [rolesSwap], "正文": [rolesSwap] },
