@@ -41,8 +41,12 @@ const reg123pSection4Overview = [
   "- **3.7 辨認違例建築工程（UBW）**：主動目測記錄，通報見第 12(2)(a)(v) 條。"
 ].join("\n");
 
+const reg123pFireBoundary = "**MBIS 查逃生、消防救援進出同耐火分隔。** 消防喉轆、花灑、火警鐘同滅火筒等消防裝置及設備（FSI），本身嘅檢查、測試同保養另外按消防處制度處理。";
+const reg123pEscapeLighting = "**出口牌同照明點分？** RI 要記錄出口指示牌有冇壞或缺失、走火路照明夠唔夠。若屬 FSI，應急燈或出口牌斷電後仲著唔著、電池同後備供電表現，就由註冊消防裝置承辦商按消防處要求測試。";
+
 const reg123pCommonPartsChecklist = [
   "公用部分通知（BO §30B(3)）涵蓋公用部分（**附表 1**）同埋**公用外牆**（**附表 2**），唔包公用窗（第 4(1)(e) 條）。五類通知 **(a)–(e)** 同附表 1／2 總覽表已放喺 **第 4(1) 條**；下面 7 張卡片收齊現場核對細項（涉及外牆已標明「公用／私家」）。",
+  reg123pFireBoundary + " " + reg123pEscapeLighting,
   "###? ① 結構構件：附表 1／2 第 1 項 ＝ 守則 3.4（13 類構件 × 9 類欠妥）",
   "**先記對應：** 呢 13 類就係**附表 1 第 1 項（公用結構，外牆除外）**同**附表 2 第 1 項（外牆結構：本頁指公用，私家外牆通知亦用同一套）**嘅實務展開。**同一件伸出物可以有兩種檢查**：結構查承托同受力；外牆附屬物查失修、鏽蝕同固定件。懸臂簷篷要查板同根部，有外加支架或固定件亦一併查。",
   "- **13 類結構構件（守則 3.4.1｜驗咩位置）**",
@@ -93,7 +97,10 @@ const reg123pMbisSources = {
   structure: ["作業守則 3.4｜結構構件及欠妥", `${reg123pCode}#page=25`],
   structuralEmergency: ["作業守則 3.4.3｜結構緊急情況及跟進", `${reg123pCode}#page=29`],
   transfer: ["作業守則 3.4.2(C)｜轉移板及轉移樑", `${reg123pCode}#page=29`],
-  fire: ["作業守則 3.5｜消防安全設施", `${reg123pCode}#page=30`],
+  fire: ["屋宇署《作業守則》3.5｜消防安全設施", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISc.pdf#page=30"],
+  fireScope: ["屋宇署《作業守則》3.1.3｜消防裝置本身嘅檢驗範圍", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISc.pdf#page=17"],
+  fireInstallationTests: ["消防處《消防裝置及設備守則》2.9–2.10｜應急照明及出口牌測試", "https://www.hkfsd.gov.hk/eng/source/safety/File2022.pdf#page=100"],
+  fireInstallationDuties: ["消防處｜Cap. 95B 第 8(1) 條裝置保養及每 12 個月檢查", "https://www.hkfsd.gov.hk/eng/education/cep_edu/cep/building_ep/"],
   drainage: ["作業守則 3.6｜排水系統", `${reg123pCode}#page=34`],
   drainageInvestigation: ["作業守則 4.4｜排水詳細調查", `${reg123pCode}#page=43`],
   inspectionRecords: ["作業守則附錄 XI｜現場檢驗紀錄表", `${reg123pCode}#page=116`],
@@ -106,7 +113,7 @@ const reg123pMbisSources = {
 const reg123pPrincipleSources = {
   r4: {
     "(1)": ["external", "structure", "fire", "drainage", "ubw"],
-    "(1)(a)": ["structure", "external", "fire", "drainage", "drainageInvestigation", "ubw", "inspectionRecords", "projections", "report"],
+    "(1)(a)": ["structure", "external", "fire", "fireScope", "fireInstallationTests", "drainage", "drainageInvestigation", "ubw", "inspectionRecords", "projections", "report"],
     "(1)(b)": ["external", "concealedExternal", "structure", "transfer"],
     "(1)(c)": ["external", "structure"],
     "(1)(d)": ["external", "concealedExternal"],
@@ -117,7 +124,7 @@ const reg123pPrincipleSources = {
   r17: { "(a)": ["structuralEmergency", "investigation"], "(b)": ["investigation"] },
   Schedule1: {
     "第 1 項": ["structure", "transfer"],
-    "第 2 項": ["fire"], "第 2 項(a)": ["fire"], "第 2 項(b)": ["fire"], "第 2 項(c)": ["fire"],
+    "第 2 項": ["fire", "fireScope", "fireInstallationTests", "fireInstallationDuties"], "第 2 項(a)": ["fire", "fireInstallationTests"], "第 2 項(b)": ["fire", "fireScope"], "第 2 項(c)": ["fire"],
     "第 3 項": ["drainage"],
     "第 4 項": ["external"]
   },
@@ -363,9 +370,19 @@ const reg123pClausePrinciples = {
   },
   Schedule1: {
     "第 1 項": ["按第 4(1)(a) 條驗公用結構連飾面（外牆除外，見上圖綠色分區）。下面 3 張卡片收齊 MBIS 守則結構檢查細項。\n**例子**　公用轉移板／懸臂簷篷被假天花遮住，記得撳開「有遮蓋點驗？」睇 100%／30% 要求。", ...reg123pStructuralChecks].join("\n"),
-    "第 2 項": "消防安全設施分三類：① **逃生途徑**（人點走）、② **消防救援進出**（消防點入嚟）、③ **耐火結構**（牆門頂唔頂得住火）。\n**例子**　防煙門唔識自動閂實，或者後巷塞滿雜物，就分別中 (c) 同 (b)。",
-    "第 2 項(a)": "**逃生途徑（Means of Escape）**：畀住戶發生火警時安全走佬。\n###? 守則 3.5.2(B)｜必查項目\n- 出口指示牌及應急照明\n- 樓梯及走火路線嘅欄杆、扶手\n- 門打開時會唔會阻住通道、走火路有冇雜物阻塞、梯級有冇損壞",
-    "第 2 項(b)": "**消防及救援進出途徑**：畀消防員帶裝備趕入嚟救人救火。\n###? 守則 3.5.2(C)｜必查 4 項\n- 屋外通道有冇阻塞（尤其後巷）\n- 樓內通往消防員升降機大堂嘅路有冇阻塞\n- 緊急車輛通道（EVA）有冇失修\n- 消防員升降機大堂嘅完整性有冇受損",
+    "第 2 項": [
+      reg123pFireBoundary,
+      "- **逃生途徑（MOE）**　查走火樓梯、走廊同出口有冇阻塞，梯級扶手有冇壞，門扇有冇阻路，出口牌有冇壞或唔見，照明夠唔夠。",
+      "- **消防救援進出（MOA）**　查後巷同入樓通道有冇塞、緊急車輛通道有冇失修、通往消防員升降機大堂嘅路同大堂本身有冇問題。",
+      "- **耐火構造（FRC）**　查防火門能唔能夠關好、防火牆或樓板嘅穿喉位有冇破壞耐火分隔。",
+      reg123pEscapeLighting,
+      "**同一層嘅例子**　走火門嘅閉門器壞咗、出口牌唔見咗，RI 要記錄。旁邊喉轆有冇足夠水壓，交畀註冊消防裝置承辦商測試。業主要保持 FSI 有效運作，並按 Cap. 95B 第 8(1) 條安排註冊承辦商每 12 個月最少檢查一次。"
+    ].join("\n"),
+    "第 2 項(a)": [
+      "**逃生途徑（MOE）** 畀住戶火警時安全離開。RI 查走廊、樓梯同出口有冇阻塞，門扇有冇阻路，梯級、扶手同欄杆有冇損壞。",
+      reg123pEscapeLighting
+    ].join("\n"),
+    "第 2 項(b)": "**消防及救援進出途徑**：畀消防員帶裝備趕入嚟救人救火。\n###? 守則 3.5.2(C)｜必查 4 項\n- 屋外通道有冇阻塞（尤其後巷）\n- 樓內通往消防員升降機大堂嘅路有冇阻塞\n- 緊急車輛通道（EVA）有冇失修\n- 消防員升降機大堂嘅完整性有冇受損\n**例子**　通往消防員升降機大堂嘅走廊塞滿雜物，RI 要記錄。升降機機件同操作測試另按升降機制度處理。",
     "第 2 項(c)": "**耐火結構（Fire Resisting Construction）**：頂住火勢唔好蔓延入走火路。\n###? 守則 3.5.2(D)｜現場檢查清單\n- 耐火物料有冇失修，穿過防火分隔牆或樓板嘅風喉及其他裝備有冇破壞耐火分隔。\n- 防火門門鉸、玻璃、閉門器同門身狀況。防火門同耐火玻璃嘅耐火能力足唔足夠。\n- 走火樓梯及大堂入面嘅非緊急電線、電纜或電錶有冇足夠防火保護。\n- 樓梯圍封及受保護大堂嘅牆、窗、門有冇損壞。防火閘或防火捲閘有冇被阻擋。樓梯頂通風口有冇損壞或阻塞。",
     "第 3 項": "涵蓋**地上同地下排水系統嘅共用排水喉及固定件**（連**外牆（公用／私家）**上嘅共用喉、公用管槽、防虹吸管及通氣管）。\n###? 守則 3.6.2(A)｜逐項查排水欠妥\n- 渠管同隔氣彎有冇鏽蝕、漏水、變形、移位、破損、淤塞或駁錯，地下渠亦要查。\n- 金屬托架有冇鏽蝕、鬆脫或斷裂。沙井、化糞池、地面渠、地面排水口同集水井有冇損壞或塞住。\n- 渠管或通氣管頂嘅格柵有冇缺失。進氣口嘅雲母活瓣有冇老化或缺失。\n- 私人處所內嘅公用外露渠或公用直槽渠管，可由私人處所每隔最多 3 層同喺管槽出口觀察。亦可採用 CCTV 等可行方法，仍須評估整體狀況。\n**例子**　公用直渠條鐵碼鏽到鬆脫，就算喉管未漏都要記錄潛在滲漏風險。",
     "第 4 項": "明文涵蓋**金屬閘、圍牆、防護欄障、護牆、欄杆同天窗**。\n###? 守則 3.3.2｜現場檢查要點\n- 金屬閘查鉸、路軌、導軌、限位器、防脫軌裝置、鋼柱同固定件。\n- 圍欄查失修、鏽蝕同固定位置。防護欄障、欄杆同護牆按構造查玻璃、固定件、扶欄及密封膠。\n- 公用部分天窗屬守則 3.3.1 嘅外部構件範圍。",
