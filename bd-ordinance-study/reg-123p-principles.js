@@ -41,7 +41,7 @@ const reg123pSection4Overview = [
   "- **3.7 辨認違例建築工程（UBW）**：主動目測記錄，通報見第 12(2)(a)(v) 條。"
 ].join("\n");
 
-const reg123pFireBoundary = "**MBIS 查逃生、消防救援進出同耐火分隔。** 消防喉轆、花灑、火警鐘同滅火筒等消防裝置及設備（FSI），本身嘅檢查、測試同保養另外按消防處制度處理。";
+const reg123pFireBoundary = "**被動式防火（Passive Fire Protection）靠建築分隔擋火煙。主動式消防（Active Fire Protection）靠系統偵測、警報、控煙或滅火。** 驗樓時，RI 查逃生、消防救援進出同耐火構造。消防裝置及設備（FSI）本身嘅檢查、測試同保養另按消防處要求做。";
 const reg123pEscapeLighting = "**出口牌同照明點分？** RI 要記錄出口指示牌有冇壞或缺失、走火路照明夠唔夠。若屬 FSI，應急燈或出口牌斷電後仲著唔著、電池同後備供電表現，就由註冊消防裝置承辦商按消防處要求測試。";
 
 const reg123pCommonPartsChecklist = [
@@ -99,6 +99,7 @@ const reg123pMbisSources = {
   transfer: ["作業守則 3.4.2(C)｜轉移板及轉移樑", `${reg123pCode}#page=29`],
   fire: ["屋宇署《作業守則》3.5｜消防安全設施", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISc.pdf#page=30"],
   fireScope: ["屋宇署《作業守則》3.1.3｜消防裝置本身嘅檢驗範圍", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISc.pdf#page=17"],
+  fireProtectionTypes: ["屋宇署《建築物消防安全守則》｜被動及主動消防安全設施", "https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/fs_code2011_c.pdf#page=234"],
   fireInstallationTests: ["消防處《消防裝置及設備守則》2.9–2.10｜應急照明及出口牌測試", "https://www.hkfsd.gov.hk/eng/source/safety/File2022.pdf#page=100"],
   fireInstallationDuties: ["消防處｜Cap. 95B 第 8(1) 條裝置保養及每 12 個月檢查", "https://www.hkfsd.gov.hk/eng/education/cep_edu/cep/building_ep/"],
   drainage: ["作業守則 3.6｜排水系統", `${reg123pCode}#page=34`],
@@ -113,7 +114,7 @@ const reg123pMbisSources = {
 const reg123pPrincipleSources = {
   r4: {
     "(1)": ["external", "structure", "fire", "drainage", "ubw"],
-    "(1)(a)": ["structure", "external", "fire", "fireScope", "fireInstallationTests", "drainage", "drainageInvestigation", "ubw", "inspectionRecords", "projections", "report"],
+    "(1)(a)": ["structure", "external", "fire", "fireScope", "fireProtectionTypes", "fireInstallationTests", "drainage", "drainageInvestigation", "ubw", "inspectionRecords", "projections", "report"],
     "(1)(b)": ["external", "concealedExternal", "structure", "transfer"],
     "(1)(c)": ["external", "structure"],
     "(1)(d)": ["external", "concealedExternal"],
@@ -124,7 +125,7 @@ const reg123pPrincipleSources = {
   r17: { "(a)": ["structuralEmergency", "investigation"], "(b)": ["investigation"] },
   Schedule1: {
     "第 1 項": ["structure", "transfer"],
-    "第 2 項": ["fire", "fireScope", "fireInstallationTests", "fireInstallationDuties"], "第 2 項(a)": ["fire", "fireInstallationTests"], "第 2 項(b)": ["fire", "fireScope"], "第 2 項(c)": ["fire"],
+    "第 2 項": ["fire", "fireScope", "fireProtectionTypes", "fireInstallationTests", "fireInstallationDuties"], "第 2 項(a)": ["fire", "fireInstallationTests"], "第 2 項(b)": ["fire", "fireScope"], "第 2 項(c)": ["fire"],
     "第 3 項": ["drainage"],
     "第 4 項": ["external"]
   },
