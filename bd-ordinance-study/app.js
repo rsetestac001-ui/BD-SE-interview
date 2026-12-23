@@ -764,7 +764,7 @@ function setRoute(moveFocus = false) {
     title: "Cap. 123A–123Q 14 條附屬規例專頁"
   } : comparison);
   document.querySelector("#crumb").textContent = current === "favorites" ? "收藏" : course.name;
-  document.title = `${current === "favorites" ? "收藏" : course.title}｜BD 面試研習室`;
+  document.title = `${current === "favorites" ? "收藏" : course.title}｜BD 研習室`;
   for (const link of navigation) {
     const active = link.dataset.route === current || (link.dataset.route === "regs" && isRegRoute);
     if (active) link.setAttribute("aria-current", "page");
