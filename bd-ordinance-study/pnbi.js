@@ -12,6 +12,7 @@ globalThis.regModules.pnbi = (() => {
 
   const provisions = {
     n1: {
+      quickQuestion: "PNBI、作業守則同其他技術指引點樣一齊用？",
       part: "1",
       title: "適用作業備考、守則及技術文件索引",
       enTitle: "Practice Notes, Code of Practice and Technical Guidelines for MBIS and MWIS",
@@ -25,7 +26,7 @@ globalThis.regModules.pnbi = (() => {
       ],
       principle: "點解要有 PNBI 1？因為 BO §30B–§30F 同 Cap. 123P 只寫法律骨架（邊個驗、幾時交表、要負咩責），真正落場點寫報告、點報表格、點防圍標，屋宇署就用 PNBI 同作業守則講清楚。PNBI 1 就係總目錄，幫你串起法例、守則、PNAP 同 PNRC。\n**例子** 大廈收到 MBIS 通知後要搭棚修補外牆批盪同換鋁窗。RI 唔可以話「我跟足 Cap. 123P 就夠」——搭棚防塵網要睇 APP-70／PNRC 26，圍板行人通道要睇 APP-23／PNRC 4，換鋁窗細節要睇 APP-116／PNRC 47，而係咪屬小型工程就要對 APP-147／PNRC 71。",
       clausePrinciples: {
-        "(1)": "法例、守則同 PNBI 三層分工：BO 同 Cap. 123P 係法律底線；作業守則係技術標準（例如點揭露、點取芯、修窗螺絲尺寸）；PNBI 係實務行政操作指引（例如交表格式、報告樣本、換人流程）。\n**例子** 業主問「點解你話一定要用 5 mm 不鏽鋼螺絲換窗鉸？法例條文都冇寫數字」。QP 可以直接講：Cap. 123P 第 7 條要求按作業守則修窗，而 PNBI 10 整合入 2023 年版守則 11.1.6 就寫明呢個強制規格。",
+        "(1)": "法例、守則同 PNBI 三層分工：BO 同 Cap. 123P 係法律底線；作業守則係技術標準（例如點揭露、點取芯、修窗螺絲尺寸）；PNBI 係實務行政操作指引（例如交表格式、報告樣本、換人流程）。\n**例子** 業主問「換不鏽鋼窗鉸，用螺絲定鉚釘？」按 2023 年版《作業守則》11.1.5–11.1.7，可以用直徑至少 5 mm 嘅不鏽鋼螺絲，或者直徑至少 4.8 mm 嘅不鏽鋼鉚釘。",
         "(2)": "舊樓修葺好易踩入其他建築規管（例如拆卸僭建、改動消防門、鋪外牆瓦仔）。如果 RI／承建商以為做 MBIS 就可以唔理 PNAP／PNRC，地盤安全、石棉或小型工程呈交隨時出事。\n**例子** 驗樓發現舊式天台石棉瓦棚要拆，RI 同承建商就要按 ADV-1／PNRC 15 同環保署規定搵註冊石棉承辦商處理，唔可以普通泥水佬一鎚扑爛。",
         "(3)": "附錄 I 係 2012 年計劃啟動時編製嘅「常用參考清單」，方便新手一次過知道邊啲 PNAP／PNRC 同舊樓維修有關；但十年嚟好多 PNAP 已經更新，實務上一定要去屋宇署索引核對現行版本。\n###? 附錄 I 列出嘅三大類主題速覽（點開查對）\n- **A 行政（ADM）**：ADM-1／PNRC 1（有效備考）、ADM-3（緊急聯絡）、ADM-5／PNRC 74（呈交）、ADM-11／PNRC 19（地址變更）、ADM-13／PNRC 31（安全質量）、ADM-18／PNRC 49（地盤審核）、ADM-20（中央資料庫）。\n- **B 規例（APP）**：APP-7（註冊）、APP-13／PNRC 25（完工入伙紀錄）、APP-16（覆面）、APP-21／PNRC 6（拆卸安全）、APP-23／PNRC 4（圍板及龍門架）、APP-37（幕牆窗牆）、APP-39／PNRC 73（查圖）、APP-45／PNRC 33（鋼筋試驗）、APP-47（違例改建）、APP-48（合資格監督）、APP-52（畀圖承建商）、APP-53（建造規例）、APP-60／PNRC 2（指明表格）、APP-70／PNRC 26（棚架膠布）、APP-86（非承重間隔）、APP-102（上蓋安全）、APP-105／PNRC 60（滲水）、APP-107（地盤安全）、APP-110（欄障）、APP-116／PNRC 47（鋁窗）、APP-118／PNRC 48（建材試驗）、APP-138／PNRC 59（承建商 AS 及暫離）、APP-141（AP／RSE／RGE 分工）、APP-145（消防安全）、APP-146／PNRC 68（大型金屬閘）、APP-147–149／PNRC 69, 71, 72（小型工程制度、註冊及 AS）。\n- **C 忠告（ADV）**：ADV-1／PNRC 15（石棉）、ADV-2（法例及刊物）、ADV-4／PNRC 17（滋擾）、ADV-5／PNRC 21（熱帶硬木）、ADV-11／PNRC 30（吊船）、ADV-13（掘路通知）、ADV-14（外部檢驗設施）、ADV-15／PNRC 41（紮鐵）、ADV-18／PNRC 43（防貪）、ADV-19（建拆廢物）、ADV-24（廚廁地台去水）、ADV-29（支付安全計劃）、ADV-31／PNRC 67（濕貼外牆磚）。\n**例子** 業主想喺大廈外牆重鋪紙皮石，RI 查返附錄 I 就知要對 ADV-31／PNRC 67 濕貼外牆磚指引，確保拉拔測試同施工質量合標。"
       },
@@ -47,6 +48,7 @@ globalThis.regModules.pnbi = (() => {
       ]
     },
     n2: {
+      quickQuestion: "點樣招標、申報利益衝突同防圍標？",
       part: "1",
       title: "招標程序、防圍標及誠信防貪安排",
       enTitle: "Engagement of RI, QP and Registered Contractors — Integrity and Anti-Collusion",
@@ -86,6 +88,7 @@ globalThis.regModules.pnbi = (() => {
       ]
     },
     n3: {
+      quickQuestion: "用邊張表？交之前要核對啲乜？",
       part: "2",
       title: "指明表格、現行版本與交件前六項核對",
       enTitle: "Specified Forms for MBIS and MWIS",
@@ -97,7 +100,7 @@ globalThis.regModules.pnbi = (() => {
         ["MBI2", "監修 RI 因病或離港提名另一 RI 短期暫代，須於提名後 7 日內交 BA（Cap. 123P 第 28 條）", "mbisForms"],
         ["MBI3 / MBI3a", "驗樓 RI 驗完後 7 日內交 BA 連檢驗報告：要修葺用 MBI3；毋須修葺用 MBI3a（Cap. 123P 第 12 條）", "mbisForms"],
         ["MBI4", "監修 RI 修葺完成後 14 日內交 BA 連完工報告（Cap. 123P 第 13 條）", "mbisForms"],
-        ["MBI5", "驗樓／監修 RI 報告違例建築工程（UBW）或緊急情況等指明用途", "mbisForms"],
+        ["MBI5", "須修葺兼另委監修 RI 時，原驗樓 RI 喺修葺完工後 14 日內交 BA，核證自己並非承建商嘅合夥人、董事或 AS（Cap. 123P 第 12(3) 條）", "mbisForms"],
         ["WI1 / WI2 / WI3", "2018 年起驗窗合併表格：WI1（毋須修／同一 QP 驗兼修，14 日內）；WI2（兩位 QP 分工，驗窗 QP 驗完 7 日內連報告）；WI3（監修 QP 修完 14 日內）", "mwisForms"]
       ],
       entries: [
@@ -132,6 +135,7 @@ globalThis.regModules.pnbi = (() => {
       ]
     },
     n4: {
+      quickQuestion: "RI 辭任、被炒或病假，邊個報、幾時停工？",
       part: "2",
       title: "換任、短期暫代、停止行事與復工",
       enTitle: "Change of Appointment, Temporary Nomination and Cessation of Acting",
@@ -153,7 +157,7 @@ globalThis.regModules.pnbi = (() => {
       clausePrinciples: {
         "(1)": "「正式換人」嘅權力永遠喺業主／法團（委託人）手上，唔係原 RI／QP 私下將單生意轉賣畀第二間公司就算。新 RI 接手後 7 日內交 MBI1，屋宇署紀錄先會正式轉名。\n**例子** 法團唔滿意原本嘅驗樓 RI 拖延半年未交報告，決定終止合約並委任新 RI。新 RI 接任後 7 日內要交 MBI1，而原 RI 亦要喺停止行事後 7 日內書面通知 BA。",
         "(2)": "點解監修人一走就要停工？因為訂明修葺冇監修 RI／QP 睇住，承建商偷工減料或做錯工法冇人把關。Cap. 123P 第 29 條就係用「未有新委任兼通知 BA 唔准復工」嚟迫各方盡快補位。\n**例子** 監修 RI 因同承建商就修補石屎質素鬧翻而辭職並報 BA，承建商唔可以照舊開工等法團慢慢搵人——必須停工，直至法團委任新監修 RI 並完成通知。",
-        "(3)": "呢個係面試最易中伏位：好多考生以為「RI 可以搵人代、QP 唔得」，其實唔係全部 RI 都得——**驗樓 RI 唔得，只有監修 RI 先得**！因為驗樓要求 RI 親自檢驗（BO §30D(4)），唔容許搵代打。\n**例子** 驗樓 RI 打算放兩個月大假，想用 MBI2 叫拍檔幫佢代驗樓，屋宇署唔會接受；要麼等佢返嚟親自驗，要麼由業主正式換另一位 RI。",
+        "(3)": "呢個係面試最易中伏位：好多考生以為「RI 可以搵人代、QP 唔得」，其實唔係全部 RI 都得——**驗樓 RI 唔得，只有監修 RI 先得**！因為驗樓要求 RI 親自檢驗（BO §30D(3)(a)），同埋第 30D(9) 條禁止自行提名另一位 RI 暫代驗樓。\n**例子** 驗樓 RI 打算放兩個月大假，想用 MBI2 叫拍檔幫佢代驗樓，屋宇署唔會接受；要麼等佢返嚟親自驗，要麼由業主正式換另一位 RI。",
         "(4)": "雙向確認（兩位 RI 一齊簽 MBI2）加「終止後 7 日內書面報 BA」，確保屋宇署喺任何一日都清清楚楚知道邊位 RI 要為地盤負法定責任，唔會出現「兩邊推莊」嘅空窗期。\n**例子** 如果原監修 RI 復工後唔記得 7 日內書面通知 BA 終止暫代，紀錄上暫代 RI 仍然掛住名，萬一地盤出意外就會引發權責爭議。"
       },
       quiz: [
@@ -168,6 +172,7 @@ globalThis.regModules.pnbi = (() => {
       ]
     },
     n5: {
+      quickQuestion: "公司做 QP，邊個親自驗窗？換 AS 點報？",
       part: "2",
       title: "公司做 QP、AS 親自驗窗及更換 AS 資料",
       enTitle: "Body Corporate / Firm as Qualified Person and Authorized Signatory (AS)",
@@ -200,6 +205,7 @@ globalThis.regModules.pnbi = (() => {
       ]
     },
     n6: {
+      quickQuestion: "封窗露台、簷篷同護牆，邊個負責驗？",
       part: "3",
       title: "伸出物通知對象及開放式露台／護牆分界",
       enTitle: "Projections — Recipients of Statutory Notices and Balconies / Verandahs",
@@ -231,6 +237,7 @@ globalThis.regModules.pnbi = (() => {
       ]
     },
     n7: {
+      quickQuestion: "驗樓報告寫啲乜？SC1–SC9 要唔要交？",
       part: "3",
       title: "驗樓檢驗報告、SC1–SC9 核對表及抽查",
       enTitle: "Building Inspection Report, Self-Checklists SC1–SC9 and Audit",
@@ -271,6 +278,7 @@ globalThis.regModules.pnbi = (() => {
       ]
     },
     n8: {
+      quickQuestion: "修樓完工報告點分三類工程？要附咩紀錄？",
       part: "3",
       title: "驗樓完工報告、三條工程路線與證據編排",
       enTitle: "Completion Report for Prescribed Repair under MBIS",
@@ -312,6 +320,7 @@ globalThis.regModules.pnbi = (() => {
       ]
     },
     n9: {
+      quickQuestion: "兩位 QP 分工，邊個交驗窗報告同副本？",
       part: "4",
       title: "驗窗檢驗報告提交條件、派副本及逐隻窗欄位",
       enTitle: "Window Inspection Report under MWIS",
@@ -353,6 +362,7 @@ globalThis.regModules.pnbi = (() => {
       ]
     },
     n10: {
+      quickQuestion: "窗要驗邊度？換窗鉸要跟咩規格？",
       part: "4",
       title: "作業守則五次修訂、驗窗檢查及修窗強制規格",
       enTitle: "Amendments to the Code of Practice for MBIS and MWIS (2014–2022 → 2023 Edition)",
