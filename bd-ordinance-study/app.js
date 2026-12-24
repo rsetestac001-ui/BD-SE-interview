@@ -756,17 +756,25 @@ function renderComparison() {
 }
 
 function renderPnbiCourse(mod) {
-  const frameworkSection = mod.framework
-    ? `<section class="framework">${heading(mod.framework.heading)}${studyTable({ ...mod.framework, richCells: true })}${renderRegulationProvisionIndex(mod)}</section>`
-    : "";
+  const noteCards = Object.entries(mod.provisions).map(([key, provision]) => {
+    const section = `PNBI:${key}`;
+    return `<li><button class="source-chip pnbi-note-card" type="button" data-bo-provision="${escapeText(section)}" aria-haspopup="dialog">
+      <strong>${escapeText(boText(section))}</strong>
+      <span>${escapeText(provision.quickQuestion)}</span>
+    </button></li>`;
+  }).join("");
 
   const boBanner = mod.boLinks?.length ? `<section class="reg-bo-bridge" aria-label="主條例及 Cap. 123P 核心對應">
     <div class="detail-label">PNBI 1–10 ↔ BO（Cap. 123）／Cap. 123P 高頻對應條文（點擊即開雙向視窗）</div>
     ${renderRegBoChips(mod.boLinks)}
   </section>` : "";
 
-  return `${frameworkSection}${hero(mod, "pnbi")}
-    <div class="metrics">${mod.metrics.map(([metric, label]) => `<div class="metric"><strong>${escapeText(boText(metric))}</strong><span>${escapeText(boText(label))}</span></div>`).join("")}</div>
+  return `<section aria-labelledby="pnbi-index-title">
+    <h1 id="pnbi-index-title">${escapeText(mod.framework.heading)}</h1>
+    <ul class="pnbi-note-grid">${noteCards}</ul>
+    <button class="source-chip" type="button" data-principle-section="123P:r30" data-principle-path="(1)" aria-haspopup="dialog">睇 Cap. 123P 第 30 條交表同派副本限期</button>
+  </section>
+  <details class="bo-provision-index"><summary>流程圖、條文對照同分題溫習</summary>
     ${boBanner}
     ${mod.workflow ? `<section class="course-workflow" aria-label="PNBI 1–10 運作流程圖">
       ${heading(mod.workflowTitle ?? "PNBI 1–10 全週期運作流程圖")}
@@ -782,6 +790,7 @@ function renderPnbiCourse(mod) {
       <div class="detail" id="step-detail" role="tabpanel" tabindex="0" aria-labelledby="step-${selectedStep}">${stepDetail(mod, selectedStep)}</div>
     </section>
     ${mod.formsTable ? `<section aria-label="${escapeText(mod.formsTable.heading)}">${heading(mod.formsTable.heading)}${studyTable({ ...mod.formsTable, richCells: true })}</section>` : ""}
+  </details>
     <section>${heading(mod.extraTitle)}
       <div class="accordion">${mod.extras.map(([question, answer]) => `<details><summary>${escapeText(boText(question))}</summary><p>${renderProvisionText(answer)}</p></details>`).join("")}</div>
     </section>
