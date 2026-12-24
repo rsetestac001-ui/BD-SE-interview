@@ -8,11 +8,6 @@
       <path d="M${x - 4} ${y - 6}h8l-4 6Z" fill="${connector}"/>`;
   }
 
-  function arrowRight(x1, y, x2) {
-    return `<path d="M${x1} ${y}H${x2 - 6}" fill="none" stroke="${connector}" stroke-width="2" stroke-linecap="round"/>
-      <path d="M${x2 - 6} ${y - 4}v8l6-4Z" fill="${connector}"/>`;
-  }
-
   function label(x, y, text, size = 14, weight = 700, fill = ink, anchor = "middle") {
     return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${escapeDiagramText(text)}</text>`;
   }
@@ -529,55 +524,91 @@
     `)
   }];
 
-  // SVG 7: Reg. 30 Copy Distribution Arrow Map
   const copyArrows = "reg123p-copy-arrows";
+  const filingDeadlines = [
+    {
+      name: "MBIS 驗樓／修樓",
+      color: "#1f6145",
+      fill: "#e7f3ec",
+      forms: "https://www.bd.gov.hk/tc/resources/forms/form_mbis.html",
+      rows: [
+        ["MBI3／3a ＋ 檢驗報告", "驗樓 RI → BD｜驗樓完成後 7 日內（第 12(2) 條）", [
+          "驗樓 RI → 委託驗樓人｜驗樓完成後 7 日內",
+          "驗樓 RI → 另一位監修 RI（須修葺）｜交 BD 後",
+          "2 個月內或開工前，以較早為準",
+          "監修 RI → 承建商（須修葺）｜開工前"
+        ]],
+        ["修樓方案有改動｜修訂建議", "監修 RI → BD｜新情況揭露或發生後 7 日內（第 22(2) 條）", [
+          "監修 RI → 承建商及委託修樓人｜交 BD 同日"
+        ]],
+        ["MBI4 ＋ 完工報告", "監修 RI → BD｜修樓完成後 14 日內（第 13(2) 條）", [
+          "監修 RI → 委託修樓人｜交 BD 同日"
+        ]],
+        ["MBI5｜另委一位 RI 監修時加交", "原驗樓 RI → BD｜修樓完成後 14 日內（第 12(3) 條）", [
+          "第 30 條冇訂 MBI5 副本嘅派送要求"
+        ]]
+      ]
+    },
+    {
+      name: "MWIS 驗窗／修窗",
+      color: "#2f6b9e",
+      fill: "#e8f2fc",
+      forms: "https://www.bd.gov.hk/tc/resources/forms/form_mwis.html",
+      rows: [
+        ["WI1｜驗完毋須修窗", "驗窗 QP → BD｜驗窗完成後 14 日內（第 14(1) 條）", [
+          "驗窗 QP → 委託驗窗人｜交 BD 同日"
+        ]],
+        ["WI1｜同一 QP 驗窗兼監修", "驗窗兼監修 QP → BD｜修窗完成後 14 日內（第 14(2) 條）", [
+          "同一 QP → 委託修窗人｜交 BD 同日"
+        ]],
+        ["WI2 ＋ 檢驗報告｜兩位 QP 分工", "驗窗 QP → BD｜驗窗完成後 7 日內（第 14(4) 條）", [
+          "驗窗 QP → 委託驗窗人｜交 BD 同日",
+          "驗窗 QP → 監修 QP｜交 BD 後 1 個月內",
+          "或開工前，以較早為準",
+          "監修 QP → 承建商｜開工前交檢驗報告",
+          "監修 QP 自己兼任承建商，毋須派畀承建商"
+        ]],
+        ["修窗方案有改動｜修訂建議（兩位 QP 分工）", "監修 QP → BD｜新情況揭露或發生後 7 日內（第 23(2) 條）", [
+          "監修 QP → 委託修窗人｜交 BD 同日",
+          "監修 QP → 承建商（如冇兼任）｜交 BD 同日"
+        ]],
+        ["WI3｜兩位 QP 分工", "監修 QP → BD｜修窗完成後 14 日內（第 14(5) 條）", [
+          "監修 QP → 委託修窗人｜交 BD 同日"
+        ]]
+      ]
+    }
+  ];
+  let filingY = 10;
+  const filingMap = filingDeadlines.map(({ name, color, fill, forms, rows }) => {
+    const headingY = filingY;
+    filingY += 28;
+    const cards = rows.map(([title, submission, copies]) => {
+      const top = filingY;
+      const height = 55 + copies.length * 15;
+      filingY += height + 7;
+      return `
+        ${card(12, top, 336, height, fill, color, 8)}
+        ${label(22, top + 18, title, 12.4, 800, ink, "start")}
+        ${label(22, top + 36, submission, 10.5, 800, "#8b2f24", "start")}
+        ${copies.map((copy, i) => label(22, top + 54 + 15 * i, copy, 11.6, 650, ink, "start")).join("")}`;
+    }).join("");
+    filingY += 5;
+    return `
+      ${pill(12, headingY, 142, 21, name, color, "#ffffff")}
+      <a href="${forms}" target="_blank" rel="noopener noreferrer">
+        ${label(347, headingY + 15, name.slice(0, 4) + " 屋宇署表格 ↗", 10.8, 750, color, "end")}
+      </a>
+      ${cards}`;
+  }).join("");
+
   boDiagramCatalog[copyArrows] = [{
-    caption: "交完 BD，副本幾時派畀邊個？｜第 30 條",
-    ariaLabel: "驗樓 RI 驗完 7 日內派檢驗報告及 MBI3 或 MBI3a 副本予委託人；如有另一監修 RI，於交 BA 後 2 個月內或開工前（較早）派予該 RI。監修 RI 開工前派檢驗文件予承建商，修訂建議同日派承建商，完工文件及修訂建議同日派委託人。驗窗 QP 交 WI1 時同日派委託人；兩位 QP 時，驗窗 QP 交 BA 同日派委託人 WI2 及報告，於 1 個月內或開工前（較早）派另一監修 QP；監修 QP 開工前派報告予承建商（如非自兼），修訂同日派承建商，WI3 及修訂同日派委託人。",
-    viewBox: "0 0 360 398",
-    svg: graphic(398, `
-      <!-- MBIS block -->
-      ${card(14, 12, 332, 174, "#e7f3ec", "#3c8564", 10)}
-      ${pill(26, 22, 134, 21, "MBIS 驗樓／修樓", "#1f6145", "#ffffff")}
-      ${label(26, 62, "驗樓 RI → 委託人", 11.3, 800, ink, "start")}
-      ${arrowRight(142, 58, 168)}
-      ${label(172, 62, "驗完 7 日內（報告＋MBI3/3a）", 10.6, 700, "#8b2f24", "start")}
-
-      ${label(26, 92, "驗樓 RI → 監修 RI", 11.3, 800, ink, "start")}
-      ${arrowRight(142, 88, 168)}
-      ${label(172, 92, "交 BA 後 2 個月或開工前*", 10.6, 700, "#16446b", "start")}
-
-      ${label(26, 122, "監修 RI → 承建商", 11.3, 800, ink, "start")}
-      ${arrowRight(142, 118, 168)}
-      ${label(172, 122, "開工前（報告＋MBI3）", 10.6, 700, ink, "start")}
-      ${label(172, 137, "修訂建議：交 BA 同日", 10.2, 600, muted, "start")}
-
-      ${label(26, 166, "監修 RI → 委託人", 11.3, 800, ink, "start")}
-      ${arrowRight(142, 162, 168)}
-      ${label(172, 166, "完工文件＋修訂：交 BA 同日", 10.6, 700, "#154b34", "start")}
-
-      <!-- MWIS block -->
-      ${card(14, 198, 332, 162, "#e8f2fc", "#3c74a6", 10)}
-      ${pill(26, 208, 134, 21, "MWIS 驗窗／修窗", "#2f6b9e", "#ffffff")}
-      ${label(26, 248, "同一 QP → 委託人", 11.3, 800, ink, "start")}
-      ${arrowRight(142, 244, 168)}
-      ${label(172, 248, "WI1：交 BA 同日", 10.6, 700, "#154b34", "start")}
-
-      ${label(26, 276, "驗窗 QP → 委託人", 11.3, 800, ink, "start")}
-      ${arrowRight(142, 272, 168)}
-      ${label(172, 276, "WI2＋報告：交 BA 同日", 10.6, 700, "#154b34", "start")}
-
-      ${label(26, 304, "驗窗 QP → 監修 QP", 11.3, 800, ink, "start")}
-      ${arrowRight(142, 300, 168)}
-      ${label(172, 304, "交 BA 後 1 個月或開工前*", 10.6, 700, "#8b2f24", "start")}
-
-      ${label(26, 332, "監修 QP → 承建商", 11.3, 800, ink, "start")}
-      ${arrowRight(142, 328, 168)}
-      ${label(172, 332, "非自兼：開工前＋修訂同日", 10.5, 700, ink, "start")}
-      ${label(172, 347, "對委託人：WI3＋修訂同日", 10.2, 600, muted, "start")}
-
-      ${label(180, 381, "* 註：「較早為準」｜驗樓係 2 個月，驗窗係 1 個月！", 11.2, 800, "#6a4300")}
-    `)
+    caption: "幾時交 BD？幾時派副本？｜第 30 條",
+    ariaLabel: filingDeadlines.map(({ name, rows }) =>
+      [name, ...rows.flatMap(([title, submission, copies]) => [title, submission, ...copies])].join("。")
+    ).join("。"),
+    viewBox: `0 0 360 ${filingY}`,
+    interactive: true,
+    svg: graphic(filingY, filingMap)
   }];
 
   Object.assign(regProvisionDiagramMap, {
