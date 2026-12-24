@@ -92,6 +92,8 @@ const reg123pCommonPartsChecklist = [
 
 const reg123pCode = "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf";
 const reg123pMbisSources = {
+  replacementRI: ["屋宇署 PNBI-4｜接替 RI", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnbi/PNBI004.pdf"],
+  mbisAppointmentForm: ["屋宇署表格 MBI1｜RI 委任通知", "https://www.bd.gov.hk/tc/resources/forms/form_mbis.html"],
   external: ["作業守則 3.3｜外部及其他構件", `${reg123pCode}#page=19`],
   concealedExternal: ["作業守則 3.3.2(J)｜被遮蓋外部構件", `${reg123pCode}#page=24`],
   structure: ["作業守則 3.4｜結構構件及欠妥", `${reg123pCode}#page=25`],
@@ -123,6 +125,7 @@ const reg123pPrincipleSources = {
   r5: { "(1)(b)": ["structure", "fire", "drainage"] },
   r12: { "(2)(a)": ["report"], "(2)(a)(i)": ["report"], "(2)(a)(ii)": ["report"], "(2)(a)(v)": ["ubw", "report"] },
   r17: { "(a)": ["structuralEmergency", "investigation"], "(b)": ["investigation"] },
+  r27: { "正文": ["replacementRI", "mbisAppointmentForm"] },
   Schedule1: {
     "第 1 項": ["structure", "transfer"],
     "第 2 項": ["fire", "fireScope", "fireProtectionTypes", "fireInstallationTests", "fireInstallationDuties"], "第 2 項(a)": ["fire", "fireInstallationTests"], "第 2 項(b)": ["fire", "fireScope"], "第 2 項(c)": ["fire"],
@@ -310,6 +313,9 @@ const reg123pClausePrinciples = {
     "(2)(a)": "書面通知送交**監修 RI** 並解釋否決原因，令 RI 知邊方面唔符合。",
     "(2)(b)": "寫清**否決日期**（例如 6 月 12 日），方便按第 25(3) 條確認失效日。",
     "(3)": "**夠 7 日、已正式委任，而 BA 仲未否決：** 第 24、25 條毋須等 BA 批准先可以委任，所以代表可能已經巡查過。假如佢本身唔夠資格做嗰項監修，BA 未否決亦唔會令佢變合資格。按第 24(5) 條，監修 RI 仍要為嗰段監督負個人責任。\n如果 BA 否決，委任由**通知指定日期**起失效，之後要由 RI 重新安排合規監督。",
+  },
+  r27: {
+    "正文": "**業主／法團炒咗 RI，終止委任生效後，由原 RI 喺停止行事後 7 日內書面通知 BA。** 依家仍然要做嘅驗樓或監修，由業主／法團按 BO §30D(8) 委任新 RI 接手。\n- **原 RI 報離任。** 已按第 11(1) 條通知原委任嘅個案，原 RI 按第 27 條交停止行事書面通知。7 日由實際停止行事嗰日之後起計。規例冇指定表格編號。\n- **新 RI 報上任。** 新 RI 同委託人簽 MBI1（委任通知），由新 RI 喺委任後 7 日內交 BA。\n- **如果炒嘅係監修 RI，修葺做到一半。** 訂明修葺要停。按第 29(1) 條，委任咗新監修 RI 同交咗 MBI1 先可以復工。7 日係交通知嘅限期，復工前要先交。",
   },
   r28: {
     "(1)": "只有**監修 RI** 因病或離港暫時唔做得時，先可以按 BO §30D(10) 提名另一位 RI 暫代（**驗樓 RI／QP 唔用得！**見上圖比較表）。\n- **原監修 RI** 於提名後 **7 日內**交 **MBI2**。",
