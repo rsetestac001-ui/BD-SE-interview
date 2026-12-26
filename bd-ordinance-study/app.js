@@ -40,6 +40,11 @@ function parseRegClause(key) {
   if (pnbi) {
     return { regCode: "PNBI", regId: "pnbi", regKey: `n${pnbi[1]}`, root: `PNBI:n${pnbi[1]}`, suffix: pnbi[2] ?? "" };
   }
+  const cop = String(key ?? "").match(/^COP:([ca]\d+)((?:\([\dA-Za-z]+\))*|[–-].*)?$/i);
+  if (cop) {
+    const regKey = cop[1].toLowerCase();
+    return { regCode: "COP", regId: "cop", regKey, root: `COP:${regKey}`, suffix: cop[2] ?? "" };
+  }
   const m = String(key ?? "").match(/^(123[ACFGHIJKLMNOPQ]):(?:r(\d+[A-Z]*)|Schedule(\d*))((?:\([\dA-Za-z]+\))*|[–-].*)?$/i);
   if (!m) return null;
   const regCode = m[1].toUpperCase();
@@ -97,7 +102,8 @@ function getProvisionMeta(clause) {
   if (!reg) return null;
   const { entry, mod, meta } = reg;
   const isPnbi = reg.regId === "pnbi";
-  const sourceRef = isPnbi ? "practice" : reg.regId === "cap123a" ? "admin" : reg.regId;
+  const isCop = reg.regId === "cop";
+  const sourceRef = (isPnbi || isCop) ? "practice" : reg.regId === "cap123a" ? "admin" : reg.regId;
   return {
     isReg: true,
     root,
@@ -120,10 +126,10 @@ function getProvisionMeta(clause) {
     workflow: null,
     boRefs: entry.boRefs ?? [],
     otherRegRefs: entry.otherRegRefs ?? [],
-    versionLabel: isPnbi ? "屋宇署 PNBI 1–10" : (meta?.version ?? ""),
+    versionLabel: isPnbi ? "屋宇署 PNBI 1–10" : isCop ? "屋宇署 2023 年版作業守則" : (meta?.version ?? ""),
     sourceRef,
     sourceUrl: entry.sourceUrl ?? meta?.hkelUrl ?? references.admin[2],
-    sourceLinkText: isPnbi ? "睇屋宇署 PNBI 原文 ↗" : `睇 ${meta?.cap ?? "官方"} 官方原文 ↗`
+    sourceLinkText: isPnbi ? "睇屋宇署 PNBI 原文 ↗" : isCop ? "睇 2023 版作業守則原文 ↗" : `睇 ${meta?.cap ?? "官方"} 官方原文 ↗`
   };
 }
 
@@ -161,6 +167,10 @@ function boText(value) {
   if (!value) return "";
   value = plainStudyText(String(value))
     .replace(/\bPNBI:n(\d+)\b/g, "PNBI $1")
+    .replace(/\bCOP:c(\d+)\b/g, "守則第 $1 章")
+    .replace(/\bCOP:a1\b/g, "守則附錄 I–III")
+    .replace(/\bCOP:a2\b/g, "守則附錄 IV–VI")
+    .replace(/\bCOP:a3\b/g, "守則附錄 VII–XI")
     .replace(/\b123([ACFGHIJKLMNOPQ]):r(\d+[A-Za-z]*)((?:\([\dA-Za-z]+\))*)(?:[–-](\([\dA-Za-z]+\)))?/g,
       (_, letter, num, path = "", end = "") => `Cap. 123${letter} 第 ${num}${path}${end ? ` 至 ${end}` : ""} 條`)
     .replace(/\b123([ACFGHIJKLMNOPQ]):Schedule(\d*)\b/g, (_, letter, number) => `Cap. 123${letter} 附表${number ? " " + number : ""}`);
@@ -799,10 +809,73 @@ function renderPnbiCourse(mod) {
     </section>
     <div class="reg-page-footer">
       <a class="source-chip" href="#cap123p">前往 Cap. 123P 逐條研習</a>
+      <a class="source-chip" href="#cop">前往 MBIS／MWIS 守則</a>
       <a class="source-chip" href="#mbis">MBIS（驗樓）</a>
       <a class="source-chip" href="#mwis">MWIS（驗窗）</a>
       <a class="reg-primary-cta" href="#bo">返回 BO（Cap. 123）主條例 →</a>
     </div>`;
+}
+
+function renderCopCourse(mod) {
+  const partMeta = [
+    ["1", "第 I 部｜強制驗樓計劃（MBIS，第 1–7 章）"],
+    ["2", "第 II 部｜強制驗窗計劃（MWIS，第 8–12 章）"],
+    ["3", "附錄 I–XI｜FSP／WCS、拉拔測試、SP1–SP4 及表格"]
+  ];
+  const partSections = partMeta.map(([partId, headingLabel]) => {
+    const cards = Object.entries(mod.provisions)
+      .filter(([, p]) => p.part === partId)
+      .map(([key, provision]) => {
+        const section = `COP:${key}`;
+        return `<li><button class="source-chip pnbi-note-card" type="button" data-bo-provision="${escapeText(section)}" aria-haspopup="dialog">
+          <strong>${escapeText(boText(section))}</strong>
+          <span>${escapeText(provision.quickQuestion)}</span>
+        </button></li>`;
+      }).join("");
+    return `<div class="cop-part-block"><p class="detail-label">${escapeText(headingLabel)}</p><ul class="pnbi-note-grid">${cards}</ul></div>`;
+  }).join("");
+
+  const boBanner = mod.boLinks?.length ? `<section class="reg-bo-bridge" aria-label="主條例、Cap. 123P 及 PNBI 核心對應">
+    <div class="detail-label">2023 版作業守則 ↔ BO／Cap. 123P／PNBI 高頻對應（點擊即開雙向視窗）</div>
+    ${renderRegBoChips(mod.boLinks)}
+  </section>` : "";
+
+  return `<section aria-labelledby="cop-index-title">
+    <h1 id="cop-index-title">${escapeText(mod.framework.heading)}</h1>
+    <p>${renderProvisionText(mod.intro)}</p>
+    ${partSections}
+    <div class="source-row"><a class="source-chip" href="https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf" target="_blank" rel="noopener noreferrer">開啟屋宇署 2023 年版作業守則 PDF 原文 ↗</a></div>
+  </section>
+  <details class="bo-provision-index"><summary>流程圖、關鍵數字表、條文對照同六步溫習</summary>
+    ${boBanner}
+    ${mod.workflow ? `<section class="course-workflow" aria-label="2023 版作業守則技術流程圖">
+      ${heading(mod.workflowTitle ?? "2023 版作業守則技術流程圖")}
+      <div class="bo-flow-board">${renderWorkflow(mod.workflow, mod.workflow[0].section)}</div>
+    </section>` : ""}
+    <section aria-label="逐步溫習">
+      ${heading(mod.stepsTitle ?? "六步掌握 2023 版作業守則", "撳每一步，睇白話重點、背後原理同例子")}
+      <div class="flow" role="tablist" aria-label="流程步驟" style="--steps:${mod.steps.length}">
+        ${mod.steps.map(([label], i) =>
+          `<button class="step" id="step-${i}" type="button" role="tab" aria-selected="${i === selectedStep}" aria-controls="step-detail" tabindex="${i === selectedStep ? 0 : -1}" data-step="${i}"><span class="step-index">${String(i + 1).padStart(2, "0")}</span>${escapeText(label)}</button>`
+        ).join("")}
+      </div>
+      <div class="detail" id="step-detail" role="tabpanel" tabindex="0" aria-labelledby="step-${selectedStep}">${stepDetail(mod, selectedStep)}</div>
+    </section>
+    ${mod.formsTable ? `<section aria-label="${escapeText(mod.formsTable.heading)}">${heading(mod.formsTable.heading)}${studyTable({ ...mod.formsTable, richCells: true })}</section>` : ""}
+  </details>
+  <section>${heading(mod.extraTitle)}
+    <div class="accordion">${mod.extras.map(([question, answer]) => `<details><summary>${escapeText(boText(question))}</summary><p>${renderProvisionText(answer)}</p></details>`).join("")}</div>
+  </section>
+  <section>${heading("試答面試實戰題", "揀答案之後即睇 BD 結構工程師角度同對市民口徑")}
+    ${mod.cases.map(practiceCard).join("")}
+  </section>
+  <div class="reg-page-footer">
+    <a class="source-chip" href="#pnbi">前往 PNBI 1–10 作業備考</a>
+    <a class="source-chip" href="#cap123p">前往 Cap. 123P 逐條研習</a>
+    <a class="source-chip" href="#mbis">MBIS（驗樓）</a>
+    <a class="source-chip" href="#mwis">MWIS（驗窗）</a>
+    <a class="reg-primary-cta" href="#bo">返回 BO（Cap. 123）主條例 →</a>
+  </div>`;
 }
 
 function setRoute(moveFocus = false) {
@@ -811,7 +884,8 @@ function setRoute(moveFocus = false) {
   const regMod = getRegModule(hash);
   const isRegRoute = hash === "regs" || Boolean(regMeta);
   const isPnbiRoute = hash === "pnbi" && Boolean(regMod);
-  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute ? hash : "bo";
+  const isCopRoute = hash === "cop" && Boolean(regMod);
+  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute ? hash : "bo";
   selectedStep = 0;
   const course = courses[current] ?? regMod ?? (regMeta ? {
     name: `${regMeta.cap} ${regMeta.zhTitle}`,
@@ -831,6 +905,7 @@ function setRoute(moveFocus = false) {
     : current === "compare" ? renderComparison()
     : current === "regs" ? renderRegulationsHub()
     : isPnbiRoute ? renderPnbiCourse(regMod)
+    : isCopRoute ? renderCopCourse(regMod)
     : regMod ? renderRegulationCourse(regMeta, regMod)
     : regMeta ? renderPlannedRegulationPage(regMeta)
     : renderCourse(course);
@@ -2072,7 +2147,7 @@ function renderProvisionText(text, clause, path, highlightKeyPhrases = false) {
   const parsed = clause ? parseRegClause(clause) : null;
   const value = parsed?.regCode === "123A" ? plainStudyText(String(text ?? "")) : boText(text);
   const contextReg = clause
-    ? (parsed?.regCode === "PNBI" ? null : parsed)
+    ? ((parsed?.regCode === "PNBI" || parsed?.regCode === "COP") ? null : parsed)
     : (current?.startsWith("cap123") ? { regCode: current.slice(3).toUpperCase(), regId: current } : null);
   const seenTerms = new Set();
   const boldPattern = /\*\*([^*\n]+)\*\*/g;
@@ -2898,7 +2973,7 @@ function expandClause(clause, open = false) {
   const range = selected.match(/^\((\d+)\)[–-]\((\d+)\)$/);
   const prefixes = range
     ? Array.from({ length: Number(range[2]) - Number(range[1]) + 1 }, (_, i) => `(${Number(range[1]) + i})`)
-    : selected.split("、").map(value => value.replace(/^§\d+[A-Z]*|^123[A-Q]:(?:r\d+[A-Z]*|Schedule\d*)|^PNBI:n\d+/i, ""));
+    : selected.split("、").map(value => value.replace(/^§\d+[A-Z]*|^123[A-Q]:(?:r\d+[A-Z]*|Schedule\d*)|^PNBI:n\d+|^COP:[ca]\d+/i, ""));
   const include = label => !selected || prefixes.some(prefix => label.startsWith(prefix));
   const headings = meta.headings;
   const details = meta.isReg
@@ -2914,8 +2989,9 @@ function expandClause(clause, open = false) {
       }).filter(({ label }) => include(label))
       : formatProvisionReading(root, meta.rawEntries).filter(({ label }) => include(label));
   const isPnbi = root.startsWith("PNBI:");
-  const mode = isPnbi ? "屋宇署作業備考白話解讀" : meta.isReg ? "附屬規例白話解讀" : root === "§21" ? "逐款白話解釋" : "逐款易讀版";
-  const versionBadge = meta.versionLabel ? (isPnbi ? ` · ${escapeText(meta.versionLabel)}` : ` · 法例版本 ${escapeText(meta.versionLabel)}`) : "";
+  const isCop = root.startsWith("COP:");
+  const mode = isPnbi ? "屋宇署作業備考白話解讀" : isCop ? "屋宇署作業守則白話解讀" : meta.isReg ? "附屬規例白話解讀" : root === "§21" ? "逐款白話解釋" : "逐款易讀版";
+  const versionBadge = meta.versionLabel ? ((isPnbi || isCop) ? ` · ${escapeText(meta.versionLabel)}` : ` · 法例版本 ${escapeText(meta.versionLabel)}`) : "";
   const crossLinksHtml = renderCrossLawLinks(root, meta);
   return `${clause === "§21" ? renderOccupationGuide() : ""}<details class="clause-more" data-quiz-provision="${escapeText(root)}"${open ? " open" : ""}><summary aria-label="詳細解釋 ${escapeText(boText(clause))}"><span class="expand-label">展開</span><span class="collapse-label">收起</span></summary>
     <div class="provision-section-actions">
