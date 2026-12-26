@@ -1872,7 +1872,7 @@ function renderRegPageButton(regId, label) {
 
 function classifySectionQualifier(prefix, contextReg) {
   const scope = prefix.split(/[。；！？\n]/).at(-1);
-  const qualifiers = [...scope.matchAll(/《([^》]+)》|(?:第\s*(\d+[A-Z]*)\s*章)|本條例|呢條例|本例|本規例|呢規例|該規例|(?:上述|該|有關)條例|\bBO\b/g)];
+  const qualifiers = [...scope.matchAll(/《([^》]+)》|(?:第\s*(\d+[A-Z]*)\s*章|\bCap\.?\s*(\d+[A-Z]*)\b)|本條例|呢條例|本例|本規例|呢規例|該規例|(?:上述|該|有關)條例|\bBO\b/gi)];
   const last = qualifiers.at(-1);
   const previous = qualifiers.at(-2);
   if (!last) {
@@ -1882,9 +1882,10 @@ function classifySectionQualifier(prefix, contextReg) {
     return contextReg ? { kind: "reg", regCode: contextReg.regCode, regId: contextReg.regId } : { kind: "reg", regCode: "123A", regId: "cap123a" };
   }
   if (/^(?:上述|該|有關)條例$/.test(last[0])) return { kind: "none" };
-  if (last[0] === "BO" || /^(?:本條例|呢條例|本例)$/.test(last[0])) return { kind: "bo" };
-  if (last[2]) {
-    const cap = last[2].toUpperCase();
+  if (/^BO$/i.test(last[0]) || /^(?:本條例|呢條例|本例)$/.test(last[0])) return { kind: "bo" };
+  const rawCap = last[2] || last[3];
+  if (rawCap) {
+    const cap = rawCap.toUpperCase();
     if (cap === "123") {
       if (/附屬法例|規例/.test(scope.slice(last.index)) || (previous?.[1] && previous[1] !== "建築物條例")) {
         return { kind: "none" };
