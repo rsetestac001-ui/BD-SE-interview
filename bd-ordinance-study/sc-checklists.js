@@ -1277,9 +1277,9 @@
               en: "If obvious defects were found on the corresponding external surfaces, has sufficient visual inspection of the curtain wall from internal areas been carried out?",
               zh: "如果外面見到明顯欠妥，有冇入室內對應位查埋幕牆背面？",
               noLabel: "Not sufficient. However, more information will be/ have been obtained in item (2) to support the observation",
-              explain: "**呢條係 SC7 最核心嘅工程原理！** 幕牆最致命嘅承重組件——**樓板邊鋼托架（bracket）、膨脹錨栓（anchor bolt）、以及樓板邊防火封堵（fire stop）**——全部藏喺玻璃背面！室外淨係睇到表皮，一旦外面見到玻璃移位、膠縫裂或滲水，必須入室內拆開對應窗邊飾板或假天花查背面固定件同防火封堵！",
-              refs: "CoP 第 3.3 節",
-              example: "室外見到 12 樓幕牆耐候膠開裂兼有水漬，RI 入 12 樓辦公室拆開窗邊假天花，發現樓板邊鋼托架嚴重生鏽兼防火封堵脫落！"
+              explain: "**呢條係 SC7 最核心嘅工程原理！** 幕牆最致命嘅承重組件——**樓板邊鋼托架（bracket）、膨脹錨栓（anchor bolt）、以及樓板邊防火封堵（fire stop）**——全部藏喺玻璃背面！室外淨係睇到表皮，一旦外面見到玻璃移位、膠縫裂或滲水，必須入室內拆開對應窗邊飾板或假天花查背面固定件同防火封堵！\n\n**私人樓宇幕牆算唔算公用？RI 點入人哋單位查？**\n• **算唔算公用要睇公契（DMC）**：多數分層住宅／商廈，幕牆屬大廈外牆公用部分，屋宇署按 **BO §30B(3)** 發通知畀**全體業主／法團（OC）**；若係單一業權或公契劃為某業主專屬外牆，則按 **BO §30B(4)** 發畀該外牆業主。\n• **點入單位查背面？**：①正常做法係由**法團／管理處預約協調**業主或租戶開門（查完復原飾板／假天花）；②如果通知係按 **BO §30B(3)** 發畀法團，法團通知相關業主／佔用人後對方仍無合理辯解**拒絕合理通往或使用處所**，即違反 **BO §39B(1)**，按 **BO §40(4B)** 屬刑事罪行（最高可處**第 3 級罰款及監禁 6 個月**）；③若真係暫時入唔到，RI 須如實記錄受阻情況，並按 **Item 2（其他輔助測試／方法）** 跟進及通報屋宇署。",
+              refs: "CoP 第 3.3 節、BO §30B(3)/(4)、BO §39B(1)、BO §40(4B)",
+              example: "室外見到 12 樓幕牆耐候膠開裂兼有水漬，法團／管理處預約 12 樓辦公室配合開門後，RI 拆開窗邊假天花，發現樓板邊鋼托架嚴重生鏽兼防火封堵脫落！"
             }
           ]
         },
