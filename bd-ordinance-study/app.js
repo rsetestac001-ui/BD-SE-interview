@@ -2870,8 +2870,10 @@ function renderProvisionTree(entries, headings, section) {
     }
     const isSubsection = depth === 0 && /^\(\d/.test(item.number);
     const label = isReg && item.number === "正文" ? "重點" : isSubsection ? `第 ${item.number} 款` : section === "Schedule 7" ? item.number.replace(/^舊例第/, "第") : item.number;
-    const heading = depth === 0 && headings && typeof headings === "object" ? headings[item.number.replace(" 至 ", "-")] : "";
     const path = parentPath + item.number;
+    const heading = headings && typeof headings === "object"
+      ? ((depth === 0 ? headings[item.number.replace(" 至 ", "-")] : headings[path]) ?? "")
+      : "";
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
     const caption = `<div class="provision-caption">${number}${isSubsection || (favoriteMainText && path === "正文") ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
     const forms = renderSubmissionForms(section, path);
