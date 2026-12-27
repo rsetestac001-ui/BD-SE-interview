@@ -1120,15 +1120,15 @@
               en: "Are there any unauthorised alterations or additions affecting fire safety?",
               zh: "有冇影響消防安全嘅違例改建？（官方點名 9 種高危例子）",
               examples: [
-                "▪ Doors, gates or roller shutters obstructing escape routes;",
-                "▪ Unprotected openings at enclosure walls of exit routes or compartment walls, floors and ceilings;",
-                "▪ Structures on refuge floors;",
-                "▪ Door openings from cocklofts to exit staircases in single-staircase buildings;",
-                "▪ Alteration to escape routes, protected lobbies or fire resisting construction resulting in deficiencies in fire safety;",
-                "▪ Structures on main or flat roofs resulting in inadequate means of escape;",
-                "▪ Structures on main or flat roofs resulting in deficiency in fire resisting construction such as inadequate fire separation between the structures concerned and the main or flat roof designated as a refuge floor;",
-                "▪ Change in provision of fireman’s lift or lobby of the fire fighting and rescue stairway; and",
-                "▪ Removal of fire doors, fire shutters or other fire resisting construction."
+                "門、鐵閘或捲閘阻礙逃生路線（Doors, gates or roller shutters obstructing escape routes）",
+                "逃生路線圍封牆或防火分隔牆、樓板、天花有未受防火保護嘅開口（Unprotected openings at enclosure walls of exit routes or compartment walls, floors and ceilings）",
+                "喺避火層搭建構築物（Structures on refuge floors）",
+                "單梯樓閣樓開門直通唯一逃生樓梯（Door openings from cocklofts to exit staircases in single-staircase buildings）",
+                "改動逃生路線、保護大堂或耐火結構，令消防安全不足（Alteration to escape routes, protected lobbies or fire resisting construction resulting in deficiencies in fire safety）",
+                "喺天台／平台搭建構築物，令逃生途徑不足（Structures on main or flat roofs resulting in inadequate means of escape）",
+                "喺天台／平台搭建構築物，令耐火結構不足（例如同指定作避火層嘅天台／平台之間防火分隔唔夠）（Structures on main or flat roofs resulting in deficiency in fire resisting construction such as inadequate fire separation between the structures concerned and the main or flat roof designated as a refuge floor）",
+                "改動消防員升降機，或者消防同救援樓梯嘅大堂（Change in provision of fireman’s lift or lobby of the fire fighting and rescue stairway）",
+                "拆走防火門、防火捲閘或其他耐火結構（Removal of fire doors, fire shutters or other fire resisting construction）"
               ],
               explain: "呢 **9 種消防違例改建**全部係香港歷年奪命大火嘅血淚教訓！特別留意：**單梯樓閣樓開門直出唯一走火梯**（閣樓一起火濃煙即刻塞死全幢唯一走火梯）、**避火層搭建構築物**、**天台僭建無足夠防火分隔**、**拆走防火門／防火捲閘**、**逃生圍封牆開無防護窿口**——全部屬屋宇署執法重中之重！",
               refs: "BO §24、CoP 第 3.7 節、PNBI 7 (SC4)",
@@ -1179,7 +1179,7 @@
               en: "Are there any signs of suspected subdivision of flats?",
               zh: "有冇疑似「劏房」跡象？（多門洞／一排門鐘／多組電錶或去水喉）",
               examples: [
-                "▪ Presence of many flat door openings, door bells, electricity meters or drain pipe connections."
+                "同一單位出現多個門洞、一排門鐘、多組電錶或多條新駁去水喉（Presence of many flat door openings, door bells, electricity meters or drain pipe connections）"
               ],
               explain: "就算 RI 只係驗公用部分冇入私人單位，喺公用走廊同外牆一眼見到**一戶有四五個門洞、一排門鐘、多組獨立電錶或外牆密密麻麻新駁去水喉**，就係強烈疑似劏房跡象！劏房常伴隨超載砌磚間牆、加高地台、改渠滲水同破壞防火門，RI 必須如實記錄提示 BD。",
               refs: "CoP 第 3.7 節、BO §24",
@@ -1190,8 +1190,8 @@
               en: "Is there any unauthorized change in use affecting structural or fire safety?",
               zh: "有冇影響結構或消防嘅違例改用途？（貯危險品／超載／超走火人數）",
               examples: [
-                "▪ Storage of hazardous materials;",
-                "▪ Exceeding the approved capacity in terms of means of escape and/or imposed load of a room or storey."
+                "貯存危險品（Storage of hazardous materials）",
+                "超出原批房間／樓層嘅逃生人數上限或設計活荷載（Exceeding the approved capacity in terms of means of escape and/or imposed load of a room or storey）"
               ],
               explain: "唔同用途嘅設計活荷載（imposed load）同走火人數（MOE capacity）差好遠！例如把寫字樓（活荷載 3.0 kPa）違例改做重貨倉、補習社、派對房間或貯存危險易燃品，會導致樓板超載爆裂或走火梯容納唔切人群！",
               refs: "BO §25、CoP 第 3.7 節",
@@ -1324,12 +1324,12 @@
               en: "Are there any defects observed?",
               zh: "有冇見到幕牆欠妥？（玻璃／固定件／密封膠／防火封堵／窗鎖撐鉸／背面滲水）",
               examples: [
-                "▪ Cracked, loose, broken or missing glass panes;",
-                "▪ Corroded or loose fixings;",
-                "▪ Defective sealants;",
-                "▪ Defective fire stop;",
-                "▪ Defective locking devices bar hinges; and",
-                "▪ Signs of water leakage behind curtain wall."
+                "玻璃板開裂、鬆脫、破損或缺失（Cracked, loose, broken or missing glass panes）",
+                "固定件鏽蝕或鬆脫（Corroded or loose fixings）",
+                "密封膠欠妥或老化（Defective sealants）",
+                "樓板邊防火封堵欠妥或鬆脫（Defective fire stop）",
+                "窗鎖或撐鉸欠妥（Defective locking devices / bar hinges）",
+                "幕牆背面有滲水跡象（Signs of water leakage behind curtain wall）"
               ],
               explain: "每類欠妥背後都有致命風險：\n• **玻璃板裂／鬆／破／缺** & **固定件鏽蝕鬆脫**：高空爆玻璃或整幅幕牆玻璃飛落街可即時致命；\n• **密封膠（sealants）欠妥**：結構膠（structural silicone）拉住玻璃唔跌，耐候膠防水，膠老化就會滲水兼掉玻璃；\n• **防火封堵（fire stop）欠妥**：幕牆掛喺樓板外緣，樓板邊同幕牆之間條縫若冇填實防火棉＋防火封堵，起火時火焰同濃煙會喺幕牆背面**瞬間跨層向上蔓延**！\n• **窗鎖及撐鉸欠妥**：幕牆內嘅可開窗扇靠鎖同撐鉸防墜（留意：幕牆連同其可開窗扇係歸 **MBIS** 驗樓規管，唔屬 MWIS 驗窗！）；\n• **幕牆背面滲水跡象**：代表防水失守，會暗中鏽蝕埋喺樓板邊嘅鋼托架同錨栓。",
               refs: "CoP 第 3.3 節、CoP 第 3.5 節",
