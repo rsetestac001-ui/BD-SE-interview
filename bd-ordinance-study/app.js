@@ -878,16 +878,242 @@ function renderCopCourse(mod) {
   </div>`;
 }
 
+let activeScId = "SC1";
+
+function findScItem(itemId) {
+  const list = globalThis.scChecklists ?? [];
+  for (const sc of list) {
+    for (const opt of sc.intro?.options ?? []) {
+      if (opt.id === itemId) return { sc, section: null, item: opt };
+    }
+    for (const sec of sc.sections) {
+      if (sec.id === itemId) return { sc, section: sec, item: sec };
+      for (const b of sec.bullets ?? []) {
+        if (b.id === itemId) return { sc, section: sec, item: b };
+      }
+      for (const it of sec.items ?? []) {
+        if (it.id === itemId) return { sc, section: sec, item: it };
+      }
+    }
+  }
+  return null;
+}
+
+function openScItemDialog(itemId) {
+  const found = findScItem(itemId);
+  if (!found) return;
+  const { sc, section, item } = found;
+  const headingPrefix = section && item !== section ? `${sc.id} · ${section.num} ${section.zh}` : `${sc.id} · ${sc.zhTitle}`;
+  const paragraphs = String(item.explain ?? "")
+    .split(/\n+/)
+    .map(p => p.trim())
+    .filter(Boolean)
+    .map(p => `<p>${renderProvisionText(p)}</p>`)
+    .join("");
+  const examplesHtml = item.examples?.length
+    ? `<div class="sc-modal-block"><p class="detail-label">官方表列項目／例子</p><ul class="sc-modal-list">${item.examples.map(e => `<li>${escapeText(e)}</li>`).join("")}</ul></div>`
+    : "";
+  const noteHtml = item.note
+    ? `<p class="sc-modal-note">${escapeText(item.note).replace(/\n/g, "<br>")}</p>`
+    : "";
+  const refsHtml = item.refs
+    ? `<div class="sc-modal-block"><p class="detail-label">相關法例／守則／PNBI（點擊可再開獨立視窗）</p><p>${renderProvisionText(item.refs)}</p></div>`
+    : "";
+  const exampleHtml = item.example
+    ? `<div class="sc-modal-block sc-modal-example"><p class="detail-label">實務例子／驗樓貼士</p><p>${renderProvisionText(item.example)}</p></div>`
+    : "";
+  const body = `<article class="reference-item sc-modal-article">
+    <p class="detail-label">${escapeText(headingPrefix)}</p>
+    <div class="sc-modal-quote">
+      <p class="sc-modal-en">${escapeText(item.en)}</p>
+      <p class="sc-modal-zh">${escapeText(item.zh)}</p>
+      ${noteHtml}
+    </div>
+    ${examplesHtml}
+    <div class="sc-modal-block">
+      <p class="detail-label">點解有呢項？（背後原理）</p>
+      ${paragraphs}
+    </div>
+    ${refsHtml}
+    ${exampleHtml}
+    <div class="source-row">
+      <a class="source-chip" href="${escapeText(sc.pdfUrl)}" target="_blank" rel="noopener noreferrer">開啟屋宇署 PNBI 7 官方 PDF（${escapeText(sc.id)}）↗</a>
+    </div>
+  </article>`;
+  showFrameworkDialog(`sc-item:${item.id}`, `${sc.id}｜${item.zh}`, body, null);
+}
+
+function renderScSheet(sc) {
+  const introHtml = sc.intro ? `<div class="sc-intro-box">
+    <p class="sc-intro-lead">${escapeText(sc.intro.leadEn)}</p>
+    <p class="sc-intro-lead-zh">${escapeText(sc.intro.leadZh)}</p>
+    <ul class="sc-notice-list">
+      ${sc.intro.options.map(opt => `<li>
+        <button type="button" class="sc-item-btn sc-notice-btn" data-sc-item="${escapeText(opt.id)}" aria-haspopup="dialog">
+          <span class="sc-box-glyph" aria-hidden="true">□</span>
+          <span class="sc-item-text">
+            <span class="sc-en">${escapeText(opt.en)}</span>
+            <span class="sc-zh">${escapeText(opt.zh)}</span>
+          </span>
+          <span class="sc-info-pill" aria-hidden="true">詳解</span>
+        </button>
+      </li>`).join("")}
+    </ul>
+  </div>` : "";
+
+  const colHeads = sc.columns ?? ["○ Yes and Reported", "□ No or Not Applicable", "Details refer to the report at Page No."];
+
+  const rowsHtml = sc.sections.map(sec => {
+    const secHeadCell = sec.id && sec.explain
+      ? `<button type="button" class="sc-item-btn sc-sec-btn" data-sc-item="${escapeText(sec.id)}" aria-haspopup="dialog">
+          <span class="sc-sec-num">${escapeText(sec.num)}</span>
+          <span class="sc-item-text">
+            <span class="sc-en sc-sec-en">${escapeText(sec.en)}</span>
+            <span class="sc-zh">${escapeText(sec.zh)}</span>
+            ${sec.note ? `<span class="sc-subnote">${escapeText(sec.note).replace(/\n/g, "<br>")}</span>` : ""}
+          </span>
+          <span class="sc-info-pill" aria-hidden="true">詳解</span>
+        </button>`
+      : `<div class="sc-sec-static">
+          <span class="sc-sec-num">${escapeText(sec.num)}</span>
+          <span class="sc-item-text">
+            <span class="sc-en sc-sec-en">${escapeText(sec.en)}</span>
+            <span class="sc-zh">${escapeText(sec.zh)}</span>
+            ${sec.note ? `<span class="sc-subnote">${escapeText(sec.note).replace(/\n/g, "<br>")}</span>` : ""}
+          </span>
+        </div>`;
+
+    const secRow = `<tr class="sc-sec-row">
+      <th scope="row" class="sc-col-item">${secHeadCell}</th>
+      <td class="sc-col-yes">${sec.hasBoxes ? '<span class="sc-mark" aria-hidden="true">○</span>' : ""}</td>
+      <td class="sc-col-no">${sec.hasBoxes ? '<span class="sc-mark" aria-hidden="true">□</span>' : sec.headerNoLabel ? `<span class="sc-mark-wrap"><span class="sc-mark" aria-hidden="true">□</span><span>${escapeText(sec.headerNoLabel)}</span></span>` : ""}</td>
+      <td class="sc-col-page">${sec.hasBoxes || sec.pageLineOnly ? '<span class="sc-page-line" aria-hidden="true"></span>' : ""}</td>
+    </tr>`;
+
+    const bulletRows = (sec.bullets ?? []).map(b => `<tr class="sc-bullet-row">
+      <td colspan="4" class="sc-col-item sc-bullet-cell">
+        <button type="button" class="sc-item-btn sc-bullet-btn" data-sc-item="${escapeText(b.id)}" aria-haspopup="dialog">
+          <span class="sc-dash" aria-hidden="true">-</span>
+          <span class="sc-item-text">
+            <span class="sc-en">${escapeText(b.en)}</span>
+            <span class="sc-zh">${escapeText(b.zh)}</span>
+          </span>
+          <span class="sc-info-pill" aria-hidden="true">詳解</span>
+        </button>
+      </td>
+    </tr>`).join("");
+
+    const itemRows = (sec.items ?? []).map(it => {
+      const prefix = it.prefix ?? "-";
+      const examplesList = it.examples?.length
+        ? `<ul class="sc-inline-examples">${it.examples.map(ex => `<li>${escapeText(ex)}</li>`).join("")}</ul>`
+        : "";
+      const noteSpan = it.note
+        ? `<span class="sc-subnote">${escapeText(it.note).replace(/\n/g, "<br>")}</span>`
+        : "";
+      const noCellContent = it.noLabel
+        ? `<span class="sc-mark-wrap"><span class="sc-mark" aria-hidden="true">□</span><span class="sc-no-label">${escapeText(it.noLabel)}</span></span>`
+        : '<span class="sc-mark" aria-hidden="true">□</span>';
+      return `<tr class="sc-item-row">
+        <td class="sc-col-item">
+          <button type="button" class="sc-item-btn" data-sc-item="${escapeText(it.id)}" aria-haspopup="dialog">
+            <span class="sc-dash" aria-hidden="true">${escapeText(prefix)}</span>
+            <span class="sc-item-text">
+              <span class="sc-en">${escapeText(it.en)}</span>
+              <span class="sc-zh">${escapeText(it.zh)}</span>
+              ${noteSpan}
+              ${examplesList}
+            </span>
+            <span class="sc-info-pill" aria-hidden="true">詳解</span>
+          </button>
+        </td>
+        <td class="sc-col-yes" data-label="Yes"><span class="sc-mark" aria-hidden="true">○</span></td>
+        <td class="sc-col-no" data-label="No/N.A.">${noCellContent}</td>
+        <td class="sc-col-page" data-label="Page">${it.pageLine === false ? "" : '<span class="sc-page-line" aria-hidden="true"></span>'}</td>
+      </tr>`;
+    }).join("");
+
+    return secRow + bulletRows + itemRows;
+  }).join("");
+
+  const diagramHtml = sc.diagram ? `<figure class="sc-diagram-box">
+    <div class="sc-diagram-svg">${sc.diagram.svg}</div>
+    <figcaption>
+      <strong>${escapeText(sc.diagram.title)}</strong>
+      <span class="sc-diagram-zh">${escapeText(sc.diagram.zhTitle)}</span>
+      <ul class="sc-diagram-legend">${sc.diagram.legend.map(l => `<li>${escapeText(l)}</li>`).join("")}</ul>
+    </figcaption>
+  </figure>` : "";
+
+  return `<article class="sc-sheet" aria-label="${escapeText(sc.checklistNo)} ${escapeText(sc.enTitle)}">
+    <div class="sc-sheet-top">
+      <span class="sc-checklist-no">${escapeText(sc.checklistNo)}</span>
+    </div>
+    <header class="sc-sheet-head">
+      <h2>${escapeText(sc.enTitle)}</h2>
+      <p class="sc-sheet-zh">${escapeText(sc.zhTitle)}</p>
+    </header>
+    ${introHtml}
+    <div class="sc-table-wrap">
+      <table class="sc-table">
+        <thead>
+          <tr>
+            <th scope="col" class="sc-col-item">Checklist Item（點擊任何一項開獨立詳解視窗）</th>
+            <th scope="col" class="sc-col-yes">${escapeText(colHeads[0])}</th>
+            <th scope="col" class="sc-col-no">${escapeText(colHeads[1])}</th>
+            <th scope="col" class="sc-col-page">${escapeText(colHeads[2])}</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+    ${diagramHtml}
+    <footer class="sc-sheet-foot">
+      <span>${escapeText(sc.footerNo)}</span>
+      <a href="${escapeText(sc.pdfUrl)}" target="_blank" rel="noopener noreferrer">屋宇署 PNBI 7 官方 PDF 原文 ↗</a>
+    </footer>
+  </article>`;
+}
+
+function renderScChecklistsPage() {
+  const list = globalThis.scChecklists ?? [];
+  const active = list.find(sc => sc.id === activeScId) ?? list[0];
+  if (!active) return `<p>暫未載入 SC1–SC9 核對表資料。</p>`;
+  const tabsHtml = list.map(sc =>
+    `<button type="button" class="sc-tab-btn${sc.id === active.id ? " is-active" : ""}" role="tab" aria-selected="${sc.id === active.id}" data-sc-tab="${escapeText(sc.id)}">${escapeText(sc.shortLabel)}</button>`
+  ).join("");
+
+  return `<section aria-labelledby="sc-page-title">
+    <h1 id="sc-page-title">PNBI 7 附錄 A：SC1–SC9 檢驗報告核對表</h1>
+    <p class="sc-page-hint">跟足屋宇署官方 PDF 核對表排版（SC1–SC9 係 RI 自查用，毋須交屋宇署，但入面每一項都對應 BD 抽查標準）。<strong>點擊表內任何一項</strong>，都會彈出獨立視窗講解背後原理、相關條文同實務例子。</p>
+    <div class="sc-tabs" role="tablist" aria-label="選擇核對表 SC1 至 SC9">${tabsHtml}</div>
+    <div id="sc-sheet-host">${renderScSheet(active)}</div>
+  </section>
+  <div class="reg-page-footer">
+    <a class="source-chip" href="#pnbi">返回 PNBI 1–10 作業備考</a>
+    <a class="source-chip" href="#cop">前往 MBIS／MWIS 守則</a>
+    <a class="source-chip" href="#cap123p">前往 Cap. 123P 逐條研習</a>
+    <a class="reg-primary-cta" href="#bo">返回 BO（Cap. 123）主條例 →</a>
+  </div>`;
+}
+
 function setRoute(moveFocus = false) {
-  const hash = location.hash.slice(1);
+  const rawHash = location.hash.slice(1);
+  const scMatch = rawHash.match(/^sc(?:\/(SC[1-9]))?$/i);
+  const isScRoute = Boolean(scMatch) && Boolean(globalThis.scChecklists?.length);
+  if (scMatch?.[1]) activeScId = scMatch[1].toUpperCase();
+  const hash = isScRoute ? "sc" : rawHash;
   const regMeta = getRegMeta(hash);
   const regMod = getRegModule(hash);
   const isRegRoute = hash === "regs" || Boolean(regMeta);
   const isPnbiRoute = hash === "pnbi" && Boolean(regMod);
   const isCopRoute = hash === "cop" && Boolean(regMod);
-  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute ? hash : "bo";
+  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute ? hash : "bo";
   selectedStep = 0;
-  const course = courses[current] ?? regMod ?? (regMeta ? {
+  const course = courses[current] ?? regMod ?? (isScRoute ? {
+    name: "SC1–SC9 核對表",
+    title: "PNBI 7 附錄 A：SC1–SC9 檢驗報告核對表"
+  } : regMeta ? {
     name: `${regMeta.cap} ${regMeta.zhTitle}`,
     title: `${regMeta.cap} ${regMeta.zhTitle}`
   } : current === "regs" ? {
@@ -904,6 +1130,7 @@ function setRoute(moveFocus = false) {
   page.innerHTML = current === "favorites" ? renderFavorites()
     : current === "compare" ? renderComparison()
     : current === "regs" ? renderRegulationsHub()
+    : isScRoute ? renderScChecklistsPage()
     : isPnbiRoute ? renderPnbiCourse(regMod)
     : isCopRoute ? renderCopCourse(regMod)
     : regMod ? renderRegulationCourse(regMeta, regMod)
@@ -3086,6 +3313,24 @@ page.addEventListener("click", event => {
   }
   if (button.dataset.referenceClause) {
     openLinkedProvision(button.dataset.referenceClause, null, button);
+    return;
+  }
+  if (button.dataset.scTab) {
+    activeScId = button.dataset.scTab;
+    const host = page.querySelector("#sc-sheet-host");
+    const sc = (globalThis.scChecklists ?? []).find(item => item.id === activeScId);
+    if (host && sc) {
+      host.innerHTML = renderScSheet(sc);
+      for (const tab of page.querySelectorAll("[data-sc-tab]")) {
+        const selected = tab.dataset.scTab === activeScId;
+        tab.classList.toggle("is-active", selected);
+        tab.setAttribute("aria-selected", String(selected));
+      }
+    }
+    return;
+  }
+  if (button.dataset.scItem) {
+    openScItemDialog(button.dataset.scItem);
     return;
   }
   if (button.dataset.boTerm) {
