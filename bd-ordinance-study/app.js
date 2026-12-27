@@ -2051,11 +2051,36 @@ const explicitRegSuffix = String.raw`(?:\s*(?:第\s*(?<regZhSec>${regSectionList
 const shortRegCite = String.raw`(?<![A-Za-z])Reg\.?\s*(?<shortRegSec>${regSectionList})`;
 const explicitBoSymbol = String.raw`(?:BO\s*)?§\s*(?<boSec>${provisionSectionList})`;
 
-const copRomanMap = { XI: 11, X: 10, IX: 9, VIII: 8, VII: 7, VI: 6, V: 5, IV: 4, III: 3, II: 2, I: 1 };
+const copAppendixTargetMap = {
+  I: "COP:a1(1)",
+  II: "COP:a1(2)",
+  III: "COP:a1(3)",
+  IV: "COP:a2(1)",
+  V: "COP:a2(2)",
+  VI: "COP:a2(3)",
+  VII: "COP:a3(1)",
+  VIII: "COP:a3(1)",
+  IX: "COP:a3(2)",
+  X: "COP:a3(2)",
+  XI: "COP:a3(3)"
+};
+
+function resolveCopTarget(copCh, copSub, copApp) {
+  if (copApp) return copAppendixTargetMap[copApp.toUpperCase()] ?? "";
+  if (!copCh) return "";
+  if (copCh === "3" && copSub) {
+    if (copSub === "1" || copSub === "2") return "COP:c3(1)";
+    if (copSub === "3") return "COP:c3(2)";
+    if (copSub === "4") return "COP:c3(3)";
+    if (copSub === "5" || copSub === "6") return "COP:c3(4)";
+    if (copSub === "7") return "COP:c3(5)";
+  }
+  return `COP:c${copCh}`;
+}
 
 const provisionEmphasis = new RegExp([
   String.raw`(?<pnbiNote>PNBI\s*(?:10|[1-9])\b)`,
-  String.raw`(?<copRef>(?:CoP|作業守則|守則)\s*(?:第\s*(?<copCh>1[0-2]|[1-9])(?:\.\d+)*(?:\([A-Za-z0-9]+\))*(?:[–-](?:\d+(?:\.\d+)*|\([A-Za-z0-9]+\)))?\s*[章節]|附錄\s*(?<copApp>XI|IX|VIII|VII|VI|IV|III|II|X|V|I)(?:\s*\([a-z0-9]+\))?))`,
+  String.raw`(?<copRef>(?:CoP|作業守則|守則)\s*(?:第\s*(?<copCh>1[0-2]|[1-9])(?:\.(?<copSub>\d+))?(?:\.\d+)*(?:\([A-Za-z0-9]+\))*(?:[–-](?:\d+(?:\.\d+)*|\([A-Za-z0-9]+\)))?\s*[章節]|附錄\s*(?<copApp>XI|IX|VIII|VII|VI|IV|III|II|X|V|I)(?:\s*\([a-z0-9]+\))?))`,
   String.raw`(?<elsNote>APP-(?:7|55|57|60|61|141)\b)`,
   String.raw`(?<waterLaw>Cap\. 102 第 2 條)`,
   String.raw`(?<fireLaw>Cap\.\s*(?:502|572)\b)`,
@@ -2330,6 +2355,12 @@ function renderProvisionSegment(value, clause, path, highlightKeyPhrases, contex
         const num = g.pnbiNote.replace(/\D+/g, "");
         const target = `PNBI:n${num}`;
         html += hasProvision(target) && target !== clause
+          ? renderReferenceButton(target, match[0], clause, path)
+          : escapeText(match[0]);
+      } else if (g.copRef) {
+        const target = resolveCopTarget(g.copCh, g.copSub, g.copApp);
+        const rootTarget = target ? provisionRoot(target) : "";
+        html += rootTarget && hasProvision(rootTarget) && rootTarget !== clause
           ? renderReferenceButton(target, match[0], clause, path)
           : escapeText(match[0]);
       } else if (g.elsNote) {
