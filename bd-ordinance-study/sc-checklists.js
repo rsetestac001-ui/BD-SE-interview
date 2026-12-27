@@ -22,32 +22,32 @@
             en: "30B(3) : Prescribed Inspection in respect of the common parts of a building",
             zh: "第 30B(3) 條：大廈公用部分嘅訂明檢驗",
             explain: "屋宇署向大廈業主立案法團（或全體共同業主）發出嘅法定通知，涵蓋樓宇公用部分（公用外牆、結構構件、公用走火梯及消防設施、公用排水渠及公用部分違例工程）。表頭先剔清楚，係為咗鎖定法定檢驗範圍，避免驗漏或搞錯業主法律責任。",
-            refs: "BO §30B(3)、Cap. 123P 第 2 條、PNBI 6",
+            refs: "BO §30B(3)、Cap. 123P 第 4(1)(a) 條、PNBI 6",
             example: "一般 30 年樓齡以上私人大廈嘅大廈公用部分（包括外牆公用部分、走火梯、天台公用結構同公用渠），全部由 §30B(3) 涵蓋。"
           },
           {
             id: "SC1-0-30B4",
             en: "30B(4) : Prescribed Inspection in respect of the external wall of a building/premises",
             zh: "第 30B(4) 條：樓宇／處所外牆嘅訂明檢驗",
-            explain: "如果大廈公契（DMC）把外牆劃歸某個別業主（例如發展商或商場業主保留外牆業權），屋宇署就會另發 §30B(4) 通知畀該外牆業主，唔會由法團包晒。",
-            refs: "BO §30B(4)、PNBI 6",
+            explain: "如果大廈公契（DMC）把外牆劃歸某個別業主（例如發展商或商場業主保留外牆業權），屋宇署就會另發 §30B(4) 通知畀該外牆業主，唔會由法團包晒。另外按 PNBI 6 第 6 段，若只要求檢驗開放式露台／外廊嘅金屬欄杆或玻璃欄障，亦係依 §30B(4) 向露台業主發通知。",
+            refs: "BO §30B(4)、Cap. 123P 第 4(1)(b) 條、PNBI 6",
             example: "舊式商住樓地下商場外牆業權屬商場業主所有，屋宇署向法團發 §30B(3) 同時，會獨立向商場業主發 §30B(4)。"
           },
           {
             id: "SC1-0-30B5",
             en: "30B(5) : Prescribed Inspection in respect of the projections of a premises",
             zh: "第 30B(5) 條：處所伸出物（如私人露台／外廊／冷氣機架）嘅訂明檢驗",
-            explain: "針對個別私人單位所屬嘅伸出物（例如私人開放式露台、外廊、伸出街外嘅簷篷或冷氣機台），由該單位業主負責聘請 RI 驗修。留意按 PNBI 6，實心露台護牆內面歸 §30B(5)，外面則歸外牆。",
-            refs: "BO §30B(5)、PNBI 6、PNBI 7 (SC9)",
+            explain: "針對個別私人單位所屬嘅訂明伸出物（按 Cap. 123P 第 9 條涵蓋露台、外廊、花盤架、晾衣架、非承載樓面荷載嘅窗簷，以及屋宇裝備支架與相關喉管），由該單位業主負責聘請 RI 驗修。留意按 PNBI 6，實心露台護牆內面歸 §30B(5)，外面則歸外牆。",
+            refs: "BO §30B(5)、Cap. 123P 第 9 條、PNBI 6、PNBI 7 (SC9)",
             example: "舊樓 3 樓 A 室有一個懸臂式私人露台，屋宇署向 A 室業主發 §30B(5)，RI 驗完要連同 SC9 核對表處理。"
           },
           {
             id: "SC1-0-30B6",
             en: "30B(6) : Prescribed Inspection in respect of the signboards of a building",
             zh: "第 30B(6) 條：樓宇招牌嘅訂明檢驗",
-            explain: "針對大廈外牆豎設嘅招牌（由招牌擁有人負責），確保招牌支架、錨栓及結構安全，防止打風或老化時整塊招牌塌落街傷人。",
-            refs: "BO §30B(6)、PNBI 10",
-            example: "大廈外牆有一塊巨型直立式商業招牌，招牌擁有人收到 §30B(6) 通知，需委任 RI 驗支架及焊縫安全。"
+            explain: "針對大廈外牆豎設嘅招牌（按 BO §30B(6) 順次向招牌豎設對象、收租／收益人，或處所業主發出通知），須按 Cap. 123P 第 4(1)(d) 條檢驗展示面、固定件及支承結構，防止打風或老化時整塊招牌塌落街傷人。",
+            refs: "BO §30B(6)、Cap. 123P 第 4(1)(d) 條",
+            example: "大廈外牆有一塊巨型直立式商業招牌，屋宇署向招牌豎設對象發出 §30B(6) 通知，需委任 RI 驗展示面、支架及錨栓安全。"
           }
         ]
       },
@@ -83,9 +83,9 @@
               id: "SC1-1-3",
               en: "Number of storeys and units;",
               zh: "樓層數目及單位數目",
-              explain: "層數決定消防救援設施要求（例如有冇消防員升降機、避火層）同排水抽查最少層數（SC5 要求私人處所共用渠最少每 3 層查一次）；單位數則幫 BD 掌握受影響業主規模。",
-              refs: "PNBI 7 (SC4、SC5)",
-              example: "24 層高嘅商住樓，私人處所內嘅公用污水豎管按 SC5 最少要抽查 8 個樓層。"
+              explain: "樓層數目同單位數目主要有三大用途：①**計算排水抽查最少層數**（SC5 要求私人處所內嘅公用排水渠最少**每 3 層抽查一次**，冇總層數就計唔到最少要入屋查幾多層）；②**核對實際層數與原批則有冇出入**（捉到有冇擅自加建天台屋或閣樓），並配合 OP 日期及原批圖了解大廈原本獲批准嘅構件規模——留意 **MBIS 只核查原批則已有嘅消防及建築構件係咪完好**，如果原批則本來就冇消防員升降機或避火層，唔會因為層數而迫你補裝；③**幫 BD 掌握大廈整體規模及受影響業主戶數**。",
+              refs: "PNBI 7 (SC5、SC6)、CoP 第 3.5 節、CoP 第 3.6 節",
+              example: "24 層高嘅商住樓，私人處所內嘅公用污水豎管按 SC5 最少要抽查 8 個樓層；若原批 6 層舊唐樓本身冇升降機亦冇避火層，MBIS 只須維持原批走火梯及防火分隔完好。"
             },
             {
               id: "SC1-1-4",
@@ -93,7 +93,7 @@
               zh: "經批准嘅樓面平面圖（如有）",
               explain: "批准平面圖係整份驗樓報告嘅「標記底圖」——冇底圖就標唔出欠妥位置、亦對比唔出邊幅牆被拆、邊個門口係僭建。",
               refs: "PNBI 7 附錄 C 附件 B",
-              example: "RI 透過屋宇署「百樓圖網（BRAVO）」拎返原批准平面圖，放落附錄 C 附件 B 做欠妥標記圖底圖。"
+              example: "RI 透過屋宇署「百樓圖網（BRAVO）」拎返原批准平面圖，放落附錄 C 附件 B（最新批准平面圖），並用嚟製作附件 F 欠妥標記圖。"
             },
             {
               id: "SC1-1-5",
@@ -107,8 +107,8 @@
               id: "SC1-1-6",
               en: "Salient information of previous inspection and repair;",
               zh: "過往檢驗及修葺嘅主要資料摘要",
-              explain: "了解大廈過往幾時做過大維修、邊個位置修過但又再爆、有冇未結案嘅勘測令／修葺令（BO §26／§26A），可判斷欠妥係普通老化定係「反覆復發嘅深層問題」（例如持續漏水或沉降）。",
-              refs: "BO §26、BO §26A",
+              explain: "了解大廈過往幾時做過大維修、邊個位置修過但又再爆、有冇未結案嘅勘測令／修葺令／排水令（BO §26／§26A／§28），可判斷欠妥係普通老化定係「反覆復發嘅深層問題」（例如持續漏水或沉降）。",
+              refs: "BO §26、BO §26A、BO §28、CoP 附錄 II",
               example: "若大廈 3 年前先重批過同一幅外牆但今日又再空鼓剝落，就要追查係咪結構滲水或施工物料問題。"
             },
             {
@@ -180,15 +180,15 @@
               zh: "除咗用眼睇（目測），有冇做過其他測試？",
               note: "Brief Description : _________________",
               explain: "普通目測未必睇得穿石屎內部空鼓、鋼筋鏽蝕程度或地下暗渠爆裂。寫清楚有冇配合非破壞測試（如紅外線熱成像、鋼筋保護層探測器 Covermeter、敲查錘、CCTV 內窺鏡、水壓／色水測試）或開鑿取芯，令屋宇署清楚你嘅判斷係有客觀數據支持。",
-              refs: "CoP 第 3.4 節、PNBI 7 (SC2、SC3、SC5、SC8)",
+              refs: "CoP 第 3.3 節、CoP 第 3.4 節、PNBI 7 (SC2、SC3、SC5、SC8)",
               example: "外牆高層未搭棚時先做紅外線熱成像掃描（Infrared Thermography），地下沙井至出街渠做 CCTV 閉路電視檢測。"
             },
             {
               id: "SC1-3-2",
               en: "If RI’s representative is appointed to assist RI to ascertain the extent of the defects, have the particulars, qualifications and experience of the RI’s representative been provided in the report?",
               zh: "如果搵咗 RI 代表幫手度欠妥範圍，報告有冇寫低佢嘅資料、資格同經驗？",
-              explain: "按法例，**親自進行訂明檢驗係 RI 本人嘅法定責任（Cap. 123P 第 9 條）**，唔可以全盤外判畀助手！RI 代表只可以喺 RI 親自檢驗後，協助度尺、影相、記錄欠妥範圍（ascertain the extent of defects）。列出代表嘅學歷同經驗，係防止有人「搵無牌學徒代驗」嘅重要把關。",
-              refs: "Cap. 123P 第 9 條、CoP 第 3.2 節、PNBI 7 附錄 C 附件 A",
+              explain: "按法例，**親自進行訂明檢驗係 RI 本人嘅法定責任（BO §30D(3)(a)）**，唔可以全盤外判畀助手！RI 代表只可以喺 RI 親自檢驗後，協助度尺、影相、記錄欠妥範圍（ascertain the extent of defects）。列出代表嘅學歷同經驗，係防止有人「搵無牌學徒代驗」嘅重要把關。",
+              refs: "BO §30D(3)(a)、CoP 第 2.1 節、CoP 第 3.2 節、PNBI 7 附錄 C 附件 A",
               example: "RI 親自上天台同各層走火梯驗完後，由具備屋宇測量／土木工程文憑及相關經驗嘅 RI 代表協助逐層度欠妥面積同影註釋相，並喺附錄 C 附件 A 列出代表履歷。"
             }
           ]
@@ -205,7 +205,7 @@
               en: "Checklist for External Wall (No. SC2)",
               zh: "外牆核對表（SC2）",
               explain: "確認已按 SC2 完成外牆飾面、批盪、紙皮石、欄障護牆欄杆及外掛飾件（鰭狀飾件、格柵、覆面）嘅檢查並寫入報告。SC1 Item 4 把 SC2–SC9 逐張列出，確保冇遺漏任何建築構件類別。",
-              refs: "PNBI 7 (SC2)、PNBI 6",
+              refs: "PNBI 7 (SC2)、CoP 第 3.3 節、PNBI 6",
               example: "大廈有石屎批盪外牆同金屬冷氣格柵，須完成 SC2（自查用，毋須交表但內容要齊晒喺報告入面）。"
             },
             {
@@ -255,7 +255,7 @@
               en: "Checklist for Curtain Wall (No. SC7)",
               zh: "幕牆核對表（SC7）",
               explain: "如大廈有玻璃／金屬幕牆系統，必須用 SC7 獨立檢查（唔可以用 SC2 代替），涵蓋玻璃板、固定件、密封膠、防火封堵同室內背面查驗。",
-              refs: "PNBI 7 (SC7)、CoP 第 3.4 節",
+              refs: "PNBI 7 (SC7)、CoP 第 3.3 節",
               example: "純住宅唐樓冇幕牆可填「No or Not Applicable」；商廈玻璃幕牆則必須按 SC7 逐項驗。"
             },
             {
@@ -331,9 +331,9 @@
               en: "Is detailed investigation proposed?",
               zh: "有冇建議做詳細調查（DI）？",
               note: "Detailed investigation may be required when there are any serious defects, not arising from normal deterioration, constituting structural instability or serious health hazard, or where the extent or cause of the defects cannot be ascertained in the inspection.",
-              explain: "訂明檢驗以目測及基本測試為主，但一旦遇到三大觸發條件——**(1) 非正常老化引致嘅嚴重欠妥並構成結構不穩或嚴重衞生危害**、**(2) 檢驗中未能確定欠妥範圍**、或 **(3) 未能確定成因**——RI 唔可以靠估硬開修葺方案，而必須喺報告建議進行**詳細調查（DI）**（守則第 4 章）先查明真因。",
-              refs: "CoP 第 4 章（4.1–4.3）、PNBI 7 (SC8、SC9)",
-              example: "發現主結構轉移樑出現斜向剪力裂縫或地庫嚴重不均勻沉降，必須啟動 DI 做荷載評估、取芯及結構分析。"
+              explain: "訂明檢驗以目測及基本測試為主，但一旦遇到三大觸發條件——**(1) 非正常老化引致嘅嚴重欠妥並構成結構不穩或嚴重衞生危害**、**(2) 檢驗中未能確定欠妥範圍**、或 **(3) 未能確定成因**——RI 唔可以靠估硬開修葺方案，而必須按 **Cap. 123P 第 17–18 條**及**守則第 4 章**提交詳細調查建議書並**先獲 BA 認同**先可展開（如 BA 拒絕，須業主獲正式通知後仍決定繼續先可進行）。",
+              refs: "Cap. 123P 第 17 條、Cap. 123P 第 18 條、CoP 第 4 章（4.1–4.3）、PNBI 7 (SC8、SC9)",
+              example: "發現主結構轉移樑出現斜向剪力裂縫或地庫嚴重不均勻沉降，必須先向 BA 提交 DI 建議書獲認同後再做荷載評估、取芯及結構分析。"
             },
             {
               id: "SC1-5-3",
@@ -366,25 +366,25 @@
               id: "SC1-6-2",
               en: "Has the method statement for rectification and repair works including details of the proposed methods, materials, specifications and precautionary measures been provided?",
               zh: "有冇交修葺施工方法說明書（做法、物料、規格同安全預防措施）？",
-              explain: "修葺方案唔可以得句「修補石屎」！要列明打鑿範圍、鋼筋除鏽防鏽底油、修補砂漿型號及強度規格（對應 PNBI 10）、棚架護網防墮等預防措施，咁承建商先有標準跟，業主亦可以按規格招標格價。",
-              refs: "CoP 第 5 章、PNBI 10",
-              example: "石屎爆筋修補方法說明書列明：鑿走鬆脫石屎至鋼筋背後 20 mm、鋼筋除鏽塗防鏽漆、採用符合規格嘅預拌修補砂漿及做拉拔／抗壓驗證。"
+              explain: "修葺方案唔可以得句「修補石屎」！要列明打鑿範圍、鋼筋除鏽防鏽底油、修補砂漿型號及強度規格（對應守則附錄 IV／V 及 PNBI 10）、棚架護網防墮等預防措施，咁承建商先有標準跟，業主亦可以按規格招標格價。",
+              refs: "CoP 第 5 章、CoP 附錄 IV、CoP 附錄 V、PNBI 10",
+              example: "石屎爆筋局部修補（< 75 mm）方法說明書列明：鑿走鬆脫石屎並喺鋼筋四周留 10–20 mm 空隙、鋼筋除鏽塗防鏽漆、採用符合規格嘅修補砂漿（開工前做 7 日齡抗壓及黏結測試或具認可有效 CoC）及完工拉拔驗證。"
             },
             {
               id: "SC1-6-3",
               en: "Has the proposal of proof tests been provided?",
               zh: "有冇寫明完工驗證測試（Proof Tests）建議？",
-              explain: "修葺完工後點證明「修得穩陣」？驗證測試（例如外牆磚拉拔測試 Pull-off test、修補砂漿 7 天抗壓試塊或合格證書 CoC、排水渠試水／煙霧測試）就係客觀驗收關卡，避免承建商偷工減料。",
-              refs: "CoP 第 5 章、PNBI 10",
-              example: "外牆重鋪瓷磚後按規定比例抽做 Pull-off 拉拔測試；結構修補砂漿按 PNBI 10 做 7 日抗壓測試（≥ 2 個試體）或提交 CoC。"
+              explain: "修葺完工後點證明「修得穩陣」？驗證測試就係客觀驗收關卡（例如外牆磚及補石屎拉拔測試 Pull-off test ≥ 0.5 N/mm²、重造石屎回彈鎚測試、排水渠按守則 5.6.5 做通球／氣壓／水壓／煙霧／CCTV 測試），避免承建商偷工減料；另留意修補砂漿開工前亦須按附錄 V 做 7 日齡抗壓及黏結測試（每項 ≥ 2 個試件）或具認可有效 CoC 免試。",
+              refs: "CoP 第 5 章、CoP 附錄 IV、CoP 附錄 V、PNBI 10",
+              example: "外牆重鋪瓷磚及局部補石屎按每 25 m² 抽做拉拔測試（≥ 0.5 N/mm²，唔合格按 n² - 2n + 3 加測）；地下更換排水渠按守則 5.6.5 做水壓測試及 CCTV 驗收。"
             },
             {
               id: "SC1-6-4",
               en: "If RI’s representative will be appointed in repair stage in accordance with section 6.4 of the Code, have particulars, qualifications and experience of the RI’s representative been provided?",
               zh: "如果修葺階段按守則 6.4 搵 RI 代表監修，有冇交佢嘅資料、資格同經驗？",
-              explain: "修葺階段嘅定期地盤監督可以由合資格嘅 RI 代表協助，但必須符合 2023 版守則第 6.4 節嘅學歷及年資門檻（例如屋宇測量／土木結構工程學位或高級文憑加相關地盤經驗），並預先寫入報告備案。",
-              refs: "Cap. 123P 第 24 條、CoP 第 6.4 節、PNBI 7 附錄 C 附件 I",
-              example: "監修 RI 喺附件 I 列明地盤監修代表姓名、專業資格、年資及每週巡查頻率。"
+              explain: "修葺階段嘅定期地盤監督可以由合資格嘅 RI 代表協助，但必須符合 **2023 版守則第 6.4 節及附錄 VI（Table 1–2）**門檻（一級代表相當於 T1 TCP，每星期巡查一次；二級代表相當於 T3 TCP 或完成指定課程＋最少 5 年相關經驗，每兩星期巡查一次；二級監督指定項目嘅首次巡查仍須由 RI 親自去做），並按 **Cap. 123P 第 24 條**於委任前最少 **7 日**書面通知 BA（RI 仍須對監督負個人責任）。",
+              refs: "Cap. 123P 第 24 條、CoP 第 6.4 節、CoP 附錄 VI、PNBI 7 附錄 C 附件 I",
+              example: "監修 RI 喺附件 I 列明一級及二級監督代表姓名、資格、年資、巡查頻率及標準監修方案（附錄 VI Annex A）。"
             }
           ]
         },
@@ -397,7 +397,7 @@
               id: "SC1-7-1",
               en: "Has recommendation for improvement/upgrading works such as those under the purview of the FS(CP)O or FS(B)O been provided?",
               zh: "有冇建議順便做改善／提升工程（例如 Cap. 502／Cap. 572 消防安全指示嘅消防升級）？",
-              explain: "MBIS 法定底線係按舊樓原本核准設計做「訂明修葺」（令樓宇回復安全），唔會強制你把 1970 年代舊樓升級到 2026 年標準。但如果大廈同時收咗 **Cap. 502／Cap. 572 消防安全指示（Fire Safety Directions）**，或者有其他值得順便做嘅改善工程，RI 應喺呢欄清楚分開列出並建議業主**趁 MBIS 搭棚大維修一併協調施工**——一來慳返重複搭棚同管理費，二來劃清「法定訂明修葺」vs「額外升級改善」，減少業主大維修集資爭拗。",
+              explain: "MBIS 法定底線係按舊樓原本核准設計做「訂明修葺」（令樓宇回復安全），唔會強制你把 1970 年代舊樓升級到現行新樓標準。但如果大廈同時收咗 **Cap. 502／Cap. 572 消防安全指示（Fire Safety Directions）**，或者有其他值得順便做嘅改善工程，RI 應喺呢欄清楚分開列出並建議業主**趁 MBIS 搭棚大維修一併協調施工**——一來慳返重複搭棚同管理費，二來劃清「法定訂明修葺」vs「額外升級改善」，減少業主大維修集資爭拗。",
               refs: "Cap. 502、Cap. 572、PNBI 7 (SC1 Item 2、SC4 Item 2)",
               example: "大廈剛收到 Cap. 572 消防安全指示，RI 喺 Item 7 建議法團喺 MBIS 修葺合約中同步安排更換防火門及加裝消防喉轆水缸，避免兩年後再搭一次棚。"
             }
@@ -429,8 +429,8 @@
               en: "Has sufficient visual inspection been carried out from a close distance to all external walls (including protective barriers, parapets and balustrades) and has hammer tapping been carried out at representative area? (PNBI-6 refers)",
               zh: "有冇近距離睇晒所有外牆（連欄障、護牆、欄杆）同喺代表位敲查？（對照 PNBI 6）",
               noLabel: "Not sufficient. However, more information will be/ have been obtained in item (2) to support the observation",
-              explain: "外牆批盪同紙皮石係香港「高空墮物」頭號殺手！批盪底層離層空鼓（debonding）時，表面往往完全冇裂紋，企喺馬路邊用望遠鏡望根本睇唔出，所以必須靠**近距離目測＋敲查錘（hammer tapping）**聽空鼓聲先捉到隱患。同時點名涵蓋**防護欄障、護牆及欄杆**（對照 PNBI 6 劃界），防止外牆護牆失修墮物或人員墮樓。",
-              refs: "PNBI 6、CoP 第 3.4 節",
+              explain: "外牆批盪同紙皮石係香港「高空墮物」頭號殺手！批盪底層離層空鼓（debonding）時，表面往往完全冇裂紋，企喺馬路邊用望遠鏡望根本睇唔出，所以必須靠**近距離目測＋敲查錘（hammer tapping）**聽空鼓聲先捉到隱患。同時點名涵蓋**防護欄障、護牆及欄杆**（對照 PNBI 6 劃界），並留意 **2023 版守則 3.3.2(J)**：如有被 > 40 m² 牆身招牌遮蔽或有其他被遮構件之外牆，須盡力揭露檢驗至少 **30%**。",
+              refs: "PNBI 6、CoP 第 3.3 節",
               example: "RI 喺天台、平台、各層公用窗及露台伸手可及嘅代表性位置做敲查；高層外牆暫時近唔到身就剔「Not sufficient」並喺 Item 2 交代補查方案。"
             }
           ]
@@ -445,7 +445,7 @@
               en: "Would re-inspection be carried out at repair stage?",
               zh: "會唔會喺修葺搭棚階段補做複查？",
               explain: "驗樓階段通常未搭外牆棚架，好多高層外牆或窄巷天井近唔到身。SC2 唔容許寫句「睇唔到」就當無事，最常見嘅務實補救係喺報告承諾：**待修葺階段搭好棚架／吊船後，即場對之前近唔到身嘅外牆補做近距離敲查複核**。",
-              refs: "CoP 第 3.4 節、CoP 第 6 章",
+              refs: "CoP 第 3.3 節、CoP 第 6 章",
               example: "面向狹窄後巷嘅 10–18 樓外牆驗樓時無法近察，報告明確寫明修葺搭棚後由 RI 複查並按實況調整修補面積。"
             },
             {
@@ -453,7 +453,7 @@
               en: "Have any tests been carried out? (e.g. infrared thermography)",
               zh: "有冇做輔助測試？（例如紅外線熱成像）",
               explain: "未能近距離敲查時，可用**紅外線熱成像（Infrared Thermography）**利用日照溫差偵測外牆飾面底層空鼓區，或配合無人機高清近拍，作為初步範圍評估嘅客觀佐證。",
-              refs: "CoP 第 3.4 節",
+              refs: "CoP 第 3.3 節",
               example: "面向繁忙馬路嘅 25 層外牆先用紅外線熱成像掃描標出可疑空鼓熱點，再配合修葺階段搭棚敲查核實。"
             },
             {
@@ -476,7 +476,7 @@
               en: "Are there any cracks or spalling observed?",
               zh: "有冇見到裂縫或剝落？",
               explain: "外牆微裂係雨水滲入底層石屎嘅入口，雨水日積月累會令批盪底層膨脹、鋼筋生鏽，最終引致大塊石屎／批盪剝落墮街傷人。",
-              refs: "CoP 第 3.4 節",
+              refs: "CoP 第 3.3 節",
               example: "窗眉（window hood）轉角位出現 45 度斜裂兼底角石屎剝落，必須記錄並安排打鑿修補。"
             },
             {
@@ -484,7 +484,7 @@
               en: "Are there any loose or missing tiles/rendering observed?",
               zh: "有冇甩磚、甩批盪或者鬆脫？",
               explain: "外牆已經甩咗幾塊紙皮石或瓦仔，代表周邊一大片黏結層好可能已經老化空鼓（骨牌效應），唔可以只補返甩咗嗰幾塊，要敲查擴闊檢查成幅牆。",
-              refs: "CoP 第 3.4 節",
+              refs: "CoP 第 3.3 節",
               example: "3 樓外牆甩咗兩塊紙皮石，敲查後發現周邊 1.5 m² 全部空鼓，須一併打鑿重批。"
             },
             {
@@ -493,7 +493,7 @@
               zh: "除咗上面兩項，仲有冇其他欠妥？",
               note: "Brief Description : _________________",
               explain: "兜底條款，涵蓋其他外牆問題，例如外牆滲水痕跡、嚴重青苔植物根部撐裂牆身、伸縮縫（movement joint）老化開裂等。",
-              refs: "CoP 第 3.4 節",
+              refs: "CoP 第 3.3 節",
               example: "外牆伸縮縫膠條全部風化脫落，仲喺條縫生咗棵小榕樹，樹根撐裂石屎牆身。"
             }
           ]
@@ -515,7 +515,7 @@
                 "e. Deformation or displacement."
               ],
               explain: "舊樓外牆嘅裝飾石屎鰭（fin）、鋁／鐵冷氣格柵（grille）、雲石／金屬掛板覆面（cladding）全部靠隱藏鐵碼或膨脹螺絲拉住！一旦固定件生鏽、鬆脫或移位，隨時成組幾十公斤墜落，殺傷力遠大過細塊批盪。",
-              refs: "CoP 第 3.4 節",
+              refs: "CoP 第 3.3 節",
               example: "大廈外牆鋁質冷氣格柵底部嘅膨脹螺絲嚴重生鏽鬆脫、格柵向外傾斜移位，須即時加固或更換。"
             }
           ]
@@ -628,7 +628,7 @@
                 "○ Drying Racks（晾衣架）",
                 "○ Planter boxes（花盤架）"
               ],
-              explain: "點解 SC3 要特登把呢 7 類懸臂伸出物抽晒出嚟獨立點名？因為懸臂結構屬於**「靜定無冗餘（non-redundant）」**——只靠根部一條頂部主筋拉住，一旦鏽斷就會喺冇乜先兆下瞬間脆性倒塌，香港歷史上曾發生多宗致命簷篷塌下事故。",
+              explain: "點解 SC3 要特登把呢 7 類懸臂伸出物抽晒出嚟獨立點名？因為懸臂結構屬於**「靜定無冗餘（non-redundant）」**——只靠根部頂部受拉主筋拉住，一旦鏽斷就會喺冇乜先兆下瞬間脆性倒塌，香港歷史上曾發生多宗致命簷篷塌下事故。",
               refs: "CoP 第 3.4.2(B) 節、PNBI 7 (SC8、SC9)",
               example: "驗樓時要先全幢盤點晒呢 7 類懸臂物，一有就強制轉去 SC8 或 SC9 深度檢查。"
             },
@@ -670,7 +670,7 @@
               en: "Has sufficient visual inspection from a close distance at representative areas been carried out?",
               zh: "有冇喺代表位置近距離睇清楚？",
               noLabel: "Not sufficient",
-              explain: "消防構件（防火門鉸、閉門器、防火玻璃印記、風喉穿牆封堵）必須近距離逐層開門試關、抬頭望管道槽先睇到有冇失靈或穿窿，唔可以行一層就算。",
+              explain: "消防構件（防火門鉸、閉門器、防火玻璃印記、風喉穿牆封堵）必須近距離逐層開門試關、抬頭望管道槽先睇到有冇失靈或穿窿，唔可以行一層就算。留意按 **CoP 第 3.5 節**，MBIS 消防檢驗嘅基準係核對**原批則已有嘅消防配置維持完好、冇阻塞、冇擅自改動**，並唔會迫舊樓按現代新守則補裝原本冇批過嘅設施（消防升級屬 Item 2 嘅 Cap. 502／Cap. 572 範疇）。",
               refs: "CoP 第 3.5 節",
               example: "RI 逐層行晒兩條走火樓梯，實測每道防火門會唔會自動關實、門隙有冇過大。"
             }
@@ -784,7 +784,7 @@
               id: "SC4-4-2",
               en: "Is there any blocked or obstructed means of access within building such as access to the fireman’s lift lobby on G/F?",
               zh: "大廈入面嘅救援通道（如地下去消防員升降機大堂）有冇受阻？",
-              explain: "消防員抵達現場後要第一時間由地下街道直達消防員升降機大堂上樓救火；如果地下大堂被商舖僭建間牆、擺檔或加鎖閘隔斷，就會延誤救火。",
+              explain: "對原批則設有消防員升降機嘅大廈，消防員抵達現場後要第一時間由地下街道直達消防員升降機大堂上樓救火；如果地下大堂被商舖僭建間牆、擺檔或加鎖閘隔斷，就會延誤救火。（如原批則本身並無消防員升降機，相關部分屬不適用，唔使補裝。）",
               refs: "CoP 第 3.5 節",
               example: "地下大堂改建商舖櫃檯，收窄通往消防員升降機大堂嘅走廊闊度。"
             },
@@ -792,7 +792,7 @@
               id: "SC4-4-3",
               en: "Is there any dilapidated emergency vehicular access?",
               zh: "緊急車輛通道（EVA）有冇爛路或失修？",
-              explain: "EVA 路面要承受重型消防車同雲梯車支撐腳（outrigger）荷載。路面嚴重爛裂、路陷、花槽侵佔轉彎半徑或高度受阻，消防車根本入唔到去射水救人。",
+              explain: "EVA 路面要承受重型消防車同雲梯車支撐腳（outrigger）荷載。路面嚴重爛裂、路陷、花槽侵佔轉彎半徑或高度受阻，消防車根本入唔到去射水救人。（如舊樓原批則並無設置 EVA，此項填不適用。）",
               refs: "CoP 第 3.5 節、B(P)R Reg. 41D",
               example: "屋苑 EVA 車路路面沉陷爆裂，兼有人喺轉彎位加裝固定鐵柱令消防車轉唔到彎。"
             },
@@ -800,7 +800,7 @@
               id: "SC4-4-4",
               en: "Are there any defects in the integrity of the fireman’s lift lobby, such as any unauthorised opening in the enclosure wall, insufficient ventilation or obstruction to the fireman’s lift?",
               zh: "消防員升降機大堂有冇問題？（圍牆違規開窿／唔夠通風／阻住部機）",
-              explain: "消防員升降機大堂係消防員嘅「安全作戰基地」，必須有完整防火圍封及通風防煙。一旦圍牆被人鑽窿拉線冇封、通風窗封死或大堂堆滿雜物，濃煙就會灌入升降機井，令消防員都無法上樓！",
+              explain: "消防員升降機大堂係消防員嘅「安全作戰基地」，必須有完整防火圍封及通風防煙。一旦圍牆被人鑽窿拉線冇封、通風窗封死或大堂堆滿雜物，濃煙就會灌入升降機井，令消防員都無法上樓！（如原批則並無消防員升降機，此項填不適用。）",
               refs: "CoP 第 3.5 節、PNBI 7 (SC6)",
               example: "物管喺消防員升降機大堂防火牆鑽咗個大窿拉閉路電視線又冇做防火封堵，破壞大堂耐火完整性。"
             },
@@ -864,16 +864,16 @@
               id: "SC4-5-6",
               en: "Is there any inadequate fire resistance of fire door or glazing?",
               zh: "防火門或玻璃嘅耐火時效夠唔夠？",
-              explain: "例如有人把原本規定 1 小時耐火時效（FRP）嘅實心防火門，私自換成薄身空心木門、百葉門或普通玻璃門，根本頂唔住火勢。",
+              explain: "例如有人把原本獲批具備規定耐火時效（FRP，如面對走火梯常見 1 小時）嘅實心防火門，私自換成薄身空心木門、百葉門或普通玻璃門，根本頂唔住火勢。留意按 **守則第 3.5.3 節**，即使係私人單位入口門，只要影響走火梯／公用走廊防火分隔，RI 亦須記錄入報告提請 BD 跟進。",
               refs: "CoP 第 3.5 節",
-              example: "舊樓業主裝修時把面對走火梯嘅單位大門換成普通空心木門，欠缺應有耐火時效。"
+              example: "舊樓業主裝修時把面對走火梯嘅單位大門換成普通空心木門，欠缺應有耐火時效，RI 按守則 3.5.3 記錄入報告。"
             },
             {
               id: "SC4-5-7",
               en: "Are there any non-emergency services such as electric wires, cables and meters in the escape staircases and lobbies, without adequate fire protection?",
               zh: "走火梯同大堂入面有冇非緊急電線、電錶冇用防火箱包好？",
-              explain: "走火樓梯應該係「零火載量」嘅安全空間。如果樓梯內掛滿非緊急電錶箱、外露電線或寛頻箱又冇用認可耐火圍封箱包好，一旦電線短路起火，走火梯本身就會變火場兼毒煙源！",
-              refs: "CoP 第 3.5 節",
+              explain: "走火樓梯應該係「零火載量」嘅安全空間。如果樓梯內掛滿非緊急電錶箱、外露電線或寬頻箱又冇用認可耐火圍封箱包好，一旦電線短路起火，走火梯本身就會變火場兼毒煙源！（留意：違例加裝或損毀原有防火箱屬 MBIS 欠妥；如屬早期舊樓原批則本來就冇圍封嘅舊電錶，升級圍封則多透過 Cap. 572 消防安全指示處理，見 PNBI 7 附錄 C。）",
+              refs: "CoP 第 3.5 節、Cap. 572",
               example: "舊唐樓走火梯轉角牆身掛住 12 個電錶及一紮外露電線，完全冇裝防火門圍封箱保護。"
             },
             {
@@ -1031,7 +1031,7 @@
               id: "SC5-4-2",
               en: "Are there any blockages or overflow from the drainage system?",
               zh: "排水渠有冇塞死或倒灌滿瀉？",
-              explain: "沙井或反虹吸隔氣淤塞會令污水倒灌出地面、後巷或低層單位廁所，構成嚴重環境衞生危害。",
+              explain: "沙井或隔氣彎（trap）淤塞會令污水倒灌出地面、後巷或低層單位廁所，構成嚴重環境衞生危害。",
               refs: "CoP 第 3.6 節",
               example: "地下食肆對出沙井長期積滿凝固油脂，污水從井蓋縫溢流後巷。"
             },
@@ -1103,8 +1103,8 @@
               id: "SC6-1-1",
               en: "Are there any unauthorised structures in the common parts and on roof top, flat roof, yard, lane or street?",
               zh: "公用部分、天台、平台、庭院或後巷街道有冇僭建物？",
-              explain: "公用空間、天台屋、平台玻璃屋或後巷搭建物往往冇經結構計算、荷載超標、阻塞走火或妨礙訂明修葺搭棚，必須全數記錄報告 BD。",
-              refs: "BO §30B、CoP 第 3.7 節",
+              explain: "公用空間、天台屋、平台玻璃屋或後巷搭建物往往冇經結構計算、荷載超標、阻塞走火或妨礙訂明修葺搭棚，按 **BO §30D(5)(b)** 必須全數記錄報告 BD。",
+              refs: "BO §30B、BO §30D(5)(b)、CoP 第 3.7 節",
               example: "天台加建 3 間鐵皮天台屋，兼 1 樓平台搭建大型玻璃屋。"
             },
             {
@@ -1195,7 +1195,7 @@
               ],
               explain: "唔同用途嘅設計活荷載（imposed load）同走火人數（MOE capacity）差好遠！例如把寫字樓（活荷載 3.0 kPa）違例改做重貨倉、補習社、派對房間或貯存危險易燃品，會導致樓板超載爆裂或走火梯容納唔切人群！",
               refs: "BO §25、CoP 第 3.7 節",
-              example: "舊工廈或商住樓低層單位原批住宅／寫字樓，但現況改作貯存大量天拿水及重型貨架嘅貨倉。"
+              example: "舊商住樓或商廈低層單位原批住宅／寫字樓，但現況違例改作貯存大量天拿水（危險品）及重型貨架嘅貨倉。"
             }
           ]
         },
@@ -1209,8 +1209,8 @@
               en: "Does the UBW/Change in Use constitute obvious hazard or danger to life or property?",
               zh: "會唔會對人命或財產構成明顯危險？",
               noLabel: "No",
-              explain: "呢 4 條直接對應 **2023 版作業守則第 3.7.2(B) 節**嘅**即時通報屋宇署（Immediate Notification to BA）**觸發條件！只要答「Yes」，RI 唔可以慢慢等到交總檢驗報告先報，而必須**即時通報屋宇署**採取緊急執法行動！",
-              refs: "Cap. 123P 第 26 條、CoP 第 3.7.2(B) 節",
+              explain: "呢 4 條直接對應 **BO §30D(5)** 及 **2023 版作業守則第 3.7.2(B) 節**嘅**即時通報屋宇署（Immediate Notification to BA）**觸發條件！只要答「Yes」，RI 唔可以慢慢等到交總檢驗報告先報，而必須**即時通報屋宇署**採取緊急執法行動！",
+              refs: "BO §30D(5)、CoP 第 3.7.2(B) 節",
               example: "外牆大型違例金屬招牌支架已鏽斷半天吊，隨時跌落馬路砸中途人，必須即時報 BA。"
             },
             {
@@ -1269,7 +1269,7 @@
               zh: "有冇喺幕牆代表位置近距離睇清楚？",
               noLabel: "Not sufficient. However, more information will be/ have been obtained in item (2) to support the observation",
               explain: "幕牆（Curtain Wall）係整幅懸掛喺樓板外緣嘅輕質金屬玻璃系統，受力、防水同防火邏輯同石屎牆完全唔同，所以唔可以用 SC2 代替，必須用 SC7 獨立驗。",
-              refs: "CoP 第 3.4 節、PNBI 7 (SC1、SC2)",
+              refs: "CoP 第 3.3 節、PNBI 7 (SC1、SC2)",
               example: "商廈玻璃幕牆利用吊船（gondola）或高空工作台喺代表性樓層近距離檢驗玻璃板、膠縫同可開窗扇。"
             },
             {
@@ -1278,7 +1278,7 @@
               zh: "如果外面見到明顯欠妥，有冇入室內對應位查埋幕牆背面？",
               noLabel: "Not sufficient. However, more information will be/ have been obtained in item (2) to support the observation",
               explain: "**呢條係 SC7 最核心嘅工程原理！** 幕牆最致命嘅承重組件——**樓板邊鋼托架（bracket）、膨脹錨栓（anchor bolt）、以及樓板邊防火封堵（fire stop）**——全部藏喺玻璃背面！室外淨係睇到表皮，一旦外面見到玻璃移位、膠縫裂或滲水，必須入室內拆開對應窗邊飾板或假天花查背面固定件同防火封堵！",
-              refs: "CoP 第 3.4 節",
+              refs: "CoP 第 3.3 節",
               example: "室外見到 12 樓幕牆耐候膠開裂兼有水漬，RI 入 12 樓辦公室拆開窗邊假天花，發現樓板邊鋼托架嚴重生鏽兼防火封堵脫落！"
             }
           ]
@@ -1293,7 +1293,7 @@
               en: "Would re-inspection be carried out at repair stage?",
               zh: "會唔會喺修葺搭棚階段補做複查？",
               explain: "未能於驗樓階段動用吊船全數近察時，須列明修葺階段利用吊船近距離複查。",
-              refs: "CoP 第 3.4 節",
+              refs: "CoP 第 3.3 節",
               example: "報告寫明修葺階段開吊船更換密封膠時，同步全幅近距離複核所有玻璃面板及窗鎖。"
             },
             {
@@ -1301,7 +1301,7 @@
               en: "Have any other tests been carried out?",
               zh: "有冇做過其他輔助測試？",
               explain: "例如結構膠黏結力測試、淋水滲漏測試或紅外線熱成像檢測背面滲水。",
-              refs: "CoP 第 3.4 節",
+              refs: "CoP 第 3.3 節",
               example: "對滲水幕牆做淋水測試（water hose test）定位漏水膠縫。"
             },
             {
@@ -1331,8 +1331,8 @@
                 "▪ Defective locking devices bar hinges; and",
                 "▪ Signs of water leakage behind curtain wall."
               ],
-              explain: "每類欠妥背後都有致命風險：\n• **玻璃板裂／鬆／破／缺** & **固定件鏽蝕鬆脫**：高空爆玻璃或整幅幕牆玻璃飛落街可即時致命；\n• **密封膠（sealants）欠妥**：結構膠（structural silicone）拉住玻璃唔跌，耐候膠防水，膠老化就會滲水兼掉玻璃；\n• **防火封堵（fire stop）欠妥**：幕牆掛喺樓板外緣，樓板邊同幕牆之間條縫若冇填實防火棉＋防火封堵，起火時火焰同濃煙會喺幕牆背面**瞬間跨層向上蔓延**！\n• **窗鎖及撐鉸欠妥**：幕牆內嘅可開窗扇靠鎖同撐鉸防墜（同時與 MWIS 驗窗相關）；\n• **幕牆背面滲水跡象**：代表防水失守，會暗中鏽蝕埋喺樓板邊嘅鋼托架同錨栓。",
-              refs: "CoP 第 3.4 節、CoP 第 3.5 節",
+              explain: "每類欠妥背後都有致命風險：\n• **玻璃板裂／鬆／破／缺** & **固定件鏽蝕鬆脫**：高空爆玻璃或整幅幕牆玻璃飛落街可即時致命；\n• **密封膠（sealants）欠妥**：結構膠（structural silicone）拉住玻璃唔跌，耐候膠防水，膠老化就會滲水兼掉玻璃；\n• **防火封堵（fire stop）欠妥**：幕牆掛喺樓板外緣，樓板邊同幕牆之間條縫若冇填實防火棉＋防火封堵，起火時火焰同濃煙會喺幕牆背面**瞬間跨層向上蔓延**！\n• **窗鎖及撐鉸欠妥**：幕牆內嘅可開窗扇靠鎖同撐鉸防墜（留意：幕牆連同其可開窗扇係歸 **MBIS** 驗樓規管，唔屬 MWIS 驗窗！）；\n• **幕牆背面滲水跡象**：代表防水失守，會暗中鏽蝕埋喺樓板邊嘅鋼托架同錨栓。",
+              refs: "CoP 第 3.3 節、CoP 第 3.5 節",
               example: "檢查幕牆時發現樓板邊防火封堵鬆脫留出 50 mm 空隙，同時兩扇可開幕牆窗四連桿撐鉸鏽蝕鬆動，須全部列入修葺。"
             }
           ]
@@ -1512,7 +1512,7 @@
               note: "Brief Description : _________________",
               explain: "例如簷篷頂面坡度倒斜（backfall）導致長期積水、欠缺去水格柵等。",
               refs: "CoP 第 3.4.2(B) 節",
-              example: "簷篷表面找平層坡度向外傾，雨水倒流積聚於靠牆根部。"
+              example: "簷篷表面找平層坡度向主牆根部倒斜（backfall），雨水倒流積聚於靠牆根部。"
             }
           ]
         },
@@ -1535,7 +1535,7 @@
               en: "Have the building works found deviated from the building records constituted obvious hazard or danger?",
               zh: "同原圖唔同嘅改動會唔會構成明顯危險？",
               explain: "對應即時通報 BA 門檻——如偏離紀錄已構成明顯結構倒塌或高空墮物危險，須即時通報屋宇署。",
-              refs: "CoP 第 3.7.2(B) 節",
+              refs: "BO §30D(5)(a)、CoP 第 3.7.2(B) 節",
               example: "簷篷邊違例加掛超重鐵招牌，支架已扯裂簷篷邊緣石屎。"
             },
             {
@@ -1567,8 +1567,8 @@
               en: "Is the cantilevered projecting structure safe?",
               zh: "呢個懸臂構築物安唔安全？",
               noLabel: "No",
-              explain: "RI 必須作出清晰專業表態——安全定唔安全；如「No」，須即時安排臨時緊急措施（如圍封、卸載或支撐）並通報 BA。",
-              refs: "Cap. 123P 第 26 條、CoP 第 4.3.1 節",
+              explain: "RI 必須作出清晰專業表態——安全定唔安全；如「No」，須按 **BO §30D(5)(a)** 及 **CoP 第 4.3.4 節**即時通報 BA 並安排臨時緊急措施（如圍封、卸載或支撐）。",
+              refs: "BO §30D(5)(a)、CoP 第 4.3.1 節、CoP 第 4.3.4 節",
               example: "因根部出現貫通裂縫及嚴重超載，評定為不安全（No），即時通知法團圍封行人路並通報 BA。"
             },
             {
@@ -1576,9 +1576,9 @@
               en: "Is further testing or detailed investigation recommended? (Reference shall be made to Section 4.3.1 of the Code)",
               zh: "建唔建議做進一步測試或詳細調查？（參閱守則 4.3.1）",
               noLabel: "No",
-              explain: "對應 **2023 版作業守則第 4.3.1 節**——凡發現懸臂構件有超載、支承裂縫、嚴重露筋或偏離原圖影響安全，RI 必須建議詳細調查（DI），包括取芯抗壓測試、鋼筋掃描、結構承載力復核及設計加固／清拆方案。",
-              refs: "CoP 第 4.3.1 節、PNBI 7 (SC1 Item 5)",
-              example: "建議啟動守則 4.3.1 詳細調查，由 RSE 復核簷篷抗彎及抗剪承載力。"
+              explain: "對應 **2023 版作業守則第 4.3.1 節**——凡發現懸臂構件有超載、支承裂縫、嚴重露筋或偏離原圖影響安全，RI 必須建議詳細調查（DI），包括取芯抗壓測試、鋼筋掃描、結構承載力復核及設計加固／清拆方案（展開前須按 Cap. 123P 第 18 條提交建議書獲 BA 認同；RI 可按第 21 條聘請專家協助，但仍負個人責任）。",
+              refs: "Cap. 123P 第 18 條、Cap. 123P 第 21 條、CoP 第 4.3.1 節、PNBI 7 (SC1 Item 5)",
+              example: "建議啟動守則 4.3.1 詳細調查，由 RI 統籌（需要時聘請結構專家／RSE 協助，並由 RI 負個人責任）復核簷篷抗彎及抗剪承載力。"
             }
           ]
         }
@@ -1704,8 +1704,8 @@
               id: "SC9-3-1",
               en: "Is there any rust or corrosion observed?",
               zh: "金屬構件有冇生鏽或腐蝕？",
-              explain: "露台欄杆腳長期接觸雨水同洗地水，最易喺欄杆插入石屎嘅腳位（base pocket）鏽蝕變幼！住戶挨住欄杆時一旦鏽斷就會發生高空墮人慘劇。",
-              refs: "CoP 第 3.4 節、PNBI 6",
+              explain: "露台欄杆腳長期接觸雨水同洗地水，最易喺欄杆插入石屎嘅腳位（base pocket）鏽蝕變幼！住戶挨住欄杆時一旦鏽斷就會發生高空墮人慘劇。（留意按 PNBI 6 第 6 段，如屋宇署只要求檢驗開放式露台／外廊嘅金屬欄杆或玻璃欄障，會依 BO §30B(4) 向露台業主發通知。）",
+              refs: "CoP 第 3.3 節、CoP 第 3.4 節、PNBI 6",
               example: "鐵欄杆底部插入石屎矮牆位嚴重鏽蝕，輕力一推即見明顯搖晃。"
             },
             {
@@ -1720,7 +1720,7 @@
                 "e. Defective sealants."
               ],
               explain: "玻璃欄障（⑧）靠底部夾碼（fixing）、膠墊同結構密封膠固定；一旦玻璃裂開、夾碼鬆脫或密封膠老化，唔單止人有墮樓風險，整塊強化／夾層玻璃亦可能飛落街傷人！",
-              refs: "CoP 第 3.4 節",
+              refs: "CoP 第 3.3 節、CoP 第 3.4 節、PNBI 6",
               example: "露台夾層玻璃欄障角落出現爆裂紋，底槽密封膠老化脫落兼固定螺絲鬆動。"
             }
           ]
@@ -1785,8 +1785,8 @@
               en: "Have the building works found deviated from the building records constituted obvious hazard or danger?",
               zh: "同原圖唔同嘅改動會唔會構成明顯危險？",
               noLabel: "Not applicable",
-              explain: "評估上述違例改動有冇即時危險（如護牆被拆構成墮人風險、封密磚牆搖搖欲墜或結構開裂），如有須即時通報 BA。",
-              refs: "CoP 第 3.7.2(B) 節",
+              explain: "評估上述違例改動有冇即時危險（如護牆被拆構成墮人風險、封密磚牆搖搖欲墜或結構開裂），如有須按 BO §30D(5)(a) 即時通報 BA。",
+              refs: "BO §30D(5)(a)、CoP 第 3.7.2(B) 節",
               example: "違例加建嘅露台磚牆已脫離主牆拉裂 15 mm，隨時向外倒塌墮街。"
             },
             {
@@ -1819,17 +1819,17 @@
               en: "Is the balcony/verandah safe?",
               zh: "呢個露台／外廊安唔安全？",
               noLabel: "No",
-              explain: "RI 明確評估露台／外廊整體安全狀況（包括結構承載力及欄杆防墮安全）。",
-              refs: "Cap. 123P 第 26 條、CoP 第 4.3.1 節",
-              example: "欄杆鬆脫且根部開裂，評定為不安全（No），須立即禁止使用露台並安排緊急修葺或詳細調查。"
+              explain: "RI 明確評估露台／外廊整體安全狀況（包括結構承載力及欄杆防墮安全）；如「No」，須按 **BO §30D(5)(a)** 及 **CoP 第 4.3.4 節**即時通報 BA 並採取緊急安全措施。",
+              refs: "BO §30D(5)(a)、CoP 第 4.3.1 節、CoP 第 4.3.4 節",
+              example: "欄杆鬆脫且根部開裂，評定為不安全（No），須立即禁止使用露台、通報 BA 並安排緊急修葺或詳細調查。"
             },
             {
               id: "SC9-6-3",
               en: "Is further testing or detailed investigation recommended? (Reference shall be made to Section 4.3.1 of the Code)",
               zh: "建唔建議做進一步測試或詳細調查？（參閱守則 4.3.1）",
               noLabel: "No",
-              explain: "對應 **2023 版作業守則第 4.3.1 節**——若發現露台超載、支承根部裂縫或嚴重露筋，必須建議詳細調查（DI）復核承載力及決定卸載／加固方案。",
-              refs: "CoP 第 4.3.1 節、PNBI 7 (SC1 Item 5)",
+              explain: "對應 **2023 版作業守則第 4.3.1 節**——若發現露台超載、支承根部裂縫或嚴重露筋，必須建議詳細調查（DI）復核承載力及決定卸載／加固方案（展開前須按 Cap. 123P 第 18 條先獲 BA 認同）。",
+              refs: "Cap. 123P 第 18 條、CoP 第 4.3.1 節、PNBI 7 (SC1 Item 5)",
               example: "建議按守則 4.3.1 做詳細調查，量度地台加厚厚度及掃描頂筋配置以復核安全系數。"
             }
           ]
