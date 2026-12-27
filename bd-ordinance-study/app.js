@@ -878,7 +878,101 @@ function renderCopCourse(mod) {
   </div>`;
 }
 
+const scStarsStorageKey = "bd-ordinance-study:sc-stars:v1";
+
+function readScStars() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(scStarsStorageKey) ?? "[]");
+    return new Set(Array.isArray(raw) ? raw.filter(id => typeof id === "string" && id.trim()) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+let scStars = readScStars();
+let scStarsOnly = false;
 let activeScId = "SC1";
+
+function writeScStars() {
+  try {
+    localStorage.setItem(scStarsStorageKey, JSON.stringify([...scStars]));
+  } catch {
+    // Ignore storage quota / private mode errors.
+  }
+}
+
+function isScStarred(itemId) {
+  return scStars.has(itemId);
+}
+
+function toggleScStar(itemId) {
+  if (!itemId) return false;
+  if (scStars.has(itemId)) scStars.delete(itemId);
+  else scStars.add(itemId);
+  writeScStars();
+  return scStars.has(itemId);
+}
+
+function collectScItemIds(sc) {
+  const ids = [];
+  for (const opt of sc.intro?.options ?? []) if (opt.id) ids.push(opt.id);
+  for (const sec of sc.sections ?? []) {
+    if (sec.id && sec.explain) ids.push(sec.id);
+    for (const b of sec.bullets ?? []) if (b.id) ids.push(b.id);
+    for (const it of sec.items ?? []) if (it.id) ids.push(it.id);
+  }
+  return ids;
+}
+
+function countScStarsFor(sc) {
+  return collectScItemIds(sc).filter(id => scStars.has(id)).length;
+}
+
+function renderScStarButton(itemId, label, withText = false) {
+  const starred = isScStarred(itemId);
+  const title = starred ? `取消加星：${label}` : `加星標記：${label}`;
+  const glyph = starred ? "★" : "☆";
+  const textHtml = withText ? `<span class="sc-star-label">${starred ? "已加星" : "加星"}</span>` : "";
+  return `<button type="button" class="sc-star-btn${withText ? " sc-star-btn--modal" : ""}${starred ? " is-starred" : ""}" data-sc-star="${escapeText(itemId)}" aria-pressed="${starred}" aria-label="${escapeText(title)}" title="${escapeText(title)}"><span class="sc-star-glyph" aria-hidden="true">${glyph}</span>${textHtml}</button>`;
+}
+
+function syncScStarUi() {
+  for (const btn of document.querySelectorAll("[data-sc-star]")) {
+    const id = btn.dataset.scStar;
+    const starred = isScStarred(id);
+    btn.classList.toggle("is-starred", starred);
+    btn.setAttribute("aria-pressed", String(starred));
+    const glyph = btn.querySelector(".sc-star-glyph");
+    if (glyph) glyph.textContent = starred ? "★" : "☆";
+    const label = btn.querySelector(".sc-star-label");
+    if (label) label.textContent = starred ? "已加星" : "加星";
+    const row = btn.closest("tr, .sc-notice-item");
+    if (row) row.classList.toggle("is-starred", starred);
+  }
+  const list = globalThis.scChecklists ?? [];
+  for (const tab of page.querySelectorAll("[data-sc-tab]")) {
+    const sc = list.find(item => item.id === tab.dataset.scTab);
+    if (!sc) continue;
+    const count = countScStarsFor(sc);
+    const badge = tab.querySelector(".sc-tab-star-count");
+    if (count > 0) {
+      if (badge) badge.textContent = `★${count}`;
+      else tab.insertAdjacentHTML("beforeend", `<span class="sc-tab-star-count">★${count}</span>`);
+    } else if (badge) {
+      badge.remove();
+    }
+  }
+  const filterBtn = page.querySelector("[data-sc-stars-filter]");
+  if (filterBtn) {
+    filterBtn.classList.toggle("is-active", scStarsOnly);
+    filterBtn.setAttribute("aria-pressed", String(scStarsOnly));
+    filterBtn.innerHTML = `<span aria-hidden="true">★</span> 只睇已加星（${scStars.size}）`;
+  }
+  if (current === "sc" && scStarsOnly) {
+    const host = page.querySelector("#sc-sheet-host");
+    if (host) host.innerHTML = renderScStarredOverview();
+  }
+}
 
 function findScItem(itemId) {
   const list = globalThis.scChecklists ?? [];
@@ -929,7 +1023,10 @@ function openScItemDialog(itemId) {
     return `<button type="button" class="source-chip sc-jump-chip" data-sc-jump="${escapeText(targetId)}">${escapeText(label)}</button>`;
   }).join("");
   const body = `<article class="reference-item sc-modal-article">
-    <p class="detail-label">${escapeText(headingPrefix)}</p>
+    <div class="sc-modal-head-row">
+      <p class="detail-label">${escapeText(headingPrefix)}</p>
+      ${renderScStarButton(item.id, item.zh || item.en, true)}
+    </div>
     <div class="sc-modal-quote">
       <p class="sc-modal-en">${escapeText(item.en)}</p>
       <p class="sc-modal-zh">${escapeText(item.zh)}</p>
@@ -950,20 +1047,79 @@ function openScItemDialog(itemId) {
   showFrameworkDialog(`sc-item:${item.id}`, `${sc.id}｜${item.zh}`, body, null);
 }
 
+function renderScStarredOverview() {
+  const list = globalThis.scChecklists ?? [];
+  const groups = [];
+  for (const sc of list) {
+    const starredItems = [];
+    for (const opt of sc.intro?.options ?? []) {
+      if (opt.id && isScStarred(opt.id)) starredItems.push({ item: opt, secLabel: "通知類型" });
+    }
+    for (const sec of sc.sections ?? []) {
+      if (sec.id && sec.explain && isScStarred(sec.id)) {
+        starredItems.push({ item: sec, secLabel: `${sec.num} ${sec.zh}` });
+      }
+      for (const b of sec.bullets ?? []) {
+        if (b.id && isScStarred(b.id)) starredItems.push({ item: b, secLabel: `${sec.num} ${sec.zh}` });
+      }
+      for (const it of sec.items ?? []) {
+        if (it.id && isScStarred(it.id)) starredItems.push({ item: it, secLabel: `${sec.num} ${sec.zh}` });
+      }
+    }
+    if (starredItems.length) groups.push({ sc, starredItems });
+  }
+  if (!groups.length) {
+    return `<article class="sc-sheet sc-starred-empty">
+      <h2>暫時未有加星項目</h2>
+      <p>點擊任何 SC1–SC9 項目旁邊嘅 <strong>☆</strong>（或喺詳解視窗入面按「☆ 加星」），就可以將重點題目集中喺度溫習。</p>
+    </article>`;
+  }
+  return `<article class="sc-sheet sc-starred-sheet" aria-label="已加星嘅 SC1–SC9 項目">
+    <header class="sc-sheet-head">
+      <h2>已加星重點清單（共 ${scStars.size} 項）</h2>
+      <p class="sc-sheet-zh">跨 SC1–SC9 集中溫習已加星項目，點擊任何一項開詳解視窗</p>
+    </header>
+    ${groups.map(({ sc, starredItems }) => `<section class="sc-starred-group">
+      <div class="sc-starred-group-head">
+        <h3>${escapeText(sc.shortLabel)}｜${escapeText(sc.zhTitle)}（${starredItems.length}）</h3>
+        <button type="button" class="source-chip" data-sc-jump="${escapeText(sc.id)}">開返 ${escapeText(sc.id)} 全表 →</button>
+      </div>
+      <ul class="sc-notice-list">
+        ${starredItems.map(({ item, secLabel }) => `<li class="sc-notice-item is-starred">
+          <div class="sc-item-row-wrap">
+            ${renderScStarButton(item.id, item.zh || item.en)}
+            <button type="button" class="sc-item-btn" data-sc-item="${escapeText(item.id)}" aria-haspopup="dialog">
+              <span class="sc-item-text">
+                <span class="sc-starred-sec-tag">${escapeText(secLabel)}</span>
+                <span class="sc-en">${escapeText(item.en)}</span>
+                <span class="sc-zh">${escapeText(item.zh)}</span>
+              </span>
+              <span class="sc-info-pill" aria-hidden="true">詳解</span>
+            </button>
+          </div>
+        </li>`).join("")}
+      </ul>
+    </section>`).join("")}
+  </article>`;
+}
+
 function renderScSheet(sc) {
   const introHtml = sc.intro ? `<div class="sc-intro-box">
     <p class="sc-intro-lead">${escapeText(sc.intro.leadEn)}</p>
     <p class="sc-intro-lead-zh">${escapeText(sc.intro.leadZh)}</p>
     <ul class="sc-notice-list">
-      ${sc.intro.options.map(opt => `<li>
-        <button type="button" class="sc-item-btn sc-notice-btn" data-sc-item="${escapeText(opt.id)}" aria-haspopup="dialog">
-          <span class="sc-box-glyph" aria-hidden="true">□</span>
-          <span class="sc-item-text">
-            <span class="sc-en">${escapeText(opt.en)}</span>
-            <span class="sc-zh">${escapeText(opt.zh)}</span>
-          </span>
-          <span class="sc-info-pill" aria-hidden="true">詳解</span>
-        </button>
+      ${sc.intro.options.map(opt => `<li class="sc-notice-item${isScStarred(opt.id) ? " is-starred" : ""}">
+        <div class="sc-item-row-wrap">
+          ${renderScStarButton(opt.id, opt.zh || opt.en)}
+          <button type="button" class="sc-item-btn sc-notice-btn" data-sc-item="${escapeText(opt.id)}" aria-haspopup="dialog">
+            <span class="sc-box-glyph" aria-hidden="true">□</span>
+            <span class="sc-item-text">
+              <span class="sc-en">${escapeText(opt.en)}</span>
+              <span class="sc-zh">${escapeText(opt.zh)}</span>
+            </span>
+            <span class="sc-info-pill" aria-hidden="true">詳解</span>
+          </button>
+        </div>
       </li>`).join("")}
     </ul>
   </div>` : "";
@@ -971,16 +1127,20 @@ function renderScSheet(sc) {
   const colHeads = sc.columns ?? ["○ Yes and Reported", "□ No or Not Applicable", "Details refer to the report at Page No."];
 
   const rowsHtml = sc.sections.map(sec => {
-    const secHeadCell = sec.id && sec.explain
-      ? `<button type="button" class="sc-item-btn sc-sec-btn" data-sc-item="${escapeText(sec.id)}" aria-haspopup="dialog">
-          <span class="sc-sec-num">${escapeText(sec.num)}</span>
-          <span class="sc-item-text">
-            <span class="sc-en sc-sec-en">${escapeText(sec.en)}</span>
-            <span class="sc-zh">${escapeText(sec.zh)}</span>
-            ${sec.note ? `<span class="sc-subnote">${escapeText(sec.note).replace(/\n/g, "<br>")}</span>` : ""}
-          </span>
-          <span class="sc-info-pill" aria-hidden="true">詳解</span>
-        </button>`
+    const secClickable = Boolean(sec.id && sec.explain);
+    const secHeadCell = secClickable
+      ? `<div class="sc-item-row-wrap">
+          ${renderScStarButton(sec.id, sec.zh || sec.en)}
+          <button type="button" class="sc-item-btn sc-sec-btn" data-sc-item="${escapeText(sec.id)}" aria-haspopup="dialog">
+            <span class="sc-sec-num">${escapeText(sec.num)}</span>
+            <span class="sc-item-text">
+              <span class="sc-en sc-sec-en">${escapeText(sec.en)}</span>
+              <span class="sc-zh">${escapeText(sec.zh)}</span>
+              ${sec.note ? `<span class="sc-subnote">${escapeText(sec.note).replace(/\n/g, "<br>")}</span>` : ""}
+            </span>
+            <span class="sc-info-pill" aria-hidden="true">詳解</span>
+          </button>
+        </div>`
       : `<div class="sc-sec-static">
           <span class="sc-sec-num">${escapeText(sec.num)}</span>
           <span class="sc-item-text">
@@ -990,23 +1150,26 @@ function renderScSheet(sc) {
           </span>
         </div>`;
 
-    const secRow = `<tr class="sc-sec-row">
+    const secRow = `<tr class="sc-sec-row${secClickable && isScStarred(sec.id) ? " is-starred" : ""}">
       <th scope="row" class="sc-col-item">${secHeadCell}</th>
       <td class="sc-col-yes">${sec.hasBoxes ? '<span class="sc-mark" aria-hidden="true">○</span>' : ""}</td>
       <td class="sc-col-no">${sec.hasBoxes ? '<span class="sc-mark" aria-hidden="true">□</span>' : sec.headerNoLabel ? `<span class="sc-mark-wrap"><span class="sc-mark" aria-hidden="true">□</span><span>${escapeText(sec.headerNoLabel)}</span></span>` : ""}</td>
       <td class="sc-col-page">${sec.hasBoxes || sec.pageLineOnly ? '<span class="sc-page-line" aria-hidden="true"></span>' : ""}</td>
     </tr>`;
 
-    const bulletRows = (sec.bullets ?? []).map(b => `<tr class="sc-bullet-row">
+    const bulletRows = (sec.bullets ?? []).map(b => `<tr class="sc-bullet-row${isScStarred(b.id) ? " is-starred" : ""}">
       <td colspan="4" class="sc-col-item sc-bullet-cell">
-        <button type="button" class="sc-item-btn sc-bullet-btn" data-sc-item="${escapeText(b.id)}" aria-haspopup="dialog">
-          <span class="sc-dash" aria-hidden="true">-</span>
-          <span class="sc-item-text">
-            <span class="sc-en">${escapeText(b.en)}</span>
-            <span class="sc-zh">${escapeText(b.zh)}</span>
-          </span>
-          <span class="sc-info-pill" aria-hidden="true">詳解</span>
-        </button>
+        <div class="sc-item-row-wrap sc-bullet-wrap">
+          ${renderScStarButton(b.id, b.zh || b.en)}
+          <button type="button" class="sc-item-btn sc-bullet-btn" data-sc-item="${escapeText(b.id)}" aria-haspopup="dialog">
+            <span class="sc-dash" aria-hidden="true">-</span>
+            <span class="sc-item-text">
+              <span class="sc-en">${escapeText(b.en)}</span>
+              <span class="sc-zh">${escapeText(b.zh)}</span>
+            </span>
+            <span class="sc-info-pill" aria-hidden="true">詳解</span>
+          </button>
+        </div>
       </td>
     </tr>`).join("");
 
@@ -1021,18 +1184,21 @@ function renderScSheet(sc) {
       const noCellContent = it.noLabel
         ? `<span class="sc-mark-wrap"><span class="sc-mark" aria-hidden="true">□</span><span class="sc-no-label">${escapeText(it.noLabel)}</span></span>`
         : '<span class="sc-mark" aria-hidden="true">□</span>';
-      return `<tr class="sc-item-row">
+      return `<tr class="sc-item-row${isScStarred(it.id) ? " is-starred" : ""}">
         <td class="sc-col-item">
-          <button type="button" class="sc-item-btn" data-sc-item="${escapeText(it.id)}" aria-haspopup="dialog">
-            <span class="sc-dash" aria-hidden="true">${escapeText(prefix)}</span>
-            <span class="sc-item-text">
-              <span class="sc-en">${escapeText(it.en)}</span>
-              <span class="sc-zh">${escapeText(it.zh)}</span>
-              ${noteSpan}
-              ${examplesList}
-            </span>
-            <span class="sc-info-pill" aria-hidden="true">詳解</span>
-          </button>
+          <div class="sc-item-row-wrap">
+            ${renderScStarButton(it.id, it.zh || it.en)}
+            <button type="button" class="sc-item-btn" data-sc-item="${escapeText(it.id)}" aria-haspopup="dialog">
+              <span class="sc-dash" aria-hidden="true">${escapeText(prefix)}</span>
+              <span class="sc-item-text">
+                <span class="sc-en">${escapeText(it.en)}</span>
+                <span class="sc-zh">${escapeText(it.zh)}</span>
+                ${noteSpan}
+                ${examplesList}
+              </span>
+              <span class="sc-info-pill" aria-hidden="true">詳解</span>
+            </button>
+          </div>
         </td>
         <td class="sc-col-yes" data-label="Yes"><span class="sc-mark" aria-hidden="true">○</span></td>
         <td class="sc-col-no" data-label="No/N.A.">${noCellContent}</td>
@@ -1065,7 +1231,7 @@ function renderScSheet(sc) {
       <table class="sc-table">
         <thead>
           <tr>
-            <th scope="col" class="sc-col-item">Checklist Item（點擊任何一項開獨立詳解視窗）</th>
+            <th scope="col" class="sc-col-item">Checklist Item（點擊任何一項開獨立詳解視窗；按 ☆ 可加星）</th>
             <th scope="col" class="sc-col-yes">${escapeText(colHeads[0])}</th>
             <th scope="col" class="sc-col-no">${escapeText(colHeads[1])}</th>
             <th scope="col" class="sc-col-page">${escapeText(colHeads[2])}</th>
@@ -1086,15 +1252,21 @@ function renderScChecklistsPage() {
   const list = globalThis.scChecklists ?? [];
   const active = list.find(sc => sc.id === activeScId) ?? list[0];
   if (!active) return `<p>暫未載入 SC1–SC9 核對表資料。</p>`;
-  const tabsHtml = list.map(sc =>
-    `<button type="button" class="sc-tab-btn${sc.id === active.id ? " is-active" : ""}" role="tab" aria-selected="${sc.id === active.id}" data-sc-tab="${escapeText(sc.id)}">${escapeText(sc.shortLabel)}</button>`
-  ).join("");
+  const tabsHtml = list.map(sc => {
+    const count = countScStarsFor(sc);
+    const badge = count > 0 ? `<span class="sc-tab-star-count">★${count}</span>` : "";
+    const isActive = !scStarsOnly && sc.id === active.id;
+    return `<button type="button" class="sc-tab-btn${isActive ? " is-active" : ""}" role="tab" aria-selected="${isActive}" data-sc-tab="${escapeText(sc.id)}">${escapeText(sc.shortLabel)}${badge}</button>`;
+  }).join("");
 
   return `<section aria-labelledby="sc-page-title">
     <h1 id="sc-page-title">PNBI 7 附錄 A：SC1–SC9 檢驗報告核對表</h1>
-    <p class="sc-page-hint">跟足屋宇署官方 PDF 核對表排版（SC1–SC9 係 RI 自查用，毋須交屋宇署，但入面每一項都對應 BD 抽查標準）。<strong>點擊表內任何一項</strong>，都會彈出獨立視窗講解背後原理、相關條文同實務例子。</p>
-    <div class="sc-tabs" role="tablist" aria-label="選擇核對表 SC1 至 SC9">${tabsHtml}</div>
-    <div id="sc-sheet-host">${renderScSheet(active)}</div>
+    <p class="sc-page-hint">跟足屋宇署官方 PDF 核對表排版（SC1–SC9 係 RI 自查用，毋須交屋宇署，但入面每一項都對應 BD 抽查標準）。<strong>點擊表內任何一項</strong>都會彈出獨立詳解視窗，按旁邊 <strong>☆</strong> 可加星標記重點（儲於瀏覽器）。</p>
+    <div class="sc-tabs" role="tablist" aria-label="選擇核對表 SC1 至 SC9">
+      ${tabsHtml}
+      <button type="button" class="sc-tab-btn sc-stars-filter-btn${scStarsOnly ? " is-active" : ""}" data-sc-stars-filter="true" aria-pressed="${scStarsOnly}"><span aria-hidden="true">★</span> 只睇已加星（${scStars.size}）</button>
+    </div>
+    <div id="sc-sheet-host">${scStarsOnly ? renderScStarredOverview() : renderScSheet(active)}</div>
   </section>
   <div class="reg-page-footer">
     <a class="source-chip" href="#pnbi">返回 PNBI 1–10 作業備考</a>
@@ -3297,10 +3469,18 @@ function showFrameworkSections(rowIndex) {
 }
 
 document.addEventListener("click", event => {
+  const scStar = event.target.closest("[data-sc-star]");
+  if (scStar) {
+    event.stopPropagation();
+    toggleScStar(scStar.dataset.scStar);
+    syncScStarUi();
+    return;
+  }
   const scJump = event.target.closest("[data-sc-jump]");
   if (scJump) {
     const targetId = scJump.dataset.scJump;
     scJump.closest("dialog")?.close();
+    scStarsOnly = false;
     activeScId = targetId;
     if (current === "sc") {
       const host = page.querySelector("#sc-sheet-host");
@@ -3312,6 +3492,7 @@ document.addEventListener("click", event => {
           tab.classList.toggle("is-active", selected);
           tab.setAttribute("aria-selected", String(selected));
         }
+        syncScStarUi();
         host.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     } else {
@@ -3354,6 +3535,10 @@ page.addEventListener("input", event => {
 });
 
 window.addEventListener("storage", event => {
+  if (event.key === scStarsStorageKey || event.key === null) {
+    scStars = readScStars();
+    syncScStarUi();
+  }
   if (event.key !== favoritesStorageKey && event.key !== null) return;
   favorites = readFavoritesOrKeep();
   if (current === "favorites" && !document.activeElement.matches("[data-favorite-note]")) {
@@ -3378,7 +3563,23 @@ page.addEventListener("click", event => {
     openLinkedProvision(button.dataset.referenceClause, null, button);
     return;
   }
+  if (button.dataset.scStarsFilter) {
+    scStarsOnly = !scStarsOnly;
+    const host = page.querySelector("#sc-sheet-host");
+    const sc = (globalThis.scChecklists ?? []).find(item => item.id === activeScId) ?? (globalThis.scChecklists ?? [])[0];
+    if (host) {
+      host.innerHTML = scStarsOnly ? renderScStarredOverview() : (sc ? renderScSheet(sc) : "");
+      for (const tab of page.querySelectorAll("[data-sc-tab]")) {
+        const selected = !scStarsOnly && tab.dataset.scTab === activeScId;
+        tab.classList.toggle("is-active", selected);
+        tab.setAttribute("aria-selected", String(selected));
+      }
+      syncScStarUi();
+    }
+    return;
+  }
   if (button.dataset.scTab) {
+    scStarsOnly = false;
     activeScId = button.dataset.scTab;
     const host = page.querySelector("#sc-sheet-host");
     const sc = (globalThis.scChecklists ?? []).find(item => item.id === activeScId);
@@ -3389,6 +3590,7 @@ page.addEventListener("click", event => {
         tab.classList.toggle("is-active", selected);
         tab.setAttribute("aria-selected", String(selected));
       }
+      syncScStarUi();
     }
     return;
   }
