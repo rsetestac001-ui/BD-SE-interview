@@ -1362,8 +1362,8 @@
           note: "Canopy / Fins / Features / A/C Platform / Drying Rack / Planter Box*\n(Please refer to Checklist No. SC9 for inspection of Balcony/Verandah)",
           hasBoxes: false,
           pageLineOnly: true,
-          explain: "先標明今張表係驗邊類懸臂伸出構築物（可刪去不適用者）：**簷篷（Canopy）、鰭狀飾件（Fins）、特色構件（Features）、冷氣機平台（A/C Platform）、晾衣架（Drying Rack）、花盤架（Planter Box）**。若屬露台／外廊則另填 **SC9**。",
-          refs: "PNBI 7 (SC3 Item 4、SC9)",
+          explain: "先標明今張表係驗邊類懸臂伸出構築物（可刪去不適用者）：**簷篷（Canopy）、鰭狀飾件（Fins）、特色構件（Features）、冷氣機平台（A/C Platform）、晾衣架（Drying Rack）、花盤架（Planter Box）**。若屬露台／外廊則另填 **SC9**。\n\n**SC8 同 SC9 有咩分別？**\n• **SC8** 驗「掛喺外牆外面、唔畀人日常行上去企」嘅伸出物——所以冇護牆／欄杆項，但獨有**臨街懸臂板式簷篷開鑿＋取芯（第 3 節）**同整節**金屬構件（第 5 節）**；\n• **SC9** 驗「單位人每日行出去企」嘅露台／外廊——權責涉及私人單位（PNBI 6），多咗**護牆內面／金屬欄杆／玻璃欄障**防墮風險，同埋專捉**拆護牆、砌牆封窗、倒高地台同改用途**等違例改建。",
+          refs: "PNBI 6、PNBI 7 (SC3 Item 4、SC9)",
           example: "商住樓 1 樓臨街有一幅 12 米長懸臂石屎簷篷，剔選「Canopy」並填寫本表。"
         },
         {
@@ -1658,8 +1658,8 @@
               zh: "有冇近距離睇清楚同揭露？（舊表純懸臂全揭露、其他 30%；實務跟 2023 守則 3.4.2(B)）",
               note: "(Cantilevered slab type structure shall be fully exposed for inspection while other structure shall be at least 30% exposed for inspection.)",
               noLabel: "Not sufficient",
-              explain: "露台／外廊天花底（圖 1 ①）同支承根部（圖 1 ②）成日被住戶裝假天花或飾面板遮住；須按 **2023 版作業守則 3.4.2(B)** 揭露，而且按 **PNBI 6**，即使業主私自封咗鋁窗，仍然要當開放式露台全面檢驗！",
-              refs: "CoP 第 3.4.2(B) 節、PNBI 6",
+              explain: "露台／外廊天花底（圖 1 ①）同支承根部（圖 1 ②）成日被住戶裝假天花或飾面板遮住；須按 **2023 版作業守則 3.4.2(B)** 揭露，而且按 **PNBI 6**，即使業主私自封咗鋁窗，仍然要當開放式露台全面檢驗！\n\n**點解要特登由 SC8 拆出 SC9？**\n• **多咗防墮欄障**：SC8 管唔畀人行上去企嘅伸出物（簷篷、冷氣機平台、花盤架、晾衣架等）；SC9 係人每日行出去企嘅樓面，所以多咗**⑤ RC 實心護牆內面、⑥ 金屬欄杆、⑧ 玻璃欄障**（第 3 節）。\n• **權責劃界特別（PNBI 6）**：露台好多屬私人單位，實心護牆**內面（⑤）**歸露台業主（BO §30B(5)，用 SC9）；護牆**外面**則歸外牆（BO §30B(3)／(4)，用 SC2）；開放式露台欄杆／玻璃欄障亦可依 BO §30B(4) 通知露台業主。\n• **違例改建玩法唔同**：專捉拆／改護牆、砌牆封窗、地台倒高 100–150 mm（圖 1 ⑦ 加厚飾面）及改做廚房／擺重家電。\n• **相反減走 SC8 兩節專用項**：SC9 冇 SC8 第 3 節（臨街懸臂板式簷篷開鑿＋取芯＋量跨度／板厚）同第 5 節整節金屬構件（金屬部分集中喺第 3 節欄杆）。",
+              refs: "CoP 第 3.4.2(B) 節、PNBI 6、PNBI 7 (SC8)",
               example: "業主喺露台頂裝咗鋁質假天花，驗樓時須拆開檢查露台天花板底及根部支承有冇滲水爆筋。"
             }
           ]
