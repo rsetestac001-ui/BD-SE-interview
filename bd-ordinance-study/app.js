@@ -922,6 +922,12 @@ function openScItemDialog(itemId) {
   const exampleHtml = item.example
     ? `<div class="sc-modal-block sc-modal-example"><p class="detail-label">實務例子／驗樓貼士</p><p>${renderProvisionText(item.example)}</p></div>`
     : "";
+  const jumpTargets = Array.isArray(item.jumpToSc) ? item.jumpToSc : item.jumpToSc ? [item.jumpToSc] : [];
+  const jumpButtonsHtml = jumpTargets.map(targetId => {
+    const targetSc = (globalThis.scChecklists ?? []).find(s => s.id === targetId);
+    const label = targetSc ? `直接切換去 ${targetSc.shortLabel} 核對表 →` : `直接切換去 ${targetId} 核對表 →`;
+    return `<button type="button" class="source-chip sc-jump-chip" data-sc-jump="${escapeText(targetId)}">${escapeText(label)}</button>`;
+  }).join("");
   const body = `<article class="reference-item sc-modal-article">
     <p class="detail-label">${escapeText(headingPrefix)}</p>
     <div class="sc-modal-quote">
@@ -937,6 +943,7 @@ function openScItemDialog(itemId) {
     ${refsHtml}
     ${exampleHtml}
     <div class="source-row">
+      ${jumpButtonsHtml}
       <a class="source-chip" href="${escapeText(sc.pdfUrl)}" target="_blank" rel="noopener noreferrer">開啟屋宇署 PNBI 7 官方 PDF（${escapeText(sc.id)}）↗</a>
     </div>
   </article>`;
@@ -2044,8 +2051,11 @@ const explicitRegSuffix = String.raw`(?:\s*(?:第\s*(?<regZhSec>${regSectionList
 const shortRegCite = String.raw`(?<![A-Za-z])Reg\.?\s*(?<shortRegSec>${regSectionList})`;
 const explicitBoSymbol = String.raw`(?:BO\s*)?§\s*(?<boSec>${provisionSectionList})`;
 
+const copRomanMap = { XI: 11, X: 10, IX: 9, VIII: 8, VII: 7, VI: 6, V: 5, IV: 4, III: 3, II: 2, I: 1 };
+
 const provisionEmphasis = new RegExp([
   String.raw`(?<pnbiNote>PNBI\s*(?:10|[1-9])\b)`,
+  String.raw`(?<copRef>(?:CoP|作業守則|守則)\s*(?:第\s*(?<copCh>1[0-2]|[1-9])(?:\.\d+)*(?:\([A-Za-z0-9]+\))*(?:[–-](?:\d+(?:\.\d+)*|\([A-Za-z0-9]+\)))?\s*[章節]|附錄\s*(?<copApp>XI|IX|VIII|VII|VI|IV|III|II|X|V|I)(?:\s*\([a-z0-9]+\))?))`,
   String.raw`(?<elsNote>APP-(?:7|55|57|60|61|141)\b)`,
   String.raw`(?<waterLaw>Cap\. 102 第 2 條)`,
   String.raw`(?<fireLaw>Cap\.\s*(?:502|572)\b)`,
@@ -3256,6 +3266,28 @@ function showFrameworkSections(rowIndex) {
 }
 
 document.addEventListener("click", event => {
+  const scJump = event.target.closest("[data-sc-jump]");
+  if (scJump) {
+    const targetId = scJump.dataset.scJump;
+    scJump.closest("dialog")?.close();
+    activeScId = targetId;
+    if (current === "sc") {
+      const host = page.querySelector("#sc-sheet-host");
+      const sc = (globalThis.scChecklists ?? []).find(item => item.id === activeScId);
+      if (host && sc) {
+        host.innerHTML = renderScSheet(sc);
+        for (const tab of page.querySelectorAll("[data-sc-tab]")) {
+          const selected = tab.dataset.scTab === activeScId;
+          tab.classList.toggle("is-active", selected);
+          tab.setAttribute("aria-selected", String(selected));
+        }
+        host.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } else {
+      location.hash = `#sc/${activeScId}`;
+    }
+    return;
+  }
   const heart = event.target.closest("[data-favorite-key]");
   if (!heart) return;
   const { favoriteKey: key, favoriteSection: section, favoritePath: path } = heart.dataset;
