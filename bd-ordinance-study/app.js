@@ -1279,8 +1279,10 @@ function renderScChecklistsPage() {
 
 let activeUbwFilter = "all";
 
+const UBW_SCHEDULE_CTX = "123N:Schedule";
+
 function formatUbwCellHtml(text) {
-  return String(text ?? "").split("\n").map(line => `<p>${renderProvisionText(line)}</p>`).join("");
+  return String(text ?? "").split("\n").map(line => `<p>${renderProvisionText(line, UBW_SCHEDULE_CTX)}</p>`).join("");
 }
 
 function renderCommonUbwRows(filter) {
@@ -1323,16 +1325,16 @@ function renderCommonUbwPage() {
   const filterHtml = filters.map(([key, label]) => `<button type="button" class="ubw-filter-btn${activeUbwFilter === key ? " is-active" : ""}" data-ubw-filter="${escapeText(key)}" aria-pressed="${activeUbwFilter === key}">${escapeText(label)}</button>`).join("");
   const legendHtml = (data.conditionLegend ?? []).map(([code, title, desc]) => `<div class="ubw-legend-card">
     <div class="ubw-legend-head"><span class="ubw-cond-badge ubw-cond-badge--${escapeText(code)}">${escapeText(code)}</span><span>${escapeText(title)}</span></div>
-    <div>${renderProvisionText(desc)}</div>
+    <div>${renderProvisionText(desc, UBW_SCHEDULE_CTX)}</div>
   </div>`).join("");
   const repairGuide = data.repairGuide;
   const repairGuideHtml = repairGuide ? `<div class="ubw-repair-box" aria-label="${escapeText(repairGuide.heading)}">
     <h2 class="ubw-repair-title">${escapeText(repairGuide.heading)}</h2>
     <div class="ubw-repair-grid">${(repairGuide.items ?? []).map(([tag, title, desc]) => `<div class="ubw-repair-card ubw-repair-card--${escapeText(tag)}">
       <strong>${escapeText(title)}</strong>
-      <p>${renderProvisionText(desc)}</p>
+      <p>${renderProvisionText(desc, UBW_SCHEDULE_CTX)}</p>
     </div>`).join("")}</div>
-    <p class="ubw-repair-trap">${renderProvisionText(repairGuide.trap)}</p>
+    <p class="ubw-repair-trap">${renderProvisionText(repairGuide.trap, UBW_SCHEDULE_CTX)}</p>
   </div>` : "";
   const diagrams = globalThis.commonUbwDiagrams ?? [];
   const diagramsHtml = diagrams.length ? `<section class="ubw-svg-section" aria-label="UBW 尺寸分界 SVG 圖解">
@@ -1357,8 +1359,8 @@ function renderCommonUbwPage() {
   return `<section class="intro-band" aria-labelledby="ubw-title">
     <p class="eyebrow">${escapeText(data.eyebrow)}</p>
     <h1 id="ubw-title">${escapeText(data.title)}</h1>
-    <p class="intro">${renderProvisionText(data.intro)}</p>
-    <p class="sc-hint-bar">${renderProvisionText(data.note)}</p>
+    <p class="intro">${renderProvisionText(data.intro, UBW_SCHEDULE_CTX)}</p>
+    <p class="sc-hint-bar">${renderProvisionText(data.note, UBW_SCHEDULE_CTX)}</p>
     <div class="ubw-sources">${sourcesHtml}</div>
   </section>
   <section class="panel" aria-label="常見 UBW 三欄對照表">
@@ -2489,6 +2491,15 @@ function renderRegSectionList(regCode, label, section, path, includeLeadWord = "
   return html + escapeText(label.slice(offset));
 }
 
+const CAP123N_SCHEDULE_URLS = {
+  "123N:Schedule1": "https://www.bd.gov.hk/doc/en/building-works/minor-works/minor-works-items/Cap_123N_Schedule_1.pdf",
+  "123N:Schedule2": "https://www.bd.gov.hk/doc/en/building-works/minor-works/minor-works-items/Cap_123N_Schedule_2.pdf",
+};
+
+function renderExternalScheduleLink(url, label) {
+  return `<a class="reference-cross reference-cross--reg" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`;
+}
+
 function renderRegCitation(match, section, path, contextReg) {
   const g = match.groups;
   if (g.shortRegSec) {
@@ -2506,6 +2517,7 @@ function renderRegCitation(match, section, path, contextReg) {
   const secStr = g.regZhSec ?? g.regSymSec ?? g.regEnSec;
   if (g.regSched) {
     const target = `${code}:Schedule${g.regSched}`;
+    if (CAP123N_SCHEDULE_URLS[target]) return renderExternalScheduleLink(CAP123N_SCHEDULE_URLS[target], match[0]);
     if (hasProvision(target)) return renderReferenceButton(target, match[0], section, path);
   }
   if (!secStr) return contextReg?.regCode === "123A" && code !== "123A"
@@ -2526,6 +2538,7 @@ function renderInlineReference(label, section, path, targetKind = "bo", targetRe
   if (targetKind === "reg" && targetRegCode) {
     if (label.startsWith("附表")) {
       const target = `${targetRegCode}:Schedule${label.replace(/[^0-9]/g, "")}`;
+      if (CAP123N_SCHEDULE_URLS[target]) return renderExternalScheduleLink(CAP123N_SCHEDULE_URLS[target], label);
       return hasProvision(target)
         ? renderReferenceButton(target, label, section, path)
         : renderRegPageButton("cap" + targetRegCode.toLowerCase(), label);
