@@ -2728,4 +2728,59 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   }
 }
 
+.ubw-repair-box {
+  margin: 14px 0 6px;
+  padding: 14px;
+  border: 1px solid #cbd9d1;
+  border-radius: 12px;
+  background: #f8fbf9;
+}
+
+.ubw-repair-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #102820;
+}
+
+.ubw-repair-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.ubw-repair-card {
+  border: 1px solid #d5e2db;
+  border-top-width: 3px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
+.ubw-repair-card--exempt { border-top-color: #15803d; }
+.ubw-repair-card--minor { border-top-color: #b45309; }
+.ubw-repair-card--approval { border-top-color: #b91c1c; }
+
+.ubw-repair-card strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #102820;
+}
+
+.ubw-repair-card p {
+  margin: 0;
+}
+
+.ubw-repair-trap {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
 
