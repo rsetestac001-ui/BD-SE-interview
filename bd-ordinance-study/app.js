@@ -1334,6 +1334,25 @@ function renderCommonUbwPage() {
     </div>`).join("")}</div>
     <p class="ubw-repair-trap">${renderProvisionText(repairGuide.trap)}</p>
   </div>` : "";
+  const diagrams = globalThis.commonUbwDiagrams ?? [];
+  const diagramsHtml = diagrams.length ? `<section class="ubw-svg-section" aria-label="UBW 尺寸分界 SVG 圖解">
+    <div class="ubw-svg-head">
+      <h2 class="ubw-repair-title">圖解速查：常見 UBW 尺寸／高度分界（SVG 剖面圖）</h2>
+      <div class="ubw-svg-legend">
+        <span class="ubw-dot ubw-dot--exempt">豁免（附表 2）</span>
+        <span class="ubw-dot ubw-dot--minor">小型工程（附表 1）</span>
+        <span class="ubw-dot ubw-dot--approval">正式批圖（BO §14）</span>
+      </div>
+    </div>
+    <div class="ubw-svg-grid">${diagrams.map(d => `<figure class="ubw-svg-card">
+      <figcaption class="ubw-svg-cap">
+        <span class="ubw-code-pill">${escapeText(d.code)}</span>
+        <strong>${escapeText(d.title)}</strong>
+      </figcaption>
+      <div class="ubw-svg-canvas">${d.svg}</div>
+      <p class="ubw-svg-note">${escapeText(d.caption)}</p>
+    </figure>`).join("")}</div>
+  </section>` : "";
   const sourcesHtml = (data.sources ?? []).map(([label, url]) => `<a class="source-chip" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`).join("");
   return `<section class="intro-band" aria-labelledby="ubw-title">
     <p class="eyebrow">${escapeText(data.eyebrow)}</p>
@@ -1345,6 +1364,7 @@ function renderCommonUbwPage() {
   <section class="panel" aria-label="常見 UBW 三欄對照表">
     <div class="ubw-legend" aria-label="UBW 狀況評級 G / F / P">${legendHtml}</div>
     ${repairGuideHtml}
+    ${diagramsHtml}
     <div class="ubw-filter-bar" role="group" aria-label="篩選 UBW 類別">${filterHtml}</div>
     <div class="ubw-table-wrap">
       <table class="ubw-table">
