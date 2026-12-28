@@ -2873,4 +2873,26 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   color: #475569;
 }
 
+.ubw-svg-legend--inline {
+  margin: 10px 0 4px;
+  align-items: center;
+}
+
+.ubw-svg-legend-label {
+  color: #334155;
+  font-weight: 700;
+}
+
+.ubw-svg-row-cell {
+  padding: 8px 12px 14px !important;
+  background: #f8fbf9;
+  border-bottom: 2px solid #cbd9d1 !important;
+}
+
+.ubw-svg-inline {
+  position: sticky;
+  left: 0;
+  max-width: min(560px, calc(100vw - 56px));
+}
+
 
