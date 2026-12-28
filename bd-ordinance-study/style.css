@@ -2784,4 +2784,93 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   line-height: 1.5;
 }
 
+.ubw-svg-section {
+  margin: 14px 0 8px;
+  padding: 14px;
+  border: 1px solid #cbd9d1;
+  border-radius: 12px;
+  background: #f8fbf9;
+}
+
+.ubw-svg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.ubw-svg-head .ubw-repair-title {
+  margin: 0;
+}
+
+.ubw-svg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.ubw-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.ubw-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ubw-dot--exempt { background: #dcfce7; color: #166534; border-color: #86efac; }
+.ubw-dot--exempt::before { background: #15803d; }
+.ubw-dot--minor { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.ubw-dot--minor::before { background: #b45309; }
+.ubw-dot--approval { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.ubw-dot--approval::before { background: #b91c1c; }
+
+.ubw-svg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.ubw-svg-card {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #d5e2db;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ubw-svg-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 8px;
+  font-size: .9rem;
+  color: #102820;
+}
+
+.ubw-svg-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ubw-svg-note {
+  margin: 8px 0 0;
+  font-size: .8rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
 
