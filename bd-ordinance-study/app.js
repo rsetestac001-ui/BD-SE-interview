@@ -2731,27 +2731,10 @@ function renderProvisionText(text, clause, path, highlightKeyPhrases = false) {
   return out;
 }
 
-function glossaryDisplayLabel(label, entry, seenTerms, following, inParens = false) {
-  const [english] = entry;
-  const seen = seenTerms.has(entry);
-  if (seen || /^[a-z]/i.test(label)) {
-    seenTerms.add(entry);
-    return label;
-  }
-
-  // Keep bilingual copy that already spells the term out in either order.
-  const parenthesis = following.match(/^\s*[（(]\s*([A-Za-z][A-Za-z0-9\s\-/&']*?)(?=\s*(?:[）)，,、；;（(]|$))/u);
-  const suppliedEnglish = parenthesis?.[1]?.trim();
-  if (suppliedEnglish && glossaryEntry(suppliedEnglish) === entry) {
-    seenTerms.add(entry);
-    return label;
-  }
-
-  // Avoid injecting nested or back-to-back parentheses; leave un-seen so a later standalone mention still gets glossed.
-  if (inParens || /^\s*[（(]/u.test(following)) return label;
-
+function glossaryDisplayLabel(label, entry, seenTerms) {
+  // Keep inline Chinese copy clean; official English terms remain visible in the popup dialog on click.
   seenTerms.add(entry);
-  return `${label}（${english}）`;
+  return label;
 }
 
 function renderGlossaryButton(label, seenTerms = new Set(), following = "", inParens = false) {
