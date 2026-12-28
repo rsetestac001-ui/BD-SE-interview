@@ -1269,9 +1269,90 @@ function renderScChecklistsPage() {
     <div id="sc-sheet-host">${scStarsOnly ? renderScStarredOverview() : renderScSheet(active)}</div>
   </section>
   <div class="reg-page-footer">
+    <a class="source-chip" href="#ubw">前往常見 UBW 對照表</a>
     <a class="source-chip" href="#pnbi">返回 PNBI 1–10 作業備考</a>
     <a class="source-chip" href="#cop">前往 MBIS／MWIS 守則</a>
     <a class="source-chip" href="#cap123p">前往 Cap. 123P 逐條研習</a>
+    <a class="reg-primary-cta" href="#bo">返回 BO（Cap. 123）主條例 →</a>
+  </div>`;
+}
+
+let activeUbwFilter = "all";
+
+function formatUbwCellHtml(text) {
+  return String(text ?? "").split("\n").map(line => `<p>${renderProvisionText(line)}</p>`).join("");
+}
+
+function renderCommonUbwRows(filter) {
+  const data = globalThis.commonUbwData;
+  if (!data) return "";
+  const tagLabels = {
+    exempt: "符合條件可豁免",
+    minor: "可行小型工程",
+    approval: "多須批圖／清拆"
+  };
+  const filtered = filter === "all"
+    ? data.items
+    : data.items.filter(item => (item.tags ?? []).includes(filter));
+  if (!filtered.length) {
+    return `<tr><td colspan="3">冇符合呢個篩選條件嘅項目。</td></tr>`;
+  }
+  return filtered.map(item => {
+    const badges = (item.tags ?? []).map(tag => `<span class="ubw-tag ubw-tag--${escapeText(tag)}">${escapeText(tagLabels[tag] ?? tag)}</span>`).join("");
+    return `<tr>
+      <th scope="row" class="ubw-col-item">
+        <div class="ubw-code-row"><span class="ubw-code">${escapeText(item.code)}</span>${badges}</div>
+        <span class="ubw-item-zh">${escapeText(item.zh)}</span>
+        <span class="ubw-item-en">${escapeText(item.en)}</span>
+      </th>
+      <td class="ubw-col-exempt ubw-cell">${formatUbwCellHtml(item.exempted)}</td>
+      <td class="ubw-col-minor ubw-cell">${formatUbwCellHtml(item.minor)}</td>
+    </tr>`;
+  }).join("");
+}
+
+function renderCommonUbwPage() {
+  const data = globalThis.commonUbwData;
+  if (!data) return "";
+  const filters = [
+    ["all", `全部（${data.items.length}）`],
+    ["exempt", `符合條件可豁免（${data.items.filter(i => i.tags?.includes("exempt")).length}）`],
+    ["minor", `可行小型工程（${data.items.filter(i => i.tags?.includes("minor")).length}）`],
+    ["approval", `多須批圖／清拆（${data.items.filter(i => i.tags?.includes("approval")).length}）`]
+  ];
+  const filterHtml = filters.map(([key, label]) => `<button type="button" class="ubw-filter-btn${activeUbwFilter === key ? " is-active" : ""}" data-ubw-filter="${escapeText(key)}" aria-pressed="${activeUbwFilter === key}">${escapeText(label)}</button>`).join("");
+  const legendHtml = (data.conditionLegend ?? []).map(([code, title, desc]) => `<div class="ubw-legend-card">
+    <div class="ubw-legend-head"><span class="ubw-cond-badge ubw-cond-badge--${escapeText(code)}">${escapeText(code)}</span><span>${escapeText(title)}</span></div>
+    <div>${renderProvisionText(desc)}</div>
+  </div>`).join("");
+  const sourcesHtml = (data.sources ?? []).map(([label, url]) => `<a class="source-chip" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`).join("");
+  return `<section class="intro-band" aria-labelledby="ubw-title">
+    <p class="eyebrow">${escapeText(data.eyebrow)}</p>
+    <h1 id="ubw-title">${escapeText(data.title)}</h1>
+    <p class="intro">${renderProvisionText(data.intro)}</p>
+    <p class="sc-hint-bar">${renderProvisionText(data.note)}</p>
+    <div class="ubw-sources">${sourcesHtml}</div>
+  </section>
+  <section class="panel" aria-label="常見 UBW 三欄對照表">
+    <div class="ubw-legend" aria-label="UBW 狀況評級 G / F / P">${legendHtml}</div>
+    <div class="ubw-filter-bar" role="group" aria-label="篩選 UBW 類別">${filterHtml}</div>
+    <div class="ubw-table-wrap">
+      <table class="ubw-table">
+        <thead>
+          <tr>
+            <th scope="col" class="ubw-col-item">圖入面嘅 item（PNBI 7 官方 UBW 代號）</th>
+            <th scope="col" class="ubw-col-exempt">幾時可以 Exempted Work（豁免／指定豁免工程）</th>
+            <th scope="col" class="ubw-col-minor">幾時可以 Minor Work（小型工程）</th>
+          </tr>
+        </thead>
+        <tbody id="ubw-table-body">${renderCommonUbwRows(activeUbwFilter)}</tbody>
+      </table>
+    </div>
+  </section>
+  <div class="reg-page-footer">
+    <a class="source-chip" href="#sc/SC6">前往 SC6 違例／改用途核對表</a>
+    <a class="source-chip" href="#cop">前往 MBIS／MWIS 守則</a>
+    <a class="source-chip" href="#pnbi">返回 PNBI 1–10 作業備考</a>
     <a class="reg-primary-cta" href="#bo">返回 BO（Cap. 123）主條例 →</a>
   </div>`;
 }
@@ -1281,15 +1362,19 @@ function setRoute(moveFocus = false) {
   const scMatch = rawHash.match(/^sc(?:\/(SC[1-9]))?$/i);
   const isScRoute = Boolean(scMatch) && Boolean(globalThis.scChecklists?.length);
   if (scMatch?.[1]) activeScId = scMatch[1].toUpperCase();
-  const hash = isScRoute ? "sc" : rawHash;
+  const isUbwRoute = rawHash === "ubw" && Boolean(globalThis.commonUbwData);
+  const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : rawHash;
   const regMeta = getRegMeta(hash);
   const regMod = getRegModule(hash);
   const isRegRoute = hash === "regs" || Boolean(regMeta);
   const isPnbiRoute = hash === "pnbi" && Boolean(regMod);
   const isCopRoute = hash === "cop" && Boolean(regMod);
-  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute ? hash : "bo";
+  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute ? hash : "bo";
   selectedStep = 0;
-  const course = courses[current] ?? regMod ?? (isScRoute ? {
+  const course = courses[current] ?? regMod ?? (isUbwRoute ? {
+    name: "常見 UBW",
+    title: "常見 UBW（豁免／小型工程對照表）"
+  } : isScRoute ? {
     name: "SC1–SC9 核對表",
     title: "PNBI 7 附錄 A：SC1–SC9 檢驗報告核對表"
   } : regMeta ? {
@@ -1309,6 +1394,7 @@ function setRoute(moveFocus = false) {
   page.innerHTML = current === "favorites" ? renderFavorites()
     : current === "compare" ? renderComparison()
     : current === "regs" ? renderRegulationsHub()
+    : isUbwRoute ? renderCommonUbwPage()
     : isScRoute ? renderScChecklistsPage()
     : isPnbiRoute ? renderPnbiCourse(regMod)
     : isCopRoute ? renderCopCourse(regMod)
@@ -3561,6 +3647,17 @@ page.addEventListener("click", event => {
   }
   if (button.dataset.referenceClause) {
     openLinkedProvision(button.dataset.referenceClause, null, button);
+    return;
+  }
+  if (button.dataset.ubwFilter) {
+    activeUbwFilter = button.dataset.ubwFilter;
+    const tbody = page.querySelector("#ubw-table-body");
+    if (tbody) tbody.innerHTML = renderCommonUbwRows(activeUbwFilter);
+    for (const chip of page.querySelectorAll("[data-ubw-filter]")) {
+      const selected = chip.dataset.ubwFilter === activeUbwFilter;
+      chip.classList.toggle("is-active", selected);
+      chip.setAttribute("aria-pressed", String(selected));
+    }
     return;
   }
   if (button.dataset.scStarsFilter) {
