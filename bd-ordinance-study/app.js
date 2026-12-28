@@ -1325,6 +1325,15 @@ function renderCommonUbwPage() {
     <div class="ubw-legend-head"><span class="ubw-cond-badge ubw-cond-badge--${escapeText(code)}">${escapeText(code)}</span><span>${escapeText(title)}</span></div>
     <div>${renderProvisionText(desc)}</div>
   </div>`).join("");
+  const repairGuide = data.repairGuide;
+  const repairGuideHtml = repairGuide ? `<div class="ubw-repair-box" aria-label="${escapeText(repairGuide.heading)}">
+    <h2 class="ubw-repair-title">${escapeText(repairGuide.heading)}</h2>
+    <div class="ubw-repair-grid">${(repairGuide.items ?? []).map(([tag, title, desc]) => `<div class="ubw-repair-card ubw-repair-card--${escapeText(tag)}">
+      <strong>${escapeText(title)}</strong>
+      <p>${renderProvisionText(desc)}</p>
+    </div>`).join("")}</div>
+    <p class="ubw-repair-trap">${renderProvisionText(repairGuide.trap)}</p>
+  </div>` : "";
   const sourcesHtml = (data.sources ?? []).map(([label, url]) => `<a class="source-chip" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`).join("");
   return `<section class="intro-band" aria-labelledby="ubw-title">
     <p class="eyebrow">${escapeText(data.eyebrow)}</p>
@@ -1335,6 +1344,7 @@ function renderCommonUbwPage() {
   </section>
   <section class="panel" aria-label="常見 UBW 三欄對照表">
     <div class="ubw-legend" aria-label="UBW 狀況評級 G / F / P">${legendHtml}</div>
+    ${repairGuideHtml}
     <div class="ubw-filter-bar" role="group" aria-label="篩選 UBW 類別">${filterHtml}</div>
     <div class="ubw-table-wrap">
       <table class="ubw-table">
