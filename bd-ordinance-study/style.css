@@ -2762,7 +2762,7 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
 .ubw-repair-card--minor { border-top-color: #b45309; }
 .ubw-repair-card--approval { border-top-color: #b91c1c; }
 
-.ubw-repair-card strong {
+.ubw-repair-card > strong {
   display: block;
   margin-bottom: 4px;
   color: #102820;
@@ -2770,6 +2770,7 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
 
 .ubw-repair-card p {
   margin: 0;
+  white-space: pre-line;
 }
 
 .ubw-repair-trap {
