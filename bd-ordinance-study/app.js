@@ -1319,6 +1319,14 @@ function renderCommonUbwRows(filter) {
         </td>
       </tr>`;
     }).join("");
+    const whyRow = item.why ? `<tr class="ubw-why-row">
+      <td colspan="3" class="ubw-why-cell">
+        <details class="ubw-why-toggle">
+          <summary class="ubw-why-btn">背後原理</summary>
+          <div class="ubw-why-panel">${formatUbwCellHtml(item.why)}</div>
+        </details>
+      </td>
+    </tr>` : "";
     return `<tr>
       <th scope="row" class="ubw-col-item">
         <div class="ubw-code-row"><span class="ubw-code">${escapeText(item.code)}</span>${badges}</div>
@@ -1327,7 +1335,7 @@ function renderCommonUbwRows(filter) {
       </th>
       <td class="ubw-col-exempt ubw-cell">${formatUbwCellHtml(item.exempted)}</td>
       <td class="ubw-col-minor ubw-cell">${formatUbwCellHtml(item.minor)}</td>
-    </tr>${diagramRows}`;
+    </tr>${whyRow}${diagramRows}`;
   }).join("");
 }
 
