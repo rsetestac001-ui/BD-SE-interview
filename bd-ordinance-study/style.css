@@ -2895,4 +2895,66 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   max-width: min(560px, calc(100vw - 56px));
 }
 
+.ubw-why-cell {
+  padding: 6px 12px 10px !important;
+  background: #f6faf7;
+  border-bottom: 1px solid #d5e2db !important;
+}
+
+.ubw-why-toggle {
+  position: sticky;
+  left: 0;
+  max-width: min(560px, calc(100vw - 56px));
+}
+
+.ubw-why-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid #0f766e;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f766e;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.ubw-why-btn::-webkit-details-marker {
+  display: none;
+}
+
+.ubw-why-btn::before {
+  content: "💡";
+  font-size: .85em;
+}
+
+.ubw-why-toggle[open] .ubw-why-btn {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.ubw-why-panel {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid #99f6e4;
+  border-left: 3px solid #0f766e;
+  border-radius: 8px;
+  background: #f0fdfa;
+  font-size: .84rem;
+  line-height: 1.55;
+  color: #134e4a;
+}
+
+.ubw-why-panel p {
+  margin: 0 0 6px;
+}
+
+.ubw-why-panel p:last-child {
+  margin-bottom: 0;
+}
+
 
