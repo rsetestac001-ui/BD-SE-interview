@@ -2619,7 +2619,7 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
 
 .ubw-table {
   width: 100%;
-  min-width: 680px;
+  min-width: 920px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -2636,9 +2636,10 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   vertical-align: top;
 }
 
-.ubw-col-item { width: 28%; }
-.ubw-col-exempt { width: 34%; }
-.ubw-col-minor { width: 38%; }
+.ubw-col-item { width: 20%; }
+.ubw-col-exempt { width: 25%; }
+.ubw-col-minor { width: 28%; }
+.ubw-col-s39c { width: 27%; }
 
 .ubw-table tbody th,
 .ubw-table tbody td {
