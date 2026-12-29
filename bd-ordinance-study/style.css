@@ -2958,4 +2958,128 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   margin-bottom: 0;
 }
 
+.s39c-tldr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.s39c-tldr-card {
+  padding: 12px 14px;
+  border: 1px solid #cbd9d1;
+  border-left: 4px solid #0f766e;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+.s39c-tldr-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: #102820;
+}
+
+.s39c-tldr-card p {
+  margin: 0;
+}
+
+.s39c-sec-title {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: #102820;
+}
+
+.s39c-row-label {
+  width: 15%;
+  font-weight: 700;
+  color: #102820;
+  background: #f6faf7;
+}
+
+.s39c-steps-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.s39c-step-card {
+  padding: 12px;
+  border: 1px solid #d5e2db;
+  border-top: 3px solid #102820;
+  border-radius: 10px;
+  background: #fff;
+  font-size: .86rem;
+  line-height: 1.55;
+}
+
+.s39c-step-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: #102820;
+}
+
+.s39c-step-num {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #102820;
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.s39c-step-card p {
+  margin: 0;
+}
+
+.s39c-diagram-wrap {
+  margin-top: 14px;
+}
+
+.s39c-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.s39c-qa {
+  border: 1px solid #d5e2db;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.s39c-qa-q {
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: .92rem;
+  color: #102820;
+  background: #f6faf7;
+  cursor: pointer;
+}
+
+.s39c-qa-a {
+  padding: 10px 14px;
+  font-size: .87rem;
+  line-height: 1.6;
+}
+
+.s39c-qa-a p {
+  margin: 0 0 6px;
+}
+
+.s39c-qa-a p:last-child {
+  margin-bottom: 0;
+}
+
 
