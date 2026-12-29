@@ -1473,7 +1473,7 @@ function renderS39cGuidePage() {
     <ol class="s39c-steps-grid">${stepsHtml}</ol>
     ${diagramHtml ? `<div class="s39c-diagram-wrap">${diagramHtml}</div>` : ""}
   </section>
-  <section class="panel" aria-label="面試最常問 5 個易錯位">
+  <section class="panel" aria-label="面試最常問 6 個易錯位">
     <h2 class="s39c-sec-title">${escapeText(data.trapsTitle)}</h2>
     <div class="s39c-qa-list">${trapsHtml}</div>
   </section>
