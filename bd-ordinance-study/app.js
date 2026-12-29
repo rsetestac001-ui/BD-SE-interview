@@ -1334,8 +1334,8 @@ function renderCommonUbwRows(filter) {
         <span class="ubw-item-en">${escapeText(item.en)}</span>
       </th>
       <td class="ubw-col-exempt ubw-cell">${formatUbwCellHtml(item.exempted)}</td>
-      <td class="ubw-col-minor ubw-cell">${formatUbwCellHtml(item.minor)}</td>
       <td class="ubw-col-s39c ubw-cell">${formatUbwCellHtml(item.s39c)}</td>
+      <td class="ubw-col-minor ubw-cell">${formatUbwCellHtml(item.minor)}</td>
     </tr>${whyRow}${diagramRows}`;
   }).join("");
 }
@@ -1388,8 +1388,8 @@ function renderCommonUbwPage() {
           <tr>
             <th scope="col" class="ubw-col-item">圖入面嘅 item（PNBI 7 官方 UBW 代號）</th>
             <th scope="col" class="ubw-col-exempt">幾時可以 Exempted Work（豁免／指定豁免工程）</th>
-            <th scope="col" class="ubw-col-minor">幾時可以 Minor Work（小型工程）</th>
             <th scope="col" class="ubw-col-s39c">BO §39C 檢核保留（有冇得 Cert 返唔使拆？）</th>
+            <th scope="col" class="ubw-col-minor">幾時可以 Minor Work（小型工程）</th>
           </tr>
         </thead>
         <tbody id="ubw-table-body">${renderCommonUbwRows(activeUbwFilter)}</tbody>
