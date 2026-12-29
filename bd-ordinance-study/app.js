@@ -1484,6 +1484,48 @@ function renderS39cGuidePage() {
   </div>`;
 }
 
+function renderMinorWorksPage() {
+  const data = globalThis.minorWorksData;
+  if (!data) return "";
+  const sourcesHtml = (data.sources ?? []).map(([label, url]) => `<a class="source-chip" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`).join("");
+  const jumpHtml = (data.tables ?? []).map(t => `<a class="source-chip mw-jump-chip" href="#minor-works" onclick="event.preventDefault();document.getElementById('mw-table-${escapeText(t.id)}')?.scrollIntoView({behavior:'smooth'});">${escapeText(t.title)}</a>`).join("");
+  const headHtml = (data.cols ?? []).map((c, idx) => `<th scope="col" class="mw-col-${idx}">${escapeText(c)}</th>`).join("");
+  const tablesHtml = (data.tables ?? []).map(t => {
+    const bodyHtml = (t.groups ?? []).map(g => {
+      const subRow = `<tr class="mw-subhead-row mw-subhead-${escapeText(g.key)}"><th colspan="3" scope="colgroup">${escapeText(g.label)}</th></tr>`;
+      const itemRows = (g.rows ?? []).map(([item, cat, specs]) => `<tr>
+        <th scope="row" class="s39c-row-label mw-item-cell">${renderProvisionText(item, UBW_SCHEDULE_CTX)}</th>
+        <td class="mw-cat-cell"><span class="mw-cat-badge">${escapeText(cat)}</span></td>
+        <td class="ubw-cell mw-spec-cell">${formatUbwCellHtml(specs)}</td>
+      </tr>`).join("");
+      return subRow + itemRows;
+    }).join("");
+    return `<section class="panel" id="mw-table-${escapeText(t.id)}" aria-label="${escapeText(t.title)}">
+      <h2 class="s39c-sec-title">${escapeText(t.title)}</h2>
+      <p class="mw-table-sub">${escapeText(t.subtitle)}</p>
+      <div class="ubw-table-wrap">
+        <table class="ubw-table mw-table">
+          <thead><tr>${headHtml}</tr></thead>
+          <tbody>${bodyHtml}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }).join("");
+  return `<section class="intro-band" aria-labelledby="mw-title">
+    <p class="eyebrow">${escapeText(data.eyebrow)}</p>
+    <h1 id="mw-title">${escapeText(data.title)}</h1>
+    <p class="intro">${renderProvisionText(data.intro, UBW_SCHEDULE_CTX)}</p>
+    <div class="ubw-sources">${sourcesHtml}</div>
+    <div class="mw-jump-bar">${jumpHtml}</div>
+  </section>
+  ${tablesHtml}
+  <div class="reg-page-footer">
+    <a class="source-chip" href="#ubw">前往常見 UBW 四欄對照表</a>
+    <a class="source-chip" href="#s39c">前往 §39C(1) vs (1A) 檢核拆解</a>
+    <a class="reg-primary-cta" href="#bo">返回 BO（Cap. 123）主條例 →</a>
+  </div>`;
+}
+
 function setRoute(moveFocus = false) {
   const rawHash = location.hash.slice(1);
   const scMatch = rawHash.match(/^sc(?:\/(SC[1-9]))?$/i);
@@ -1491,15 +1533,19 @@ function setRoute(moveFocus = false) {
   if (scMatch?.[1]) activeScId = scMatch[1].toUpperCase();
   const isUbwRoute = rawHash === "ubw" && Boolean(globalThis.commonUbwData);
   const isS39cRoute = rawHash === "s39c" && Boolean(globalThis.s39cGuideData);
-  const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : isS39cRoute ? "s39c" : rawHash;
+  const isMinorWorksRoute = rawHash === "minor-works" && Boolean(globalThis.minorWorksData);
+  const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : isS39cRoute ? "s39c" : isMinorWorksRoute ? "minor-works" : rawHash;
   const regMeta = getRegMeta(hash);
   const regMod = getRegModule(hash);
   const isRegRoute = hash === "regs" || Boolean(regMeta);
   const isPnbiRoute = hash === "pnbi" && Boolean(regMod);
   const isCopRoute = hash === "cop" && Boolean(regMod);
-  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute || isS39cRoute ? hash : "bo";
+  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute || isS39cRoute || isMinorWorksRoute ? hash : "bo";
   selectedStep = 0;
-  const course = courses[current] ?? regMod ?? (isS39cRoute ? {
+  const course = courses[current] ?? regMod ?? (isMinorWorksRoute ? {
+    name: "Minor Works",
+    title: "小型工程全覽（Cap. 123N 全部 187 項）"
+  } : isS39cRoute ? {
     name: "§39C(1) vs (1A)",
     title: "BO §39C(1) vs (1A) 檢核計劃完全拆解"
   } : isUbwRoute ? {
@@ -1525,6 +1571,7 @@ function setRoute(moveFocus = false) {
   page.innerHTML = current === "favorites" ? renderFavorites()
     : current === "compare" ? renderComparison()
     : current === "regs" ? renderRegulationsHub()
+    : isMinorWorksRoute ? renderMinorWorksPage()
     : isS39cRoute ? renderS39cGuidePage()
     : isUbwRoute ? renderCommonUbwPage()
     : isScRoute ? renderScChecklistsPage()

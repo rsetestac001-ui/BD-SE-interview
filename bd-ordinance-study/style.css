@@ -3098,4 +3098,67 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   margin-top: 5px;
 }
 
+.mw-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mw-jump-chip {
+  font-weight: 600;
+}
+
+.mw-table-sub {
+  margin: -4px 0 12px;
+  font-size: .88rem;
+  color: var(--muted, #4b5563);
+}
+
+.mw-table .mw-col-0 { width: 24%; }
+.mw-table .mw-col-1 { width: 14%; }
+.mw-table .mw-col-2 { width: 62%; }
+
+.mw-subhead-row th {
+  text-align: left;
+  font-size: .92rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  padding: 9px 12px;
+  border-top: 2px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.mw-subhead-erection th {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.mw-subhead-alteration th {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.mw-subhead-removal th {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.mw-cat-cell {
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.mw-cat-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+
 
