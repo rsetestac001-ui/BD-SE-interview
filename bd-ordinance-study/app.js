@@ -1426,6 +1426,17 @@ function renderS39cGuidePage() {
     <div class="s39c-qa-a">${formatUbwCellHtml(a)}</div>
   </details>`).join("");
   const diagramHtml = typeof renderDiagramEntries === "function" ? renderDiagramEntries(["s39c-air-conditioner-frames"]) : "";
+  const map = data.statuteMap;
+  const mapHtml = map ? `<section class="panel" aria-label="${escapeText(map.title)}">
+    <h2 class="s39c-sec-title">${escapeText(map.title)}</h2>
+    <div class="ubw-table-wrap">
+      <table class="ubw-table s39c-table">
+        <thead><tr>${(map.cols ?? []).map(c => `<th scope="col">${escapeText(c)}</th>`).join("")}</tr></thead>
+        <tbody>${(map.rows ?? []).map(r => `<tr>${r.map((cell, idx) => idx === 0 ? `<th scope="row" class="s39c-row-label">${renderProvisionText(cell, UBW_SCHEDULE_CTX)}</th>` : `<td class="ubw-cell">${formatUbwCellHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table>
+    </div>
+    <ul class="s39c-tips">${(map.tips ?? []).map(t => `<li>${renderProvisionText(t, UBW_SCHEDULE_CTX)}</li>`).join("")}</ul>
+  </section>` : "";
   return `<section class="intro-band" aria-labelledby="s39c-title">
     <p class="eyebrow">${escapeText(data.eyebrow)}</p>
     <h1 id="s39c-title">${escapeText(data.title)}</h1>
@@ -1433,6 +1444,7 @@ function renderS39cGuidePage() {
     <div class="s39c-tldr-grid">${tldrHtml}</div>
     <div class="ubw-sources">${sourcesHtml}</div>
   </section>
+  ${mapHtml}
   <section class="panel" aria-label="BO §39C(1) 與 (1A) 總對照表">
     <h2 class="s39c-sec-title">一張表分清：(1) 家居檢核 vs (1A) 招牌 vs (1A) MAFVS</h2>
     <div class="ubw-table-wrap">
