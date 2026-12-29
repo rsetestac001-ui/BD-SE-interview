@@ -1437,6 +1437,19 @@ function renderS39cGuidePage() {
     </div>
     <ul class="s39c-tips">${(map.tips ?? []).map(t => `<li>${renderProvisionText(t, UBW_SCHEDULE_CTX)}</li>`).join("")}</ul>
   </section>` : "";
+  const mafvs = data.mafvsList;
+  const mafvsHtml = mafvs ? `<details class="s39c-qa" style="margin-top:16px">
+    <summary class="s39c-qa-q">${escapeText(mafvs.summary)}</summary>
+    <div class="s39c-qa-a">
+      ${mafvs.note ? `<p style="margin:0 0 10px">${renderProvisionText(mafvs.note, UBW_SCHEDULE_CTX)}</p>` : ""}
+      <div class="ubw-table-wrap">
+        <table class="ubw-table s39c-table">
+          <thead><tr>${(mafvs.cols ?? []).map(c => `<th scope="col">${escapeText(c)}</th>`).join("")}</tr></thead>
+          <tbody>${(mafvs.rows ?? []).map(r => `<tr>${r.map((cell, idx) => idx === 0 ? `<th scope="row" class="s39c-row-label">${renderProvisionText(cell, UBW_SCHEDULE_CTX)}</th>` : `<td class="ubw-cell">${formatUbwCellHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+      </div>
+    </div>
+  </details>` : "";
   return `<section class="intro-band" aria-labelledby="s39c-title">
     <p class="eyebrow">${escapeText(data.eyebrow)}</p>
     <h1 id="s39c-title">${escapeText(data.title)}</h1>
@@ -1453,6 +1466,7 @@ function renderS39cGuidePage() {
         <tbody>${compareBody}</tbody>
       </table>
     </div>
+    ${mafvsHtml}
   </section>
   <section class="panel" aria-label="實戰 4 步判斷流程">
     <h2 class="s39c-sec-title">${escapeText(data.stepsTitle)}</h2>
