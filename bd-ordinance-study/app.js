@@ -1297,7 +1297,7 @@ function renderCommonUbwRows(filter) {
     ? data.items
     : data.items.filter(item => (item.tags ?? []).includes(filter));
   if (!filtered.length) {
-    return `<tr><td colspan="3">冇符合呢個篩選條件嘅項目。</td></tr>`;
+    return `<tr><td colspan="4">冇符合呢個篩選條件嘅項目。</td></tr>`;
   }
   const diagrams = globalThis.commonUbwDiagrams ?? [];
   const shownDiagrams = new Set();
@@ -1307,7 +1307,7 @@ function renderCommonUbwRows(filter) {
     const diagramRows = matchingDiagrams.map(d => {
       shownDiagrams.add(d.id);
       return `<tr class="ubw-svg-row">
-        <td colspan="3" class="ubw-svg-row-cell">
+        <td colspan="4" class="ubw-svg-row-cell">
           <figure class="ubw-svg-card ubw-svg-inline">
             <figcaption class="ubw-svg-cap">
               <span class="ubw-code-pill">${escapeText(d.code)}</span>
@@ -1320,7 +1320,7 @@ function renderCommonUbwRows(filter) {
       </tr>`;
     }).join("");
     const whyRow = item.why ? `<tr class="ubw-why-row">
-      <td colspan="3" class="ubw-why-cell">
+      <td colspan="4" class="ubw-why-cell">
         <details class="ubw-why-toggle">
           <summary class="ubw-why-btn">背後原理</summary>
           <div class="ubw-why-panel">${formatUbwCellHtml(item.why)}</div>
@@ -1335,6 +1335,7 @@ function renderCommonUbwRows(filter) {
       </th>
       <td class="ubw-col-exempt ubw-cell">${formatUbwCellHtml(item.exempted)}</td>
       <td class="ubw-col-minor ubw-cell">${formatUbwCellHtml(item.minor)}</td>
+      <td class="ubw-col-s39c ubw-cell">${formatUbwCellHtml(item.s39c)}</td>
     </tr>${whyRow}${diagramRows}`;
   }).join("");
 }
@@ -1376,7 +1377,7 @@ function renderCommonUbwPage() {
     <p class="sc-hint-bar">${renderProvisionText(data.note, UBW_SCHEDULE_CTX)}</p>
     <div class="ubw-sources">${sourcesHtml}</div>
   </section>
-  <section class="panel" aria-label="常見 UBW 三欄對照表">
+  <section class="panel" aria-label="常見 UBW 四欄對照表">
     <div class="ubw-legend" aria-label="UBW 狀況評級 G / F / P">${legendHtml}</div>
     ${repairGuideHtml}
     ${svgLegendHtml}
@@ -1388,6 +1389,7 @@ function renderCommonUbwPage() {
             <th scope="col" class="ubw-col-item">圖入面嘅 item（PNBI 7 官方 UBW 代號）</th>
             <th scope="col" class="ubw-col-exempt">幾時可以 Exempted Work（豁免／指定豁免工程）</th>
             <th scope="col" class="ubw-col-minor">幾時可以 Minor Work（小型工程）</th>
+            <th scope="col" class="ubw-col-s39c">BO §39C 檢核保留（有冇得 Cert 返唔使拆？）</th>
           </tr>
         </thead>
         <tbody id="ubw-table-body">${renderCommonUbwRows(activeUbwFilter)}</tbody>
