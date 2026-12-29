@@ -193,33 +193,49 @@
       id: "signboard",
       codes: ["SF(B/H)"],
       code: "SF(B/H)",
-      title: "招牌／輕質燈箱伸出上限階梯圖",
-      caption: "靠牆招牌 3.17（III 級）面積上限 ≤ 5 m²、離地 ≤ 6 m；拆除伸出式招牌 2.24（II 級）面積上限 ≤ 20 m²；純換布／膠面（#30）豁免。",
-      svg: `<svg viewBox="0 0 420 198" role="img" aria-label="招牌與燈箱豁免及小型工程伸出上限階梯圖" xmlns="http://www.w3.org/2000/svg">
+      title: "招牌／輕質燈箱伸出與高度分界圖",
+      caption: "由下而上按離地高度排列。靠牆招牌 3.17（III 級）面積上限 ≤ 5 m²、離地 ≤ 6 m；拆除伸出式招牌 2.24（II 級）面積上限 ≤ 20 m²；純換布／膠面（#30）豁免。",
+      svg: `<svg viewBox="0 0 460 248" role="img" aria-label="招牌與燈箱豁免及小型工程伸出與高度分界圖" xmlns="http://www.w3.org/2000/svg">
         ${arrowDefs}
-        <rect x="26" y="16" width="28" height="150" fill="#475569"/>
-        <text x="40" y="92" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle" transform="rotate(-90 40 92)">外牆</text>
+        <!-- Height bands -->
+        <rect x="54" y="18" width="390" height="58" fill="#fef9c3" opacity="0.28"/>
+        <rect x="54" y="76" width="390" height="54" fill="#fef3c7" opacity="0.32"/>
+        <rect x="54" y="130" width="390" height="78" fill="#dcfce7" opacity="0.32"/>
 
-        <!-- Bar 1: Sch 2 #10 (150mm) -->
-        <rect x="54" y="24" width="38" height="24" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
-        <text x="102" y="40" fill="#166534" font-size="10.5" font-weight="700">豁免 #10 新裝：≤ 150 mm（≤ 1 m²・無 LED・≤ 3 m）</text>
+        <!-- External wall -->
+        <rect x="26" y="18" width="28" height="190" fill="#475569"/>
+        <text x="40" y="114" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle" transform="rotate(-90 40 114)">外牆 External Wall</text>
 
-        <!-- Bar 2: Sch 2 #11 (600mm removal) -->
-        <rect x="54" y="58" width="84" height="24" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" stroke-dasharray="4 2"/>
-        <text x="148" y="74" fill="#166534" font-size="10.5" font-weight="700">豁免 #11 拆除：≤ 600 mm（≤ 1 m²・無 LED）</text>
+        <!-- Dashed height reference lines -->
+        <line x1="54" y1="76" x2="444" y2="76" stroke="#b45309" stroke-width="1.3" stroke-dasharray="5 3"/>
+        <text x="442" y="72" fill="#92400e" font-size="9.5" font-weight="700" text-anchor="end">離地 6 m 上限線</text>
+        <line x1="54" y1="130" x2="444" y2="130" stroke="#15803d" stroke-width="1.3" stroke-dasharray="5 3"/>
+        <text x="442" y="126" fill="#166534" font-size="9.5" font-weight="700" text-anchor="end">離地 3 m 上限線</text>
 
-        <!-- Bar 3: 3.16 (1m) -->
-        <rect x="54" y="92" width="128" height="24" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
-        <text x="190" y="108" fill="#92400e" font-size="10.5" font-weight="700">3.16（III 級）：≤ 1 m（≤ 1 m²・厚 ≤ 300・≤ 6 m）</text>
+        <!-- Top band (> 6m allowed): 2.18 (Class II, <= 4.2m) -->
+        <text x="62" y="30" fill="#92400e" font-size="9.2" font-weight="700">高過 6 m 亦適用（無高度上限）</text>
+        <rect x="54" y="36" width="256" height="28" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+        <text x="182" y="54" fill="#78350f" font-size="9.8" font-weight="700" text-anchor="middle">2.18（II 級）：≤ 4.2 m（≤ 10 m²・厚 ≤ 600）</text>
+        <rect x="316" y="36" width="122" height="28" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+        <text x="377" y="54" fill="#991b1b" font-size="9.8" font-weight="700" text-anchor="middle">&gt; 4.2 m → BO §14</text>
 
-        <!-- Bar 4: 2.18 (4.2m) -->
-        <rect x="54" y="126" width="248" height="24" rx="2" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-        <text x="178" y="142" fill="#78350f" font-size="10.5" font-weight="700" text-anchor="middle">2.18（II 級）：≤ 4.2 m（≤ 10 m²・厚 ≤ 600）</text>
-        <rect x="308" y="126" width="96" height="24" rx="2" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
-        <text x="356" y="142" fill="#991b1b" font-size="10" font-weight="700" text-anchor="middle">&gt; 4.2m BO §14</text>
+        <!-- Middle band (<= 6m): 3.16 (Class III, <= 1m) -->
+        <rect x="54" y="90" width="126" height="28" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+        <text x="117" y="108" fill="#92400e" font-size="9.8" font-weight="700" text-anchor="middle">3.16（III 級）≤ 1 m</text>
+        <text x="190" y="101" fill="#92400e" font-size="9.8" font-weight="700">伸出式小型工程（III 級）</text>
+        <text x="190" y="116" fill="#78350f" font-size="9.5">≤ 1 m²・厚 ≤ 300 mm・離地 ≤ 6 m</text>
 
-        <line x1="16" y1="166" x2="404" y2="166" stroke="#1e293b" stroke-width="2"/>
-        <text x="210" y="185" fill="#475569" font-size="10" text-anchor="middle">（示意比例，唔係嚴格按比例尺；所有項目均不得加重懸臂板荷載）</text>
+        <!-- Bottom band (<= 3m): #11 removal (<= 600mm) above #10 erection (<= 150mm) -->
+        <rect x="54" y="140" width="84" height="26" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <text x="148" y="157" fill="#166534" font-size="9.8" font-weight="700">豁免 #11 拆除：≤ 600 mm（≤ 1 m²・無 LED）</text>
+
+        <rect x="54" y="174" width="38" height="26" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+        <text x="102" y="191" fill="#166534" font-size="9.8" font-weight="700">豁免 #10 新裝：≤ 150 mm（≤ 1 m²・無 LED）</text>
+
+        <!-- Ground line -->
+        <line x1="16" y1="208" x2="444" y2="208" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="230" y="224" fill="#1e293b" font-size="10.2" font-weight="700" text-anchor="middle">地面 Ground Level（0 m）</text>
+        <text x="230" y="240" fill="#475569" font-size="9.5" text-anchor="middle">（示意比例，非嚴格按比例尺；所有項目均不得加重懸臂板荷載）</text>
       </svg>`
     },
     {
