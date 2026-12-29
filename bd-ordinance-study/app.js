@@ -8,7 +8,6 @@ let referenceWindowLayer = 20;
 let current = "bo";
 let selectedStep = 0;
 const favoritesStorageKey = "bd-ordinance-study:favorites:v1";
-const minorWorksState = { query: "", scope: "all", discipline: "", type: "", cls: "" };
 const oldFeeFavoritePaths = {
   專業人士: "第 1 項",
   檢驗人員: "第 1A 項",
@@ -1485,189 +1484,46 @@ function renderS39cGuidePage() {
   </div>`;
 }
 
-function getMinorWorksData() {
-  return globalThis.minorWorksData ?? null;
-}
-
-function minorWorksRowMatches(row, state) {
-  if (state.discipline && !row.disciplines?.includes(state.discipline)) return false;
-  if (state.type && !row.types?.includes(state.type)) return false;
-  if (state.cls && !(row.specs?.[state.cls]?.length > 0)) return false;
-  const q = state.query.trim().toLowerCase();
-  if (!q) return true;
-  const specText = ["class1", "class2", "class3"]
-    .flatMap(k => (row.specs?.[k] ?? []).map(sp => `${sp.code} ${sp.text}`))
-    .join(" ");
-  const hay = [
-    row.item ?? "",
-    row.note ?? "",
-    (row.disciplines ?? []).join(" "),
-    (row.types ?? []).map(t => `type ${t}`).join(" "),
-    specText
-  ].join(" ").toLowerCase();
-  return q.split(/\s+/).every(tok => hay.includes(tok));
-}
-
-function renderMinorWorksSpecCell(specs, clsFilter) {
-  const levels = [
-    { key: "class1", cls: "1", label: "Class I" },
-    { key: "class2", cls: "2", label: "Class II" },
-    { key: "class3", cls: "3", label: "Class III" }
-  ];
-  const blocks = levels.map(lv => {
-    if (clsFilter && clsFilter !== lv.key) return "";
-    const items = specs?.[lv.key] ?? [];
-    if (!items.length) return "";
-    const itemsHtml = items.map(sp =>
-      `<div class="mw-spec-item"><span class="mw-code">${escapeText(sp.code)}</span><span>${escapeText(sp.text)}</span></div>`
-    ).join("");
-    return `<div class="mw-class-block mw-class-block--${lv.cls}">
-      <span class="mw-class-pill mw-class-pill--${lv.cls}">${lv.label}</span>
-      <div class="mw-class-items">${itemsHtml}</div>
-    </div>`;
-  }).join("");
-  return blocks || `<span class="mw-empty">—</span>`;
-}
-
-function renderMinorWorksTablesHtml(mwData, state) {
-  let visibleRows = 0;
-  const visibleCodes = new Set();
-  const tablesHtml = mwData.tables.map(tbl => {
-    if (state.scope !== "all" && tbl.id !== state.scope) return "";
-    let tblRows = 0;
-    const groupsHtml = tbl.groups.map(grp => {
-      const matched = grp.rows.filter(row => minorWorksRowMatches(row, state));
-      if (!matched.length) return "";
-      tblRows += matched.length;
-      visibleRows += matched.length;
-      for (const row of matched) {
-        for (const k of ["class1", "class2", "class3"]) {
-          if (state.cls && state.cls !== k) continue;
-          for (const sp of (row.specs?.[k] ?? [])) visibleCodes.add(sp.code);
-        }
-      }
-      const rowsHtml = matched.map(row => {
-        const discs = (row.disciplines ?? []).map(d => `<span class="mw-pill mw-pill--disc">${escapeText(d)}</span>`).join("");
-        const types = (row.types ?? []).map(t => `<span class="mw-pill mw-pill--type">Type ${escapeText(t)}</span>`).join("");
-        return `<tr>
-          <th scope="row">
-            <div class="mw-item-title">${escapeText(row.item)}</div>
-            ${row.note ? `<div class="mw-item-note">${escapeText(row.note)}</div>` : ""}
-          </th>
-          <td class="mw-cat-cell"><div class="mw-pill-row">${discs}${types}</div></td>
-          <td class="mw-spec-cell">${renderMinorWorksSpecCell(row.specs, state.cls)}</td>
-        </tr>`;
-      }).join("");
-      return `<tr class="mw-group-row" data-mw-action="${escapeText(grp.action)}"><th colspan="3" scope="colgroup">${escapeText(grp.label)} <span class="mw-group-count">(${matched.length} 類)</span></th></tr>${rowsHtml}`;
+function renderMinorWorksPage() {
+  const data = globalThis.minorWorksData;
+  if (!data) return "";
+  const sourcesHtml = (data.sources ?? []).map(([label, url]) => `<a class="source-chip" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`).join("");
+  const jumpHtml = (data.tables ?? []).map(t => `<a class="source-chip mw-jump-chip" href="#minor-works" onclick="event.preventDefault();document.getElementById('mw-table-${escapeText(t.id)}')?.scrollIntoView({behavior:'smooth'});">${escapeText(t.title)}</a>`).join("");
+  const headHtml = (data.cols ?? []).map((c, idx) => `<th scope="col" class="mw-col-${idx}">${escapeText(c)}</th>`).join("");
+  const tablesHtml = (data.tables ?? []).map(t => {
+    const bodyHtml = (t.groups ?? []).map(g => {
+      const subRow = `<tr class="mw-subhead-row mw-subhead-${escapeText(g.key)}"><th colspan="3" scope="colgroup">${escapeText(g.label)}</th></tr>`;
+      const itemRows = (g.rows ?? []).map(([item, cat, specs]) => `<tr>
+        <th scope="row" class="s39c-row-label mw-item-cell">${renderProvisionText(item, UBW_SCHEDULE_CTX)}</th>
+        <td class="mw-cat-cell"><span class="mw-cat-badge">${escapeText(cat)}</span></td>
+        <td class="ubw-cell mw-spec-cell">${formatUbwCellHtml(specs)}</td>
+      </tr>`).join("");
+      return subRow + itemRows;
     }).join("");
-    if (!tblRows) return "";
-    return `<section class="mw-table-section" data-mw-table="${escapeText(tbl.id)}" aria-labelledby="mw-table-${escapeText(tbl.id)}">
-      <div class="section-heading">
-        <h2 id="mw-table-${escapeText(tbl.id)}">${escapeText(tbl.title)}</h2>
-        <p>${tblRows} 類工程項目</p>
-      </div>
-      ${tbl.summary ? `<p class="table-note mw-table-summary">${escapeText(tbl.summary)}</p>` : ""}
-      <div class="table-wrap mw-table-wrap">
-        <table class="mw-table">
-          <thead>
-            <tr>
-              <th scope="col">Items</th>
-              <th scope="col">大分類</th>
-              <th scope="col">規格（Class I / II / III）</th>
-            </tr>
-          </thead>
-          <tbody>${groupsHtml}</tbody>
+    return `<section class="panel" id="mw-table-${escapeText(t.id)}" aria-label="${escapeText(t.title)}">
+      <h2 class="s39c-sec-title">${escapeText(t.title)}</h2>
+      <p class="mw-table-sub">${escapeText(t.subtitle)}</p>
+      <div class="ubw-table-wrap">
+        <table class="ubw-table mw-table">
+          <thead><tr>${headHtml}</tr></thead>
+          <tbody>${bodyHtml}</tbody>
         </table>
       </div>
     </section>`;
   }).join("");
-  return {
-    visibleRows,
-    visibleCodeCount: visibleCodes.size,
-    html: tablesHtml || `<div class="mw-no-results">找不到符合條件的小型工程項目，請嘗試清除搜尋或篩選條件。</div>`
-  };
-}
-
-function updateMinorWorksResults() {
-  const mwData = getMinorWorksData();
-  const container = page.querySelector("#mw-results");
-  const counter = page.querySelector("#mw-result-count");
-  if (!mwData || !container) return;
-  const rendered = renderMinorWorksTablesHtml(mwData, minorWorksState);
-  container.innerHTML = rendered.html;
-  if (counter) {
-    counter.textContent = `顯示 ${rendered.visibleRows} 類工程／${rendered.visibleCodeCount} 個法定項目編號（共 ${mwData.meta.totalStatutoryItems} 項）`;
-  }
-}
-
-function renderMinorWorksPage() {
-  const mwData = getMinorWorksData();
-  if (!mwData) return `<section class="detail"><h1>Minor Works</h1><p>未能載入 Cap. 123N 小型工程資料。</p></section>`;
-  const allCodes = new Set();
-  const classCounts = { class1: 0, class2: 0, class3: 0 };
-  for (const tbl of mwData.tables) {
-    for (const grp of tbl.groups) {
-      for (const row of grp.rows) {
-        for (const k of ["class1", "class2", "class3"]) {
-          for (const sp of (row.specs?.[k] ?? [])) {
-            if (!allCodes.has(sp.code)) {
-              allCodes.add(sp.code);
-              classCounts[k]++;
-            }
-          }
-        }
-      }
-    }
-  }
-  const totalStatutory = mwData.meta.totalStatutoryItems || allCodes.size;
-  const coveragePct = totalStatutory ? Math.round((allCodes.size / totalStatutory) * 100) : 0;
-  const rendered = renderMinorWorksTablesHtml(mwData, minorWorksState);
-  const discOpts = (mwData.meta.disciplines ?? []).map(d => `<option value="${escapeText(d)}"${minorWorksState.discipline === d ? " selected" : ""}>${escapeText(d)}</option>`).join("");
-  const typeOpts = (mwData.meta.mwTypes ?? []).map(t => `<option value="${escapeText(t.code)}"${minorWorksState.type === t.code ? " selected" : ""}>${escapeText(t.label)}</option>`).join("");
-  const sourceNotesHtml = (mwData.meta.sourceNotes ?? []).map(n => `<p>${escapeText(n)}</p>`).join("");
-  return `<section class="mw-page" aria-labelledby="mw-page-title">
-    <div class="mw-hero">
-      <p class="eyebrow">CAP. 123N SCHEDULE 1 · FULL REFERENCE</p>
-      <h1 id="mw-page-title">${escapeText(mwData.meta.title)}</h1>
-      <p>${escapeText(mwData.meta.subtitle)}</p>
-      <div class="mw-source-notes">${sourceNotesHtml}</div>
-    </div>
-    <div class="metrics mw-metrics" aria-label="小型工程法定統計">
-      <div class="metric"><strong>${allCodes.size} / ${totalStatutory}</strong><span>現行項目覆蓋率（${coveragePct}%）</span></div>
-      <div class="metric"><strong>${classCounts.class1}</strong><span>Class I（第 I 級）</span></div>
-      <div class="metric"><strong>${classCounts.class2}</strong><span>Class II（第 II 級）</span></div>
-      <div class="metric"><strong>${classCounts.class3}</strong><span>Class III（第 III 級）</span></div>
-    </div>
-    <div class="mw-toolbar" role="region" aria-label="搜尋及篩選小型工程">
-      <label class="mw-search-wrap">
-        <span class="mw-filter-label">搜尋項目／編號／規格</span>
-        <input type="search" id="mw-search" class="mw-input" placeholder="例如：1.41、招牌、懸臂、4.5 m²、fire damper…" value="${escapeText(minorWorksState.query)}">
-      </label>
-      <div class="mw-scope-group" role="group" aria-label="室內外篩選">
-        <button type="button" class="mw-scope-btn" data-mw-scope="all" aria-pressed="${minorWorksState.scope === "all"}">全部（雙表）</button>
-        <button type="button" class="mw-scope-btn" data-mw-scope="outdoor" aria-pressed="${minorWorksState.scope === "outdoor"}">室外</button>
-        <button type="button" class="mw-scope-btn" data-mw-scope="indoor" aria-pressed="${minorWorksState.scope === "indoor"}">室內</button>
-      </div>
-      <div class="mw-selects">
-        <label><span class="mw-filter-label">大分類</span><select id="mw-discipline" class="mw-select"><option value="">全部大分類</option>${discOpts}</select></label>
-        <label><span class="mw-filter-label">Type A–H</span><select id="mw-type" class="mw-select"><option value="">全部類型</option>${typeOpts}</select></label>
-        <label><span class="mw-filter-label">級別</span><select id="mw-class" class="mw-select">
-          <option value="">全部級別</option>
-          <option value="class1"${minorWorksState.cls === "class1" ? " selected" : ""}>Class I（第 I 級）</option>
-          <option value="class2"${minorWorksState.cls === "class2" ? " selected" : ""}>Class II（第 II 級）</option>
-          <option value="class3"${minorWorksState.cls === "class3" ? " selected" : ""}>Class III（第 III 級）</option>
-        </select></label>
-        <button type="button" id="mw-reset" class="text-button">重設</button>
-      </div>
-      <p id="mw-result-count" class="mw-result-count" aria-live="polite">顯示 ${rendered.visibleRows} 類工程／${rendered.visibleCodeCount} 個法定項目編號（共 ${totalStatutory} 項）</p>
-    </div>
-    <div id="mw-results">${rendered.html}</div>
-    <div class="reg-page-footer">
-      <a class="source-chip" href="#regs">返回 14 條附屬規例</a>
-      <a class="source-chip" href="#cop">前往 MBIS／MWIS 守則</a>
-      <a class="reg-primary-cta" href="#bo">返回 BO（Cap. 123）主條例 →</a>
-    </div>
-  </section>`;
+  return `<section class="intro-band" aria-labelledby="mw-title">
+    <p class="eyebrow">${escapeText(data.eyebrow)}</p>
+    <h1 id="mw-title">${escapeText(data.title)}</h1>
+    <p class="intro">${renderProvisionText(data.intro, UBW_SCHEDULE_CTX)}</p>
+    <div class="ubw-sources">${sourcesHtml}</div>
+    <div class="mw-jump-bar">${jumpHtml}</div>
+  </section>
+  ${tablesHtml}
+  <div class="reg-page-footer">
+    <a class="source-chip" href="#ubw">前往常見 UBW 四欄對照表</a>
+    <a class="source-chip" href="#s39c">前往 §39C(1) vs (1A) 檢核拆解</a>
+    <a class="reg-primary-cta" href="#bo">返回 BO（Cap. 123）主條例 →</a>
+  </div>`;
 }
 
 function setRoute(moveFocus = false) {
@@ -1677,18 +1533,18 @@ function setRoute(moveFocus = false) {
   if (scMatch?.[1]) activeScId = scMatch[1].toUpperCase();
   const isUbwRoute = rawHash === "ubw" && Boolean(globalThis.commonUbwData);
   const isS39cRoute = rawHash === "s39c" && Boolean(globalThis.s39cGuideData);
-  const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : isS39cRoute ? "s39c" : rawHash;
+  const isMinorWorksRoute = rawHash === "minor-works" && Boolean(globalThis.minorWorksData);
+  const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : isS39cRoute ? "s39c" : isMinorWorksRoute ? "minor-works" : rawHash;
   const regMeta = getRegMeta(hash);
   const regMod = getRegModule(hash);
   const isRegRoute = hash === "regs" || Boolean(regMeta);
   const isPnbiRoute = hash === "pnbi" && Boolean(regMod);
   const isCopRoute = hash === "cop" && Boolean(regMod);
-  const isMinorWorksRoute = hash === "minor-works";
-  current = [...Object.keys(courses), "compare", "favorites", "minor-works"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute || isS39cRoute ? hash : "bo";
+  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute || isS39cRoute || isMinorWorksRoute ? hash : "bo";
   selectedStep = 0;
   const course = courses[current] ?? regMod ?? (isMinorWorksRoute ? {
-    name: "Minor Works（小型工程全表）",
-    title: "Minor Works（Cap. 123N 全表）"
+    name: "Minor Works",
+    title: "小型工程全覽（Cap. 123N 全部 187 項）"
   } : isS39cRoute ? {
     name: "§39C(1) vs (1A)",
     title: "BO §39C(1) vs (1A) 檢核計劃完全拆解"
@@ -1714,8 +1570,8 @@ function setRoute(moveFocus = false) {
   }
   page.innerHTML = current === "favorites" ? renderFavorites()
     : current === "compare" ? renderComparison()
-    : isMinorWorksRoute ? renderMinorWorksPage()
     : current === "regs" ? renderRegulationsHub()
+    : isMinorWorksRoute ? renderMinorWorksPage()
     : isS39cRoute ? renderS39cGuidePage()
     : isUbwRoute ? renderCommonUbwPage()
     : isScRoute ? renderScChecklistsPage()
@@ -4024,34 +3880,6 @@ page.addEventListener("click", event => {
     openProvisionCombo(button);
     return;
   }
-  if (button.dataset.mwScope) {
-    minorWorksState.scope = button.dataset.mwScope;
-    for (const btn of page.querySelectorAll("[data-mw-scope]")) {
-      btn.setAttribute("aria-pressed", String(btn === button));
-    }
-    updateMinorWorksResults();
-    return;
-  }
-  if (button.id === "mw-reset") {
-    minorWorksState.query = "";
-    minorWorksState.scope = "all";
-    minorWorksState.discipline = "";
-    minorWorksState.type = "";
-    minorWorksState.cls = "";
-    const sInput = page.querySelector("#mw-search");
-    if (sInput) sInput.value = "";
-    const dSel = page.querySelector("#mw-discipline");
-    if (dSel) dSel.value = "";
-    const tSel = page.querySelector("#mw-type");
-    if (tSel) tSel.value = "";
-    const cSel = page.querySelector("#mw-class");
-    if (cSel) cSel.value = "";
-    for (const btn of page.querySelectorAll("[data-mw-scope]")) {
-      btn.setAttribute("aria-pressed", String(btn.dataset.mwScope === "all"));
-    }
-    updateMinorWorksResults();
-    return;
-  }
   if (button.dataset.boCombo) {
     openComboById(button.dataset.boCombo, button);
     return;
@@ -4134,26 +3962,6 @@ page.addEventListener("click", event => {
   const answer = card.querySelector(".answer");
   answer.innerHTML = `<p><strong>BD 面試答法</strong>　${renderProvisionText(officer)}</p><p><strong>對市民點講</strong>　${renderProvisionText(publicAnswer)}</p>`;
   answer.hidden = false;
-});
-
-page.addEventListener("input", event => {
-  if (event.target.id === "mw-search") {
-    minorWorksState.query = event.target.value;
-    updateMinorWorksResults();
-  }
-});
-
-page.addEventListener("change", event => {
-  if (event.target.id === "mw-discipline") {
-    minorWorksState.discipline = event.target.value;
-    updateMinorWorksResults();
-  } else if (event.target.id === "mw-type") {
-    minorWorksState.type = event.target.value;
-    updateMinorWorksResults();
-  } else if (event.target.id === "mw-class") {
-    minorWorksState.cls = event.target.value;
-    updateMinorWorksResults();
-  }
 });
 
 page.addEventListener("keydown", event => {
