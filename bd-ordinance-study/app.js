@@ -1508,9 +1508,25 @@ function minorWorksRowMatches(row, state) {
   return q.split(/\s+/).every(tok => hay.includes(tok));
 }
 
-function renderMinorWorksSpecCell(items = []) {
-  if (!items.length) return `<span class="mw-empty">—</span>`;
-  return items.map(sp => `<div class="mw-spec-item"><span class="mw-code">${escapeText(sp.code)}</span><span>${escapeText(sp.text)}</span></div>`).join("");
+function renderMinorWorksSpecCell(specs, clsFilter) {
+  const levels = [
+    { key: "class1", cls: "1", label: "Class I" },
+    { key: "class2", cls: "2", label: "Class II" },
+    { key: "class3", cls: "3", label: "Class III" }
+  ];
+  const blocks = levels.map(lv => {
+    if (clsFilter && clsFilter !== lv.key) return "";
+    const items = specs?.[lv.key] ?? [];
+    if (!items.length) return "";
+    const itemsHtml = items.map(sp =>
+      `<div class="mw-spec-item"><span class="mw-code">${escapeText(sp.code)}</span><span>${escapeText(sp.text)}</span></div>`
+    ).join("");
+    return `<div class="mw-class-block mw-class-block--${lv.cls}">
+      <span class="mw-class-pill mw-class-pill--${lv.cls}">${lv.label}</span>
+      <div class="mw-class-items">${itemsHtml}</div>
+    </div>`;
+  }).join("");
+  return blocks || `<span class="mw-empty">—</span>`;
 }
 
 function renderMinorWorksTablesHtml(mwData, state) {
@@ -1537,14 +1553,12 @@ function renderMinorWorksTablesHtml(mwData, state) {
           <th scope="row">
             <div class="mw-item-title">${escapeText(row.item)}</div>
             ${row.note ? `<div class="mw-item-note">${escapeText(row.note)}</div>` : ""}
-            <div class="mw-pill-row">${discs}${types}</div>
           </th>
-          <td class="mw-spec-cell">${renderMinorWorksSpecCell(state.cls && state.cls !== "class1" ? [] : row.specs?.class1)}</td>
-          <td class="mw-spec-cell">${renderMinorWorksSpecCell(state.cls && state.cls !== "class2" ? [] : row.specs?.class2)}</td>
-          <td class="mw-spec-cell">${renderMinorWorksSpecCell(state.cls && state.cls !== "class3" ? [] : row.specs?.class3)}</td>
+          <td class="mw-cat-cell"><div class="mw-pill-row">${discs}${types}</div></td>
+          <td class="mw-spec-cell">${renderMinorWorksSpecCell(row.specs, state.cls)}</td>
         </tr>`;
       }).join("");
-      return `<tr class="mw-group-row" data-mw-action="${escapeText(grp.action)}"><th colspan="4" scope="colgroup">${escapeText(grp.label)} <span class="mw-group-count">(${matched.length} 類)</span></th></tr>${rowsHtml}`;
+      return `<tr class="mw-group-row" data-mw-action="${escapeText(grp.action)}"><th colspan="3" scope="colgroup">${escapeText(grp.label)} <span class="mw-group-count">(${matched.length} 類)</span></th></tr>${rowsHtml}`;
     }).join("");
     if (!tblRows) return "";
     return `<section class="mw-table-section" data-mw-table="${escapeText(tbl.id)}" aria-labelledby="mw-table-${escapeText(tbl.id)}">
@@ -1557,10 +1571,9 @@ function renderMinorWorksTablesHtml(mwData, state) {
         <table class="mw-table">
           <thead>
             <tr>
-              <th scope="col">工程項目／分類／類型</th>
-              <th scope="col">第 I 級（Class I）</th>
-              <th scope="col">第 II 級（Class II）</th>
-              <th scope="col">第 III 級（Class III）</th>
+              <th scope="col">Items</th>
+              <th scope="col">大分類</th>
+              <th scope="col">規格（Class I / II / III）</th>
             </tr>
           </thead>
           <tbody>${groupsHtml}</tbody>

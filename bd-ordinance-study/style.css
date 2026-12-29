@@ -3207,13 +3207,12 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   margin: 0 0 10px;
 }
 .mw-table {
-  min-width: 780px;
+  min-width: 680px;
   font-size: 13px;
 }
-.mw-table thead th:first-child { width: 28%; }
-.mw-table thead th:nth-child(2),
-.mw-table thead th:nth-child(3),
-.mw-table thead th:nth-child(4) { width: 24%; }
+.mw-table thead th:nth-child(1) { width: 24%; }
+.mw-table thead th:nth-child(2) { width: 18%; }
+.mw-table thead th:nth-child(3) { width: 58%; }
 .mw-group-row th {
   background: #eef5ee;
   color: #103b2c;
@@ -3244,11 +3243,13 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   margin-top: 3px;
   line-height: 1.4;
 }
+.mw-cat-cell {
+  vertical-align: top;
+}
 .mw-pill-row {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin-top: 6px;
 }
 .mw-pill {
   display: inline-block;
@@ -3271,14 +3272,56 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
 .mw-spec-cell {
   line-height: 1.5;
 }
+.mw-class-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8e2;
+  background: #fafcfa;
+}
+.mw-class-block + .mw-class-block {
+  margin-top: 6px;
+}
+.mw-class-block--1 {
+  border-color: #ebc9c6;
+  background: #fdf6f5;
+}
+.mw-class-block--2 {
+  border-color: #ead7b1;
+  background: #fefaf1;
+}
+.mw-class-block--3 {
+  border-color: #c2dccb;
+  background: #f3faf5;
+}
+.mw-class-pill {
+  flex: none;
+  display: inline-block;
+  min-width: 4.1rem;
+  text-align: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 800 10.5px/1.4 system-ui, sans-serif;
+  letter-spacing: .02em;
+  color: #fff;
+}
+.mw-class-pill--1 { background: #a83c32; }
+.mw-class-pill--2 { background: #a66a16; }
+.mw-class-pill--3 { background: #175b47; }
+.mw-class-items {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 .mw-spec-item {
   display: flex;
   align-items: baseline;
   gap: 6px;
 }
 .mw-spec-item + .mw-spec-item {
-  margin-top: 7px;
-  padding-top: 7px;
+  margin-top: 6px;
+  padding-top: 6px;
   border-top: 1px dashed #d8e2d8;
 }
 .mw-code {
@@ -3292,6 +3335,9 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
   color: #fff;
   font: 700 11px/1.45 system-ui, sans-serif;
 }
+.mw-class-block--1 .mw-code { background: #92332a; }
+.mw-class-block--2 .mw-code { background: #8f5911; }
+.mw-class-block--3 .mw-code { background: #175b47; }
 .mw-empty {
   color: #93a198;
 }
