@@ -1404,21 +1404,79 @@ function renderCommonUbwPage() {
   </div>`;
 }
 
+function renderS39cGuidePage() {
+  const data = globalThis.s39cGuideData;
+  if (!data) return "";
+  const tldrHtml = (data.tldr ?? []).map(([badge, title, desc]) => `<div class="s39c-tldr-card">
+    <div class="s39c-tldr-head"><span class="ubw-code">${escapeText(badge)}</span><strong>${escapeText(title)}</strong></div>
+    <p>${renderProvisionText(desc, UBW_SCHEDULE_CTX)}</p>
+  </div>`).join("");
+  const sourcesHtml = (data.sources ?? []).map(([label, url]) => `<a class="source-chip" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`).join("");
+  const compareHead = (data.compareCols ?? []).map(col => `<th scope="col">${escapeText(col)}</th>`).join("");
+  const compareBody = (data.compareRows ?? []).map(row => `<tr>
+    <th scope="row" class="s39c-row-label">${escapeText(row[0])}</th>
+    ${row.slice(1).map(cell => `<td class="ubw-cell">${formatUbwCellHtml(cell)}</td>`).join("")}
+  </tr>`).join("");
+  const stepsHtml = (data.steps ?? []).map(([num, title, desc]) => `<li class="s39c-step-card">
+    <div class="s39c-step-head"><span class="s39c-step-num">${escapeText(num)}</span><strong>${escapeText(title)}</strong></div>
+    <p>${renderProvisionText(desc, UBW_SCHEDULE_CTX)}</p>
+  </li>`).join("");
+  const trapsHtml = (data.traps ?? []).map(([q, a]) => `<details class="s39c-qa" open>
+    <summary class="s39c-qa-q">${escapeText(q)}</summary>
+    <div class="s39c-qa-a">${formatUbwCellHtml(a)}</div>
+  </details>`).join("");
+  const diagramHtml = typeof renderDiagramEntries === "function" ? renderDiagramEntries(["s39c-air-conditioner-frames"]) : "";
+  return `<section class="intro-band" aria-labelledby="s39c-title">
+    <p class="eyebrow">${escapeText(data.eyebrow)}</p>
+    <h1 id="s39c-title">${escapeText(data.title)}</h1>
+    <p class="intro">${renderProvisionText(data.intro, UBW_SCHEDULE_CTX)}</p>
+    <div class="s39c-tldr-grid">${tldrHtml}</div>
+    <div class="ubw-sources">${sourcesHtml}</div>
+  </section>
+  <section class="panel" aria-label="BO §39C(1) 與 (1A) 總對照表">
+    <h2 class="s39c-sec-title">一張表分清：(1) 家居檢核 vs (1A) 招牌 vs (1A) MAFVS</h2>
+    <div class="ubw-table-wrap">
+      <table class="ubw-table s39c-table">
+        <thead><tr>${compareHead}</tr></thead>
+        <tbody>${compareBody}</tbody>
+      </table>
+    </div>
+  </section>
+  <section class="panel" aria-label="實戰 4 步判斷流程">
+    <h2 class="s39c-sec-title">${escapeText(data.stepsTitle)}</h2>
+    <ol class="s39c-steps-grid">${stepsHtml}</ol>
+    ${diagramHtml ? `<div class="s39c-diagram-wrap">${diagramHtml}</div>` : ""}
+  </section>
+  <section class="panel" aria-label="面試最常問 5 個易錯位">
+    <h2 class="s39c-sec-title">${escapeText(data.trapsTitle)}</h2>
+    <div class="s39c-qa-list">${trapsHtml}</div>
+  </section>
+  <div class="reg-page-footer">
+    <a class="source-chip" href="#ubw">返回常見 UBW 四欄對照表</a>
+    <a class="source-chip" href="#sc/SC6">前往 SC6 違例／改用途核對表</a>
+    <a class="reg-primary-cta" href="#bo">返回 BO（Cap. 123）主條例 →</a>
+  </div>`;
+}
+
 function setRoute(moveFocus = false) {
   const rawHash = location.hash.slice(1);
   const scMatch = rawHash.match(/^sc(?:\/(SC[1-9]))?$/i);
   const isScRoute = Boolean(scMatch) && Boolean(globalThis.scChecklists?.length);
   if (scMatch?.[1]) activeScId = scMatch[1].toUpperCase();
   const isUbwRoute = rawHash === "ubw" && Boolean(globalThis.commonUbwData);
-  const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : rawHash;
+  const isS39cRoute = rawHash === "s39c" && Boolean(globalThis.s39cGuideData);
+  const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : isS39cRoute ? "s39c" : rawHash;
   const regMeta = getRegMeta(hash);
   const regMod = getRegModule(hash);
   const isRegRoute = hash === "regs" || Boolean(regMeta);
   const isPnbiRoute = hash === "pnbi" && Boolean(regMod);
   const isCopRoute = hash === "cop" && Boolean(regMod);
-  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute ? hash : "bo";
+  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute || isS39cRoute ? hash : "bo";
   selectedStep = 0;
-  const course = courses[current] ?? regMod ?? (isUbwRoute ? {
+  const course = courses[current] ?? regMod ?? (isS39cRoute ? {
+    name: "§39C(1) vs (1A)",
+    title: "BO §39C(1) vs (1A) 檢核計劃完全拆解"
+  } : isUbwRoute ? {
     name: "常見 UBW",
     title: "常見 UBW（豁免／小型工程對照表）"
   } : isScRoute ? {
@@ -1441,6 +1499,7 @@ function setRoute(moveFocus = false) {
   page.innerHTML = current === "favorites" ? renderFavorites()
     : current === "compare" ? renderComparison()
     : current === "regs" ? renderRegulationsHub()
+    : isS39cRoute ? renderS39cGuidePage()
     : isUbwRoute ? renderCommonUbwPage()
     : isScRoute ? renderScChecklistsPage()
     : isPnbiRoute ? renderPnbiCourse(regMod)
