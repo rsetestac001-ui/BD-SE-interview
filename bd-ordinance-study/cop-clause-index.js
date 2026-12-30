@@ -908,13 +908,39 @@
       ["附錄 XI> 表格 6", 121, null, "記僭建工程（UBW）位置、詳情、相片同有冇阻礙修葺。"],
     ],
   };
+  // Each group follows the order of the existing chapter study notes.
+  const studyNoteScopes = {
+    c1: [["1.1", "1.2"], ["1.3"], ["1.4"]],
+    c2: [["2.1"], ["2.2"]],
+    c3: [["3.1", "3.2"], ["3.3"], ["3.4"], ["3.5", "3.6"], ["3.7"]],
+    c4: [["4.1"], ["4.2"], ["4.3"], ["4.4"]],
+    c5: [["5.1", "5.2"], ["5.3"], ["5.4"], ["5.5"], ["5.6"]],
+    c6: [["6.1", "6.2"], ["6.3"], ["6.4"], ["6.5"]],
+    c7: [["7.1", "7.2"], ["7.3"]],
+    c8: [["8.1", "8.2"], ["8.3", "8.4", "8.5"]],
+    c9: [["9.1"], ["9.2"]],
+    c10: [["10.1", "10.2", "10.3", "10.4"], ["10.5"], ["10.6"]],
+    c11: [
+      ["11.1.1", "11.1.2", "11.1.3"],
+      ["11.1.4", "11.1.5", "11.1.6", "11.1.7", "11.1.8", "11.1.9", "11.1.10", "11.1.11"],
+      ["11.2", "11.3"]
+    ],
+    c12: [["12.1", "12.2"], ["12.3", "12.4"]],
+    a1: [["附錄 I"], ["附錄 II"], ["附錄 III"]],
+    a2: [["附錄 IV"], ["附錄 V"], ["附錄 VI"]],
+    a3: [["附錄 VII", "附錄 VIII"], ["附錄 IX", "附錄 X"], ["附錄 XI"]]
+  };
   const provisions = globalThis.regModules.cop.provisions;
   for (const [key, rows] of Object.entries(groups)) {
     const provision = provisions[key];
     const index = {};
     const numberedEntries = rows.map(([marker, page, title, explanation]) => {
       const path = marker.replaceAll(">", "");
-      index[path] = { page, title };
+      const group = studyNoteScopes[key].findIndex(roots => roots.some(root =>
+        path === root || [".", "(", " "].includes(path[root.length]) && path.startsWith(root)));
+      const studyNotePath = group === -1 ? "" : `(${group + 1})`;
+      const studyNoteExpanded = studyNoteScopes[key][group]?.includes(path) ?? false;
+      index[path] = { page, title, explanation, studyNotePath, studyNoteExpanded };
       return [title ? `${marker}｜${title}` : marker, explanation ?? ""];
     });
     provision.entries = [...numberedEntries, ...provision.entries];
