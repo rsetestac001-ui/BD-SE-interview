@@ -947,6 +947,14 @@
     provision.officialClauses = index;
   }
   const formPage = "https://www.bd.gov.hk/en/resources/forms/form_mbis.html";
+  provisions.c3.clausePrinciples["3.2.4"] = "**消防安全改善未完，係咪一定要等埋先交 MBI 4？睇未完嗰項係咪今次要做嘅訂明修葺（Prescribed Repair）。**\n\n驗樓 RI 先查樓宇有冇受《消防安全（商業處所）條例》（Fire Safety (Commercial Premises) Ordinance，Cap. 502）或《消防安全（建築物）條例》（Fire Safety (Buildings) Ordinance，Cap. 572）規管。適用時，查屋宇署有冇向業主送達消防安全指示（Fire Safety Direction），再核對做咗幾多。\n\n**未完成消防改善**：驗樓 RI 要喺檢驗報告標明未完成，見守則 3.5.2(A)(b) 同附錄 VII 6.1(h)。驗樓仍要查現有消防設施同缺陷。已完成嘅消防改善部分，就按已完成工程嘅標準檢驗。咁先定到要用邊個標準，亦方便安排共通工項一次做。\n\n**如果未完嘅工項同時係今次 MBIS 訂明修葺**，要完成嗰項先可以核證 MBIS 完工。兩邊一齊做時，要喺修葺方案寫清楚邊啲係今次 MBIS 要求，見守則 7.2.6。\n\n**如果未完嘅工項只屬消防安全指示**，業主仍要按指示跟進。今次 MBIS 訂明修葺已完成，監修 RI 要喺完工後 14 日內向建築事務監督（BA）交 MBI 4 同完工報告，並同日交副本畀委託修葺嘅人。\n\n**例子** 樓梯原有防火門嘅自掩器壞咗，RI 判斷要列入今次 MBIS 訂明修葺，就要完成嗰項先核證。另一項按消防安全指示加裝嘅設施，如果完全屬消防指示範圍，就另按消防指示繼續跟進。";
+  provisions.c3.principleSources ??= {};
+  provisions.c3.principleSources["3.2.4"] = [
+    ["守則 3.5.2(A)｜消防設施檢驗及報告", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=30"],
+    ["守則 7.2.6、7.3.2｜修葺範圍及完工交表", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=63"],
+    ["守則附錄 VII 6.1(h)｜記錄未完成消防改善", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=110"],
+    ["屋宇署｜MBI 4 樓宇修葺證明書", formPage]
+  ];
   provisions.c2.forms = {
     "2.1.3(i)": [["MBI 1", "委任通知", formPage]],
     "2.1.3(j)": [["MBI 2", "短期暫代提名通知", formPage]],
