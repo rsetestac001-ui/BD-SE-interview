@@ -1527,32 +1527,109 @@ function renderMinorWorksPage() {
   </div>`;
 }
 
-function renderVideosPage() {
-  const data = globalThis.videosData;
-  if (!data) return "";
-  const sectionsHtml = (data.sections ?? []).map(section => `<section class="detail" aria-label="${escapeText(section.title)}">
+let activeVideoId = "";
+let videoSearchText = "";
+let videoActiveTag = "";
+
+function getVideos() {
+  return globalThis.videosData?.videos ?? [];
+}
+
+function videoMetaLine(video) {
+  return [video.channel, video.published, video.duration ? `片長 ${video.duration}` : ""]
+    .filter(Boolean).join(" · ");
+}
+
+function renderVideoCard(video) {
+  const tagsHtml = (video.tags ?? []).map(tag => `<span class="video-tag">${escapeText(tag)}</span>`).join("");
+  return `<article class="video-card" data-video-card data-search="${escapeText([video.title, video.channel, video.summary, ...(video.tags ?? [])].join(" ").toLowerCase())}" data-tags="${escapeText((video.tags ?? []).join("|"))}">
+    <div class="video-card-tags">${tagsHtml}</div>
+    <h2 class="video-card-title"><a href="#videos/${escapeText(video.id)}">${escapeText(video.title)}</a></h2>
+    <p class="video-card-meta">${escapeText(videoMetaLine(video))}</p>
+    <p class="video-card-summary">${escapeText(video.summary ?? "")}</p>
+    <div class="video-card-actions">
+      <a class="video-card-main" href="#videos/${escapeText(video.id)}">睇重點整合</a>
+      <a class="source-chip" href="${escapeText(video.videoUrl)}" target="_blank" rel="noopener noreferrer">原片 ↗</a>
+    </div>
+  </article>`;
+}
+
+function renderVideosListPage() {
+  const videos = getVideos();
+  const allTags = [...new Set(videos.flatMap(video => video.tags ?? []))];
+  const tagChips = [`<button type="button" class="video-filter-chip" data-video-tag="" aria-pressed="${videoActiveTag === ""}">全部</button>`,
+    ...allTags.map(tag => `<button type="button" class="video-filter-chip" data-video-tag="${escapeText(tag)}" aria-pressed="${videoActiveTag === tag}">${escapeText(tag)}</button>`)].join("");
+  return `<section class="hero" aria-labelledby="videos-title">
+    <div>
+      <p class="eyebrow">影片庫</p>
+      <h1 id="videos-title">影片</h1>
+      <p>睇完嘅影片逐段整理成溫習重點，而家共 ${videos.length} 段。撳入去睇整合重點，或者用搜尋同標籤搵片。</p>
+    </div>
+  </section>
+  <div class="video-toolbar">
+    <label class="video-search"><span>搜尋影片</span><input type="search" id="video-search" placeholder="標題、頻道、關鍵字…" value="${escapeText(videoSearchText)}" autocomplete="off"></label>
+    <div class="video-filter" role="group" aria-label="按標籤篩選">${tagChips}</div>
+  </div>
+  <p class="video-count" id="video-count" aria-live="polite"></p>
+  <div class="video-grid" id="video-grid">${videos.map(renderVideoCard).join("")}</div>
+  <p class="video-empty" id="video-empty" hidden>搵唔到符合嘅影片，試下清走搜尋字或者揀「全部」。</p>`;
+}
+
+function applyVideoFilter() {
+  const grid = document.querySelector("#video-grid");
+  if (!grid) return;
+  const query = videoSearchText.trim().toLowerCase();
+  let shown = 0;
+  for (const card of grid.querySelectorAll("[data-video-card]")) {
+    const matchesSearch = !query || card.dataset.search.includes(query);
+    const matchesTag = !videoActiveTag || card.dataset.tags.split("|").includes(videoActiveTag);
+    card.hidden = !(matchesSearch && matchesTag);
+    if (!card.hidden) shown += 1;
+  }
+  const count = document.querySelector("#video-count");
+  if (count) count.textContent = `顯示 ${shown} / ${getVideos().length} 段`;
+  const empty = document.querySelector("#video-empty");
+  if (empty) empty.hidden = shown !== 0;
+  for (const chip of document.querySelectorAll("[data-video-tag]")) {
+    chip.setAttribute("aria-pressed", String(chip.dataset.videoTag === videoActiveTag));
+  }
+}
+
+function renderVideoDetailPage(video) {
+  const videos = getVideos();
+  const index = videos.indexOf(video);
+  const prev = videos[index - 1];
+  const next = videos[index + 1];
+  const sectionsHtml = (video.sections ?? []).map(section => `<section class="detail" aria-label="${escapeText(section.title)}">
     <h2 class="s39c-sec-title">${escapeText(section.title)}</h2>
     ${(section.paragraphs ?? []).map(paragraph => `<p>${escapeText(paragraph)}</p>`).join("")}
     ${section.bullets?.length ? `<ul class="s39c-tips">${section.bullets.map(bullet => `<li>${escapeText(bullet)}</li>`).join("")}</ul>` : ""}
     ${(section.after ?? []).map(paragraph => `<p>${escapeText(paragraph)}</p>`).join("")}
   </section>`).join("");
-  const sourcesHtml = (data.sources ?? []).map(([label, url]) => `<a class="source-chip" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`).join("");
-  return `<section class="hero" aria-labelledby="videos-title">
+  const sourcesHtml = (video.sources ?? []).map(([label, url]) => `<a class="source-chip" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`).join("");
+  const tagsHtml = (video.tags ?? []).map(tag => `<span class="video-tag">${escapeText(tag)}</span>`).join("");
+  return `<p class="video-back"><a href="#videos">← 返回影片庫</a></p>
+  <section class="hero" aria-labelledby="videos-title">
     <div>
-      <p class="eyebrow">${escapeText(data.eyebrow)}</p>
-      <h1 id="videos-title">${escapeText(data.title)}</h1>
-      <p>${escapeText(data.intro)}</p>
-      <div class="ubw-sources"><a class="source-chip" href="${escapeText(data.videoUrl)}" target="_blank" rel="noopener noreferrer">喺 YouTube 睇原片 ↗</a></div>
+      <p class="eyebrow">影片重點整合</p>
+      <h1 id="videos-title">${escapeText(video.title)}</h1>
+      <p>${escapeText(videoMetaLine(video))}${video.added ? ` · ${escapeText(video.added)} 整理` : ""}</p>
+      <div class="video-card-tags">${tagsHtml}</div>
+      <div class="ubw-sources"><a class="source-chip" href="${escapeText(video.videoUrl)}" target="_blank" rel="noopener noreferrer">喺 YouTube 睇原片 ↗</a></div>
     </div>
   </section>
   ${sectionsHtml}
-  <section class="detail" aria-label="一句總記">
-    <p><strong>${escapeText(data.mnemonic)}</strong></p>
-  </section>
-  <section class="detail" aria-label="出處">
-    <h2 class="s39c-sec-title">出處</h2>
-    <div class="ubw-sources">${sourcesHtml}</div>
-  </section>`;
+  ${video.mnemonic ? `<section class="detail" aria-label="一句總記"><p><strong>${escapeText(video.mnemonic)}</strong></p></section>` : ""}
+  ${sourcesHtml ? `<section class="detail" aria-label="出處"><h2 class="s39c-sec-title">出處</h2><div class="ubw-sources">${sourcesHtml}</div></section>` : ""}
+  <nav class="video-pager" aria-label="上一段下一段">
+    ${prev ? `<a href="#videos/${escapeText(prev.id)}">← 上一段：${escapeText(prev.title)}</a>` : "<span></span>"}
+    ${next ? `<a href="#videos/${escapeText(next.id)}">下一段：${escapeText(next.title)} →</a>` : "<span></span>"}
+  </nav>`;
+}
+
+function renderVideosPage() {
+  const video = getVideos().find(item => item.id === activeVideoId);
+  return video ? renderVideoDetailPage(video) : renderVideosListPage();
 }
 
 function setRoute(moveFocus = false) {
@@ -1563,8 +1640,10 @@ function setRoute(moveFocus = false) {
   const isUbwRoute = rawHash === "ubw" && Boolean(globalThis.commonUbwData);
   const isS39cRoute = rawHash === "s39c" && Boolean(globalThis.s39cGuideData);
   const isMinorWorksRoute = rawHash === "minor-works" && Boolean(globalThis.minorWorksData);
-  const isVideosRoute = rawHash === "videos" && Boolean(globalThis.videosData);
-  const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : isS39cRoute ? "s39c" : isMinorWorksRoute ? "minor-works" : rawHash;
+  const videosMatch = rawHash.match(/^videos(?:\/([\w-]+))?$/);
+  const isVideosRoute = Boolean(videosMatch) && Boolean(globalThis.videosData?.videos?.length);
+  if (isVideosRoute) activeVideoId = videosMatch[1] ?? "";
+  const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : isS39cRoute ? "s39c" : isMinorWorksRoute ? "minor-works" : isVideosRoute ? "videos" : rawHash;
   const regMeta = getRegMeta(hash);
   const regMod = getRegModule(hash);
   const isRegRoute = hash === "regs" || Boolean(regMeta);
@@ -1618,6 +1697,7 @@ function setRoute(moveFocus = false) {
     : regMod ? renderRegulationCourse(regMeta, regMod)
     : regMeta ? renderPlannedRegulationPage(regMeta)
     : renderCourse(course);
+  if (isVideosRoute && !activeVideoId) applyVideoFilter();
   if (moveFocus) {
     window.scrollTo(0, 0);
     document.querySelector("#main").focus({ preventScroll:true });
@@ -4045,6 +4125,17 @@ document.querySelector("#source-button").addEventListener("click", () => {
 document.querySelector(".skip").addEventListener("click", event => {
   event.preventDefault();
   document.querySelector("#main").focus();
+});
+page.addEventListener("input", event => {
+  if (event.target.id !== "video-search") return;
+  videoSearchText = event.target.value;
+  applyVideoFilter();
+});
+page.addEventListener("click", event => {
+  const chip = event.target.closest("[data-video-tag]");
+  if (!chip) return;
+  videoActiveTag = chip.dataset.videoTag;
+  applyVideoFilter();
 });
 window.addEventListener("hashchange", () => setRoute(true));
 setRoute();
