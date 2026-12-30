@@ -122,6 +122,7 @@ function getProvisionMeta(clause) {
     submissionForms: entry.forms,
     showFormsFirst: entry.showFormsFirst,
     principleSources: entry.principleSources,
+    officialClauses: entry.officialClauses,
     quiz: entry.quiz ?? [],
     workflow: null,
     boRefs: entry.boRefs ?? [],
@@ -218,6 +219,7 @@ function persistFavorites() {
 }
 
 function favoriteLabel(section, path) {
+  if (getRegEntry(section)?.entry.officialClauses?.[path]) return `${boText(section)} · ${path}`;
   if (section === "123A:r42") return describePrincipleTarget(section, path);
   return boText(section + path.replace(" 至 ", "–"));
 }
@@ -226,6 +228,7 @@ function favoriteTitle(section, path) {
   const meta = getProvisionMeta(section);
   if (!meta) return section;
   const headings = meta.headings;
+  if (meta.officialClauses?.[path]) return meta.officialClauses[path].title ?? `守則 ${path}`;
   return (path ? headings?.[path.replace(" 至 ", "-")] : typeof headings === "string" && headings) || meta.title;
 }
 
@@ -2405,7 +2408,7 @@ function renderProvisionFlow(clause, options) {
   const workflow = boWorkflows[clause];
   const comparisons = meta?.ruleComparisons ?? [];
   const fallbackRows = parsedReg && meta?.rawEntries?.length
-    ? meta.rawEntries.map(([label, copy]) => {
+    ? meta.rawEntries.filter(([label]) => !meta.officialClauses?.[splitProvisionPath(label).join("")]).map(([label, copy]) => {
         const clean = splitProvisionPath(label).join("");
         const note = label.split("｜")[1] || (typeof heading === "object" ? heading[clean.replace(" 至 ", "-")] : "") || copy.replace(/\*\*/g,"").split(/[。\n]/)[0] || meta.title;
         return [[clean, note]];
@@ -3082,6 +3085,12 @@ function openComboById(comboId, trigger, parent) {
 }
 
 function renderEnglishButton(section, path = "") {
+  const entry = getRegEntry(section)?.entry;
+  const clause = entry?.officialClauses?.[path];
+  if (clause) {
+    const url = entry.sourceUrl.replace(/#.*$/, "") + "#page=" + clause.page;
+    return `<a class="english-button" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer" aria-label="英文原文 ${escapeText(path)}，PDF 第 ${clause.page} 頁">英文原文 ↗</a>`;
+  }
   return `<button type="button" class="english-button" aria-haspopup="dialog" data-english-section="${escapeText(section)}" data-english-path="${escapeText(path)}">英文原文</button>`;
 }
 
@@ -3163,6 +3172,7 @@ function openProvisionNews(trigger, parent) {
 
 function splitProvisionPath(label) {
   const [number, qualifier = ""] = label.split("｜");
+  if (/^(?:\d+\.\d+|附錄 [IVX]+)(?:>|$)/.test(number)) return number.split(">");
   const [prefix] = number.match(/^(?:\([\dA-Za-z]+\))*/);
   const tail = number.slice(prefix.length).trim();
   const parts = prefix.match(/\([\dA-Za-z]+\)/g) ?? [];
@@ -3541,6 +3551,7 @@ function renderSubmissionForms(section, path = "", asSummary = false) {
 function renderProvisionTree(entries, headings, section) {
   const regulation = parseRegClause(section);
   const isReg = Boolean(regulation);
+  const officialClauses = regulation?.regId === "cop" ? getRegEntry(section)?.entry.officialClauses : null;
   const root = { items: [], children: new Map() };
   for (const { label, title, text } of entries) {
     const path = splitProvisionPath(label);
@@ -3555,24 +3566,25 @@ function renderProvisionTree(entries, headings, section) {
       }
       node = node.children.get(number);
     }
-    node.items.push({ text, description });
+    if (text || description) node.items.push({ text, description });
   }
   const favoriteMainText = regulation?.regId === "cap123p" && regulation.regKey.startsWith("r") &&
     ![...root.children.keys()].some(number => /^\(\d/.test(number));
   const renderItems = (items, depth, parentPath = "") => items.map(item => {
     if (!item.items) {
-      const paragraphs = item.text.split("\n").flatMap(paragraph =>
+      const paragraphs = item.text.split("\n").filter(Boolean).flatMap(paragraph =>
         paragraph.length > 140 ? paragraph.split(/(?<=[。；])(?=\S)/u) : [paragraph]);
       return `<li class="provision-copy">${item.description ? `<strong>${renderProvisionText(item.description, section, parentPath)}</strong>` : ""}${paragraphs.map(paragraph => `<p>${renderProvisionText(paragraph, section, parentPath, true)}</p>`).join("")}</li>`;
     }
     const isSubsection = depth === 0 && /^\(\d/.test(item.number);
-    const label = isReg && item.number === "正文" ? "重點" : isSubsection ? `第 ${item.number} 款` : section === "Schedule 7" ? item.number.replace(/^舊例第/, "第") : item.number;
     const path = parentPath + item.number;
+    const official = officialClauses?.[path];
+    const label = official ? path : isReg && item.number === "正文" ? "重點" : isSubsection ? `第 ${item.number} 款` : section === "Schedule 7" ? item.number.replace(/^舊例第/, "第") : item.number;
     const heading = headings && typeof headings === "object"
       ? ((depth === 0 ? headings[item.number.replace(" 至 ", "-")] : headings[path]) ?? "")
       : "";
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
-    const caption = `<div class="provision-caption">${number}${isSubsection || (favoriteMainText && path === "正文") ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
+    const caption = `<div class="provision-caption">${number}${official || isSubsection || (favoriteMainText && path === "正文") ? renderFavoriteButton(section, path) : ""}${official ? "" : renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
     const forms = renderSubmissionForms(section, path);
     const body = `<ol role="list">${renderItems(item.items, depth + 1, path)}</ol>`;
     return `<li class="provision-branch" data-provision-path="${escapeText(path)}">${caption}${heading ? renderProvisionHeading(heading, section, path) : ""}${section === "123A:r42" ? body + forms : forms + body}</li>`;
@@ -3690,7 +3702,7 @@ function expandClause(clause, open = false) {
       : formatProvisionReading(root, meta.rawEntries).filter(({ label }) => include(label));
   const isPnbi = root.startsWith("PNBI:");
   const isCop = root.startsWith("COP:");
-  const mode = isPnbi ? "屋宇署作業備考白話解讀" : isCop ? "屋宇署作業守則白話解讀" : meta.isReg ? "附屬規例白話解讀" : root === "§21" ? "逐款白話解釋" : "逐款易讀版";
+  const mode = isPnbi ? "屋宇署作業備考白話解讀" : isCop ? "按官方編號查閱及收藏 · 章末有研習摘要" : meta.isReg ? "附屬規例白話解讀" : root === "§21" ? "逐款白話解釋" : "逐款易讀版";
   const versionBadge = meta.versionLabel ? ((isPnbi || isCop) ? ` · ${escapeText(meta.versionLabel)}` : ` · 法例版本 ${escapeText(meta.versionLabel)}`) : "";
   const crossLinksHtml = renderCrossLawLinks(root, meta);
   return `${clause === "§21" ? renderOccupationGuide() : ""}<details class="clause-more" data-quiz-provision="${escapeText(root)}"${open ? " open" : ""}><summary aria-label="詳細解釋 ${escapeText(boText(clause))}"><span class="expand-label">展開</span><span class="collapse-label">收起</span></summary>
