@@ -1541,7 +1541,7 @@ function setRoute(moveFocus = false) {
   const isRegRoute = hash === "regs" || Boolean(regMeta);
   const isPnbiRoute = hash === "pnbi" && Boolean(regMod);
   const isCopRoute = hash === "cop" && Boolean(regMod);
-  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute || isS39cRoute || isMinorWorksRoute ? hash : "bo";
+  current = [...Object.keys(courses), "compare", "favorites", "bo-orders"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute || isS39cRoute || isMinorWorksRoute ? hash : "bo";
   selectedStep = 0;
   const course = courses[current] ?? regMod ?? (isMinorWorksRoute ? {
     name: "Minor Works",
@@ -1558,6 +1558,9 @@ function setRoute(moveFocus = false) {
   } : regMeta ? {
     name: `${regMeta.cap} ${regMeta.zhTitle}`,
     title: `${regMeta.cap} ${regMeta.zhTitle}`
+  } : current === "bo-orders" ? {
+    name: "BO 命令",
+    title: "BO 法定命令及通知"
   } : current === "regs" ? {
     name: "14 條附屬規例",
     title: "Cap. 123A–123Q 14 條附屬規例專頁"
@@ -1572,6 +1575,7 @@ function setRoute(moveFocus = false) {
   page.innerHTML = current === "favorites" ? renderFavorites()
     : current === "compare" ? renderComparison()
     : current === "regs" ? renderRegulationsHub()
+    : current === "bo-orders" ? renderBoOrdersPage()
     : isMinorWorksRoute ? renderMinorWorksPage()
     : isS39cRoute ? renderS39cGuidePage()
     : isUbwRoute ? renderCommonUbwPage()
