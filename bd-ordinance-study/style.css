@@ -3162,3 +3162,30 @@ dialog.has-reference-connection { --nested-dialog-max-height: min(82dvh, 680px);
 
 
 
+
+/* 影片庫 */
+.video-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:22px 0 8px}
+.video-search{display:grid;gap:5px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.video-search input{min-width:min(340px,80vw);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;color:var(--ink)}
+.video-filter{display:flex;flex-wrap:wrap;gap:7px}
+.video-filter-chip{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:750;color:var(--green)}
+.video-filter-chip[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#e9f5ee}
+.video-count{font-size:12px;color:var(--muted);margin:6px 0 12px}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.video-card{display:flex;flex-direction:column;gap:7px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.video-card[hidden]{display:none}
+.video-card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.video-tag{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--green);background:var(--mint);border-radius:999px;padding:3px 9px}
+.video-card-title{font-size:19px;line-height:1.35;letter-spacing:-.02em}
+.video-card-title a{text-decoration:none}
+.video-card-title a:hover{text-decoration:underline}
+.video-card-meta{font-size:12px;color:var(--muted)}
+.video-card-summary{font-size:14px;color:#31584a;flex:1}
+.video-card-actions{display:flex;align-items:center;gap:9px;margin-top:8px}
+.video-card-main{background:#1a5644;color:#fff;border-radius:8px;padding:8px 14px;text-decoration:none;font-size:13px;font-weight:750}
+.video-empty{padding:26px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}
+.video-back{margin-bottom:14px;font-size:14px;font-weight:750}
+.video-back a{color:var(--green);text-decoration:none}
+.video-pager{display:flex;justify-content:space-between;gap:14px;margin-top:22px;font-size:14px;font-weight:750}
+.video-pager a{color:var(--green);text-decoration:none}
+@media(max-width:700px){.video-grid{grid-template-columns:1fr}.video-toolbar{align-items:stretch}.video-search input{min-width:0;width:100%}}

@@ -122,6 +122,7 @@ function getProvisionMeta(clause) {
     submissionForms: entry.forms,
     showFormsFirst: entry.showFormsFirst,
     principleSources: entry.principleSources,
+    officialClauses: entry.officialClauses,
     quiz: entry.quiz ?? [],
     workflow: null,
     boRefs: entry.boRefs ?? [],
@@ -218,6 +219,7 @@ function persistFavorites() {
 }
 
 function favoriteLabel(section, path) {
+  if (getRegEntry(section)?.entry.officialClauses?.[path]) return `${boText(section)} · ${path}`;
   if (section === "123A:r42") return describePrincipleTarget(section, path);
   return boText(section + path.replace(" 至 ", "–"));
 }
@@ -226,6 +228,7 @@ function favoriteTitle(section, path) {
   const meta = getProvisionMeta(section);
   if (!meta) return section;
   const headings = meta.headings;
+  if (meta.officialClauses?.[path]) return meta.officialClauses[path].title ?? `守則 ${path}`;
   return (path ? headings?.[path.replace(" 至 ", "-")] : typeof headings === "string" && headings) || meta.title;
 }
 
@@ -1549,6 +1552,111 @@ function renderMinorWorksPage() {
   </div>`;
 }
 
+let activeVideoId = "";
+let videoSearchText = "";
+let videoActiveTag = "";
+
+function getVideos() {
+  return globalThis.videosData?.videos ?? [];
+}
+
+function videoMetaLine(video) {
+  return [video.channel, video.published, video.duration ? `片長 ${video.duration}` : ""]
+    .filter(Boolean).join(" · ");
+}
+
+function renderVideoCard(video) {
+  const tagsHtml = (video.tags ?? []).map(tag => `<span class="video-tag">${escapeText(tag)}</span>`).join("");
+  return `<article class="video-card" data-video-card data-search="${escapeText([video.title, video.channel, video.summary, ...(video.tags ?? [])].join(" ").toLowerCase())}" data-tags="${escapeText((video.tags ?? []).join("|"))}">
+    <div class="video-card-tags">${tagsHtml}</div>
+    <h2 class="video-card-title"><a href="#videos/${escapeText(video.id)}">${escapeText(video.title)}</a></h2>
+    <p class="video-card-meta">${escapeText(videoMetaLine(video))}</p>
+    <p class="video-card-summary">${escapeText(video.summary ?? "")}</p>
+    <div class="video-card-actions">
+      <a class="video-card-main" href="#videos/${escapeText(video.id)}">睇重點整合</a>
+      <a class="source-chip" href="${escapeText(video.videoUrl)}" target="_blank" rel="noopener noreferrer">原片 ↗</a>
+    </div>
+  </article>`;
+}
+
+function renderVideosListPage() {
+  const videos = getVideos();
+  const allTags = [...new Set(videos.flatMap(video => video.tags ?? []))];
+  const tagChips = [`<button type="button" class="video-filter-chip" data-video-tag="" aria-pressed="${videoActiveTag === ""}">全部</button>`,
+    ...allTags.map(tag => `<button type="button" class="video-filter-chip" data-video-tag="${escapeText(tag)}" aria-pressed="${videoActiveTag === tag}">${escapeText(tag)}</button>`)].join("");
+  return `<section class="hero" aria-labelledby="videos-title">
+    <div>
+      <p class="eyebrow">影片庫</p>
+      <h1 id="videos-title">影片</h1>
+      <p>睇完嘅影片逐段整理成溫習重點，而家共 ${videos.length} 段。撳入去睇整合重點，或者用搜尋同標籤搵片。</p>
+    </div>
+  </section>
+  <div class="video-toolbar">
+    <label class="video-search"><span>搜尋影片</span><input type="search" id="video-search" placeholder="標題、頻道、關鍵字…" value="${escapeText(videoSearchText)}" autocomplete="off"></label>
+    <div class="video-filter" role="group" aria-label="按標籤篩選">${tagChips}</div>
+  </div>
+  <p class="video-count" id="video-count" aria-live="polite"></p>
+  <div class="video-grid" id="video-grid">${videos.map(renderVideoCard).join("")}</div>
+  <p class="video-empty" id="video-empty" hidden>搵唔到符合嘅影片，試下清走搜尋字或者揀「全部」。</p>`;
+}
+
+function applyVideoFilter() {
+  const grid = document.querySelector("#video-grid");
+  if (!grid) return;
+  const query = videoSearchText.trim().toLowerCase();
+  let shown = 0;
+  for (const card of grid.querySelectorAll("[data-video-card]")) {
+    const matchesSearch = !query || card.dataset.search.includes(query);
+    const matchesTag = !videoActiveTag || card.dataset.tags.split("|").includes(videoActiveTag);
+    card.hidden = !(matchesSearch && matchesTag);
+    if (!card.hidden) shown += 1;
+  }
+  const count = document.querySelector("#video-count");
+  if (count) count.textContent = `顯示 ${shown} / ${getVideos().length} 段`;
+  const empty = document.querySelector("#video-empty");
+  if (empty) empty.hidden = shown !== 0;
+  for (const chip of document.querySelectorAll("[data-video-tag]")) {
+    chip.setAttribute("aria-pressed", String(chip.dataset.videoTag === videoActiveTag));
+  }
+}
+
+function renderVideoDetailPage(video) {
+  const videos = getVideos();
+  const index = videos.indexOf(video);
+  const prev = videos[index - 1];
+  const next = videos[index + 1];
+  const sectionsHtml = (video.sections ?? []).map(section => `<section class="detail" aria-label="${escapeText(section.title)}">
+    <h2 class="s39c-sec-title">${escapeText(section.title)}</h2>
+    ${(section.paragraphs ?? []).map(paragraph => `<p>${escapeText(paragraph)}</p>`).join("")}
+    ${section.bullets?.length ? `<ul class="s39c-tips">${section.bullets.map(bullet => `<li>${escapeText(bullet)}</li>`).join("")}</ul>` : ""}
+    ${(section.after ?? []).map(paragraph => `<p>${escapeText(paragraph)}</p>`).join("")}
+  </section>`).join("");
+  const sourcesHtml = (video.sources ?? []).map(([label, url]) => `<a class="source-chip" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`).join("");
+  const tagsHtml = (video.tags ?? []).map(tag => `<span class="video-tag">${escapeText(tag)}</span>`).join("");
+  return `<p class="video-back"><a href="#videos">← 返回影片庫</a></p>
+  <section class="hero" aria-labelledby="videos-title">
+    <div>
+      <p class="eyebrow">影片重點整合</p>
+      <h1 id="videos-title">${escapeText(video.title)}</h1>
+      <p>${escapeText(videoMetaLine(video))}${video.added ? ` · ${escapeText(video.added)} 整理` : ""}</p>
+      <div class="video-card-tags">${tagsHtml}</div>
+      <div class="ubw-sources"><a class="source-chip" href="${escapeText(video.videoUrl)}" target="_blank" rel="noopener noreferrer">喺 YouTube 睇原片 ↗</a></div>
+    </div>
+  </section>
+  ${sectionsHtml}
+  ${video.mnemonic ? `<section class="detail" aria-label="一句總記"><p><strong>${escapeText(video.mnemonic)}</strong></p></section>` : ""}
+  ${sourcesHtml ? `<section class="detail" aria-label="出處"><h2 class="s39c-sec-title">出處</h2><div class="ubw-sources">${sourcesHtml}</div></section>` : ""}
+  <nav class="video-pager" aria-label="上一段下一段">
+    ${prev ? `<a href="#videos/${escapeText(prev.id)}">← 上一段：${escapeText(prev.title)}</a>` : "<span></span>"}
+    ${next ? `<a href="#videos/${escapeText(next.id)}">下一段：${escapeText(next.title)} →</a>` : "<span></span>"}
+  </nav>`;
+}
+
+function renderVideosPage() {
+  const video = getVideos().find(item => item.id === activeVideoId);
+  return video ? renderVideoDetailPage(video) : renderVideosListPage();
+}
+
 function setRoute(moveFocus = false) {
   const rawHash = location.hash.slice(1);
   const scMatch = rawHash.match(/^sc(?:\/(SC[1-9]))?$/i);
@@ -1557,15 +1665,21 @@ function setRoute(moveFocus = false) {
   const isUbwRoute = rawHash === "ubw" && Boolean(globalThis.commonUbwData);
   const isS39cRoute = rawHash === "s39c" && Boolean(globalThis.s39cGuideData);
   const isMinorWorksRoute = rawHash === "minor-works" && Boolean(globalThis.minorWorksData);
-  const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : isS39cRoute ? "s39c" : isMinorWorksRoute ? "minor-works" : rawHash;
+  const videosMatch = rawHash.match(/^videos(?:\/([\w-]+))?$/);
+  const isVideosRoute = Boolean(videosMatch) && Boolean(globalThis.videosData?.videos?.length);
+  if (isVideosRoute) activeVideoId = videosMatch[1] ?? "";
+  const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : isS39cRoute ? "s39c" : isMinorWorksRoute ? "minor-works" : isVideosRoute ? "videos" : rawHash;
   const regMeta = getRegMeta(hash);
   const regMod = getRegModule(hash);
   const isRegRoute = hash === "regs" || Boolean(regMeta);
   const isPnbiRoute = hash === "pnbi" && Boolean(regMod);
   const isCopRoute = hash === "cop" && Boolean(regMod);
-  current = [...Object.keys(courses), "compare", "favorites"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute || isS39cRoute || isMinorWorksRoute ? hash : "bo";
+  current = [...Object.keys(courses), "compare", "favorites", "bo-orders"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute || isS39cRoute || isMinorWorksRoute || isVideosRoute ? hash : "bo";
   selectedStep = 0;
-  const course = courses[current] ?? regMod ?? (isMinorWorksRoute ? {
+  const course = courses[current] ?? regMod ?? (isVideosRoute ? {
+    name: "影片",
+    title: "影片重點整合"
+  } : isMinorWorksRoute ? {
     name: "Minor Works",
     title: "小型工程全覽（Cap. 123N 全部 187 項）"
   } : isS39cRoute ? {
@@ -1580,6 +1694,9 @@ function setRoute(moveFocus = false) {
   } : regMeta ? {
     name: `${regMeta.cap} ${regMeta.zhTitle}`,
     title: `${regMeta.cap} ${regMeta.zhTitle}`
+  } : current === "bo-orders" ? {
+    name: "BO 命令",
+    title: "BO 法定命令及通知"
   } : current === "regs" ? {
     name: "14 條附屬規例",
     title: "Cap. 123A–123Q 14 條附屬規例專頁"
@@ -1594,6 +1711,8 @@ function setRoute(moveFocus = false) {
   page.innerHTML = current === "favorites" ? renderFavorites()
     : current === "compare" ? renderComparison()
     : current === "regs" ? renderRegulationsHub()
+    : current === "bo-orders" ? renderBoOrdersPage()
+    : isVideosRoute ? renderVideosPage()
     : isMinorWorksRoute ? renderMinorWorksPage()
     : isS39cRoute ? renderS39cGuidePage()
     : isUbwRoute ? renderCommonUbwPage()
@@ -1603,6 +1722,7 @@ function setRoute(moveFocus = false) {
     : regMod ? renderRegulationCourse(regMeta, regMod)
     : regMeta ? renderPlannedRegulationPage(regMeta)
     : renderCourse(course);
+  if (isVideosRoute && !activeVideoId) applyVideoFilter();
   if (moveFocus) {
     window.scrollTo(0, 0);
     document.querySelector("#main").focus({ preventScroll:true });
@@ -2430,7 +2550,7 @@ function renderProvisionFlow(clause, options) {
   const workflow = boWorkflows[clause];
   const comparisons = meta?.ruleComparisons ?? [];
   const fallbackRows = parsedReg && meta?.rawEntries?.length
-    ? meta.rawEntries.map(([label, copy]) => {
+    ? meta.rawEntries.filter(([label]) => !meta.officialClauses?.[splitProvisionPath(label).join("")]).map(([label, copy]) => {
         const clean = splitProvisionPath(label).join("");
         const note = label.split("｜")[1] || (typeof heading === "object" ? heading[clean.replace(" 至 ", "-")] : "") || copy.replace(/\*\*/g,"").split(/[。\n]/)[0] || meta.title;
         return [[clean, note]];
@@ -3107,6 +3227,12 @@ function openComboById(comboId, trigger, parent) {
 }
 
 function renderEnglishButton(section, path = "") {
+  const entry = getRegEntry(section)?.entry;
+  const clause = entry?.officialClauses?.[path];
+  if (clause) {
+    const url = entry.sourceUrl.replace(/#.*$/, "") + "#page=" + clause.page;
+    return `<a class="english-button" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer" aria-label="英文原文 ${escapeText(path)}，PDF 第 ${clause.page} 頁">英文原文 ↗</a>`;
+  }
   return `<button type="button" class="english-button" aria-haspopup="dialog" data-english-section="${escapeText(section)}" data-english-path="${escapeText(path)}">英文原文</button>`;
 }
 
@@ -3188,6 +3314,7 @@ function openProvisionNews(trigger, parent) {
 
 function splitProvisionPath(label) {
   const [number, qualifier = ""] = label.split("｜");
+  if (/^(?:\d+\.\d+|附錄 [IVX]+)(?:>|$)/.test(number)) return number.split(">");
   const [prefix] = number.match(/^(?:\([\dA-Za-z]+\))*/);
   const tail = number.slice(prefix.length).trim();
   const parts = prefix.match(/\([\dA-Za-z]+\)/g) ?? [];
@@ -3323,6 +3450,8 @@ function provisionStudyNote(section, path, entries) {
   const meta = getProvisionMeta(section);
   const clauses = meta?.clausePrinciples ?? {};
   if (clauses[path]) return { text: clauses[path], scope: path };
+  const official = meta?.officialClauses?.[path];
+  if (official?.explanation) return { text: official.explanation, scope: path };
 
   if (path) {
     for (const [label] of entries) {
@@ -3405,7 +3534,8 @@ function openProvisionPrinciple(trigger, parent) {
   const note = provisionStudyNote(section, path, meta.rawEntries);
   const comparison = meta.ruleComparisons?.find(([paths]) => paths.includes(path))?.[1];
   const provisionLabel = describePrincipleTarget(section, path);
-  const source = meta.sourceUrl;
+  const official = meta.officialClauses?.[path];
+  const source = official ? `${meta.sourceUrl.split("#")[0]}#page=${official.page}` : meta.sourceUrl;
   const explanation = inactive && !(meta.isReg && note.text)
     ? "呢個編號已廢除或略去。查舊個案時，要對返當時有效嘅版本。"
     : note.text;
@@ -3509,6 +3639,11 @@ function openProvisionPrinciple(trigger, parent) {
     return out.join("");
   };
   const detailHtml = renderDetailBlocks(details);
+  const studyNotePath = official?.studyNotePath;
+  const relatedNote = studyNotePath ? meta.clausePrinciples[studyNotePath] : "";
+  const relatedHtml = relatedNote
+    ? `<details class="principle-schedule-card principle-schedule-collapsible"${official.studyNoteExpanded ? " open" : ""}><summary class="principle-schedule-title"><span class="principle-schedule-label">相關原理同例子</span></summary><div class="principle-schedule-body">${renderDetailBlocks(relatedNote.split("\n").filter(Boolean))}</div></details>`
+    : "";
   const comboJump = !inactive && getProvisionCombos(section, path).length
     ? `<button type="button" class="combo-jump-button" data-combo-section="${escapeText(section)}" data-combo-path="${escapeText(path)}">⇄ 睇呢條嘅「組合拳」對照</button>` : "";
   const clauseJump = fromDiagram && path && !inactive
@@ -3521,8 +3656,8 @@ function openProvisionPrinciple(trigger, parent) {
     ? `<ul class="submission-forms" aria-label="屋宇署作業守則及備考">${sources.map(([label, href]) =>
       `<li><a href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a></li>`).join("")}</ul>`
     : "";
-  const body = `<div class="reference-item provision-principle">${meta.showFormsFirst ? forms : ""}${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${detailHtml}${renderPracticeChecklists("進階查表｜PNBI 作業備考細節", pnbiChecklists, section, path)}${renderPracticeChecklists("進階查表｜MBIS 作業守則細節", mbisChecklists, section, path)}${meta.showFormsFirst ? "" : forms}${actionsRow}
-    ${practiceSources}<a href="${escapeText(source)}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
+  const body = `<div class="reference-item provision-principle">${meta.showFormsFirst ? forms : ""}${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${detailHtml}${relatedHtml}${renderPracticeChecklists("進階查表｜PNBI 作業備考細節", pnbiChecklists, section, path)}${renderPracticeChecklists("進階查表｜MBIS 作業守則細節", mbisChecklists, section, path)}${meta.showFormsFirst ? "" : forms}${actionsRow}
+    ${practiceSources}<a href="${escapeText(source)}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(official ? path : describePrincipleTarget(section, ""))} 官方原文 ↗</a>
   </div>`;
   const origin = parent?.captureOrigin(trigger, false);
   if (origin && !fromDiagram) origin.label = provisionLabel;
@@ -3566,6 +3701,7 @@ function renderSubmissionForms(section, path = "", asSummary = false) {
 function renderProvisionTree(entries, headings, section) {
   const regulation = parseRegClause(section);
   const isReg = Boolean(regulation);
+  const officialClauses = regulation?.regId === "cop" ? getRegEntry(section)?.entry.officialClauses : null;
   const root = { items: [], children: new Map() };
   for (const { label, title, text } of entries) {
     const path = splitProvisionPath(label);
@@ -3580,24 +3716,25 @@ function renderProvisionTree(entries, headings, section) {
       }
       node = node.children.get(number);
     }
-    node.items.push({ text, description });
+    if (text || description) node.items.push({ text, description });
   }
   const favoriteMainText = regulation?.regId === "cap123p" && regulation.regKey.startsWith("r") &&
     ![...root.children.keys()].some(number => /^\(\d/.test(number));
   const renderItems = (items, depth, parentPath = "") => items.map(item => {
     if (!item.items) {
-      const paragraphs = item.text.split("\n").flatMap(paragraph =>
+      const paragraphs = item.text.split("\n").filter(Boolean).flatMap(paragraph =>
         paragraph.length > 140 ? paragraph.split(/(?<=[。；])(?=\S)/u) : [paragraph]);
       return `<li class="provision-copy">${item.description ? `<strong>${renderProvisionText(item.description, section, parentPath)}</strong>` : ""}${paragraphs.map(paragraph => `<p>${renderProvisionText(paragraph, section, parentPath, true)}</p>`).join("")}</li>`;
     }
     const isSubsection = depth === 0 && /^\(\d/.test(item.number);
-    const label = isReg && item.number === "正文" ? "重點" : isSubsection ? `第 ${item.number} 款` : section === "Schedule 7" ? item.number.replace(/^舊例第/, "第") : item.number;
     const path = parentPath + item.number;
+    const official = officialClauses?.[path];
+    const label = official ? path : isReg && item.number === "正文" ? "重點" : isSubsection ? `第 ${item.number} 款` : section === "Schedule 7" ? item.number.replace(/^舊例第/, "第") : item.number;
     const heading = headings && typeof headings === "object"
       ? ((depth === 0 ? headings[item.number.replace(" 至 ", "-")] : headings[path]) ?? "")
       : "";
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
-    const caption = `<div class="provision-caption">${number}${isSubsection || (favoriteMainText && path === "正文") ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
+    const caption = `<div class="provision-caption">${number}${official || isSubsection || (favoriteMainText && path === "正文") ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
     const forms = renderSubmissionForms(section, path);
     const body = `<ol role="list">${renderItems(item.items, depth + 1, path)}</ol>`;
     return `<li class="provision-branch" data-provision-path="${escapeText(path)}">${caption}${heading ? renderProvisionHeading(heading, section, path) : ""}${section === "123A:r42" ? body + forms : forms + body}</li>`;
@@ -3715,7 +3852,7 @@ function expandClause(clause, open = false) {
       : formatProvisionReading(root, meta.rawEntries).filter(({ label }) => include(label));
   const isPnbi = root.startsWith("PNBI:");
   const isCop = root.startsWith("COP:");
-  const mode = isPnbi ? "屋宇署作業備考白話解讀" : isCop ? "屋宇署作業守則白話解讀" : meta.isReg ? "附屬規例白話解讀" : root === "§21" ? "逐款白話解釋" : "逐款易讀版";
+  const mode = isPnbi ? "屋宇署作業備考白話解讀" : isCop ? "按官方編號查閱及收藏 · 章末有研習摘要" : meta.isReg ? "附屬規例白話解讀" : root === "§21" ? "逐款白話解釋" : "逐款易讀版";
   const versionBadge = meta.versionLabel ? ((isPnbi || isCop) ? ` · ${escapeText(meta.versionLabel)}` : ` · 法例版本 ${escapeText(meta.versionLabel)}`) : "";
   const crossLinksHtml = renderCrossLawLinks(root, meta);
   return `${clause === "§21" ? renderOccupationGuide() : ""}<details class="clause-more" data-quiz-provision="${escapeText(root)}"${open ? " open" : ""}><summary aria-label="詳細解釋 ${escapeText(boText(clause))}"><span class="expand-label">展開</span><span class="collapse-label">收起</span></summary>
@@ -4013,6 +4150,17 @@ document.querySelector("#source-button").addEventListener("click", () => {
 document.querySelector(".skip").addEventListener("click", event => {
   event.preventDefault();
   document.querySelector("#main").focus();
+});
+page.addEventListener("input", event => {
+  if (event.target.id !== "video-search") return;
+  videoSearchText = event.target.value;
+  applyVideoFilter();
+});
+page.addEventListener("click", event => {
+  const chip = event.target.closest("[data-video-tag]");
+  if (!chip) return;
+  videoActiveTag = chip.dataset.videoTag;
+  applyVideoFilter();
 });
 window.addEventListener("hashchange", () => setRoute(true));
 setRoute();
