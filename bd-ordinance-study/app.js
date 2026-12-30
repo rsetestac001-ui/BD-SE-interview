@@ -1527,6 +1527,34 @@ function renderMinorWorksPage() {
   </div>`;
 }
 
+function renderVideosPage() {
+  const data = globalThis.videosData;
+  if (!data) return "";
+  const sectionsHtml = (data.sections ?? []).map(section => `<section class="detail" aria-label="${escapeText(section.title)}">
+    <h2 class="s39c-sec-title">${escapeText(section.title)}</h2>
+    ${(section.paragraphs ?? []).map(paragraph => `<p>${escapeText(paragraph)}</p>`).join("")}
+    ${section.bullets?.length ? `<ul class="s39c-tips">${section.bullets.map(bullet => `<li>${escapeText(bullet)}</li>`).join("")}</ul>` : ""}
+    ${(section.after ?? []).map(paragraph => `<p>${escapeText(paragraph)}</p>`).join("")}
+  </section>`).join("");
+  const sourcesHtml = (data.sources ?? []).map(([label, url]) => `<a class="source-chip" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`).join("");
+  return `<section class="hero" aria-labelledby="videos-title">
+    <div>
+      <p class="eyebrow">${escapeText(data.eyebrow)}</p>
+      <h1 id="videos-title">${escapeText(data.title)}</h1>
+      <p>${escapeText(data.intro)}</p>
+      <div class="ubw-sources"><a class="source-chip" href="${escapeText(data.videoUrl)}" target="_blank" rel="noopener noreferrer">喺 YouTube 睇原片 ↗</a></div>
+    </div>
+  </section>
+  ${sectionsHtml}
+  <section class="detail" aria-label="一句總記">
+    <p><strong>${escapeText(data.mnemonic)}</strong></p>
+  </section>
+  <section class="detail" aria-label="出處">
+    <h2 class="s39c-sec-title">出處</h2>
+    <div class="ubw-sources">${sourcesHtml}</div>
+  </section>`;
+}
+
 function setRoute(moveFocus = false) {
   const rawHash = location.hash.slice(1);
   const scMatch = rawHash.match(/^sc(?:\/(SC[1-9]))?$/i);
@@ -1535,15 +1563,19 @@ function setRoute(moveFocus = false) {
   const isUbwRoute = rawHash === "ubw" && Boolean(globalThis.commonUbwData);
   const isS39cRoute = rawHash === "s39c" && Boolean(globalThis.s39cGuideData);
   const isMinorWorksRoute = rawHash === "minor-works" && Boolean(globalThis.minorWorksData);
+  const isVideosRoute = rawHash === "videos" && Boolean(globalThis.videosData);
   const hash = isScRoute ? "sc" : isUbwRoute ? "ubw" : isS39cRoute ? "s39c" : isMinorWorksRoute ? "minor-works" : rawHash;
   const regMeta = getRegMeta(hash);
   const regMod = getRegModule(hash);
   const isRegRoute = hash === "regs" || Boolean(regMeta);
   const isPnbiRoute = hash === "pnbi" && Boolean(regMod);
   const isCopRoute = hash === "cop" && Boolean(regMod);
-  current = [...Object.keys(courses), "compare", "favorites", "bo-orders"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute || isS39cRoute || isMinorWorksRoute ? hash : "bo";
+  current = [...Object.keys(courses), "compare", "favorites", "bo-orders"].includes(hash) || isRegRoute || isPnbiRoute || isCopRoute || isScRoute || isUbwRoute || isS39cRoute || isMinorWorksRoute || isVideosRoute ? hash : "bo";
   selectedStep = 0;
-  const course = courses[current] ?? regMod ?? (isMinorWorksRoute ? {
+  const course = courses[current] ?? regMod ?? (isVideosRoute ? {
+    name: "影片",
+    title: "影片重點整合"
+  } : isMinorWorksRoute ? {
     name: "Minor Works",
     title: "小型工程全覽（Cap. 123N 全部 187 項）"
   } : isS39cRoute ? {
@@ -1576,6 +1608,7 @@ function setRoute(moveFocus = false) {
     : current === "compare" ? renderComparison()
     : current === "regs" ? renderRegulationsHub()
     : current === "bo-orders" ? renderBoOrdersPage()
+    : isVideosRoute ? renderVideosPage()
     : isMinorWorksRoute ? renderMinorWorksPage()
     : isS39cRoute ? renderS39cGuidePage()
     : isUbwRoute ? renderCommonUbwPage()
