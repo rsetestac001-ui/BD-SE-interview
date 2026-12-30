@@ -3308,6 +3308,8 @@ function provisionStudyNote(section, path, entries) {
   const meta = getProvisionMeta(section);
   const clauses = meta?.clausePrinciples ?? {};
   if (clauses[path]) return { text: clauses[path], scope: path };
+  const official = meta?.officialClauses?.[path];
+  if (official?.explanation) return { text: official.explanation, scope: path };
 
   if (path) {
     for (const [label] of entries) {
@@ -3390,7 +3392,8 @@ function openProvisionPrinciple(trigger, parent) {
   const note = provisionStudyNote(section, path, meta.rawEntries);
   const comparison = meta.ruleComparisons?.find(([paths]) => paths.includes(path))?.[1];
   const provisionLabel = describePrincipleTarget(section, path);
-  const source = meta.sourceUrl;
+  const official = meta.officialClauses?.[path];
+  const source = official ? `${meta.sourceUrl.split("#")[0]}#page=${official.page}` : meta.sourceUrl;
   const explanation = inactive && !(meta.isReg && note.text)
     ? "呢個編號已廢除或略去。查舊個案時，要對返當時有效嘅版本。"
     : note.text;
@@ -3494,6 +3497,11 @@ function openProvisionPrinciple(trigger, parent) {
     return out.join("");
   };
   const detailHtml = renderDetailBlocks(details);
+  const studyNotePath = official?.studyNotePath;
+  const relatedNote = studyNotePath ? meta.clausePrinciples[studyNotePath] : "";
+  const relatedHtml = relatedNote
+    ? `<details class="principle-schedule-card principle-schedule-collapsible"${official.studyNoteExpanded ? " open" : ""}><summary class="principle-schedule-title"><span class="principle-schedule-label">相關原理同例子</span></summary><div class="principle-schedule-body">${renderDetailBlocks(relatedNote.split("\n").filter(Boolean))}</div></details>`
+    : "";
   const comboJump = !inactive && getProvisionCombos(section, path).length
     ? `<button type="button" class="combo-jump-button" data-combo-section="${escapeText(section)}" data-combo-path="${escapeText(path)}">⇄ 睇呢條嘅「組合拳」對照</button>` : "";
   const clauseJump = fromDiagram && path && !inactive
@@ -3506,8 +3514,8 @@ function openProvisionPrinciple(trigger, parent) {
     ? `<ul class="submission-forms" aria-label="屋宇署作業守則及備考">${sources.map(([label, href]) =>
       `<li><a href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a></li>`).join("")}</ul>`
     : "";
-  const body = `<div class="reference-item provision-principle">${meta.showFormsFirst ? forms : ""}${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${detailHtml}${renderPracticeChecklists("進階查表｜PNBI 作業備考細節", pnbiChecklists, section, path)}${renderPracticeChecklists("進階查表｜MBIS 作業守則細節", mbisChecklists, section, path)}${meta.showFormsFirst ? "" : forms}${actionsRow}
-    ${practiceSources}<a href="${escapeText(source)}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(describePrincipleTarget(section, ""))}官方原文 ↗</a>
+  const body = `<div class="reference-item provision-principle">${meta.showFormsFirst ? forms : ""}${scope}${lead ? paragraph(lead) : ""}${diagrams}${comparisonParagraph}${detailHtml}${relatedHtml}${renderPracticeChecklists("進階查表｜PNBI 作業備考細節", pnbiChecklists, section, path)}${renderPracticeChecklists("進階查表｜MBIS 作業守則細節", mbisChecklists, section, path)}${meta.showFormsFirst ? "" : forms}${actionsRow}
+    ${practiceSources}<a href="${escapeText(source)}" target="_blank" rel="noopener noreferrer">睇 ${escapeText(official ? path : describePrincipleTarget(section, ""))} 官方原文 ↗</a>
   </div>`;
   const origin = parent?.captureOrigin(trigger, false);
   if (origin && !fromDiagram) origin.label = provisionLabel;
@@ -3584,7 +3592,7 @@ function renderProvisionTree(entries, headings, section) {
       ? ((depth === 0 ? headings[item.number.replace(" 至 ", "-")] : headings[path]) ?? "")
       : "";
     const number = `<div class="provision-number">${escapeText(label)}</div>`;
-    const caption = `<div class="provision-caption">${number}${official || isSubsection || (favoriteMainText && path === "正文") ? renderFavoriteButton(section, path) : ""}${official ? "" : renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
+    const caption = `<div class="provision-caption">${number}${official || isSubsection || (favoriteMainText && path === "正文") ? renderFavoriteButton(section, path) : ""}${renderPrincipleButton(section, path)}${renderComboButton(section, path)}${renderEnglishButton(section, path)}${renderNewsButton(section, path)}</div>`;
     const forms = renderSubmissionForms(section, path);
     const body = `<ol role="list">${renderItems(item.items, depth + 1, path)}</ol>`;
     return `<li class="provision-branch" data-provision-path="${escapeText(path)}">${caption}${heading ? renderProvisionHeading(heading, section, path) : ""}${section === "123A:r42" ? body + forms : forms + body}</li>`;
