@@ -596,6 +596,32 @@ function adjacentRegs(regId) {
   };
 }
 
+function renderMbisAxesSection(axes) {
+  if (!axes) return "";
+  return `<section class="panel" aria-label="${escapeText(axes.heading)}">
+    <h2 class="s39c-sec-title">${escapeText(axes.heading)}</h2>
+    ${axes.note ? `<p class="mw-table-sub">${renderProvisionText(axes.note)}</p>` : ""}
+    <div class="ubw-table-wrap">
+      <table class="ubw-table s39c-table">
+        <thead><tr>${axes.cols.map(c => `<th scope="col">${escapeText(c)}</th>`).join("")}</tr></thead>
+        <tbody>${axes.rows.map(r => `<tr>
+          <th scope="row" class="s39c-row-label" style="white-space:nowrap">${renderProvisionText(r[0])}</th>
+          <td class="s39c-row-label" style="white-space:nowrap">${escapeText(r[1])}</td>
+          <td class="ubw-cell">${formatUbwCellHtml(r[2])}</td>
+        </tr>`).join("")}</tbody>
+      </table>
+    </div>
+    ${axes.matrixHeading ? `<h3 class="s39c-sec-title" style="margin-top:18px;font-size:1rem">${escapeText(axes.matrixHeading)}</h3>
+    <div class="ubw-table-wrap">
+      <table class="ubw-table s39c-table">
+        <thead><tr>${axes.matrixCols.map(c => `<th scope="col">${escapeText(c)}</th>`).join("")}</tr></thead>
+        <tbody>${axes.matrixRows.map(r => `<tr>${r.map((cell, idx) => idx === 0 ? `<th scope="row" class="s39c-row-label" style="white-space:nowrap">${escapeText(cell)}</th>` : `<td class="ubw-cell">${escapeText(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table>
+    </div>` : ""}
+    ${axes.formsUrl ? `<p class="mw-table-sub" style="margin-top:10px;margin-bottom:0"><a class="source-chip" href="${escapeText(axes.formsUrl)}" target="_blank" rel="noopener noreferrer">${escapeText(axes.formsLabel)} ↗</a></p>` : ""}
+  </section>`;
+}
+
 function renderRegulationCourse(regMeta, mod) {
   const { prev, next } = adjacentRegs(regMeta.id);
   const metaStrip = `<div class="reg-status-strip">
@@ -622,34 +648,10 @@ function renderRegulationCourse(regMeta, mod) {
     ${next ? `<a class="reg-primary-cta" href="#${escapeText(next.id)}">下一條：${escapeText(next.cap)} ${escapeText(next.zhTitle)} →</a>` : ""}
   </div>`;
 
-  const axes = mod.mbisAxes;
-  const mbisAxesHtml = axes ? `<section class="panel" aria-label="${escapeText(axes.heading)}">
-    <h2 class="s39c-sec-title">${escapeText(axes.heading)}</h2>
-    ${axes.note ? `<p class="mw-table-sub">${renderProvisionText(axes.note)}</p>` : ""}
-    <div class="ubw-table-wrap">
-      <table class="ubw-table s39c-table">
-        <thead><tr>${axes.cols.map(c => `<th scope="col">${escapeText(c)}</th>`).join("")}</tr></thead>
-        <tbody>${axes.rows.map(r => `<tr>
-          <th scope="row" class="s39c-row-label" style="white-space:nowrap">${renderProvisionText(r[0])}</th>
-          <td class="s39c-row-label" style="white-space:nowrap">${escapeText(r[1])}</td>
-          <td class="ubw-cell">${formatUbwCellHtml(r[2])}</td>
-        </tr>`).join("")}</tbody>
-      </table>
-    </div>
-    ${axes.matrixHeading ? `<h3 class="s39c-sec-title" style="margin-top:18px;font-size:1rem">${escapeText(axes.matrixHeading)}</h3>
-    <div class="ubw-table-wrap">
-      <table class="ubw-table s39c-table">
-        <thead><tr>${axes.matrixCols.map(c => `<th scope="col">${escapeText(c)}</th>`).join("")}</tr></thead>
-        <tbody>${axes.matrixRows.map(r => `<tr>${r.map((cell, idx) => idx === 0 ? `<th scope="row" class="s39c-row-label" style="white-space:nowrap">${escapeText(cell)}</th>` : `<td class="ubw-cell">${escapeText(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
-      </table>
-    </div>` : ""}
-    ${axes.formsUrl ? `<p class="mw-table-sub" style="margin-top:10px;margin-bottom:0"><a class="source-chip" href="${escapeText(axes.formsUrl)}" target="_blank" rel="noopener noreferrer">${escapeText(axes.formsLabel)} ↗</a></p>` : ""}
-  </section>` : "";
-
   return `${renderRegSwitcher(regMeta.id)}${metaStrip}${frameworkSection}${hero(mod, current)}
     <div class="metrics">${mod.metrics.map(([metric, label]) => `<div class="metric"><strong>${escapeText(boText(metric))}</strong><span>${escapeText(boText(label))}</span></div>`).join("")}</div>
     ${boBanner}
-    ${mbisAxesHtml}
+    ${renderMbisAxesSection(mod.mbisAxes)}
     ${mod.workflow ? `<section class="course-workflow" aria-label="${escapeText(regMeta.cap)} 運作流程圖">
       ${heading(mod.workflowTitle ?? `${regMeta.cap} 全週期運作流程圖`)}
       <div class="bo-flow-board">${renderWorkflow(mod.workflow, mod.workflow[0].section)}</div>
@@ -739,10 +741,11 @@ function renderPlannedRegulationPage(regMeta) {
 
 function renderCourse(course) {
   const inspectionClause = current === "mbis" ? "§30B" : "§30C";
+  const mbisTopHtml = current === "mbis" ? renderMbisAxesSection(globalThis.regModules?.cap123p?.mbisAxes) : "";
   const frameworkSection = course.framework
     ? `<section class="framework">${heading(course.framework.heading)}${studyTable(course.framework)}${renderProvisionIndex(course.framework)}</section>`
     : "";
-  return `${frameworkSection}${hero(course, current)}
+  return `${mbisTopHtml}${frameworkSection}${hero(course, current)}
     <div class="metrics">${course.metrics.map(([metric, label]) => `<div class="metric"><strong>${boText(metric)}</strong><span>${boText(label)}</span></div>`).join("")}</div>
     ${current === "bo" ? renderBoRegsBanner() : ""}
     ${course.framework ? renderBoFlowchart() : `<section class="course-workflow" aria-label="驗樓或驗窗流程圖">
