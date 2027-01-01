@@ -40,12 +40,18 @@ function renderBoOrdersPage() {
       ["Schedule 7", "附表 7 第 3 條", "支付定額罰款及訟費命令（Order for Payment of Fixed Penalty and Costs）", "由律政司司長名義提出申請，裁判官可作出。", "強制驗窗定額罰款通知到期仍未付款，又冇表示爭議責任，可申請命令對方繳付罰款及訟費。"]
     ]]
   ];
+  const cap572Rows = [
+    ["", "Cap. 572 §5", "消防安全指示（Fire Safety Direction）", "屋宇署／消防處直接發出。", "要求完成消防改善工程。防火門（包括私人單位大門）、逃生途徑、耐火結構：屋宇署；花灑、喉轆、警報、緊急照明：消防處。呢個唔叫 order。"],
+    ["", "Cap. 572 §6", "符合消防安全令（Fire Safety Compliance Order）", "屋宇署或消防處按各自負責範圍申請，由裁判官作出。", "業主唔遵從指示並被定罪，可申請命令要求限期遵從原來要求。"],
+    ["", "Cap. 572 §7", "禁止令（Prohibition Order）", "屋宇署或消防處提出申請，由區域法院作出。", "指示或符合消防安全令未獲遵從，可申請禁止佔用有關樓宇或部分。"],
+    ["", "Cap. 572 §19N", "封閉令（Closure Order）", "負責代辦工程嘅屋宇署或消防處提出申請，由區域法院作出。", "政府代辦消防改善工程期間，如需要封閉樓宇可申請。呢個係施工安全措施，唔係日常執法第一步。"]
+  ];
   const notices = [
     ["§24C", "§24C", "僭建物清拆／改動警告通知（Statutory Warning Notice）", "BA 向適用業主發出。", "通知列出糾正日期。到期仍未拆或改，屋宇署須按條文喺土地註冊處登記。"],
     ["§30B", "§30B(3)–(5)", "強制驗樓通知（MBIS Statutory Notice）", "BA 向適用業主送達。", "要求做訂明檢驗，並按需要做訂明修葺。"],
     ["§30C", "§30C(3)–(4)", "強制驗窗通知（MWIS Statutory Notice）", "BA 向適用業主送達。", "要求做訂明驗窗，並按需要做訂明修窗。"],
     ["§40", "§40(1BE)", "強制驗窗定額罰款通知（Fixed Penalty Notice）", "BA 可向條文適用嘅人士送達。", "涉及逾期未遵從指定驗窗通知。交罰款後仍須遵從驗窗通知。"],
-    ["", "Cap. 502／572", "消防安全指示（Fire Safety Direction）", "相關執行當局發出。", "要求做消防安全改善。法源係消防安全法例。"],
+    ["", "Cap. 502／572", "消防安全指示（Fire Safety Direction）", "相關執行當局（屋宇署／消防處）發出。", "要求做消防安全改善。法源係消防安全法例；Cap. 572 嘅 1 種指示＋3 種命令詳見下方專表。"],
     ["", "Cap. 132 §105", "危險構築物拆除通知（Dangerous Structure Removal Notice）", "屋宇署向招牌擁有人送達。", "招牌因危險或可能變危險而需處理。法源係《公眾衞生及市政條例》。"]
   ];
   const table = (title, rows) => `<section>
@@ -63,10 +69,21 @@ function renderBoOrdersPage() {
     <p>違例工程要拆改，先睇 §24 同 §24AA。樓宇已危險或可能變危險，睇 §26。驗到樓宇有缺陷，要勘測或定修葺方案，就睇 §26A。</p>
     <div class="source-row">
       <a class="source-chip" href="https://www.elegislation.gov.hk/hk/cap123" target="_blank" rel="noopener noreferrer">香港電子法例 Cap. 123 ↗</a>
+      <a class="source-chip" href="https://www.elegislation.gov.hk/hk/cap572" target="_blank" rel="noopener noreferrer">香港電子法例 Cap. 572 ↗</a>
       <a class="source-chip" href="https://www.bd.gov.hk/en/resources/online-tools/orders-search/ordersearch-disclaimer.html" target="_blank" rel="noopener noreferrer">屋宇署命令查詢 ↗</a>
     </div>
   </section>
   ${groups.map(([title, rows]) => table(title, rows)).join("")}
   ${table("常見法定通知同指示", notices)}
+  <section>
+    <h2>Cap. 572《消防安全（建築物）條例》：1 種指示＋3 種命令</h2>
+    <p><strong>一句記：指示部門出；命令法院出。</strong> 私人單位大門（防火門）屬屋宇署負責範圍。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Cap. 572 消防安全指示及命令"><table>
+      <thead><tr><th scope="col">條文</th><th scope="col">名稱</th><th scope="col">邊個出、畀邊個</th><th scope="col">幾時用、要做咩</th></tr></thead>
+      <tbody>${cap572Rows.map(([, label, name, parties, effect]) => `<tr>
+        <th scope="row">${escapeText(label)}</th>
+        <td>${escapeText(name)}</td><td>${escapeText(parties)}</td><td>${escapeText(effect)}</td>
+      </tr>`).join("")}</tbody></table></div>
+  </section>
   <p>收到命令後，按命令上寫明嘅工程範圍、限期同交件要求跟進。</p>`;
 }
