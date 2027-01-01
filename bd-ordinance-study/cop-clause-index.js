@@ -956,10 +956,16 @@
     ["守則附錄 VII 6.1(h)｜記錄未完成消防改善", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=110"],
     ["屋宇署｜MBI 4 樓宇修葺證明書", formPage]
   ];
+  provisions.c3.clausePrinciples["3.5.2(F)"] = "**唔係淨係消防！消防安全＋結構安全都適用。**\n\n雖然呢條放喺守則 **3.5 消防安全構件** 入面（好容易令人誤會只睇消防），但條文第一句已經寫明：樓宇有關部分喺**消防安全及結構安全**兩方面嘅建造，令佢唔適合用作所更改嘅用途，RI 就要向建築事務監督（BA）報告。\n\n- **1. 消防安全**：例如改作儲存危險物料（`3.5.2(F)(a)`）；或者更改用途後，逃生途徑嘅承載人數不足（`3.5.2(F)(b)`）。\n- **2. 結構安全**：例如更改用途後，房間或樓層嘅外加荷載（imposed load）超過原批准承載力（`3.5.2(F)(b)`）。\n- **3. 兩者同時超標（常見實例）**：例如將住宅改做健身室——人流多咗，逃生途徑可能唔夠；器械重咗，樓板荷載亦可能超標。\n\n**一句記**：MBIS 睇「不適合更改用途」，要同時睇**消防承載**同**結構承載**。";
+  provisions.c3.clausePrinciples["3.5.2(F)(b)"] = provisions.c3.clausePrinciples["3.5.2(F)"];
   provisions.c3.principleSources["3.5.2(A)(b)"] = [
     ["守則 3.2.4｜查消防安全指示完成情況", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=18"],
     ["守則 3.5.2(A)(b)｜未完成改善工程突出寫明", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=30"],
     ["守則附錄 VII 6.1(h)｜記錄未完成消防改善", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=110"]
+  ];
+  provisions.c3.principleSources["3.5.2(F)"] = [
+    ["守則 3.5.2(F)｜不適合的更改用途（PDF p.33）", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=33"],
+    ["BO §25｜建築物用途的更改", "https://www.elegislation.gov.hk/hk/cap123!en-zh-Hant-HK?INDEX_CS=N#s25"]
   ];
   provisions.c2.forms = {
     "2.1.3(i)": [["MBI 1", "委任通知", formPage]],
