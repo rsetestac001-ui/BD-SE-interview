@@ -958,6 +958,7 @@
   ];
   provisions.c3.clausePrinciples["3.5.2(F)"] = "**唔係淨係消防！消防安全＋結構安全都適用。**\n\n雖然呢條放喺守則 **3.5 消防安全構件** 入面（好容易令人誤會只睇消防），但條文第一句已經寫明：樓宇有關部分喺**消防安全及結構安全**兩方面嘅建造，令佢唔適合用作所更改嘅用途，RI 就要向建築事務監督（BA）報告。\n\n- **1. 消防安全**：例如改作儲存危險物料（`3.5.2(F)(a)`）；或者更改用途後，逃生途徑嘅承載人數不足（`3.5.2(F)(b)`）。\n- **2. 結構安全**：例如更改用途後，房間或樓層嘅外加荷載（imposed load）超過原批准承載力（`3.5.2(F)(b)`）。\n- **3. 兩者同時超標（常見實例）**：例如將住宅改做健身室——人流多咗，逃生途徑可能唔夠；器械重咗，樓板荷載亦可能超標。\n\n**一句記**：MBIS 睇「不適合更改用途」，要同時睇**消防承載**同**結構承載**。";
   provisions.c3.clausePrinciples["3.5.2(F)(b)"] = provisions.c3.clausePrinciples["3.5.2(F)"];
+  provisions.c3.clausePrinciples["3.6.2(A)(e)(vi)"] = "**呢個係排水設施，唔係消防設施。** **Missing of mica flap in the fresh air inlet** 即係排水系統新鮮空氣入口嘅雲母瓣遺失。\n\n**結構同運作原理**\n- **Mica flap** 係一塊輕身單向活瓣，裝喺 fresh air inlet 內側、鉸喺上面，平時靠自身重量垂下（長期關住，或者只係微微揭開）。\n- **補氣（開）**：渠內空氣較暖會經通氣管上升形成煙囪效應，令渠內氣壓稍微下降；沖水或大量排水時水流帶走空氣，亦會造成短暫負壓。當外面氣壓高過渠內，新鮮空氣向內推開雲母瓣入渠補氣。\n- **防臭（關）**：當渠內氣壓高過外面，污氣向外推反而將雲母瓣壓實喺入口邊框，阻止渠臭喺低位入口倒噴出嚟，迫使污氣經高位通氣管排出。\n- 成個循環係：**新鮮空氣由低位入口入，經排水渠，污氣由高位通氣管出。** 雲母片唔係識分辨新鮮空氣同污氣，而係靠**氣壓方向**控制開合。\n\n**點解用雲母（同替代物料）**\n- 雲母夠輕、夠薄、夠軟、唔生銹，少少氣壓就推得開，又可以貼實入口。\n- 普通鐵片太重、易生銹、易卡死，封口亦唔夠貼。\n- 而家可用塑膠、橡膠或薄不鏽鋼片代替，重點係輕、唔銹、活動靈活、封得實。\n\n**遺失後果同限制**\n- 遺失後，地面入口可能傳出渠臭、渠內氣體倒流、排水通風方向受影響，蚊蟲亦較易進入。\n- **佢唔係防污水倒流閥，唔可以阻止污水倒灌。**\n\n**一句記**：**Mica flap 平時關住，需要補氣先開；只准新鮮空氣入，唔准渠臭出。**";
   provisions.c3.principleSources["3.5.2(A)(b)"] = [
     ["守則 3.2.4｜查消防安全指示完成情況", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=18"],
     ["守則 3.5.2(A)(b)｜未完成改善工程突出寫明", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=30"],
@@ -966,6 +967,9 @@
   provisions.c3.principleSources["3.5.2(F)"] = [
     ["守則 3.5.2(F)｜不適合的更改用途（PDF p.33）", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=33"],
     ["BO §25｜建築物用途的更改", "https://www.elegislation.gov.hk/hk/cap123!en-zh-Hant-HK?INDEX_CS=N#s25"]
+  ];
+  provisions.c3.principleSources["3.6.2(A)(e)(vi)"] = [
+    ["守則 3.6.2(A)(e)(vi)｜新鮮空氣入口雲母閥片（PDF p.35）", "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_MBIS_MWISe.pdf#page=35"]
   ];
   provisions.c2.forms = {
     "2.1.3(i)": [["MBI 1", "委任通知", formPage]],
