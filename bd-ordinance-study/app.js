@@ -607,7 +607,7 @@ function renderMbisAxesSection(axes) {
         <tbody>${axes.rows.map(r => `<tr>
           <th scope="row" class="s39c-row-label" style="white-space:nowrap">${renderProvisionText(r[0])}</th>
           <td class="s39c-row-label" style="white-space:nowrap">${escapeText(r[1])}</td>
-          <td class="ubw-cell">${formatUbwCellHtml(r[2])}</td>
+          <td class="ubw-cell">${formatUbwCellHtml(r[2]).replace(/\[\[POPUP:([a-z0-9-]+)\|([^\]]+)\]\]/g, (_, key, label) => `<button type="button" class="principle-button" aria-haspopup="dialog" data-mbis-popup="${escapeText(key)}" style="margin-left:6px">${escapeText(label)}</button>`)}</td>
         </tr>`).join("")}</tbody>
       </table>
     </div>
@@ -3977,6 +3977,17 @@ page.addEventListener("click", event => {
   }
   const button = event.target.closest("button, [data-reference-clause]");
   if (!button) return;
+  if (button.dataset.mbisPopup) {
+    const popup = globalThis.regModules?.cap123p?.mbisAxes?.popups?.[button.dataset.mbisPopup];
+    if (popup) {
+      const tableHtml = popup.rows?.length
+        ? `<div class="ubw-table-wrap"><table class="ubw-table s39c-table"><thead><tr>${popup.cols.map(c => `<th scope="col">${escapeText(c)}</th>`).join("")}</tr></thead><tbody>${popup.rows.map(r => `<tr>${r.map((cell, idx) => idx === 0 ? `<th scope="row" class="s39c-row-label">${escapeText(cell)}</th>` : `<td class="ubw-cell">${escapeText(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+        : "";
+      const body = `<div class="reference-item provision-principle">${popup.lead ? `<p>${renderProvisionText(popup.lead)}</p>` : ""}${tableHtml}${popup.summary ? `<p style="margin-top:12px">${renderProvisionText(popup.summary)}</p>` : ""}</div>`;
+      showFrameworkDialog(`mbis-popup:${button.dataset.mbisPopup}`, popup.title, body, null);
+    }
+    return;
+  }
   if (button.dataset.gotoReg) {
     navigateToRoute(button.dataset.gotoReg);
     return;
